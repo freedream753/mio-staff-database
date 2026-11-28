@@ -43,5 +43,11 @@ icon: "/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5
 ::: info
 1. 如九尾狐刷新后在4分钟内未收容一个SCP或全体失去联系时，由O4呼叫
 2. 落锤B连配备的是未知权限卡，这意味着他们甚至能在UIU封闭设施后通过ABCD大门撤离
-引用数据：[【RX/MIO】全角色演示 落锤特战B连](https://www.bilibili.com/video/BV1GV7W6YEbK/?t=0)
 :::
+
+<details class="source-details" open>
+<summary>数据来源</summary>
+
+1. [【RX/MIO】全角色演示 落锤特战B连](https://www.bilibili.com/video/BV1GV7W6YEbK/?t=0)
+
+</details>

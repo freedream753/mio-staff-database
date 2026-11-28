@@ -42,5 +42,11 @@ MEG专家组是Site19的外聘专家，负责处理设施棘手事务，训练�
 1. MEG阵营的刷新房间将在回合开始后锁定一定时间。  
 2. 每通过直升机撤离一名科研人员，战术应对部门成员可获得35经验。  
 3. 在奔跑、跳跃或蹲起时，你会发出响亮的声音。
-引用数据：[【RX/MIO】全角色演示 MEG专家组_哔哩哔哩bilibili](https://www.bilibili.com/video/BV19Qj76EEJN/?t=51)
 :::
+
+<details class="source-details" open>
+<summary>数据来源</summary>
+
+1. [【RX/MIO】全角色演示 MEG专家组_哔哩哔哩bilibili](https://www.bilibili.com/video/BV19Qj76EEJN/?t=51)
+
+</details>

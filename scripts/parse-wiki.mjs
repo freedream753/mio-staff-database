@@ -105,6 +105,22 @@ function parseCallout(lines) {
 const renderCallout = (c) =>
   [`::: ${c.type}${c.title && c.title !== '注意' ? ' ' + c.title : ''}`, c.content.join('\n'), ':::'].join('\n');
 
+/** 引用块收集：「> 数据引用：/引用数据：」标签行（链接可在标签行内或后续 > 续行上，
+    源数据存在「引用数据」词序变体与多行链接块两种形态），返回消费到的行号 */
+const grabRefBlock = (lines, i, push) => {
+  const body = lines[i].replace(/^>\s*/, '').trim().replace(/^(?:数据引用|引用数据)[:：]\s*/, '').trim();
+  if (body) push(body);
+  let j = i;
+  while (j + 1 < lines.length && /^>\s*\S/.test(lines[j + 1]) && !/^>\s*\[!/.test(lines[j + 1])) {
+    j++;
+    const t = lines[j].replace(/^>\s*/, '').trim();
+    // 续行中出现新的引用标签或数据来源行时终止消费，交回主循环处理
+    if (/^(?:数据引用|引用数据)[:：]/.test(t) || /^数据来源/.test(t)) { j--; break; }
+    if (t) push(t);
+  }
+  return j;
+};
+
 /** HTML 属性转义：阵营名 / 图片说明含双引号时会截断 img 标签，必须转义后输出 */
 const escAttr = (s) =>
   String(s)
@@ -347,13 +363,18 @@ function extractChar(c) {
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
     if (/^\*\*基础玩法：?\*\*/.test(line)) { mode = 'gameplay'; continue; }
     if (/^\*\*数据来源/.test(line) || /^>\s*(?:\*\*)?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
-    // 裸引用块（如 MEG律法左手调查员）：「> 数据引用：」形式的独立 blockquote 不在
-    // callout 内也不带前缀标记，直接抽到页尾引用模块，防止落入描述等正文字段
-    if (/^>\s*数据引用[:：]/.test(line)) { out.refs.push(line.replace(/^>\s*数据引用[:：]\s*/, '').trim()); continue; }
+    // 裸引用块：「> 数据引用：/引用数据：」形式的独立 blockquote（含多行链接续行）
+    // 直接抽到页尾引用模块，防止落入描述等正文字段
+    if (/^>\s*(?:数据引用|引用数据)[:：]?\s*/.test(line)) {
+      i = grabRefBlock(lines, i, (r) => out.refs.push(r));
+      continue;
+    }
     if (/^>\s*\[!/.test(line)) {
       const block = [];
       while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '')) {
-        if (/^>\s*(?:\*\*)?数据来源/.test(lines[i])) break; // 来源行紧跟 callout 时不能被吞进块内
+        // 来源行 / 引用块紧跟 callout 时不能被吞进块内（两者独立抽取）
+        if (/^>\s*(?:\*\*)?数据来源/.test(lines[i])) break;
+        if (/^>\s*(?:数据引用|引用数据)[:：]?\s*/.test(lines[i])) break;
         if (lines[i].startsWith('>')) block.push(lines[i]);
         i++;
       }
@@ -507,7 +528,7 @@ function extractChar(c) {
     if (line.trim()) {
       const text = convertLinks(fixImg(line.trim()));
       // 数据引用统一抽取到页尾（参考 SCP 文档的引用规范）
-      if (/^数据引用[:：]/.test(text)) { out.refs.push(text.replace(/^数据引用[:：]\s*/, '')); continue; }
+      if (/^(?:数据引用|引用数据)[:：]/.test(text)) { out.refs.push(text.replace(/^(?:数据引用|引用数据)[:：]\s*/, '')); continue; }
       // SCP-2012 分形态技能：形态标签与说明文字（非编号行）暂存，随下一个技能表输出为分组
       if (c.name === 'SCP-2012' && mode !== 'desc' && !/^\d+\.\s/.test(text)) { grpBuf.push(text); continue; }
       // SCP-973 分支标签（警棍分支/电击棒分支/M1911分支）按源顺序进技能模块序列
@@ -522,7 +543,11 @@ function extractChar(c) {
   const seen = new Set();
   out.callouts = out.callouts.flatMap((co) => {
     const kept = co.content.filter((l) => {
-      if (/^数据引用[:：]/.test(l.trim())) { out.refs.push(l.trim().replace(/^数据引用[:：]\s*/, '')); return false; }
+      if (/^(?:数据引用|引用数据)[:：]/.test(l.trim())) {
+        const body = l.trim().replace(/^(?:数据引用|引用数据)[:：]\s*/, '').trim();
+        if (body) out.refs.push(body);
+        return false;
+      }
       return true;
     });
     if (!kept.length) return [];
@@ -643,9 +668,14 @@ function renderFaction(f) {
   const refs = [];
   let inCharList = false;
   const grabRefs = (lines) => lines.filter((l) => {
-    // 兼容裸引用块形式：「> 数据引用：」（阵营通用说明后的独立 blockquote）
+    // 兼容裸引用块形式：「> 数据引用：/引用数据：」（阵营通用说明后的独立 blockquote）；
+    // 空标签行（链接全部在续行上）不产生引用条目
     const t = l.trim().replace(/^>\s*/, '');
-    if (/^数据引用[:：]/.test(t)) { refs.push(t.replace(/^数据引用[:：]\s*/, '')); return false; }
+    if (/^(?:数据引用|引用数据)[:：]/.test(t)) {
+      const body = t.replace(/^(?:数据引用|引用数据)[:：]\s*/, '').trim();
+      if (body) refs.push(body);
+      return false;
+    }
     return true;
   });
   const blocks = f.blocks;
@@ -666,11 +696,22 @@ function renderFaction(f) {
     }
     if (/^>\s*\[!/.test(line)) {
       const block = [];
-      while (i < blocks.length && (blocks[i].startsWith('>') || blocks[i].trim() === '')) { if (blocks[i].startsWith('>')) block.push(blocks[i]); i++; }
+      // 来源行 / 引用块紧跟 callout 时不能被吞进块内（两者独立抽取）
+      while (i < blocks.length && (blocks[i].startsWith('>') || blocks[i].trim() === '')) {
+        if (/^>\s*(?:\*\*)?数据来源/.test(blocks[i])) break;
+        if (/^>\s*(?:数据引用|引用数据)[:：]?\s*/.test(blocks[i])) break;
+        if (blocks[i].startsWith('>')) block.push(blocks[i]);
+        i++;
+      }
       i--;
       const co = parseCallout(block);
       if (co) notes.push(co);
       inCharList = false;
+      continue;
+    }
+    // 裸引用块（阵营级）：「> 数据引用：/引用数据：」标签行 + 多行链接续行，抽到页尾折叠块
+    if (/^>\s*(?:数据引用|引用数据)[:：]?\s*/.test(line.trim())) {
+      i = grabRefBlock(blocks, i, (r) => refs.push(r));
       continue;
     }
     if (/^---\s*$/.test(line) || !line.trim() || /^#\S/.test(line.trim()) || /^阵营关系\s*$/.test(line.trim())) continue;

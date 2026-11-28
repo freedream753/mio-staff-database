@@ -125,10 +125,3 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 ## 属性
 
 <StatGrid :stats='{"生命":"175","体力":"155","速度":"-","背包":"8","出生地点":"二部出生点","常用外号":"小红帽"}' />
-
-<details class="source-details" open>
-<summary>数据来源</summary>
-
-1. [【RX/MIO】全角色演示 战术应对二部_哔哩哔哩bilibili](https://www.bilibili.com/video/BV1GRj661EUQ/)
-
-</details>

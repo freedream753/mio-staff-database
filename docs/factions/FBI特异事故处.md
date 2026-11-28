@@ -9,6 +9,7 @@ icon: "/mio/阵营图标/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84.webp"
 <img class="faction-logo" src="/mio/阵营图标/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84.webp" alt="FBI特异事故处 阵营标识" loading="lazy">
 
 特异事故处是由埃德加胡佛组建的，专门负责处理美国本土异常事件和超自然犯罪的部门，该部门专门研究与利用异常并防止其被亲苏势力抢夺利用。
+> 数据来源：[【RX/MIO】全角色演示 特异事故处_游戏热门视频](https://www.bilibili.com/video/BV1LS7G6uEcQ)
 
 ## 阵营信息
 
@@ -41,5 +42,4 @@ icon: "/mio/阵营图标/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84.webp"
 1. UIU陆军应当于办公区骇入所有带基金会标志的电脑，**无论如何必须破解完所有电脑才可撤离**
 2. 带白框的科研人员是UIU间谍，不得误伤！  
 3. 你们没有义务阻止GOC开核弹和深红王之子召唤仪式
-数据来源：[【RX/MIO】全角色演示 特异事故处_游戏热门视频](https://www.bilibili.com/video/BV1LS7G6uEcQ)
 :::

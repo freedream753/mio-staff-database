@@ -44,5 +44,11 @@ icon: "/mio/阵营图标/SKP%E5%BC%82%E5%B8%B8%E7%89%B9%E9%81%A3%E9%98%9F.webp"
 3. 尽一切可能劫掠这个设施，在紧急撤离时可以撤离，撤离点将刷新在设施内，正常情况下SKP与被招募的单位禁止前往地表
 4. 未到紧急撤离时不会刷新SKP撤离点，SKP需阻止GOC核弹与猩红仪式
 5. 若SKP在紧急疏散前成功构筑传送门，则无须关闭GOC核弹头
-引用数据：[【RX/MIO】全角色演示 异常特遣队](https://www.bilibili.com/video/BV1yNKD6YE8Y)
 :::
+
+<details class="source-details" open>
+<summary>数据来源</summary>
+
+1. [【RX/MIO】全角色演示 异常特遣队](https://www.bilibili.com/video/BV1yNKD6YE8Y)
+
+</details>
