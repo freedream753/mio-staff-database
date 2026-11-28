@@ -509,6 +509,22 @@ function extractChar(c) {
         out.gameplay.push('', tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }));
       } else if (t.header[0] === '属性') {
         for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
+      } else if (c.name === '落锤特战A连无畏战士' && t.header[0] === '栏' && t.header.includes('物品')) {
+        // 单角色特例（站务指定，仅 落锤特战A连无畏战士）：武器行源数据为同行双列
+        // （M240B 与 M134 挤在一行第4/5列），站务指定改为竖排两行并以「或」行分隔
+        // （出生时二选一），「或」置于物品列居中于两武器名之间
+        const rows = [];
+        for (const r0 of t.rows) {
+          const r = r0[0] === '-' ? ['', ...r0.slice(1)] : r0;
+          if (r[0] === '武器' && r[3] && r[4]) {
+            rows.push(['武器', r[1], r[2], '', ''], ['', '', '或', '', ''], ['', r[3], r[4], '', '']);
+          } else rows.push(r);
+        }
+        out.extras.push({
+          label: pendingLabel,
+          md: tblMd({ header: t.header, rows: rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }),
+        });
+        pendingLabel = null;
       } else {
         // 装备 / 信息表：附带紧邻的加粗分组标签；装备表清除类名列的「-」占位符
         const isEquip = t.header.includes('图例');
