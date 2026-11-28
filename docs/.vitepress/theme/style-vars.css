@@ -238,7 +238,10 @@ html {
 }
 
 /* ---------- 警示框：角色页「注意事项」使用与阵营页「通用说明」一致的灰色底块，
-   块头保留默认「WARNING」标题（站务指定），配色统一走 info 变量以适配夜间模式 ---------- */
+   块头「WARNING」隐藏（站务指定），配色统一走 info 变量以适配夜间模式 ---------- */
+.vp-doc .custom-block.warning .custom-block-title {
+  display: none;
+}
 .vp-doc .custom-block.warning {
   background: var(--vp-custom-block-info-bg);
   border: 1px solid var(--vp-custom-block-info-border);
