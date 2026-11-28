@@ -284,6 +284,26 @@ html {
   display: none;
 }
 
+/* ---------- 角色页「描述」与立绘同行：立绘右浮、描述居左 ----------
+   仅当描述小节紧随档案头时启用（:has 判断）；无描述小节的页面保持原堆叠布局。
+   描述小节结束后的标题清除浮动，后续内容恢复整行排版 */
+.vp-doc .dossier:has(+ h2#描述) .dossier-portrait {
+  float: right;
+  width: min(40%, 420px);
+  margin: 0 0 12px 20px;
+  break-inside: avoid;
+}
+.vp-doc h2:not(#描述) {
+  clear: both;
+}
+@media (max-width: 767px) {
+  .vp-doc .dossier:has(+ h2#描述) .dossier-portrait {
+    float: none;
+    width: auto;
+    margin: 0 0 20px;
+  }
+}
+
 /* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
 .vp-doc img.legend {
   width: 96px;
