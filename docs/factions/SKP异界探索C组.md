@@ -27,6 +27,15 @@ icon: "/mio/阵营图标/SKP%E5%BC%82%E5%B8%B8%E7%89%B9%E9%81%A3%E9%98%9F.webp"
 | 中立派系 | #D级人员 #基金会单位/科研 |
 | 友好派系 | 已被招募人员和SCP |
 
+## 角色列表
+
+| 名称 | 常用外号 |
+| --- | --- |
+| [#SKP异界探索C组指挥官](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E6%8C%87%E6%8C%A5%E5%AE%98) | - |
+| [#SKP异界探索C组狂战士](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E7%8B%82%E6%88%98%E5%A3%AB) | 狂战 |
+| [#SKP异界探索C组特工](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E7%89%B9%E5%B7%A5) | - |
+| [#SKP异界探索C组士兵](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E5%A3%AB%E5%85%B5) | 大头 |
+
 ## 通用说明
 
 ::: info
@@ -37,12 +46,3 @@ icon: "/mio/阵营图标/SKP%E5%BC%82%E5%B8%B8%E7%89%B9%E9%81%A3%E9%98%9F.webp"
 5. 若SKP在紧急疏散前成功构筑传送门，则无须关闭GOC核弹头
 引用数据：[【RX/MIO】全角色演示 异常特遣队](https://www.bilibili.com/video/BV1yNKD6YE8Y)
 :::
-
-## 角色列表
-
-| 名称 | 常用外号 |
-| --- | --- |
-| [#SKP异界探索C组指挥官](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E6%8C%87%E6%8C%A5%E5%AE%98) | - |
-| [#SKP异界探索C组狂战士](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E7%8B%82%E6%88%98%E5%A3%AB) | 狂战 |
-| [#SKP异界探索C组特工](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E7%89%B9%E5%B7%A5) | - |
-| [#SKP异界探索C组士兵](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E5%A3%AB%E5%85%B5) | 大头 |

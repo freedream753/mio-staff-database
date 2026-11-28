@@ -26,6 +26,14 @@ icon: "/mio/阵营图标/AR.webp"
 | 中立派系 | 无 |
 | 友好派系 | #AR机器人 |
 
+## 角色列表
+
+| 名称 | 常用外号 |
+| --- | --- |
+| [#AR游隼-战斗机器人](/characters/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84/AR%E6%B8%B8%E9%9A%BC-%E6%88%98%E6%96%97%E6%9C%BA%E5%99%A8%E4%BA%BA) | - |
+| [#AR机械师](/characters/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84/AR%E6%9C%BA%E6%A2%B0%E5%B8%88) | - |
+| [#AR操作员](/characters/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84/AR%E6%93%8D%E4%BD%9C%E5%91%98) | - |
+
 ## 通用说明
 
 ::: info
@@ -34,11 +42,3 @@ icon: "/mio/阵营图标/AR.webp"
 3. 回收小组需要前往关闭猩红仪式
 4. 紧急疏散时可以撤离
 :::
-
-## 角色列表
-
-| 名称 | 常用外号 |
-| --- | --- |
-| [#AR游隼-战斗机器人](/characters/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84/AR%E6%B8%B8%E9%9A%BC-%E6%88%98%E6%96%97%E6%9C%BA%E5%99%A8%E4%BA%BA) | - |
-| [#AR机械师](/characters/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84/AR%E6%9C%BA%E6%A2%B0%E5%B8%88) | - |
-| [#AR操作员](/characters/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84/AR%E6%93%8D%E4%BD%9C%E5%91%98) | - |

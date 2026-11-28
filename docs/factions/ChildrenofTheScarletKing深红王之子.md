@@ -26,6 +26,13 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 | 中立派系 | 无 |
 | 友好派系 | 无 |
 
+## 角色列表
+
+| 图例 | 阵营特殊物品 | 介绍 |
+| --- | --- | --- |
+| <img class="legend" src="/mio/武器/syringe_poison.webp" alt="污秽深红之血" loading="lazy"> | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
+| <img class="legend" src="/mio/武器/syringe_scarlet.webp" alt="纯净深红之血" loading="lazy"> | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |
+
 ## 通用说明
 
 ::: info
@@ -35,10 +42,3 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 4. 『主』是_善良_的 『主』爱着他们的信徒 **不要让**『**主**』**_失望！_**
 数据来源：[【RX/MIO】全角色演示 深红王之子_游戏热门视频](https://www.bilibili.com/video/BV1tu7L6PEFa)
 :::
-
-## 角色列表
-
-| 图例 | 阵营特殊物品 | 介绍 |
-| --- | --- | --- |
-| <img class="legend" src="/mio/武器/syringe_poison.webp" alt="污秽深红之血" loading="lazy"> | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
-| <img class="legend" src="/mio/武器/syringe_scarlet.webp" alt="纯净深红之血" loading="lazy"> | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |

@@ -26,6 +26,15 @@ icon: "/mio/阵营图标/GAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6
 | 中立派系 | 无 |
 | 友好派系 | #基金会单位 #GOC/HEOF #特异事故处/收容小组 |
 
+## 角色列表
+
+| 名称 | 常用外号 |
+| --- | --- |
+| [#Gamma-13黑客](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E9%BB%91%E5%AE%A2) | - |
+| [#Gamma-13干员](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E5%B9%B2%E5%91%98) | - |
+| [#Gamma-13探员](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E6%8E%A2%E5%91%98) | - |
+| [#Gamma-13特工](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E7%89%B9%E5%B7%A5) | - |
+
 ## 通用说明
 
 ::: info
@@ -35,12 +44,3 @@ icon: "/mio/阵营图标/GAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6
 [【RXsend】Gamma-13''阿西莫夫执法队''装备技能演示_GMOD_演示](https://www.bilibili.com/video/BV1EhN86wEWD/)
 [【rxsend】阿西莫夫执法队"Gamma-13"及附属QRT装备演示_哔哩哔哩bilibili](https://www.bilibili.com/video/BV1feKL6dEKj/)
 :::
-
-## 角色列表
-
-| 名称 | 常用外号 |
-| --- | --- |
-| [#Gamma-13黑客](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E9%BB%91%E5%AE%A2) | - |
-| [#Gamma-13干员](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E5%B9%B2%E5%91%98) | - |
-| [#Gamma-13探员](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E6%8E%A2%E5%91%98) | - |
-| [#Gamma-13特工](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E7%89%B9%E5%B7%A5) | - |

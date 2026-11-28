@@ -26,6 +26,13 @@ icon: "/mio/阵营图标/GAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9
 | 中立派系 | 无 |
 | 友好派系 | #基金会单位 #GOC/HEOF #特异事故处/收容小组 |
 
+## 角色列表
+
+| 名称 | 常用外号 |
+| --- | --- |
+| [#Gamma-13QRT士兵](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F/Gamma-13QRT%E5%A3%AB%E5%85%B5) | - |
+| [#Gamma-13QRT医疗兵](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F/Gamma-13QRT%E5%8C%BB%E7%96%97%E5%85%B5) | - |
+
 ## 通用说明
 
 ::: info
@@ -33,10 +40,3 @@ icon: "/mio/阵营图标/GAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9
 2. 你们的首要任务是搜寻并消灭所有AR单位，其次为拯救科研、收容SCP、歼灭未知
 3. 如情报显示地表有AR单位时，可以以歼灭AR为目的提前前往地表
 :::
-
-## 角色列表
-
-| 名称 | 常用外号 |
-| --- | --- |
-| [#Gamma-13QRT士兵](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F/Gamma-13QRT%E5%A3%AB%E5%85%B5) | - |
-| [#Gamma-13QRT医疗兵](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F/Gamma-13QRT%E5%8C%BB%E7%96%97%E5%85%B5) | - |

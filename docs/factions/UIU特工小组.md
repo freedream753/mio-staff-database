@@ -26,6 +26,13 @@ icon: "/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp"
 | 中立派系 | #基金会单位/科研 |
 | 友好派系 | #特异事故处 |
 
+## 角色列表
+
+| 名称 | 常用外号 |
+| --- | --- |
+| [#UIU特工小组组长](/characters/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84%E7%BB%84%E9%95%BF) | - |
+| [#UIU特工小组干员](/characters/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84%E5%B9%B2%E5%91%98) | - |
+
 ## 通用说明
 
 ::: info
@@ -34,10 +41,3 @@ icon: "/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp"
 3. 你们没有义务阻止GOC开核弹和深红王之子召唤仪式
 数据来源：[【RX/MIO】全角色演示 UIU特工小组_游戏热门视频](https://www.bilibili.com/video/BV1K17e6HEpY)
 :::
-
-## 角色列表
-
-| 名称 | 常用外号 |
-| --- | --- |
-| [#UIU特工小组组长](/characters/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84%E7%BB%84%E9%95%BF) | - |
-| [#UIU特工小组干员](/characters/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84%E5%B9%B2%E5%91%98) | - |
