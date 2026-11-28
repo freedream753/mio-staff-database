@@ -147,6 +147,9 @@ function parseDoc(file, mode) {
   const flush = () => { if (target) (target.type === 'char' ? chars : factions).push(target); target = null; };
   // mode 'main': H1大类→H2阵营→H3角色；mode '5k': H2分组→H3分组或独立角色→H4角色
   // 特例：main 模式下 H1「事件特殊角色」内没有 H2 阵营层，H2 直接是角色，H1 自身内容作为阵营页
+  // 特例（站务指定：一个角色一张卡片）：main 模式下含「单个角色列表」的 H3 节是「子阵营」
+  // 而非角色（事件板块 10 个子阵营 + UIU特工小组特种干员），转换为阵营页，
+  // 其后 #### 标题为具体角色，各自独立成页（与 5K 模式的 H3→阵营 + H4→角色结构同构）
   let h1 = null, h2 = null, h3 = null, h1Intro = null;
   const SPECIAL_H1 = '事件特殊角色';
   for (const line of lines) {
@@ -165,14 +168,17 @@ function parseDoc(file, mode) {
     } else if ((m = line.match(/^### (?!#)(.+)/))) {
       flush();
       h3 = m[1].trim();
-      if (mode === 'main') target = { type: 'char', group: h1, factionLabel: h2, name: h3, lines: [] };
+      if (mode === 'main') target = { type: 'char', group: h1, factionLabel: h2, name: h3, h3ref: h3, lines: [] };
       else target = { type: 'char', group: '5K模式', factionLabel: h2 ? `5K模式 · ${h2}` : '5K模式', name: h3, lines: [], h3ref: h3 };
-    } else if (mode === '5k' && (m = line.match(/^#### (?!#)(.+)/))) {
-      flush();
-      target = { type: 'char', group: '5K模式', factionLabel: h3, name: m[1].trim(), lines: [] };
-    } else if (target && mode === '5k' && target.type === 'char' && /单个角色列表/.test(line)) {
-      target.type = 'faction'; target.label = target.h3ref; target.group = '5K模式'; target.blocks = target.lines;
+    } else if (target && (mode === '5k' || mode === 'main') && target.type === 'char' && /单个角色列表/.test(line)) {
+      // H3「子阵营」转换：含「单个角色列表」的 H3 节是阵营而非角色，其后 #### 标题为具体角色
+      target.type = 'faction'; target.label = target.h3ref; target.group = mode === '5k' ? '5K模式' : h1; target.blocks = target.lines;
       delete target.lines; delete target.name; delete target.factionLabel;
+    } else if ((m = line.match(/^#### (?!#)(.+)/)) && (mode === '5k' || mode === 'main')) {
+      flush();
+      target = mode === '5k'
+        ? { type: 'char', group: '5K模式', factionLabel: h3, name: m[1].trim(), lines: [] }
+        : { type: 'char', group: h1, factionLabel: h3, name: m[1].trim(), lines: [] };
     } else if (target) {
       if (target.type === 'char') target.lines.push(line); else target.blocks.push(line);
     } else if (h1Intro && line.trim() && !/^---\s*$/.test(line)) {
@@ -250,7 +256,8 @@ function convertLinks(text) {
     const rawTarget = parts[0].trim().replace(/\\$/, '');
     const alias = (parts[1] ?? parts[0]).trim();
     const [rawDoc, rawAnchor] = rawTarget.includes('#') ? rawTarget.split('#') : [null, rawTarget];
-    const docType = rawDoc ? (DOC_ALIASES[rawDoc.trim()] ?? null) : null;
+    // 不带锚点的整文档引用（如 [[全事件文档WIKI|别名]]）：目标本身就是文档名，直接按文档别名判定
+    const docType = rawDoc ? (DOC_ALIASES[rawDoc.trim()] ?? null) : (DOC_ALIASES[rawAnchor.trim()] ?? null);
     const anchor = rawAnchor.trim();
     const label = alias || anchor;
     if (!docType || docType === 'chars') {
@@ -259,6 +266,9 @@ function convertLinks(text) {
     } else if (docType === 'items') {
       const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
       if (slug) return `[${label}](/items/#${slug})`;
+    } else if (docType === 'events') {
+      // 事件文档整体引用（如阵营页「事件档案」行）：指向事件一览页
+      return `[${label}](/events/)`;
     }
     return label;
   });
@@ -304,6 +314,19 @@ const FACTION_ICONS = {
   '事件「外围战事」': 'CI-机动部队',
   '事件「极限维修」': 'NU-7 落锤特战B连 维修3组',
   '事件「支援协商」': 'GOC-HEOF-支援',
+  // 事件板块 H3 子阵营与 UIU特工小组特种干员（站务指定：拆分为独立阵营页，一角色一卡片）；
+  // P-422 传送石分遣队属 P 系列阵营，沿用 P部门 标识（与 P-035 近卫分遣队一致）
+  'CI-突袭部队': 'CI',
+  'CI-机动部队': 'CI-机动部队',
+  'P-422传送石分遣队': 'P部门',
+  'Site-19战术应对二部': 'MTF',
+  'GOC危险环境作战部队': 'GOC-HEOF-主力',
+  'GOC侦查小队': 'GOC-HEOF-侦查',
+  'GOC火力支援部队': 'GOC-HEOF-支援',
+  'QRT-德尔塔防御部队': 'MTF-德尔塔部队',
+  '机动特遣队NU-7落锤特战B连维修3组': 'NU-7 落锤特战B连 维修3组',
+  '精锐-快速反应部队': '快速反应小组',
+  'UIU特工小组特种干员': 'UIU特工小组',
   // 今日补全的阵营图标（仅限根目录与 5K 子目录内的合规资源）
   'CI-护送小组': 'CI',
   'GOC奇术打击2组': '5K/GOC奇术打击2组',
@@ -319,11 +342,6 @@ const FACTION_ICONS = {
 /* 特定角色专属图标特例：factionLabel 相同但各角色图标不同（多为事件阵营成员）。
    仅收录阵营图标根目录 / 5K 子目录内的合规资源；未命中的角色回退阵营级图标 */
 const CHAR_ICONS = {
-  'QRT-德尔塔防御部队': 'MTF-德尔塔部队',
-  'Site-19战术应对二部': 'MTF',
-  'GOC侦查小队': 'GOC-HEOF-侦查',
-  'GOC危险环境作战部队': 'GOC-HEOF-主力',
-  '精锐-快速反应部队': '快速反应小组',
   'Alpha-9 SCP-105': '5K/Alpha-9 最后的希望',
   'UIU联络专员': 'UIU特工小组',
   '强壮?D级人员': 'D级人员',

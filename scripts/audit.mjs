@@ -40,12 +40,14 @@ function extractSourceChars() {
       } else if ((m = line.match(/^### (?!#)(.+)/))) {
         flush();
         h3 = m[1].trim();
-        cur = { name: h3, group: mode === 'main' ? h1 : '5K模式', faction: mode === 'main' ? h2 : h3, lines: [], is5kStandalone: mode === '5k' };
-      } else if (mode === '5k' && (m = line.match(/^#### (?!#)(.+)/))) {
+        cur = { name: h3, group: mode === 'main' ? h1 : '5K模式', faction: mode === 'main' ? h2 : h3, lines: [] };
+      } else if ((m = line.match(/^#### (?!#)(.+)/))) {
         flush();
-        cur = { name: m[1].trim(), group: '5K模式', faction: h3, lines: [] };
+        // main 模式与 5K 模式同构：H3「子阵营」（含「单个角色列表」）下的 #### 为具体角色，各自成页
+        cur = { name: m[1].trim(), group: mode === 'main' ? h1 : '5K模式', faction: h3, lines: [] };
       } else if (cur) {
-        if (/单个角色列表/.test(line) && cur.is5kStandalone) { cur = null; continue; } // 5K 分组非角色，直接丢弃
+        // 「单个角色列表」标记当前 H3 节为阵营而非角色，作为角色条目直接丢弃（与 parse-wiki 转换逻辑一致）
+        if (/单个角色列表/.test(line)) { cur = null; continue; }
         cur.lines.push(line);
       }
     }

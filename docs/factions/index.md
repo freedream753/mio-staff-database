@@ -4,7 +4,7 @@ title: 阵营总览
 
 # 阵营总览
 
-共 50 个阵营 / 239 名角色：
+共 61 个阵营 / 275 名角色：
 
 ## 开局阵营
 
@@ -45,7 +45,8 @@ title: 阵营总览
 - [全球超自然联盟](/factions/%E5%85%A8%E7%90%83%E8%B6%85%E8%87%AA%E7%84%B6%E8%81%94%E7%9B%9F)（4 名角色）
 - [SKP异界探索C组](/factions/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84)（4 名角色）
 - [FBI特异事故处](/factions/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84)（4 名角色）
-- [UIU特工小组](/factions/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84)（3 名角色）
+- [UIU特工小组](/factions/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84)（2 名角色）
+- [UIU特工小组特种干员](/factions/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84%E7%89%B9%E7%A7%8D%E5%B9%B2%E5%91%98)（3 名角色）
 - [蛇之手](/factions/%E8%9B%87%E4%B9%8B%E6%89%8B)（4 名角色）
 - [AR-安德森机器人-回收小组](/factions/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%9B%9E%E6%94%B6%E5%B0%8F%E7%BB%84)（3 名角色）
 - [AR-安德森机器人-猎鹰小组](/factions/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E7%8C%8E%E9%B9%B0%E5%B0%8F%E7%BB%84)（4 名角色）
@@ -54,13 +55,23 @@ title: 阵营总览
 
 随特定事件登场的临时阵营：
 
-- [事件「脆弱的防线」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E8%84%86%E5%BC%B1%E7%9A%84%E9%98%B2%E7%BA%BF%E3%80%8D)（1 名角色）
-- [事件「未完全失败的传送」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%9C%AA%E5%AE%8C%E5%85%A8%E5%A4%B1%E8%B4%A5%E7%9A%84%E4%BC%A0%E9%80%81%E3%80%8D)（1 名角色）
-- [事件 「战术应对二部」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%88%98%E6%9C%AF%E5%BA%94%E5%AF%B9%E4%BA%8C%E9%83%A8%E3%80%8D)（1 名角色）
-- [事件「支援协商」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%94%AF%E6%8F%B4%E5%8D%8F%E5%95%86%E3%80%8D)（3 名角色）
-- [事件「外围战事」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E5%A4%96%E5%9B%B4%E6%88%98%E4%BA%8B%E3%80%8D)（2 名角色）
-- [事件「极限维修」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%9E%81%E9%99%90%E7%BB%B4%E4%BF%AE%E3%80%8D)（1 名角色）
-- [事件「精锐快反」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E7%B2%BE%E9%94%90%E5%BF%AB%E5%8F%8D%E3%80%8D)（1 名角色）
+- [事件「脆弱的防线」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E8%84%86%E5%BC%B1%E7%9A%84%E9%98%B2%E7%BA%BF%E3%80%8D)（0 名角色）
+- [CI-突袭部队](/factions/CI-%E7%AA%81%E8%A2%AD%E9%83%A8%E9%98%9F)（5 名角色）
+- [事件「未完全失败的传送」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%9C%AA%E5%AE%8C%E5%85%A8%E5%A4%B1%E8%B4%A5%E7%9A%84%E4%BC%A0%E9%80%81%E3%80%8D)（0 名角色）
+- [P-422"传送石"分遣队](/factions/P-422%E4%BC%A0%E9%80%81%E7%9F%B3%E5%88%86%E9%81%A3%E9%98%9F)（3 名角色）
+- [事件 「战术应对二部」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%88%98%E6%9C%AF%E5%BA%94%E5%AF%B9%E4%BA%8C%E9%83%A8%E3%80%8D)（0 名角色）
+- [Site-19战术应对二部](/factions/Site-19%E6%88%98%E6%9C%AF%E5%BA%94%E5%AF%B9%E4%BA%8C%E9%83%A8)（5 名角色）
+- [事件「支援协商」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%94%AF%E6%8F%B4%E5%8D%8F%E5%95%86%E3%80%8D)（0 名角色）
+- [GOC危险环境作战部队](/factions/GOC%E5%8D%B1%E9%99%A9%E7%8E%AF%E5%A2%83%E4%BD%9C%E6%88%98%E9%83%A8%E9%98%9F)（6 名角色）
+- [GOC侦查小队](/factions/GOC%E4%BE%A6%E6%9F%A5%E5%B0%8F%E9%98%9F)（2 名角色）
+- [GOC火力支援部队](/factions/GOC%E7%81%AB%E5%8A%9B%E6%94%AF%E6%8F%B4%E9%83%A8%E9%98%9F)（3 名角色）
+- [事件「外围战事」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E5%A4%96%E5%9B%B4%E6%88%98%E4%BA%8B%E3%80%8D)（0 名角色）
+- [CI-机动部队](/factions/CI-%E6%9C%BA%E5%8A%A8%E9%83%A8%E9%98%9F)（6 名角色）
+- [QRT-德尔塔防御部队](/factions/QRT-%E5%BE%B7%E5%B0%94%E5%A1%94%E9%98%B2%E5%BE%A1%E9%83%A8%E9%98%9F)（6 名角色）
+- [事件「极限维修」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E6%9E%81%E9%99%90%E7%BB%B4%E4%BF%AE%E3%80%8D)（0 名角色）
+- [机动特遣队 NU-7 落锤特战B连 维修3组](/factions/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FNU-7%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98B%E8%BF%9E%E7%BB%B4%E4%BF%AE3%E7%BB%84)（3 名角色）
+- [事件「精锐快反」](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E7%B2%BE%E9%94%90%E5%BF%AB%E5%8F%8D%E3%80%8D)（0 名角色）
+- [精锐-快速反应部队](/factions/%E7%B2%BE%E9%94%90-%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F)（5 名角色）
 
 ## 事件特殊角色
 

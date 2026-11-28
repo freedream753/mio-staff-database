@@ -21,17 +21,6 @@ function parseName(mdPath) {
   return m[1].replace(/\\(["\\])/g, '$1');
 }
 
-/* 解析角色页内的 #### 具体角色子条目（事件阵营页一页含多角色） */
-function parseCharSubItems(mdPath) {
-  const lines = fs.readFileSync(mdPath, 'utf8').split(/\r?\n/);
-  const subs = [];
-  for (const line of lines) {
-    const m = line.match(/^#### (.+)$/);
-    if (m) subs.push(m[1].trim());
-  }
-  return subs;
-}
-
 import { slugify } from './slugify.mjs';
 
 const enc = (s) => encodeURIComponent(s);
@@ -69,24 +58,18 @@ function factionGroup(entry) {
     link: `/factions/${enc(entry.dir)}`,
     rel: 'faction-overview',
   };
-  // 三层结构：阵营 → 页面（含 #### 子角色时为可折叠阵营行）→ 具体角色锚点。
-  // 适用事件板块与 UIU特工小组特种干员等一页多角色的特殊层级
+  // 标准三级结构：阵营行（可折叠）→ 阵营总览 + 角色页。
+  // 事件板块子阵营与 UIU特工小组特种干员已由 parse-wiki 拆分为独立阵营（一角色一卡片），
+  // 不再存在一页多角色的 #### 锚点层级
   return {
     text: entry.label,
     collapsed: true,
     items: [
       overview,
-      ...files.map((n) => {
-        const name = parseName(path.join(dir, n));
-        const link = `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`;
-        const subs = parseCharSubItems(path.join(dir, n));
-        if (!subs.length) return { text: name, link };
-        return {
-          text: name,
-          collapsed: true,
-          items: subs.map((s) => ({ text: s, link: `${link}#${slugify(s)}` })),
-        };
-      }),
+      ...files.map((n) => ({
+        text: parseName(path.join(dir, n)),
+        link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
+      })),
     ],
   };
 }

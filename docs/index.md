@@ -24,7 +24,7 @@ sidebar: false
 <!-- ============ 数据统计 ============ -->
 <section class="home-stats" aria-label="站点数据统计">
   <div class="home-stat">
-    <span class="home-stat-num">239</span>
+    <span class="home-stat-num">275</span>
     <span class="home-stat-label">名角色</span>
   </div>
   <div class="home-stat">
@@ -53,7 +53,7 @@ sidebar: false
           <path d="M16.5 14.2c2.2 0 3.9 1.3 4.4 3.6" />
         </svg>
       </span>
-      <span class="home-card-count">239 名角色 · 50 个阵营</span>
+      <span class="home-card-count">275 名角色 · 61 个阵营</span>
     </span>
     <span class="home-card-title">角色档案</span>
     <span class="home-card-desc">开局阵营、基金会支援、外部势力、事件角色与 5K 模式角色，含技能、快捷键与基础数据</span>
