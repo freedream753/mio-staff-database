@@ -105,6 +105,10 @@
 .vp-doc thead:has(th:empty) {
   display: none;
 }
+/* 无表头信息表（栏/值式，如阵营信息/阵营关系）：首列栏名不换行 */
+.vp-doc table:has(thead th:empty) tbody td:first-child {
+  white-space: nowrap;
+}
 
 /* 阵营总览页的阵营标识（仅阵营图标根目录的 5K 规格图标）：
    纯色扁平、无边框无底色无内边距，底部不留边距 */
