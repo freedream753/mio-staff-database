@@ -294,6 +294,10 @@ html {
 .vp-doc table:has(thead th:empty) :is(td, th):has(> img.legend) img.legend {
   max-width: none;
 }
+/* 出生物品表格：分类列固定宽度，同页多个分组表格（如换装前/换装后）列位对齐 */
+.vp-doc table:has(thead th:empty):has(img.legend) tbody td:first-child {
+  width: 160px;
+}
 
 /* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
 .vp-doc .item-card {
