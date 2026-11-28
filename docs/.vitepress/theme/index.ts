@@ -38,7 +38,7 @@ export default {
       const runningAnims = new WeakMap<Element, Animation>();
       const animateItems = (g: Element, expanding: boolean) => {
         const items = g.querySelector(':scope > .items') as HTMLElement | null;
-        if (!items || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!items) return;
         const prev = runningAnims.get(g);
         const from =
           prev && prev.playState === 'running'

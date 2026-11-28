@@ -254,12 +254,6 @@ html {
   visibility: visible;
   transition: visibility 0s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .VPSidebar .VPSidebarItem.collapsible > .items,
-  .VPSidebar .VPSidebarItem.collapsible:not(.collapsed) > .items {
-    transition: none;
-  }
-}
 
 /* ---------- 档案页阅读列：正文 1200px 与首页内容列同宽，右栏目录保持 248px ---------- */
 @media (min-width: 1280px) {
