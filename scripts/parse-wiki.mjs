@@ -290,6 +290,7 @@ const FACTION_ICONS = {
   '机动特遣队GAMMA13快速反应部队': 'GAMMA13快速反应部队',
   "机动特遣队Omega-1'律法左手'调查小队": 'Omega-1 律法左手',
   'P部门': 'P部门',
+  'P-035近卫分遣队': 'P部门',
   'ChildrenofTheScarletKing深红王之子': '深红王之子',
   '全球超自然联盟': '全球超自然联盟',
   'FBI特异事故处': 'FBI特异事故处',
