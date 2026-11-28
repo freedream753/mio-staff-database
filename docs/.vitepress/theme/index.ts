@@ -102,24 +102,6 @@ export default {
             animateItems(group, false);
           }
         });
-        // 当前选中角色所在的阵营始终展开：拦截阵营行点击折叠（行内角色链接不受影响）
-        document.addEventListener(
-          'click',
-          (e) => {
-            if (!e.isTrusted) return;
-            const t = e.target instanceof Element ? e.target : null;
-            if (!t) return;
-            const group = t.closest('.VPSidebar .VPSidebarItem.level-1.collapsible');
-            if (!group || !group.classList.contains('has-active')) return;
-            // 仅拦截阵营行本身（.item）的点击，行内的角色链接照常放行
-            const item = group.querySelector(':scope > .item');
-            if (!item || !item.contains(t)) return;
-            if (!group.classList.contains('collapsed')) {
-              e.stopPropagation(); // 拦在 Vue 切换监听之前，阻止折叠
-            }
-          },
-          true
-        );
         document.addEventListener(
           'click',
           (e) => {
