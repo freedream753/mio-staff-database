@@ -556,6 +556,11 @@ function extractChar(c) {
     seen.add(key);
     return [{ ...co, content: kept }];
   });
+  // 单角色特例（站务指定，仅 落锤特战A连作战专家）：源数据中两条 [!注意] 被基础玩法装备表分隔，
+  // 页面上合并为单个注意事项块，按源数据编号顺序拼接
+  if (c.name === '落锤特战A连作战专家' && out.callouts.length > 1) {
+    out.callouts = [{ type: out.callouts[0].type, title: out.callouts[0].title, content: out.callouts.flatMap((co) => co.content) }];
+  }
   return out;
 }
 
