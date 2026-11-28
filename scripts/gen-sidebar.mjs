@@ -50,7 +50,7 @@ function parseItemsIndex() {
   return cats;
 }
 
-function factionGroup(entry, subEntries = []) {
+function factionGroup(entry, subEntries = [], autoExpand = false) {
   const dir = path.join(CHAR_DIR, entry.dir);
   const hasDir = fs.existsSync(dir);
   const files = hasDir ? fs.readdirSync(dir).filter((n) => n.endsWith('.md')) : [];
@@ -68,9 +68,10 @@ function factionGroup(entry, subEntries = []) {
     text: parseName(path.join(dir, n)),
     link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
   })));
-  items.push(...subEntries.map((s) => factionGroup(s)));
+  // 子阵营行默认展开（站务指定）：父级点击展开后里面的子目录自动处于展开状态
+  items.push(...subEntries.map((s) => factionGroup(s, [], true)));
   if (!items.length) return null;
-  const row = { text: entry.label, collapsed: true, items };
+  const row = { text: entry.label, collapsed: !autoExpand, items };
   // 容器行（无角色页）行本身链接到该页，保证事件档案链接可达
   if (!files.length) row.link = `/factions/${enc(entry.dir)}`;
   return row;
