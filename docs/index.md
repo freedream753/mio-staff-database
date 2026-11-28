@@ -8,7 +8,7 @@ sidebar: false
 <!-- ============ Hero ============ -->
 <section class="home-hero">
   <div class="home-hero-inner">
-    <p class="home-eyebrow">RXSEND MIO · COMMUNITY ARCHIVE</p>
+    <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
     <h1 class="home-hero-title">RXSEND MIO 角色档案库</h1>
     <p class="home-hero-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
     <p class="home-hero-intro">一个由玩家社区共同维护的开放式资料档案库，致力于整理、记录和保存 MIO 世界中的各类资料。所有数据整理自游戏实测、RXSEND WIKI 及网络公开资料，以服务器内实际更新为准。</p>
@@ -17,7 +17,7 @@ sidebar: false
       <a class="home-btn home-btn-primary" href="/factions/SCP">浏览档案</a>
       <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
     </div>
-    <p class="home-hero-file">ARCHIVE NO. RX-MIO-2026 · CC BY-SA 3.0</p>
+    <p class="home-hero-file">档案编号 RX-MIO-2026 · CC BY-SA 3.0 协议发布</p>
   </div>
 </section>
 
@@ -26,23 +26,19 @@ sidebar: false
   <div class="home-stat">
     <span class="home-stat-num">239</span>
     <span class="home-stat-label">名角色</span>
-    <span class="home-stat-en">CHARACTERS</span>
   </div>
   <div class="home-stat">
     <span class="home-stat-num">47</span>
     <span class="home-stat-label">个事件</span>
-    <span class="home-stat-en">EVENTS</span>
   </div>
   <div class="home-stat">
     <span class="home-stat-num">167</span>
     <span class="home-stat-label">件物品</span>
-    <span class="home-stat-en">ITEMS</span>
   </div>
 </section>
 
 <!-- ============ 核心功能导航 ============ -->
 <div class="home-sec-head">
-  <span class="home-sec-en">ARCHIVE INDEX</span>
   <span class="home-sec-zh">档案导航</span>
 </div>
 
@@ -106,7 +102,6 @@ sidebar: false
 
 <!-- ============ 最近更新 ============ -->
 <div class="home-sec-head">
-  <span class="home-sec-en">UPDATES</span>
   <span class="home-sec-zh">最近更新</span>
 </div>
 
@@ -138,7 +133,6 @@ sidebar: false
 
 <!-- ============ 社区共创 ============ -->
 <div class="home-sec-head">
-  <span class="home-sec-en">COMMUNITY CONTRIBUTION</span>
   <span class="home-sec-zh">让档案由社区共同书写</span>
 </div>
 

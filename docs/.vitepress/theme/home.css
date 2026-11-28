@@ -50,9 +50,9 @@
 }
 .home-eyebrow {
   font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: var(--mio-red);
   margin: 0 0 14px;
 }
@@ -158,15 +158,8 @@
   font-size: 15px;
   color: var(--vp-c-text-2);
 }
-.home-stat-en {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  color: var(--mio-red);
-  margin-top: 4px;
-}
 
-/* ---------- 区块标题：等宽英文眉题 + 中文标题 + 延伸细线 ---------- */
+/* ---------- 区块标题：中文标题 + 延伸细线 ---------- */
 .home-sec-head {
   display: flex;
   align-items: baseline;
@@ -179,13 +172,6 @@
   height: 1px;
   background: var(--vp-c-border);
   align-self: center;
-}
-.home-sec-en {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--mio-red);
 }
 .home-sec-zh {
   font-size: 21px;
