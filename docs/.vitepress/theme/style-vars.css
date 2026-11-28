@@ -342,6 +342,10 @@ html {
   min-width: max-content;
   white-space: nowrap;
 }
+/* 技能名列不换行（如「人员资料库查询」「敌对武装检查」），简介列承担挤压 */
+.vp-doc .ability-table tbody td:nth-child(2) {
+  white-space: nowrap;
+}
 .vp-doc .ability-table img.legend {
   width: 60px;
   height: 60px;
