@@ -16,6 +16,10 @@ status: "verified"
 
 你们是安卓执法队，清扫设施内的所有苹果（安德森）机器人
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_search.webp","name":"遥感扫描","key":null,"desc":"发现所有AR阵营的人员","cd":"50s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -29,10 +33,6 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/hk416.webp" alt="HK416突击步枪" loading="lazy"> | [HK416突击步枪](/items/#hk416突击步枪) |
 |  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_search.webp","name":"遥感扫描","key":null,"desc":"发现所有AR阵营的人员","cd":"50s"}]' />
 
 ## 属性
 

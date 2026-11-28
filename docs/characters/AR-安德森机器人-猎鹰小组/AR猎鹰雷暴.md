@@ -16,16 +16,16 @@ status: "verified"
 
 护送AR员工逃离设施，安全返回公司！
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_thunder.webp","name":"核心过载","key":null,"desc":"蓄力一段时间后以自身为中心释放一道强电流（期间减速且不可攻击)使附近所有单位受到电流痉挛数秒，过载后自身获得10级后坐力提升和5级脆弱效果","cd":"100s"}]' />
+
 ## 出生物品
 
 |  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/m600.webp" alt="M600轻机枪" loading="lazy"> | [M600轻机枪](/items/#m600轻机枪) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_thunder.webp","name":"核心过载","key":null,"desc":"蓄力一段时间后以自身为中心释放一道强电流（期间减速且不可攻击)使附近所有单位受到电流痉挛数秒，过载后自身获得10级后坐力提升和5级脆弱效果","cd":"100s"}]' />
 
 ## 注意事项
 

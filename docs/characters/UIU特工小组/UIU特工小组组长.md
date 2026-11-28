@@ -16,6 +16,10 @@ status: "verified"
 
 进入设施后需要在办公区域找寻拥有基金会标志的电脑并骇入电脑以将电脑内资料传入总部（不允许在地表苟活），可选择骇入设施内带有**UIU标志的电脑**以呼叫**UIU陆军部队**支援，当五台电脑全部骇入完成后整个设施ABCD大门将被锁定
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/special_fbi_commander.webp","name":"-","key":null,"desc":"显示启用对讲机人员15秒","cd":"45s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -26,10 +30,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/#m84闪光弹) |
 | 武器 | <img class="legend" src="/mio/武器/l85.webp" alt="L85突击步枪" loading="lazy"> | [L85突击步枪](/items/#l85突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/special_fbi_commander.webp","name":"-","key":null,"desc":"显示启用对讲机人员15秒","cd":"45s"}]' />
 
 ## 属性
 

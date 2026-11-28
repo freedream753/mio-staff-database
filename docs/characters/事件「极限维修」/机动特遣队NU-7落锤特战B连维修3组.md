@@ -27,6 +27,10 @@ status: "verified"
 ![图片](/mio/人物模型/Hammer-Down-B3_Maintenance-Specialist.webp)
 落锤特战B连3组维修专家是维修三组的技术成员，可放置自动炮台协助防守。
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/MTF一部/engineer_turret.webp","name":"自动炮台","key":null,"desc":"可放置一座自动炮台（可能为无限子弹，会被攻击损坏，损坏后无法回收），炮台会自动攻击SCP和敌对角色（可回收）","cd":"5s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -58,10 +62,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" loading="lazy"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/MTF一部/engineer_turret.webp","name":"自动炮台","key":null,"desc":"可放置一座自动炮台（可能为无限子弹，会被攻击损坏，损坏后无法回收），炮台会自动攻击SCP和敌对角色（可回收）","cd":"5s"}]' />
 
 ## 注意事项
 

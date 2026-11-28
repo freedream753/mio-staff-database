@@ -16,6 +16,10 @@ status: "verified"
 
 帮乐乐九尾扫地，清缴未知阵营，收容SCP
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_machingun.webp","name":"哨戒机枪","key":null,"desc":"部署可回收的哨戒机枪","cd":null}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -29,10 +33,6 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" loading="lazy"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
 |  | - | [P99手枪](/items/#p99手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_machingun.webp","name":"哨戒机枪","key":null,"desc":"部署可回收的哨戒机枪","cd":null}]' />
 
 ## 注意事项
 

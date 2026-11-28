@@ -16,16 +16,16 @@ status: "verified"
 
 护送AR员工逃离设施，安全返回公司！
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_deadshot.webp","name":"死亡之眼","key":null,"desc":"激活后持续15秒，高亮视野内敌人的头部要害位置，并对准星产生微吸附效果辅助瞄准，仅对指定武器生效","cd":"75s"}]' />
+
 ## 出生物品
 
 |  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/g7.webp" alt="G7-scout精确步枪" loading="lazy"> | [G7-scout精确步枪](/items/#g7-scout精确步枪) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_deadshot.webp","name":"死亡之眼","key":null,"desc":"激活后持续15秒，高亮视野内敌人的头部要害位置，并对准星产生微吸附效果辅助瞄准，仅对指定武器生效","cd":"75s"}]' />
 
 ## 注意事项
 

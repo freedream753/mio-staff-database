@@ -22,15 +22,15 @@ status: "verified"
 2. 跟随速通队伍走O5通道或者地表断手
 3. 滞留轻收容直到MTF来接人，跟随MTF撤回办公
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_debuffscp.webp","name":"愤恨","key":null,"desc":"增加周围人的伤害","cd":"65s"}]' />
+
 ## 出生物品
 
 |  |  |  |
 | --- | --- | --- |
 | 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_debuffscp.webp","name":"愤恨","key":null,"desc":"增加周围人的伤害","cd":"65s"}]' />
 
 ## 属性
 

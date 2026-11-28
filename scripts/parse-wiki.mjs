@@ -560,16 +560,6 @@ function renderChar(c) {
   const isGocSeq = c.name === '全球超自然联盟特工' && x.seq.length;
   if (x.desc.length && !isGocSeq) L.push('## 描述', '', x.desc.join('\n'), '');
   if (x.gameplay.length && !isGocSeq) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
-  // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
-  // 分组标签（换装前/换装后等）严格保留在所属表格之前，装备表与补充信息表均适用
-  // 归类判定：表格含图例图片即出生物品表——兼容「栏/图例/物品」「栏/物品/出生物品」
-  // 等表头变体（如特殊科研人员的源数据表头无「图例」列名）
-  // 出生物品统一提前至基础玩法之后（站务指定）
-  const equip = [], others = [];
-  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') || t.md.includes('class="legend"') ? equip.push(t) : others.push(t)));
-  if (equip.length) {
-    L.push('## 出生物品', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
-  }
   if (isGocSeq) {
     // 单角色特例：模块严格按源数据顺序（描述 → 基础玩法 → 注意事项 → 补充信息 → 技能）
     if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
@@ -595,15 +585,22 @@ function renderChar(c) {
   } else if (x.abilityGroups.length) L.push('## 技能', '', `<AbilityList :groups='${JSON.stringify(x.abilityGroups).replaceAll("'", '&#39;')}' />`, '');
   else if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
   if (x.upgrades.length) L.push('## 升级项', '', `<UpgradeList :upgrades='${JSON.stringify(x.upgrades).replaceAll("'", '&#39;')}' />`, '');
+  // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
+  // 分组标签（换装前/换装后等）严格保留在所属表格之前，装备表与补充信息表均适用
+  // 归类判定：表格含图例图片即出生物品表——兼容「栏/图例/物品」「栏/物品/出生物品」
+  // 等表头变体（如特殊科研人员的源数据表头无「图例」列名）
+  // 出生物品统一放置在技能之后、注意事项之前（站务指定）
+  const equip = [], others = [];
+  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') || t.md.includes('class="legend"') ? equip.push(t) : others.push(t)));
+  if (equip.length) {
+    L.push('## 出生物品', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
+  }
   const renderCalloutLinked = (co) => renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) });
   if (x.callouts.length) {
     L.push('## 注意事项', '');
     x.callouts.forEach((co) => L.push(renderCalloutLinked(co), ''));
   }
-  // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
-  // 分组标签（换装前/换装后等）严格保留在所属表格之前，装备表与补充信息表均适用
-  // 归类判定：表格含图例图片即出生物品表——兼容「栏/图例/物品」「栏/物品/出生物品」
-  // 等表头变体（如特殊科研人员的源数据表头无「图例」列名）
+  // 补充信息表（不含图例的非物品表格）统一放置在注意事项之后（站务指定）
   if (others.length) {
     L.push('## 补充信息', '', others.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + md).join('\n\n'), '');
   }

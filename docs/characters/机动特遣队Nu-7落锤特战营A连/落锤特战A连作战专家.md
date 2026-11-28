@@ -16,6 +16,10 @@ status: "verified"
 
 作为落锤中最擅长收容SCP的力量，你的AA12可以撕碎一切。
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_speical.webp","name":"现实稳定锚","key":null,"desc":"在地上部署一个便携式的 \"斯克兰顿\" 现实稳定锚，任何走进其影响范围的SCP都将受到\"压制\"（可回收）","cd":"1s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -29,10 +33,6 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/aa12.webp" alt="AA12霰弹枪" loading="lazy"> | [AA12霰弹枪](/items/#aa12霰弹枪) |
 |  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_speical.webp","name":"现实稳定锚","key":null,"desc":"在地上部署一个便携式的 \"斯克兰顿\" 现实稳定锚，任何走进其影响范围的SCP都将受到\"压制\"（可回收）","cd":"1s"}]' />
 
 ## 注意事项
 

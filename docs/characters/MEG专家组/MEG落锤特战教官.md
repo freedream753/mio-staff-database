@@ -16,6 +16,10 @@ status: "verified"
 
 你是MEG-落锤特战教官，你被指派到该设施内训练武装人员
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_nu7.webp","name":"精确射击","key":null,"desc":"获得6级后坐力降低、3级子弹护盾效果，同时使周围的己方单位小幅度降低枪械后坐力","cd":"50s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -27,10 +31,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
 | 武器 | <img class="legend" src="/mio/武器/hk416.webp" alt="HK416D突击步枪" loading="lazy"> | [HK416D突击步枪](/items/#hk416d突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_nu7.webp","name":"精确射击","key":null,"desc":"获得6级后坐力降低、3级子弹护盾效果，同时使周围的己方单位小幅度降低枪械后坐力","cd":"50s"}]' />
 
 ## 注意事项
 

@@ -25,6 +25,10 @@ status: "verified"
 律法电脑谁都可以上传证据，但挖掘与呼叫只能由调查员操作
 寻找的证据可以夹在文件夹中，单板最多同时夹三个，科研可以向调查员举报证据
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/O1/ability_recruiter.webp","name":"招募","key":null,"desc":"招募一名科研或者安保成为临时Omega-1成员","cd":null}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -35,10 +39,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/杂项/文件夹.webp" alt="文件夹" loading="lazy"> | [文件夹](/items/#文件夹) |
 | 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000步枪" loading="lazy"> | [FN2000突击步枪](/items/#fn2000突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/O1/ability_recruiter.webp","name":"招募","key":null,"desc":"招募一名科研或者安保成为临时Omega-1成员","cd":null}]' />
 
 ## 属性
 

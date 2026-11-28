@@ -16,6 +16,10 @@ status: "verified"
 
 护送AR员工逃离设施，安全返回公司！
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_rush.webp","name":"Let&#39;s dance","key":null,"desc":"将能量剑拔出，并获得7级子弹护盾和SCP护盾，1级移动速度提升","cd":"100s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -23,10 +27,6 @@ status: "verified"
 | 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
 |  | <img class="legend" src="/mio/武器/energysword.webp" alt="能量剑" loading="lazy"> | [能量剑](/items/#能量剑) |
 | 武器 | <img class="legend" src="/mio/武器/re45.webp" alt="RE-45手枪" loading="lazy"> | [RE-45手枪](/items/#re-45手枪) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_rush.webp","name":"Let&#39;s dance","key":null,"desc":"将能量剑拔出，并获得7级子弹护盾和SCP护盾，1级移动速度提升","cd":"100s"}]' />
 
 ## 注意事项
 

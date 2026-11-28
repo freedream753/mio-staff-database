@@ -29,6 +29,10 @@ status: "verified"
 你们是特异事故处特工小组万里挑一的精英特工，拥有更先进的武器装备。
 （其实就是特工组可以自选的高级角色）
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/uiu_special_agent.webp","name":"-","key":null,"desc":"一枚特殊的手榴弹，它会在房间内产生回声，标记附近的每一个敌人","cd":"90s"},{"icon":"/mio/技能/UIU特工组/uiu_thunder.webp","name":"-","key":null,"desc":"在一扇普通的门上安放\"闪电门\"装置，该装置会存在35秒，非UIU成员经过时会受到电击并暂时失去行动能力","cd":"3s"},{"icon":"/mio/技能/UIU特工组/uiu_rhion.webp","name":"-","key":null,"desc":"生命值高于80%则给予15秒2级后座下降和2级子弹防护和受击不减速，反之则给予10秒的3级生命恢复","cd":"55s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -57,10 +61,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/止痛药.webp" alt="止痛药" loading="lazy"> | [止痛药](/items/#止痛药) |
 | 武器 | <img class="legend" src="/mio/武器/m249.webp" alt="M249机枪" loading="lazy"> | [M249机枪](/items/#m249机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/uiu_special_agent.webp","name":"-","key":null,"desc":"一枚特殊的手榴弹，它会在房间内产生回声，标记附近的每一个敌人","cd":"90s"},{"icon":"/mio/技能/UIU特工组/uiu_thunder.webp","name":"-","key":null,"desc":"在一扇普通的门上安放\"闪电门\"装置，该装置会存在35秒，非UIU成员经过时会受到电击并暂时失去行动能力","cd":"3s"},{"icon":"/mio/技能/UIU特工组/uiu_rhion.webp","name":"-","key":null,"desc":"生命值高于80%则给予15秒2级后座下降和2级子弹防护和受击不减速，反之则给予10秒的3级生命恢复","cd":"55s"}]' />
 
 ## 补充信息
 

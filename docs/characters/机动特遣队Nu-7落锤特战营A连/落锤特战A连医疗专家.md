@@ -16,6 +16,10 @@ status: "verified"
 
 收容SCP，清除外部势力。
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_healingstation.webp","name":"&#39;守护者&#39;治疗站","key":null,"desc":"搭载两种治疗模式的治疗站，优先选择武装单位中血量最少的队员（可回收）","cd":"1s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -29,10 +33,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" loading="lazy"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_healingstation.webp","name":"&#39;守护者&#39;治疗站","key":null,"desc":"搭载两种治疗模式的治疗站，优先选择武装单位中血量最少的队员（可回收）","cd":"1s"}]' />
 
 ## 注意事项
 

@@ -16,6 +16,10 @@ status: "verified"
 
 你们是安卓执法队，清扫设施内的所有苹果（安德森）机器人
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_ultimatum.webp","name":"最后通牒","key":null,"desc":"使周围AR在15s内无法拥有任意增益buff并使其无法自动回血","cd":"60s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -29,10 +33,6 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/evo3.webp" alt="EVO-3冲锋枪" loading="lazy"> | [EVO-3冲锋枪](/items/#evo-3冲锋枪) |
 |  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_ultimatum.webp","name":"最后通牒","key":null,"desc":"使周围AR在15s内无法拥有任意增益buff并使其无法自动回血","cd":"60s"}]' />
 
 ## 属性
 

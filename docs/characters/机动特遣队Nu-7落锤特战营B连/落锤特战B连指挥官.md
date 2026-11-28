@@ -16,6 +16,10 @@ status: "verified"
 
 帮乐乐九尾扫地，清缴未知阵营，收容SCP
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_com.webp","name":"无痛神经","key":null,"desc":"给予所有附近友方4级生命回复、6级子弹护盾以及受击不减速效果，持续25秒","cd":"100s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -29,10 +33,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" loading="lazy"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_com.webp","name":"无痛神经","key":null,"desc":"给予所有附近友方4级生命回复、6级子弹护盾以及受击不减速效果，持续25秒","cd":"100s"}]' />
 
 ## 属性
 

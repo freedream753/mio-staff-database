@@ -20,15 +20,15 @@ status: "verified"
 
 1. 职杀非常好玩，你的小刀可以留着刀MTF，找机会窃取基金会皮肤背背刺他们，不用担心被tk，你套完皮后在其他D级和CI及GRU眼中有白色边框（要是当做高价值目标那就没办法了）
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_uniform_steal.webp","name":"伪装","key":null,"desc":"窃取一具尸体的模型","cd":"30s"}]' />
+
 ## 出生物品
 
 |  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" loading="lazy"> | [自制小刀](/items/#自制小刀) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_uniform_steal.webp","name":"伪装","key":null,"desc":"窃取一具尸体的模型","cd":"30s"}]' />
 
 ## 注意事项
 

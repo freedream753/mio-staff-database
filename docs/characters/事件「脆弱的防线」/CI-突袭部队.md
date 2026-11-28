@@ -33,6 +33,10 @@ status: "verified"
 ![图片](/mio/人物模型/CI-Raid_Demolition-Specialist.webp)
 混沌分裂者突袭部队爆破专家是突袭部队的爆破单位，可放置阔剑地雷进行区域封锁。
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/CI/special_chaos_commander.webp","name":"入伍","key":null,"desc":"武装D级,并将D级人员转换成混沌分裂者（改变阵营）","cd":"3s"},{"icon":"/mio/技能/CI/special_chaos_juggernaut.webp","name":"高能弹药","key":null,"desc":"通过使用携带的[数据删除]异常能够在25秒加强使用者所发射的子弹","cd":"70s"},{"icon":"/mio/技能/CI/ci_claymore.webp","name":"阔剑地雷","key":null,"desc":"放置一枚高伤害的阔剑地雷","cd":"3s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -82,10 +86,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" loading="lazy"> | [F1手榴弹](/items/#f1手榴弹) |
 | 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"> | [AK-alf步枪](/items/#ak-alf步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/CI/special_chaos_commander.webp","name":"入伍","key":null,"desc":"武装D级,并将D级人员转换成混沌分裂者（改变阵营）","cd":"3s"},{"icon":"/mio/技能/CI/special_chaos_juggernaut.webp","name":"高能弹药","key":null,"desc":"通过使用携带的[数据删除]异常能够在25秒加强使用者所发射的子弹","cd":"70s"},{"icon":"/mio/技能/CI/ci_claymore.webp","name":"阔剑地雷","key":null,"desc":"放置一枚高伤害的阔剑地雷","cd":"3s"}]' />
 
 ## 注意事项
 

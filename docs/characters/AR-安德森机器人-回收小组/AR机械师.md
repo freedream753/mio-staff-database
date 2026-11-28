@@ -16,6 +16,10 @@ status: "verified"
 
 安德森机器人回收小组的机械师，负责维修与部署AR单位，营救AR员工与潜伏机器人，回收公司资产。
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_signal.webp","name":"侦测","key":null,"desc":"透视员工与潜伏机器人以及附近周围的敌人的位置，持续10秒","cd":"70s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -27,10 +31,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="FN2000突击步枪" loading="lazy"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_signal.webp","name":"侦测","key":null,"desc":"透视员工与潜伏机器人以及附近周围的敌人的位置，持续10秒","cd":"70s"}]' />
 
 ## 注意事项
 

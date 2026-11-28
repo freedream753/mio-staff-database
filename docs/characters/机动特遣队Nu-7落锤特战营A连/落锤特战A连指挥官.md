@@ -16,6 +16,10 @@ status: "verified"
 
 收容SCP，清除外部势力。
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_commander.webp","name":"智能操作平台","key":null,"desc":"佩戴在手臂上的便携式的智能平板，其搭载的四项功能，能够辅助佩戴者应对收容失效时的危险情况","cd":"1s"}]' />
+
 ## 出生物品
 
 |  |  |  |  |
@@ -37,10 +41,6 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" loading="lazy"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
 |  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_commander.webp","name":"智能操作平台","key":null,"desc":"佩戴在手臂上的便携式的智能平板，其搭载的四项功能，能够辅助佩戴者应对收容失效时的危险情况","cd":"1s"}]' />
 
 ## 注意事项
 

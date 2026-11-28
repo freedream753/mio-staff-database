@@ -16,6 +16,10 @@ status: "verified"
 
 神秘胶衣男，最不惧生化之人，重二迷路之人，全设施最会制作老冰棍之入，冰冰冰
 
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_chemist.webp","name":"寒冰毒雾","key":null,"desc":"向前投掷一枚寒冰烟雾弹，烟雾范围内的生物受到2级减速、2级虚弱、四级后坐力提升效果","cd":"55s"}]' />
+
 ## 出生物品
 
 |  |  |  |
@@ -27,10 +31,6 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
 | 武器 | <img class="legend" src="/mio/武器/vector.webp" alt="维克托冲锋枪" loading="lazy"> | [维克托冲锋枪](/items/#维克托冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
-
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_chemist.webp","name":"寒冰毒雾","key":null,"desc":"向前投掷一枚寒冰烟雾弹，烟雾范围内的生物受到2级减速、2级虚弱、四级后坐力提升效果","cd":"55s"}]' />
 
 ## 注意事项
 
