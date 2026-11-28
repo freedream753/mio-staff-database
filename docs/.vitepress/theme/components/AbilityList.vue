@@ -15,7 +15,7 @@ defineProps({
           <span v-if="ab.cd" class="chip chip-cd">冷却 {{ ab.cd }}</span>
         </span>
       </div>
-      <p v-if="ab.desc" class="ability-desc">{{ ab.desc }}</p>
+      <p v-if="ab.desc" class="ability-desc" v-html="ab.desc"></p>
     </div>
   </div>
 </template>
