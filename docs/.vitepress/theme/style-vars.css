@@ -366,11 +366,15 @@ html {
   min-width: max-content;
 }
 
-/* ---------- 物品一览卡片：仅保留基本卡片样式（站务指定）：
-   舍弃 flex 布局与隐藏 VitePress 标题等改变默认结构的规则，
-   图例、名称与正文恢复默认文档流堆叠 ---------- */
+/* ---------- 物品一览卡片：图例与物品名上下堆叠（站务指定：仅取消 .item-head
+   的横排 flex 布局，其余卡片样式维持 68f73ab 原状） ---------- */
 .vp-doc .item-card {
   margin: 36px 0 28px;
+}
+.vp-doc .item-card .legend-wrap {
+  flex: none;
+  margin: 0;
+  justify-content: flex-start;
 }
 .vp-doc .item-card .item-name {
   font-size: 20px;
@@ -379,5 +383,9 @@ html {
 }
 .vp-doc .item-card > p {
   margin: 12px 0 0;
+}
+/* 卡片化后隐藏卡片前的重复标题：名称已在卡片内展示，标题仅保留锚点定位能力 */
+.vp-doc :is(h3, h4):has(+ .item-card) {
+  display: none;
 }
 
