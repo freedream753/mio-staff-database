@@ -31,7 +31,7 @@ function factionGroup(entry) {
       link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
     })),
   ];
-  return { text: entry.label, collapsed: true, items };
+  return { text: entry.label, collapsed: false, items };
 }
 
 function itemsGroup(entry) {
@@ -40,7 +40,7 @@ function itemsGroup(entry) {
   const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
   return {
     text: entry.label,
-    collapsed: true,
+    collapsed: false,
     items: [
       { text: '分类总览', link: `/items/${enc(entry.dir)}` },
       ...files.map((n) => ({ text: n.slice(0, -3), link: `/items/${enc(entry.dir)}/${enc(n.slice(0, -3))}` })),
@@ -55,17 +55,17 @@ export function buildSidebar(scope) {
     if (entry.type === 'faction') {
       const dir = path.join(CHAR_DIR, entry.dir);
       if (!fs.existsSync(dir)) continue;
-      const g = groups.get(entry.group) ?? { text: entry.group, collapsed: true, items: [] };
+      const g = groups.get(entry.group) ?? { text: entry.group, collapsed: false, items: [] };
       g.items.push(factionGroup(entry));
       groups.set(entry.group, g);
     } else if (entry.type === 'events') {
-      const g = groups.get('事件') ?? { text: '事件', collapsed: true, items: [] };
+      const g = groups.get('事件') ?? { text: '事件', collapsed: false, items: [] };
       g.items.push({ text: entry.label, link: `/events/${enc(entry.dir)}` });
       groups.set('事件', g);
     } else if (entry.type === 'items') {
       const dir = path.join(ITEMS_DIR, entry.dir);
       if (!fs.existsSync(dir)) continue;
-      const g = groups.get('物品') ?? { text: '物品', collapsed: true, items: [] };
+      const g = groups.get('物品') ?? { text: '物品', collapsed: false, items: [] };
       g.items.push(itemsGroup(entry));
       groups.set('物品', g);
     }

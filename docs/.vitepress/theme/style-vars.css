@@ -85,6 +85,23 @@ body {
   font-size: 13px;
 }
 
+/* ---------- 导航栏：桌面端非首页一律不透明，防止滚动内容从导航栏下穿透显示 ---------- */
+@media (min-width: 960px) {
+  .VPNavBar:not(.home) {
+    background-color: var(--vp-c-bg) !important;
+  }
+}
+
+/* ---------- 页面切换过渡：内容区淡入（仅透明度，不影响固定定位的侧边栏与导航） ---------- */
+.page-enter {
+  animation: mio-fadeIn 0.3s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none !important;
+  }
+}
+
 /* ---------- 侧边栏：统一贴左通高，取消宽屏下的向内缩进 ---------- */
 /* 默认主题使用 .VPSidebar[data-v-xxx] 这类带属性选择器的规则，必须用 !important 压过 */
 .VPSidebar {
