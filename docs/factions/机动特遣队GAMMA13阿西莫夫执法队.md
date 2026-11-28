@@ -33,7 +33,7 @@ icon: "/mio/阵营图标/GAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6
 2. 如情报显示地表有AR单位时，可以以歼灭AR为目的提前前往地表
 引用数据：
 [【RXsend】Gamma-13''阿西莫夫执法队''装备技能演示_GMOD_演示](https://www.bilibili.com/video/BV1EhN86wEWD/)
-[【rxsend】阿西莫夫执法队“Gamma-13”及附属QRT装备演示_哔哩哔哩bilibili](https://www.bilibili.com/video/BV1feKL6dEKj/)
+[【rxsend】阿西莫夫执法队"Gamma-13"及附属QRT装备演示_哔哩哔哩bilibili](https://www.bilibili.com/video/BV1feKL6dEKj/)
 :::
 
 ## 角色列表

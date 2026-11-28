@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_speical.webp","name":"现实稳定锚","key":null,"desc":"在地上部署一个便携式的 ”斯克兰顿” 现实稳定锚，任何走进其影响范围的SCP都将受到“压制”（可回收）","cd":"1s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_speical.webp","name":"现实稳定锚","key":null,"desc":"在地上部署一个便携式的 \"斯克兰顿\" 现实稳定锚，任何走进其影响范围的SCP都将受到\"压制\"（可回收）","cd":"1s"}]' />
 
 ## 注意事项
 

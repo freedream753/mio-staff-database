@@ -102,7 +102,7 @@ status: "verified"
 | 栏 | 值 |
 | --- | --- |
 | 目标 | 消灭所有QRT-德尔塔防御部队成员 |
-| 刷新条件 | 事件 “[外围战事](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E5%A4%96%E5%9B%B4%E6%88%98%E4%BA%8B%E3%80%8D)” 刷新 |
+| 刷新条件 | 事件 "[外围战事](/factions/%E4%BA%8B%E4%BB%B6%E3%80%8C%E5%A4%96%E5%9B%B4%E6%88%98%E4%BA%8B%E3%80%8D)" 刷新 |
 | 刷新地点 | 外围战场 |
 
 | 栏 | 值 |
@@ -126,4 +126,4 @@ status: "verified"
 
 ## 引用
 
-1. [Mio服新事件“外围战事”支援装备演示_游戏热门视频](https://www.bilibili.com/video/BV1Fv8F65ER1/)
+1. [Mio服新事件"外围战事"支援装备演示_游戏热门视频](https://www.bilibili.com/video/BV1Fv8F65ER1/)

@@ -31,7 +31,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/uiu_special_agent.webp","name":"-","key":null,"desc":"一枚特殊的手榴弹，它会在房间内产生回声，标记附近的每一个敌人","cd":"90s"},{"icon":"/mio/技能/UIU特工组/uiu_thunder.webp","name":"-","key":null,"desc":"在一扇普通的门上安放“闪电门“装置，该装置会存在35秒，非UIU成员经过时会受到电击并暂时失去行动能力","cd":"3s"},{"icon":"/mio/技能/UIU特工组/uiu_rhion.webp","name":"-","key":null,"desc":"生命值高于80%则给予15秒2级后座下降和2级子弹防护和受击不减速，反之则给予10秒的3级生命恢复","cd":"55s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/uiu_special_agent.webp","name":"-","key":null,"desc":"一枚特殊的手榴弹，它会在房间内产生回声，标记附近的每一个敌人","cd":"90s"},{"icon":"/mio/技能/UIU特工组/uiu_thunder.webp","name":"-","key":null,"desc":"在一扇普通的门上安放\"闪电门\"装置，该装置会存在35秒，非UIU成员经过时会受到电击并暂时失去行动能力","cd":"3s"},{"icon":"/mio/技能/UIU特工组/uiu_rhion.webp","name":"-","key":null,"desc":"生命值高于80%则给予15秒2级后座下降和2级子弹防护和受击不减速，反之则给予10秒的3级生命恢复","cd":"55s"}]' />
 
 ## 出生物品
 

@@ -58,7 +58,11 @@ const correctMioCase = (url) => {
 const read = (f) =>
   readRaw(f)
     .replaceAll('mio/武器/famas%20(2).webp', 'mio/武器/famas.webp') // 源引用错误：URL 缺闭合括号、以 (2 结尾
-    .replaceAll('mio/武器/famas%20(2)', 'mio/武器/famas.webp');
+    .replaceAll('mio/武器/famas%20(2)', 'mio/武器/famas.webp')
+    // 站务指定：所有展示给用户看的中文弯引号统一替换为英文引号（仅正文展示层，
+    // 标题行无弯引号，不影响页面路径与锚点）
+    .replaceAll('“', '"')
+    .replaceAll('”', '"');
 const fixImg = (t) =>
   t
     .replaceAll('](mio/', '](/mio/')
