@@ -796,12 +796,14 @@ function renderFaction(f) {
   const icon = factionIconOf(sanitize(f.label));
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
   if (icon) L.push(`icon: ${yamlStr(icon)}`);
-  // 单阵营特例（站务指定，仅深红王之子）：页内主标题分两行显示（英文名换行中文名），
+  // 单阵营特例（站务指定）：页内主标题分两行显示（阵营前缀换行后缀），
   // frontmatter title 保持单行，避免浏览器标签页与侧边栏出现换行符
-  const titleHtml = f.label === 'Children of The Scarlet King 深红王之子'
-    ? 'Children of The Scarlet King<br>深红王之子'
-    : f.label;
-  L.push('---', '', `# ${titleHtml}`, '');
+  const TITLE_BREAKS = {
+    'Children of The Scarlet King 深红王之子': ['Children of The Scarlet King', '深红王之子'],
+    '机动特遣队Epsilon-11"Nine Tailed Fox"九尾狐': ['机动特遣队', 'Epsilon-11"Nine Tailed Fox"九尾狐'],
+  };
+  const br = TITLE_BREAKS[f.label];
+  L.push('---', '', `# ${br ? br.join('<br>') : f.label}`, '');
   if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
 
   // 5K 模式：仅保留列表头部，内容以维护提示代替

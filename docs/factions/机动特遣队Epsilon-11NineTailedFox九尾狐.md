@@ -1,12 +1,12 @@
 ---
-title: "机动特遣队Epsilon-11\"Nine Tailed Fox九尾狐\""
+title: "机动特遣队Epsilon-11\"Nine Tailed Fox\"九尾狐"
 group: "基金会常规支援"
 icon: "/mio/阵营图标/Epsilon-11Nine%20Tailed%20Fox%E4%B9%9D%E5%B0%BE%E7%8B%90.webp"
 ---
 
-# 机动特遣队Epsilon-11"Nine Tailed Fox九尾狐"
+# 机动特遣队<br>Epsilon-11"Nine Tailed Fox"九尾狐
 
-<img class="faction-logo" src="/mio/阵营图标/Epsilon-11Nine%20Tailed%20Fox%E4%B9%9D%E5%B0%BE%E7%8B%90.webp" alt="机动特遣队Epsilon-11&quot;Nine Tailed Fox九尾狐&quot; 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/Epsilon-11Nine%20Tailed%20Fox%E4%B9%9D%E5%B0%BE%E7%8B%90.webp" alt="机动特遣队Epsilon-11&quot;Nine Tailed Fox&quot;九尾狐 阵营标识" loading="lazy">
 
 一支专门为基金会各收容设施提供机动武装力量的特殊小队；在多个SCP收容失效、标准协议执行失败时，该小组将被派遣到设施。Epsilon-11的行动一般被列为机密，以减少收容失效的相关信息被其他组织得知的情况。（套狗大队来袭，我们来做局你了O4）
 

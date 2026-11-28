@@ -27,7 +27,7 @@ title: 角色档案
 基金会方常规呼叫的支援力量：
 
 - [快速反应小组](/factions/%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E5%B0%8F%E7%BB%84)（7 名角色）
-- [机动特遣队Epsilon-11"Nine Tailed Fox九尾狐"](/factions/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FEpsilon-11NineTailedFox%E4%B9%9D%E5%B0%BE%E7%8B%90)（4 名角色）
+- [机动特遣队Epsilon-11"Nine Tailed Fox"九尾狐](/factions/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FEpsilon-11NineTailedFox%E4%B9%9D%E5%B0%BE%E7%8B%90)（4 名角色）
 - [机动特遣队 Nu-7 "落锤" 特战营A连](/factions/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FNu-7%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98%E8%90%A5A%E8%BF%9E)（7 名角色）
 - [机动特遣队 Nu-7 "落锤" 特战营B连](/factions/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FNu-7%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98%E8%90%A5B%E8%BF%9E)（7 名角色）
 - [机动特遣队GAMMA13"阿西莫夫执法队"](/factions/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F)（4 名角色）
