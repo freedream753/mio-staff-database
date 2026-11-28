@@ -30,7 +30,51 @@ export default {
         );
       };
       watch(() => route.path, updateTocFlag, { immediate: true });
+
+      /* ---------- 侧边栏手风琴：同一时间只展开一个阵营分组，上一个自动折叠 ---------- */
+      // 折叠单个阵营分组（level-1 可折叠组）：无链接分组靠点击 .item 行切换，
+      // 带链接的分组靠点击 .caret 箭头切换
+      const collapseOne = (g: Element) => {
+        const hit = g.classList.contains('is-link')
+          ? g.querySelector(':scope > .item > .caret')
+          : g.querySelector(':scope > .item');
+        (hit as HTMLElement | null)?.click();
+      };
+      watch(
+        () => route.path,
+        () => {
+          if (typeof document === 'undefined') return;
+          // 跳转到其他阵营的页面后（含自动展开当前阵营），收起未包含当前页的阵营
+          setTimeout(() => {
+            document
+              .querySelectorAll(
+                '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed):not(.has-active)'
+              )
+              .forEach((g) => collapseOne(g));
+          }, 0);
+        }
+      );
       onMounted(() => {
+        // 手风琴：点击使某阵营展开时，收起其余已展开的阵营
+        document.addEventListener('click', (e) => {
+          if (!e.isTrusted) return; // 忽略折叠其他阵营时程序派发的点击，避免死循环
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+          const group = target.closest('.VPSidebar .VPSidebarItem.level-1.collapsible');
+          if (!group) return;
+          // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它
+          if (group.classList.contains('collapsed')) {
+            setTimeout(() => {
+              document
+                .querySelectorAll(
+                  '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
+                )
+                .forEach((g) => {
+                  if (g !== group) collapseOne(g);
+                });
+            }, 0);
+          }
+        });
         document.addEventListener(
           'click',
           (e) => {
