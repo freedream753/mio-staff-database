@@ -30,9 +30,10 @@
   --radius-control: 6px;
   --radius-tag: 4px;
 
-  /* 亮色主题下的面板变量 */
-  --mio-panel: #202329;
-  --mio-on-panel: #ffffff;
+  /* 亮色主题下的面板变量：h2 模块标题栏用浅灰面板 + 墨色文字，
+     与夜间模式的深色面板形成明显的昼夜区分（纯色扁平） */
+  --mio-panel: #e9ebee;
+  --mio-on-panel: #202329;
   --mio-soft: #f1f2f4;
   --mio-ink: #202329;
 
