@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme';
-import { h } from 'vue';
+import { useRouter } from 'vitepress';
+import { h, onMounted } from 'vue';
 import './style-vars.css';
 import './dossier.css';
 import './home.css';
@@ -12,13 +13,41 @@ import PageFade from './components/PageFade.vue';
 
 export default {
   extends: DefaultTheme,
-  Layout: () =>
-    h(DefaultTheme.Layout, null, {
-      // 页面切换过渡的触发器（隐藏元素）
-      'layout-top': () => h(PageFade),
-      // 每个角色页底部渲染「报告错误 / 补充资料」入口
-      'doc-footer-before': () => h(ContributeLinks),
-    }),
+  Layout: {
+    // 头部导航「角色」主选项点击直达角色集成页（/characters/）：
+    // 默认主题菜单组按钮点击是展开下拉，这里在捕获阶段拦截改为路由跳转；
+    // 下拉展开由悬停完成（VPFlyout 原生行为），不影响阵营选项点击
+    setup() {
+      const router = useRouter();
+      onMounted(() => {
+        document.addEventListener(
+          'click',
+          (e) => {
+            if (window.innerWidth < 960) return;
+            const target = e.target;
+            if (!(target instanceof Element)) return;
+            const group = target.closest('.VPNavBarMenuGroup');
+            if (!group) return;
+            const btn = group.querySelector(':scope > button.button');
+            if (!btn) return;
+            const text = btn.querySelector('.text')?.textContent?.trim();
+            if (text !== '角色') return;
+            e.preventDefault();
+            e.stopPropagation();
+            router.go('/characters/');
+          },
+          true
+        );
+      });
+      return () =>
+        h(DefaultTheme.Layout, null, {
+          // 页面切换过渡的触发器（隐藏元素）
+          'layout-top': () => h(PageFade),
+          // 每个角色页底部渲染「报告错误 / 补充资料」入口
+          'doc-footer-before': () => h(ContributeLinks),
+        });
+    },
+  },
   enhanceApp({ app }) {
     app.component('DossierHeader', DossierHeader);
     app.component('AbilityList', AbilityList);

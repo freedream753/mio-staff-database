@@ -100,6 +100,38 @@ body {
   }
 }
 
+/* ---------- 导航栏布局统一：标题最左 / 导航最右 / 搜索框居中 ---------- */
+/* 仅在桌面宽度生效：960~1080px 区间导航项较多，搜索框保持默认位置避免重叠 */
+@media (min-width: 1080px) {
+  .VPNavBar .container {
+    position: relative;
+  }
+  /* 取消 content-body 自身的定位，让搜索框以整条头部栏为基准居中 */
+  .VPNavBar .content-body {
+    position: static !important;
+  }
+  .VPNavBar .content-body .search {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ---------- 角色下拉菜单：阵营条目较多，限制高度并可滚动 ---------- */
+.VPNavBarMenuGroup .menu {
+  max-height: calc(100vh - var(--vp-nav-height) - 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.VPNavBarMenuGroup .menu::-webkit-scrollbar {
+  width: 6px;
+}
+.VPNavBarMenuGroup .menu::-webkit-scrollbar-thumb {
+  background: var(--vp-c-border);
+  border-radius: 3px;
+}
+
 /* ---------- 锚点跳转：目录/侧边栏点击平滑滚动 ---------- */
 html {
   scroll-behavior: smooth;
@@ -206,4 +238,39 @@ html {
   display: flex;
   justify-content: center;
   margin: 14px 0;
+}
+
+/* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
+.vp-doc .item-card {
+  margin: 36px 0 28px;
+}
+.vp-doc .item-card .item-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.vp-doc .item-card .legend-wrap {
+  flex: none;
+  margin: 0;
+  justify-content: flex-start;
+}
+.vp-doc .item-card .item-name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.vp-doc .item-card > p {
+  margin: 12px 0 0;
+}
+/* 卡片化后隐藏卡片前的重复标题：名称已在卡片内展示，标题仅保留锚点定位能力 */
+.vp-doc :is(h3, h4):has(+ .item-card) {
+  display: none;
+}
+
+/* ---------- 无右侧目录页面（物品/事件一览）：正文列在剩余空间内水平居中 ---------- */
+@media (min-width: 1280px) {
+  .VPDoc.has-sidebar:not(.has-aside) .container {
+    justify-content: center;
+  }
 }

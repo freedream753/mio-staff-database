@@ -106,14 +106,16 @@
   display: none;
 }
 
-/* 阵营总览页的阵营标识（仅阵营图标根目录的 5K 规格图标） */
+/* 阵营总览页的阵营标识（仅阵营图标根目录的 5K 规格图标）：
+   移除底部边框并放大至 96px，与物品图例尺寸保持一致 */
 .vp-doc img.faction-logo {
   float: right;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   object-fit: contain;
   margin: 4px 4px 12px 16px;
   border: 1px solid var(--vp-c-border);
+  border-bottom: none;
   border-radius: var(--radius-control);
   background: var(--vp-c-bg-soft);
   padding: 6px;

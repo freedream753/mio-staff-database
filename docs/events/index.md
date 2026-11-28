@@ -1,6 +1,7 @@
 ---
 title: 事件一览
 group: 事件
+aside: false
 ---
 
 # 事件一览
