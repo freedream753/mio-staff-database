@@ -19,8 +19,9 @@
   --vp-font-family-base: "微软雅黑", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
   --vp-font-family-mono: "Cascadia Mono", "Consolas", "微软雅黑", monospace;
 
-  /* 布局：1264 = 首页内容列 1200 + 两侧 32px 留白，
-     导航 / 页脚容器（max-width - 64px）与内容列精确对齐 */
+  /* 布局基准：所有页面可见容器统一 1200px。
+     1264 = 1200px 内容列 + 64px（导航容器 max-width 的内边距扣减量），
+     导航 / 页脚容器与内容列精确对齐 */
   --vp-layout-max-width: 1264px;
   --vp-nav-height: 64px;
 
@@ -92,31 +93,9 @@ body {
   }
 }
 
-/* ---------- 头部栏全局同步：首页（无侧边栏布局）与档案页保持一致 ----------
-   默认主题对无侧边栏页面使用 1200px 居中容器 + 32px 环绕内边距，
-   导致首页的标题/导航/搜索位置与档案页错位，这里统一为通栏布局 */
-@media (min-width: 960px) {
-  .VPNavBar:not(.has-sidebar) .wrapper {
-    padding: 0;
-  }
-  .VPNavBar:not(.has-sidebar) .container {
-    max-width: 100%;
-  }
-  .VPNavBar:not(.has-sidebar) .title {
-    padding-left: 24px;
-  }
-  /* 右侧内边距与档案页（has-sidebar 默认 32px）保持一致，导航菜单右缘对齐 */
-  .VPNavBar:not(.has-sidebar) .content {
-    padding-right: 32px;
-  }
-}
-/* ---------- 宽屏（≥1440px）：取消默认主题把导航栏向居中内容列对齐的内收规则，
-   让导航菜单与切换开关始终贴住窗口最右缘（覆盖首页与档案页两种布局） ---------- */
-@media (min-width: 1440px) {
-  .VPNavBar .content {
-    padding-right: 32px !important;
-  }
-}
+/* ---------- 所有页面的主题宽度统一为 1200px ----------
+   首页与档案页导航均使用默认主题的 1200px 居中容器
+   （calc(var(--vp-layout-max-width) - 64px)），不再做通栏覆盖 */
 
 /* ---------- 导航栏标题：最左对齐（默认主题在宽屏下会将标题向内缩进） ---------- */
 @media (min-width: 960px) {
@@ -173,13 +152,20 @@ html {
   }
 }
 
-/* ---------- 档案页内容列与首页同宽：正文实际可用 1200px，视口不足时自动收缩 ----------
-   1200px 正文 + .content 左右各 32px 内边距 = 1264px 外框 */
+/* ---------- 档案页内容列：外框统一 1200px（与导航容器精确对齐） ----------
+   归零默认主题 .content 左右各 32px 内边距，正文实际可用宽度保持 1200px */
 @media (min-width: 1280px) {
   .VPDoc.has-sidebar .content {
-    flex: 0 1 1264px;
-    max-width: 1264px;
+    flex: 0 1 1200px;
+    max-width: 1200px;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
+}
+
+/* ---------- 页脚容器：与 1200px 内容列对齐（容器自身 48px 内边距计入） ---------- */
+.VPFooter .container {
+  max-width: 1248px;
 }
 
 /* ---------- 页面切换过渡：内容区淡入（仅透明度，不影响固定定位的侧边栏与导航） ---------- */
