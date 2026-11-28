@@ -63,35 +63,53 @@ export default {
           });
         }
       );
-      // 物品侧边栏的分类行是锚点链接（/items/#xxx）：选中只改 hash 不改 path，
-      // 默认主题对「含当前页分组」的强制展开在整页停留期间不会重新触发
-      // （isActive 对锚点链接一律视为同一路径），用户手动折叠过的分类在选中
-      // 其中物品时不会自动展开——与角色侧边栏的真实页面路由行为不一致。
-      // 监听 hash 变化，自外向内展开锚点链接所属的折叠分组；合成点击会进入
-      // 捕获阶段监听器的展开分支，同层互斥随之生效，交互与角色侧边栏一致
-      watch(
-        () => route.hash,
-        () => {
-          if (typeof document === 'undefined') return;
-          nextTick(() => {
-            const a = document.querySelector(
-              `.VPSidebar a[href="${location.pathname}${location.hash}"]`
-            );
-            if (!a) return;
-            const targets: Element[] = [];
-            let el: Element | null = a;
-            while (el) {
-              const grp = el.closest('.VPSidebarItem.collapsible');
-              if (!grp) break;
-              if (grp.classList.contains('collapsed')) targets.push(grp);
-              el = grp.parentElement;
-            }
-            // 自外向内展开：先展开外层，避免内层展开触发互斥时误收当前链路
-            for (const grp of targets.reverse()) toggleOne(grp);
-          });
-        }
-      );
+      // 物品侧边栏锚点选中自动展开的逻辑在 onMounted 中注册（见「物品侧边栏
+      // 锚点选中自动展开」段）：VitePress 的 Route 只有 path/data/component，
+      // 没有 hash 字段，锚点导航（/items/#xxx）只改 URL hash 不改 path，
+      // route 相关 watch 均不会触发，必须监听原生 hashchange 事件
       onMounted(() => {
+        /* ---------- 物品侧边栏锚点选中自动展开 ---------- */
+        // 分类行是锚点链接（/items/#xxx）：选中只改 hash 不改 path，默认主题
+        // 对「含当前页分组」的强制展开在整页停留期间不会重新触发（isActive
+        // 对锚点链接一律视为同一路径），用户手动折叠过的分类在选中其中物品时
+        // 不会自动展开——与角色侧边栏的真实页面路由行为不一致。
+        // 锚点导航只派发原生 hashchange（route 无 hash 字段），监听该事件后
+        // 自外向内展开锚点链接所属的折叠分组；合成点击会进入捕获阶段手风琴
+        // 监听器的展开分支，同层互斥随之生效，交互与角色侧边栏一致。
+        // href 属性可能是原文（中文未编码），与 location.hash 的编码形式比对
+        // 时两侧都先解码；首次进入若带 hash 也执行一次保证深链可展开
+        const expandActiveAnchor = () => {
+          const dec = (s: string) => {
+            try { return decodeURIComponent(s); } catch { return s; }
+          };
+          const want = dec(location.hash);
+          if (!want) return;
+          const a = Array.from(
+            document.querySelectorAll('.VPSidebar a[href*="#"]')
+          ).find((x) => {
+            const href = x.getAttribute('href') || '';
+            const i = href.indexOf('#');
+            return (
+              i >= 0 &&
+              href.slice(0, i) === location.pathname &&
+              dec(href.slice(i)) === want
+            );
+          });
+          if (!a) return;
+          const targets: Element[] = [];
+          let el: Element | null = a;
+          while (el) {
+            const grp = el.closest('.VPSidebarItem.collapsible');
+            if (!grp) break;
+            if (grp.classList.contains('collapsed')) targets.push(grp);
+            el = grp.parentElement;
+          }
+          // 自外向内展开：先展开外层，避免内层展开触发互斥时误收当前链路
+          for (const grp of targets.reverse()) toggleOne(grp);
+        };
+        window.addEventListener('hashchange', () => nextTick(expandActiveAnchor));
+        if (location.hash) nextTick(expandActiveAnchor);
+
         /* ---------- 全站图片点击放大查看（零依赖 lightbox） ---------- */
         // 委托监听 .vp-doc img 点击，打开全屏遮罩展示原图；点击任意处或 ESC 关闭，
         // 路由切换自动关闭。包在链接内的图片不拦截（保持链接导航优先）
