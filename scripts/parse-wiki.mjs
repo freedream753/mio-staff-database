@@ -712,7 +712,7 @@ const stripTableHead = (t) => {
 };
 
 function renderFaction(f) {
-  let intro = [], info = null, relations = null, charList = null, specialItems = null, notes = [];
+  let intro = [], info = null, relations = null, charList = null, specialItems = null, factionSkills = null, skillsLead = '', notes = [];
   const refs = [];
   const sources = [];
   let inCharList = false;
@@ -741,6 +741,9 @@ function renderFaction(f) {
       // 单阵营特例（站务指定，仅深红王之子）：角色列表后的「图例|阵营特殊物品|介绍」表
       // 被误并入角色列表覆盖了名称表，改为独立捕获，渲染为「特殊阵营物品」章节
       else if (inCharList && t.header.includes('阵营特殊物品')) specialItems = t;
+      // 单阵营特例（站务指定，仅蛇之手）：角色列表后的「阵营开局可选择技能」引导文字与
+      // 图例/技能表，旧逻辑中该表覆盖了角色列表（同款填充错误），捕获为独立章节防数据丢失
+      else if (inCharList && f.label === '蛇之手' && t.header[0] === '图例' && t.header.includes('技能')) factionSkills = t;
       else if (t.header[0] === '栏') {
         const keys = t.rows.map((r) => r[0]);
         if (keys.some((k) => /派系/.test(k))) relations = t; else info = t;
@@ -773,6 +776,8 @@ function renderFaction(f) {
       continue;
     }
     if (/^---\s*$/.test(line) || !line.trim() || /^#\S/.test(line.trim()) || /^阵营关系\s*$/.test(line.trim())) continue;
+    // 单阵营特例（站务指定，仅蛇之手）：角色列表后的技能表引导文字，作独立章节标题
+    if (inCharList && f.label === '蛇之手' && /^阵营开局可选择技能[:：]?$/.test(line.trim())) { skillsLead = line.trim().replace(/[:：]$/, ''); continue; }
     if (!inCharList) intro.push(convertLinks(fixImg(line)));
   }
 
@@ -815,6 +820,9 @@ function renderFaction(f) {
     L.push('## 特殊阵营物品', '', `<div class="faction-special-items">\n\n${tblNoHeaderMd({ header: specialItems.header, rows: specialItems.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) })}\n\n</div>`, '');
   // 角色列表提前至阵营关系之后，通用说明殿后（站务指定）
   if (charList) L.push('## 角色列表', '', tblMd({ header: charList.header, rows: charList.rows.map((r) => r.map((cell) => convertLinks(cell))) }), '');
+  // 单阵营特例（站务指定，仅蛇之手）：阵营开局可选择技能表，跟随角色列表、通用说明之前
+  if (factionSkills)
+    L.push(`## ${skillsLead || '阵营开局可选择技能'}`, '', tblMd({ header: factionSkills.header, rows: factionSkills.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }), '');
   if (notes.length) { L.push('## 通用说明', ''); notes.forEach((co) => L.push(renderCallout({ ...co, title: co.title === '通用说明' ? '' : co.title, content: co.content.map((l) => convertLinks(fixImg(l))) }), '')); }
   // 数据来源行 + 数据引用统一收纳进页尾「数据来源」折叠块（站务指定：全体更换为该组件），默认展开
   const srcLines = [...sources, ...refs.map((r, i) => `${i + 1}. ${r}`)];
