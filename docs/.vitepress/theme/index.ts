@@ -63,6 +63,34 @@ export default {
           });
         }
       );
+      // 物品侧边栏的分类行是锚点链接（/items/#xxx）：选中只改 hash 不改 path，
+      // 默认主题对「含当前页分组」的强制展开在整页停留期间不会重新触发
+      // （isActive 对锚点链接一律视为同一路径），用户手动折叠过的分类在选中
+      // 其中物品时不会自动展开——与角色侧边栏的真实页面路由行为不一致。
+      // 监听 hash 变化，自外向内展开锚点链接所属的折叠分组；合成点击会进入
+      // 捕获阶段监听器的展开分支，同层互斥随之生效，交互与角色侧边栏一致
+      watch(
+        () => route.hash,
+        () => {
+          if (typeof document === 'undefined') return;
+          nextTick(() => {
+            const a = document.querySelector(
+              `.VPSidebar a[href="${location.pathname}${location.hash}"]`
+            );
+            if (!a) return;
+            const targets: Element[] = [];
+            let el: Element | null = a;
+            while (el) {
+              const grp = el.closest('.VPSidebarItem.collapsible');
+              if (!grp) break;
+              if (grp.classList.contains('collapsed')) targets.push(grp);
+              el = grp.parentElement;
+            }
+            // 自外向内展开：先展开外层，避免内层展开触发互斥时误收当前链路
+            for (const grp of targets.reverse()) toggleOne(grp);
+          });
+        }
+      );
       onMounted(() => {
         /* ---------- 全站图片点击放大查看（零依赖 lightbox） ---------- */
         // 委托监听 .vp-doc img 点击，打开全屏遮罩展示原图；点击任意处或 ESC 关闭，
