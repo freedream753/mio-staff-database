@@ -1,7 +1,6 @@
 ---
 title: 物品档案库
 group: 物品
-aside: false
 ---
 
 # 物品档案库

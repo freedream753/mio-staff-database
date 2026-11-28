@@ -1024,7 +1024,7 @@ for (const cat of itemCats) {
   const evIntroBlock = eventIntro.length ? `${convertLinks(eventIntro.join('\n'))}\n\n` : '';
   fs.writeFileSync(
     path.join(OUT.events, 'index.md'),
-    `---\ntitle: 事件档案库\ngroup: 事件\naside: false\n---\n\n# 事件档案库\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
+    `---\ntitle: 事件档案库\ngroup: 事件\n---\n\n# 事件档案库\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
   );
   const itSections = itemCats.map((cat) => {
     const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
@@ -1035,7 +1035,7 @@ for (const cat of itemCats) {
   });
   fs.writeFileSync(
     path.join(OUT.items, 'index.md'),
-    `---\ntitle: 物品档案库\ngroup: 物品\naside: false\n---\n\n# 物品档案库\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
+    `---\ntitle: 物品档案库\ngroup: 物品\n---\n\n# 物品档案库\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
   );
 }
 
