@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5
 
 # 机动特遣队 Nu-7 "落锤" 特战营A连
 
-<img class="faction-logo" src="/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5A%E8%BF%9E.webp" alt="机动特遣队 Nu-7 "落锤" 特战营A连 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5A%E8%BF%9E.webp" alt="机动特遣队 Nu-7 &quot;落锤&quot; 特战营A连 阵营标识" loading="lazy">
 
 机动特遣队NU-7落锤是一只营级规模的特遣队。其中落锤特种大队的特战营的A连被秘密部署在Site-19的附近\[详细位置未知]，他们主要负责在设施处于极端危险时进行武力增援，帮助设施扫清一切外部威胁，他们的任务通常由设施内的O4指挥官指派。
 
