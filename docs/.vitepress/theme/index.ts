@@ -64,6 +64,52 @@ export default {
         }
       );
       onMounted(() => {
+        /* ---------- 全站图片点击放大查看（零依赖 lightbox） ---------- */
+        // 委托监听 .vp-doc img 点击，打开全屏遮罩展示原图；点击任意处或 ESC 关闭，
+        // 路由切换自动关闭。包在链接内的图片不拦截（保持链接导航优先）
+        if (!document.getElementById('mio-img-viewer')) {
+          const ov = document.createElement('div');
+          ov.id = 'mio-img-viewer';
+          ov.appendChild(document.createElement('img'));
+          document.body.appendChild(ov);
+          ov.addEventListener('click', () => {
+            ov.classList.remove('open');
+            document.body.style.overflow = '';
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && ov.classList.contains('open')) {
+              ov.classList.remove('open');
+              document.body.style.overflow = '';
+            }
+          });
+          watch(
+            () => route.path,
+            () => {
+              ov.classList.remove('open');
+              document.body.style.overflow = '';
+            }
+          );
+        }
+        const viewer = document.getElementById('mio-img-viewer');
+        const bigImg = viewer?.querySelector('img');
+        document.addEventListener(
+          'click',
+          (e) => {
+            const t = e.target;
+            if (!(t instanceof Element) || !bigImg || !viewer) return;
+            if (t.tagName !== 'IMG' || !t.closest('.vp-doc')) return;
+            if (t.closest('a')) return; // 链接内的图片保持导航
+            e.preventDefault();
+            e.stopPropagation();
+            const el = t as HTMLImageElement;
+            bigImg.setAttribute('src', el.currentSrc || el.src);
+            bigImg.setAttribute('alt', el.alt || '');
+            viewer.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          },
+          true
+        );
+
         // 手风琴：点击使某分组展开时，收起同层其余已展开的分组。
         // 事件板块的具体阵营行（level-2）互斥范围限定在同一事件内。
         // 监听必须用捕获阶段：冒泡阶段的 document 监听会被侧边栏内部的
