@@ -314,6 +314,11 @@ html {
   color: var(--mio-red) !important;
 }
 
+/* ---------- 当前页所在阵营若被折叠，将该阵营行标红以便定位 ---------- */
+.VPSidebar .VPSidebarItem.level-1.collapsed.has-active > .item .text {
+  color: var(--mio-red) !important;
+}
+
 /* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
 .vp-doc img.legend {
   width: 96px;
