@@ -323,7 +323,12 @@ function extractChar(c) {
   let pendingLabel = null; // 紧邻表格的加粗分组标签（如「换装前装备」），随下一个表格输出
   const grpBuf = []; // SCP-2012 分形态技能：形态标签与说明文字暂存区，随下一个技能表输出
   // 单角色特例（站务指定，仅 SCP-542）：描述中「医生」的文档内跳转不需要引用，还原为纯文本
-  const lines = c.name === 'SCP-542' ? c.lines.map((l) => l.replaceAll('[[#医生|医生]]', '医生')) : c.lines;
+  // 单角色特例（站务指定，仅 D级人员摔跤手）：注意事项中 SCP-049 的文档内跳转引用错误，还原为纯文本
+  const lines = c.name === 'SCP-542'
+    ? c.lines.map((l) => l.replaceAll('[[#医生|医生]]', '医生'))
+    : c.name === 'D级人员摔跤手'
+      ? c.lines.map((l) => l.replaceAll('[[#SCP-049|SCP-049]]', 'SCP-049'))
+      : c.lines;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
