@@ -32,13 +32,33 @@ export default {
       watch(() => route.path, updateTocFlag, { immediate: true });
 
       /* ---------- 侧边栏手风琴：同一时间只展开一个阵营分组，上一个自动折叠 ---------- */
+      /* ---------- 展开/折叠高度动效：切换瞬间先锁定当前像素高度，下一帧过渡到目标高度，
+         结束后清除行内样式交还给 CSS 基础规则；代数计数避免快速连续切换时互相打断 ---------- */
+      const animGen = new WeakMap<Element, number>();
+      const animateItems = (g: Element, expanding: boolean) => {
+        const items = g.querySelector(':scope > .items') as HTMLElement | null;
+        if (!items || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const gen = (animGen.get(g) ?? 0) + 1;
+        animGen.set(g, gen);
+        const cur = items.getBoundingClientRect().height;
+        items.style.maxHeight = `${cur < 1 ? 0 : cur}px`;
+        requestAnimationFrame(() => {
+          if (animGen.get(g) !== gen) return;
+          items.style.maxHeight = expanding ? `${items.scrollHeight}px` : '0px';
+        });
+        window.setTimeout(() => {
+          if (animGen.get(g) === gen) items.style.maxHeight = '';
+        }, 300);
+      };
       // 对阵营分组（level-1 可折叠组）派发一次切换点击：无链接分组靠点击 .item 行切换，
       // 带链接的分组靠点击 .caret 箭头切换
       const toggleOne = (g: Element) => {
+        const expanding = g.classList.contains('collapsed');
         const hit = g.classList.contains('is-link')
           ? g.querySelector(':scope > .item > .caret')
           : g.querySelector(':scope > .item');
         (hit as HTMLElement | null)?.click();
+        animateItems(g, expanding);
       };
       watch(
         () => route.path,
@@ -64,6 +84,7 @@ export default {
           if (!group) return;
           // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它
           if (group.classList.contains('collapsed')) {
+            animateItems(group, true);
             setTimeout(() => {
               document
                 .querySelectorAll(
@@ -73,6 +94,9 @@ export default {
                   if (g !== group) toggleOne(g);
                 });
             }, 0);
+          } else {
+            // 点击折叠已展开的分组：同样驱动高度过渡
+            animateItems(group, false);
           }
         });
         /* ---------- 悬停展开 / 划走折叠（仅桌面端精确指针设备） ---------- */

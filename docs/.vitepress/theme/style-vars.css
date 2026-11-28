@@ -238,6 +238,28 @@ html {
   background: var(--vp-c-border);
 }
 
+/* ---------- 侧边栏分组展开/折叠高度动效 ----------
+   默认主题用 display:none 直接切换无法过渡；这里保持布局改为
+   max-height + visibility 方案，具体像素高度由主题在切换瞬间测量驱动 */
+.VPSidebar .VPSidebarItem.collapsible > .items {
+  display: block !important;
+  overflow: hidden;
+  max-height: 0;
+  visibility: hidden;
+  transition: max-height 0.24s ease, visibility 0s linear 0.24s;
+}
+.VPSidebar .VPSidebarItem.collapsible:not(.collapsed) > .items {
+  max-height: none;
+  visibility: visible;
+  transition: max-height 0.24s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .VPSidebar .VPSidebarItem.collapsible > .items,
+  .VPSidebar .VPSidebarItem.collapsible:not(.collapsed) > .items {
+    transition: none;
+  }
+}
+
 /* ---------- 档案页阅读列：正文 1200px 与首页内容列同宽，右栏目录保持 248px ---------- */
 @media (min-width: 1280px) {
   /* 默认主题 .VPDoc.has-aside .content-container 带 scoped 属性选择器（编译后 0,4,0），
