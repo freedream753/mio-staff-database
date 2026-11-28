@@ -37,11 +37,11 @@ const badges = [
 </template>
 
 <style scoped>
-/* 阵营标识：替代原「第三方维护」印章，右置显示；纯色扁平无边框，放大至 72px */
+/* 阵营标识：替代原「第三方维护」印章，右置显示；纯色扁平无边框，96px 与阵营页标识同规格 */
 .emblem {
   margin-left: auto;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   object-fit: contain;
 }
 
