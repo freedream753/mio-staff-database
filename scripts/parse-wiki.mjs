@@ -478,6 +478,23 @@ function extractChar(c) {
         } else {
           out.abilities.push(...cards);
         }
+      } else if (c.name === '落锤特战A连指挥官' && t.header[0] === '图例' && t.header.includes('简介')) {
+        // 单角色特例（站务指定，仅 落锤特战A连指挥官）：「智能操作平台」四项子功能表表头为
+        // 「图例 | 智能操作平台 | 简介 | 冷却」变体（第二列为技能名而非「技能」字样），
+        // 按技能卡片并入技能模块，避免落入出生物品兜底
+        const iDesc = t.header.indexOf('简介'), iCd = t.header.indexOf('冷却');
+        const cards = t.rows.map((r) => {
+          const icon = r[0]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
+          return {
+            icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
+            name: r[1] || null,
+            key: null,
+            desc: iDesc >= 0 && r[iDesc] ? convertLinks(r[iDesc]) : null,
+            uses: null,
+            cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
+          };
+        });
+        out.abilities.push(...cards);
       } else if (t.header[0] === '图例' && t.header.includes('升级项')) {
         // 升级项表（如 SCP-062-FR）：带快捷键/图例的主动升级项并入技能卡片列表尾部，
         // 仅保留无快捷键的分支升级项（如「不浪费」「感知提升」）为独立「升级项」模块
