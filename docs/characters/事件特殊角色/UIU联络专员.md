@@ -23,7 +23,7 @@ status: "verified"
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | 科研人员ID卡 |
 | 武器 | <img class="legend" src="/mio/武器/usp.webp" alt="USP手枪" loading="lazy"> | [USP手枪](/items/#usp手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | 三级警卫权限卡 |
-| - | <img class="legend" src="/mio/物品/权限卡/一级科研权限卡.webp" alt="一级科研权限卡" loading="lazy"> | 一级科研权限卡 |
+| | <img class="legend" src="/mio/物品/权限卡/一级科研权限卡.webp" alt="一级科研权限卡" loading="lazy"> | 一级科研权限卡 |
 
 ## 属性
 

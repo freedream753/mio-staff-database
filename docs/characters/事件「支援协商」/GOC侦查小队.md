@@ -47,7 +47,7 @@ HEOF侦察小队队长是GOC-HEOF侦察小队的指挥单位，配备BAL-27突�
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/bal27.webp" alt="BAL-27突击步枪" loading="lazy"> | [BAL-27突击步枪](/items/#bal-27突击步枪) |
-| - | <img class="legend" src="/mio/武器/deagle.webp" alt="沙漠之鹰手枪" loading="lazy"> | [沙漠之鹰手枪](/items/#沙漠之鹰手枪) |
+| | <img class="legend" src="/mio/武器/deagle.webp" alt="沙漠之鹰手枪" loading="lazy"> | [沙漠之鹰手枪](/items/#沙漠之鹰手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 补充信息

@@ -72,7 +72,7 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/hk416.webp" alt="HK416C突击步枪" loading="lazy"> | [HK416C突击步枪](/items/#hk416c突击步枪) |
-| - | <img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"> | [M32MGL榴弹枪](/items/#m32mgl榴弹枪) |
+| | <img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"> | [M32MGL榴弹枪](/items/#m32mgl榴弹枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
