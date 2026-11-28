@@ -82,7 +82,7 @@ sidebar: false
       </span>
       <span class="home-card-count">167 件物品</span>
     </span>
-    <span class="home-card-title">物品图鉴</span>
+    <span class="home-card-title">物品档案库</span>
     <span class="home-card-desc">武器与物品按 13 个类别归档，标注携带角色</span>
   </a>
   <a class="home-card" href="/meta/navigation">

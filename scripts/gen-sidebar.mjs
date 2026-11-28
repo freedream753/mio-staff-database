@@ -164,7 +164,7 @@ export function buildSidebar(scope) {
   const ev = groups.get('事件');
   if (ev) ev.items.unshift({ text: '事件档案库', link: '/events/' });
   const it = groups.get('物品');
-  if (it) it.items.unshift({ text: '物品图鉴', link: '/items/' });
+  if (it) it.items.unshift({ text: '物品档案库', link: '/items/' });
   const fk = groups.get('5K模式');
   if (fk) fk.items.unshift({ text: '5K模式一览', link: '/5k/' });
   const all = [...groups.values()];

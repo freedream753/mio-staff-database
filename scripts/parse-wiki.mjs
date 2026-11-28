@@ -1014,7 +1014,7 @@ for (const cat of itemCats) {
   });
   fs.writeFileSync(
     path.join(OUT.items, 'index.md'),
-    `---\ntitle: 物品一览\ngroup: 物品\n---\n\n# 物品一览\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
+    `---\ntitle: 物品档案库\ngroup: 物品\n---\n\n# 物品档案库\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
   );
 }
 
