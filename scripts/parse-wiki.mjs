@@ -714,6 +714,7 @@ const stripTableHead = (t) => {
 function renderFaction(f) {
   let intro = [], info = null, relations = null, charList = null, notes = [];
   const refs = [];
+  const sources = [];
   let inCharList = false;
   const grabRefs = (lines) => lines.filter((l) => {
     // 兼容裸引用块形式：「> 数据引用：/引用数据：」（阵营通用说明后的独立 blockquote）；
@@ -762,6 +763,11 @@ function renderFaction(f) {
       i = grabRefBlock(blocks, i, (r) => refs.push(r));
       continue;
     }
+    // 裸「数据来源：」行（阵营级）：与角色页同规则收入页尾折叠块，不再残留在正文简介区
+    if (/^>\s*(?:\*\*)?数据来源/.test(line.trim())) {
+      sources.push(line.trim().replaceAll('**', '').replace(/^>\s*/, '').trim());
+      continue;
+    }
     if (/^---\s*$/.test(line) || !line.trim() || /^#\S/.test(line.trim()) || /^阵营关系\s*$/.test(line.trim())) continue;
     if (!inCharList) intro.push(convertLinks(fixImg(line)));
   }
@@ -796,9 +802,10 @@ function renderFaction(f) {
   // 角色列表提前至阵营关系之后，通用说明殿后（站务指定）
   if (charList) L.push('## 角色列表', '', tblMd({ header: charList.header, rows: charList.rows.map((r) => r.map((cell) => convertLinks(cell))) }), '');
   if (notes.length) { L.push('## 通用说明', ''); notes.forEach((co) => L.push(renderCallout({ ...co, title: co.title === '通用说明' ? '' : co.title, content: co.content.map((l) => convertLinks(fixImg(l))) }), '')); }
-  // 数据引用统一收纳进页尾「数据来源」折叠块（站务指定：全体更换为该组件），默认展开
-  if (refs.length)
-    L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', refs.map((r, i) => `${i + 1}. ${r}`).join('\n'), '', '</details>', '');
+  // 数据来源行 + 数据引用统一收纳进页尾「数据来源」折叠块（站务指定：全体更换为该组件），默认展开
+  const srcLines = [...sources, ...refs.map((r, i) => `${i + 1}. ${r}`)];
+  if (srcLines.length)
+    L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', srcLines.join('\n'), '', '</details>', '');
   return L.join('\n');
 }
 

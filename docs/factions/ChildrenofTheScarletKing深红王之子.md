@@ -9,7 +9,6 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 <img class="faction-logo" src="/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp" alt="Children of The Scarlet King 深红王之子 阵营标识" loading="lazy">
 
 深红王之子是一个小而危险的组织，他们的多数成员由前蛇之手人员构成，极端信奉SCP-001『深红之王』。
-> 数据来源：[【RX/MIO】全角色演示 深红王之子_游戏热门视频](https://www.bilibili.com/video/BV1tu7L6PEFa)
 
 ## 阵营信息
 
@@ -42,3 +41,10 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 3. 如果找不到祭祀与助祭尸体或设施进入紧急疏散状态，则允许堵其他阵营撤离点。  
 4. 『主』是_善良_的 『主』爱着他们的信徒 **不要让**『**主**』**_失望！_**
 :::
+
+<details class="source-details" open>
+<summary>数据来源</summary>
+
+数据来源：[【RX/MIO】全角色演示 深红王之子_游戏热门视频](https://www.bilibili.com/video/BV1tu7L6PEFa)
+
+</details>

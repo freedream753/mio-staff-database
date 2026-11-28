@@ -9,7 +9,6 @@ icon: "/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp"
 <img class="faction-logo" src="/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp" alt="UIU特工小组 阵营标识" loading="lazy">
 
 特异事务处的特工小组是一个由训练有素的专业特工组成的精英单位。他们的任务是在不被注意的情况下潜入一个设施，并在完成任务后不被发现地离开。这些特工拥有独特的能力和技能，使他们能够在其他特工甚至无法接近的条件下工作。他们能够快速应对任何超自然事件和犯罪，他们的工作通常会威胁到生命，因此他们随时准备迎接任何挑战.该小组是特异事故处中最秘密和最有效的小组之一，执行需要最大程度的机密性和专业性的任务。
-> 数据来源：[【RX/MIO】全角色演示 UIU特工小组_游戏热门视频](https://www.bilibili.com/video/BV1K17e6HEpY)
 
 ## 阵营信息
 
@@ -41,3 +40,10 @@ icon: "/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp"
 2. 带白框的科研人员是UIU间谍，不得误伤！
 3. 你们没有义务阻止GOC开核弹和深红王之子召唤仪式
 :::
+
+<details class="source-details" open>
+<summary>数据来源</summary>
+
+数据来源：[【RX/MIO】全角色演示 UIU特工小组_游戏热门视频](https://www.bilibili.com/video/BV1K17e6HEpY)
+
+</details>
