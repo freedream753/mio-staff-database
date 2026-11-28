@@ -93,7 +93,7 @@
   white-space: nowrap;
 }
 .vp-doc tbody tr:nth-child(2n) td {
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg);
 }
 .vp-doc tbody tr {
   transition: background-color 0.2s ease;

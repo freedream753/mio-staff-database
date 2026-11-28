@@ -88,6 +88,13 @@ body {
   background-color: var(--vp-c-bg);
 }
 
+/* ---------- 物品栏分组标签（换装前/换装后等）：墨色加粗，紧跟所属表格 ---------- */
+.vp-doc p:has(> strong:only-child):has(+ table) > strong {
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
 /* ---------- 侧边栏分组标题等宽风格 ---------- */
 .VPSidebarItem .text,
 .VPSidebarGroup .text {
