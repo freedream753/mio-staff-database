@@ -80,6 +80,14 @@ body {
   border-radius: var(--radius-tag);
 }
 
+/* ---------- 表格：底色统一为单色，取消默认主题的斑马纹 ---------- */
+.vp-doc table tr {
+  background-color: var(--vp-c-bg);
+}
+.vp-doc table tr:nth-child(2n) {
+  background-color: var(--vp-c-bg);
+}
+
 /* ---------- 侧边栏分组标题等宽风格 ---------- */
 .VPSidebarItem .text,
 .VPSidebarGroup .text {
