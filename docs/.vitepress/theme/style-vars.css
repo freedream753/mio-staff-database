@@ -392,8 +392,15 @@ html {
   margin: 12px 0 0;
 }
 /* 卡片化后隐藏卡片前的重复物品标题（如「SW N10手枪」，站务指定）：
-   名称已在卡片内展示，标题仅保留锚点定位能力 */
+   名称已在卡片内展示，标题仅保留锚点定位能力。
+   不能用 display:none——锚点目标没有布局盒，点击侧边栏物品链接后
+   浏览器无法滚动定位（站务反馈）；改为零高度占位，保持在文档流中
+   使原生锚点滚动生效，且视觉上完全隐藏 */
 .vp-doc :is(h3, h4):has(+ .item-card) {
-  display: none;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 

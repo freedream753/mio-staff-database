@@ -84,25 +84,29 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
 }
 
 function itemsGroup(entry, itemsCats) {
-  // 分类挂载原「本页目录」中的子项（### 条目 / #### 子条目），锚点定位到 /items/ 页对应区块
+  // 分类挂载原「本页目录」中的子项（### 条目 / #### 子条目），锚点定位到 /items/ 页对应区块；
+  // 复刻角色侧边栏形态（站务指定）：分类行 collapsed:true 默认折叠，选中自动展开；
+  // 锚点必须编码：isActive 对带 hash 的链接会比对 location.hash（编码形式），
+  // 原文中文 hash 永远匹配不上，主题的激活判定与选中高亮全部失效
   const cat = itemsCats.find((c) => c.text === entry.label);
+  const anchor = (t) => `/items/#${encodeURIComponent(slugify(t))}`;
   const children = (cat?.children ?? []).map((child) =>
     child.children.length
       ? {
           text: child.text,
-          link: `/items/#${slugify(child.text)}`,
+          link: anchor(child.text),
           collapsed: true,
           items: child.children.map((sub) => ({
             text: sub.text,
-            link: `/items/#${slugify(sub.text)}`,
+            link: anchor(sub.text),
           })),
         }
-      : { text: child.text, link: `/items/#${slugify(child.text)}` }
+      : { text: child.text, link: anchor(child.text) }
   );
   return {
     text: entry.label,
-    link: `/items/#${slugify(entry.dir)}`,
-    collapsed: false,
+    link: anchor(entry.dir),
+    collapsed: true,
     items: children,
   };
 }
