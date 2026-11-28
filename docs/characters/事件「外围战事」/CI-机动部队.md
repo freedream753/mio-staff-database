@@ -61,7 +61,7 @@ status: "verified"
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
-| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/#ak-74umodern步枪) |
+| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/#ak-74u-modern步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
@@ -69,7 +69,7 @@ status: "verified"
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
-| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/#ak-74umodern步枪) |
+| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/#ak-74u-modern步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
@@ -94,7 +94,7 @@ status: "verified"
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
-| 武器 | <img class="legend" src="/mio/武器/ak74z.webp" alt="AK-74 Zenith步枪" loading="lazy"> | [AK-74 Zenith步枪](/items/#ak-74zenith步枪) |
+| 武器 | <img class="legend" src="/mio/武器/ak74z.webp" alt="AK-74 Zenith步枪" loading="lazy"> | [AK-74 Zenith步枪](/items/#ak-74-zenith步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 补充信息

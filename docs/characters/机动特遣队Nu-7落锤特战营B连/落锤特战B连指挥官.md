@@ -31,7 +31,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-| 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" loading="lazy"> | [CK Edge突击步枪](/items/#ckedge突击步枪) |
+| 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" loading="lazy"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 属性
