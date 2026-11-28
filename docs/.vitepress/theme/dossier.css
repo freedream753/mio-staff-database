@@ -133,7 +133,8 @@
   width: 96px;
   height: 96px;
   object-fit: contain;
-  margin: 20px 4px 0 16px;
+  /* 底部留距：简介文字较短时避免 logo 下缘紧贴下一个章节标题 */
+  margin: 20px 4px 16px 16px;
 }
 
 /* ---------- 数据来源折叠块：页尾、与正文留距、紧凑小巧 ---------- */
