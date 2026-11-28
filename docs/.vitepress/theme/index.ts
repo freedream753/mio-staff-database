@@ -112,8 +112,8 @@ export default {
 
         /* ---------- 出生物品表同类栏合并 ---------- */
         // 生成产物是 Markdown 表格（不支持 rowspan）：同分类的后续行首列为空单元格。
-        // 渲染后把「非空首列开始、连续空首列」的行组做 rowspan 合并，删除续行的空首列，
-        // 分类名在合并单元格内垂直居中（站务指定）。
+        // 渲染后把「非空首列开始、连续空首列」的行组做 rowspan 合并，删除续行的空首列；
+        // 分类名保持在组首行原位并在首行高度内垂直居中（站务指定）。
         // 页面内容渲染时机有三种（dev SSR / SPA 导航异步加载 / 构建产物水合），
         // onMounted 与 nextTick 均可能早于表格挂载，因此挂常驻 MutationObserver：
         // 表格一出现立即处理，data-mio-merged 标记防止重复处理
@@ -128,6 +128,7 @@ export default {
             )
               return;
             const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+            const leads: HTMLTableCellElement[] = [];
             let i = 0;
             while (i < rows.length) {
               let span = 1;
@@ -140,15 +141,29 @@ export default {
                 const lead = rows[i].cells[0];
                 if (lead) {
                   lead.rowSpan = span;
-                  // 组首单元格挂标记类：分类名保持在组首行的原位（上偏左），
-                  // 不随合并整体垂直居中（站务指定）
+                  // 组首单元格挂标记类：取消默认垂直居中，位置由下方按首行高度精确校准
                   lead.classList.add('mio-grp-lead');
+                  leads.push(lead);
                   for (let k = 1; k < span; k++)
                     rows[i + k].cells[0]?.remove();
                 }
               }
               i += span;
             }
+            // 分类名定位：保持在组首行的原位，并在首行高度内垂直居中
+            //（即未合并时单行格子的居中位置）。合并后单元格顶对齐，用「首行高度与
+            // 文字行高之差的一半」作为上内边距精确校准；图标固定 96px，首行高度稳定
+            const fitLead = (lead: HTMLTableCellElement) => {
+              lead.style.paddingTop = '';
+              const row = lead.parentElement as HTMLTableRowElement;
+              const range = document.createRange();
+              range.selectNodeContents(lead);
+              const rowH = row.getBoundingClientRect().height;
+              const textH = range.getBoundingClientRect().height;
+              if (rowH > 0 && textH > 0 && rowH > textH)
+                lead.style.paddingTop = `${(rowH - textH) / 2}px`;
+            };
+            leads.forEach(fitLead);
           });
         };
         new MutationObserver(() => mergeEquipRows(document.body)).observe(
