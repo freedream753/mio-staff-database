@@ -20,7 +20,17 @@ export default defineConfig({
       { text: '角色', link: '/factions/SCP' },
       { text: '事件', link: '/events/' },
       { text: '物品', link: '/items/' },
-      { text: '投稿指南', link: '/guides/contribution' },
+      {
+        text: '站务',
+        items: [
+          { text: 'Wiki使用条例', link: '/meta/rules' },
+          { text: '内容格式指导', link: '/meta/format' },
+          { text: '未来开发计划', link: '/meta/roadmap' },
+          { text: '站长公告专区', link: '/meta/announcements' },
+          { text: '站点页面导航', link: '/meta/navigation' },
+          { text: '投稿指南', link: '/guides/contribution' },
+        ],
+      },
       { text: '旧版站点', link: '/legacy/index.html' },
     ],
     sidebar: buildSidebar(),
