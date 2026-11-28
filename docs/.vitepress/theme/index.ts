@@ -22,16 +22,14 @@ export default {
       const route = useRoute();
       // 物品/事件一览页已将目录子项整合进左侧导航栏：
       // 根元素挂标记类，隐藏移动端 VPLocalNav 中的「本页目录」下拉
-      watch(
-        () => route.path,
-        (p) => {
-          document.documentElement.classList.toggle(
-            'mio-no-toc',
-            p.startsWith('/items') || p.startsWith('/events')
-          );
-        },
-        { immediate: true }
-      );
+      const updateTocFlag = (p: string) => {
+        if (typeof document === 'undefined') return;
+        document.documentElement.classList.toggle(
+          'mio-no-toc',
+          p.startsWith('/items') || p.startsWith('/events')
+        );
+      };
+      watch(() => route.path, updateTocFlag, { immediate: true });
       onMounted(() => {
         document.addEventListener(
           'click',
