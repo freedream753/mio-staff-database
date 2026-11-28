@@ -287,7 +287,12 @@ html {
 /* 出生物品表格（无表头）：图例列收窄至刚好容纳 96×96 图例，剩余空间让给物品名列 */
 .vp-doc table:has(thead th:empty) :is(td, th):has(> img.legend) {
   width: 1px;
+  min-width: max-content;
   white-space: nowrap;
+}
+/* 解除默认主题 img max-width:100% 限制，避免图例随列宽被压缩成竖条 */
+.vp-doc table:has(thead th:empty) :is(td, th):has(> img.legend) img.legend {
+  max-width: none;
 }
 
 /* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
