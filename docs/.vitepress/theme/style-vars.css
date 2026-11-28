@@ -1,32 +1,84 @@
-/* MIO 档案库视觉变量 —— 提取自旧版 styles.css，覆盖 VitePress 默认主题 */
+/* ============================================================
+   RXSEND MIO 档案库 设计系统 —— Dark Editorial Archive
+   暗色数字档案馆 × 现代知识库 × 开源社区
+   所有颜色 / 字体 / 圆角统一由本文件管理，组件禁止硬编码
+   ============================================================ */
+
 :root {
+  /* 品牌色：亮色主题下用深红保证对比度 */
   --vp-c-brand-1: #b3262d;
-  --vp-c-brand-2: #c6454b;
+  --vp-c-brand-2: #c94b58;
   --vp-c-brand-3: #b3262d;
-  --vp-c-brand-soft: rgba(179, 38, 45, 0.14);
+  --vp-c-brand-soft: rgba(201, 75, 88, 0.12);
+
+  /* 品牌红（组件直接引用） */
+  --mio-red: #c94b58;
+  --mio-red-hover: #e06470;
+
+  /* 字体：中文系统字体栈 + 等宽标签字体 */
   --vp-font-family-base: "微软雅黑", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
   --vp-font-family-mono: "Cascadia Mono", "Consolas", "微软雅黑", monospace;
-  /* 密档风：直角边框 */
-  --vp-border-radius: 2px;
+
+  /* 布局 */
+  --vp-layout-max-width: 1440px;
+  --vp-nav-height: 64px;
+
+  /* 圆角体系：卡片 8px / 控件 6px / 标签 4px */
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-tag: 4px;
+
+  /* 亮色主题下的面板变量 */
+  --mio-panel: #202329;
+  --mio-on-panel: #ffffff;
+  --mio-soft: #f1f2f4;
+  --mio-ink: #202329;
+
+  /* 亮色底色微调，接近暖灰纸面 */
+  --vp-c-bg-soft: #f4f5f7;
 }
 
 .dark {
-  --vp-c-brand-1: #c6454b;
-  --vp-c-brand-2: #d4656b;
-  --vp-c-brand-3: #c6454b;
-  --vp-c-brand-soft: rgba(198, 69, 75, 0.16);
-  /* 旧站暗色底色 */
-  --vp-c-bg: #121417;
-  --vp-c-bg-elv: #1b1e22;
-  --vp-c-bg-soft: #23272c;
-  --vp-c-border: #363b42;
-  --vp-c-text-1: #e7e9ec;
-  --vp-c-text-2: #b3b9c1;
-  --vp-c-text-3: #8b929b;
-  --vp-c-divider: #363b42;
+  /* 暗色数字档案馆配色 */
+  --vp-c-bg: #111318;
+  --vp-c-bg-elv: #181c23;
+  --vp-c-bg-soft: #1d222b;
+  --vp-c-border: #303743;
+  --vp-c-divider: #303743;
+  --vp-c-text-1: #e8ebf0;
+  --vp-c-text-2: #a0a9b7;
+  --vp-c-text-3: #737e8d;
+  --vp-c-brand-1: #c94b58;
+  --vp-c-brand-2: #e06470;
+  --vp-c-brand-3: #c94b58;
+  --vp-c-brand-soft: rgba(201, 75, 88, 0.16);
+
+  /* 导航与侧边栏底色 */
+  --vp-nav-bg-color: rgba(17, 19, 24, 0.86);
+  --vp-sidebar-bg-color: #111318;
+
+  /* 面板变量（暗色） */
+  --mio-panel: #1d222b;
+  --mio-on-panel: #e8ebf0;
+  --mio-soft: #242b35;
+  --mio-ink: #e8ebf0;
 }
 
-/* 侧边栏分组标题等宽风格 */
+/* ---------- 基础排版 ---------- */
+body {
+  font-size: 16px;
+  line-height: 1.7;
+  font-feature-settings: "tnum" 0;
+}
+
+/* 键盘可达性：统一的聚焦环 */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: var(--radius-tag);
+}
+
+/* ---------- 侧边栏分组标题等宽风格 ---------- */
 .VPSidebarItem .text,
 .VPSidebarGroup .text {
   font-size: 13px;
@@ -37,6 +89,7 @@
 .VPSidebar {
   padding-left: 24px !important;
   padding-right: 16px !important;
+  border-right: 1px solid var(--vp-c-divider);
 }
 @media (min-width: 1440px) {
   .VPSidebar {
@@ -81,7 +134,7 @@
   object-fit: contain;
   display: inline-block;
   border: 1px solid var(--vp-c-border);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   background: var(--vp-c-bg-soft);
   vertical-align: middle;
   padding: 4px;

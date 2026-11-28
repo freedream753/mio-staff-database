@@ -7,6 +7,7 @@ import DossierHeader from './components/DossierHeader.vue';
 import AbilityList from './components/AbilityList.vue';
 import StatGrid from './components/StatGrid.vue';
 import ContributeLinks from './components/ContributeLinks.vue';
+import HomeHeroSearch from './components/HomeHeroSearch.vue';
 
 export default {
   extends: DefaultTheme,
@@ -19,5 +20,6 @@ export default {
     app.component('DossierHeader', DossierHeader);
     app.component('AbilityList', AbilityList);
     app.component('StatGrid', StatGrid);
+    app.component('HomeHeroSearch', HomeHeroSearch);
   },
 };

@@ -1,19 +1,5 @@
-/* ---------- 档案卡视觉系统：完全复刻旧版 styles.css 的设计标准 ---------- */
-/* 密档面板色（module-bar / 徽章底色） */
-:root {
-  --mio-panel: #202329;
-  --mio-on-panel: #ffffff;
-  --mio-red: #b3262d;
-  --mio-soft: #f1f2f4;
-  --mio-ink: #202329;
-}
-.dark {
-  --mio-panel: #2b323c;
-  --mio-on-panel: #e7e9ec;
-  --mio-red: #c6454b;
-  --mio-soft: #23272c;
-  --mio-ink: #e7e9ec;
-}
+/* ---------- 档案卡视觉系统：Dark Editorial Archive ---------- */
+/* 颜色变量统一在 style-vars.css 管理 */
 
 /* ---------- h2 标题 → module-bar 视觉（暗面板 + 红色编号块 + 宽字距） ---------- */
 .vp-doc h2 {
@@ -24,12 +10,12 @@
   background: var(--mio-panel);
   color: var(--mio-on-panel);
   border: none !important;
-  border-radius: 2px;
-  padding: 9px 14px 9px 0 !important;
-  margin: 32px 0 16px !important;
+  border-radius: var(--radius-control);
+  padding: 10px 16px 10px 0 !important;
+  margin: 40px 0 20px !important;
   overflow: hidden;
-  letter-spacing: 0.12em; /* 旧站 .module-title 标准（适度收窄减少长标题折行） */
-  font-size: 17.5px;
+  letter-spacing: 0.1em;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.55;
   text-wrap: balance;
@@ -41,15 +27,15 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  min-width: 44px;
+  min-width: 48px;
   background: var(--mio-red);
   color: #fff;
   font-family: var(--vp-font-family-mono);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.05em;
-  padding: 0 11px;
-  margin: -9px 13px -9px 0; /* 负边距抵消 h2 垂直内边距，使编号块上下撑满整条 */
+  padding: 0 12px;
+  margin: -10px 14px -10px 0; /* 负边距抵消 h2 垂直内边距，使编号块上下撑满整条 */
 }
 .vp-doc h2 .header-anchor {
   color: inherit;
@@ -77,15 +63,21 @@
 .vp-doc h1 {
   letter-spacing: 0.02em;
   border-bottom: 2px solid var(--vp-c-text-1);
-  padding-bottom: 12px;
+  padding-bottom: 14px;
+}
+
+/* 正文段落与列表的呼吸感 */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.75;
 }
 
 /* ---------- 数据来源折叠块：页尾、与正文留距、紧凑小巧 ---------- */
 .vp-doc details.source-details {
-  margin-top: 36px;
+  margin-top: 40px;
   border: 1px solid var(--vp-c-border);
-  border-radius: 2px;
-  padding: 1px 12px;
+  border-radius: var(--radius-control);
+  padding: 1px 14px;
   background: var(--vp-c-bg-soft);
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
@@ -93,7 +85,7 @@
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.6;
   letter-spacing: 0.03em;
   color: var(--vp-c-text-2);
   user-select: none;
@@ -101,20 +93,29 @@
 }
 .vp-doc details.source-details > summary::marker { color: var(--vp-c-text-3); }
 .vp-doc details.source-details > summary:hover { color: var(--vp-c-text-1); }
-.vp-doc details.source-details[open] { padding-bottom: 8px; }
-.vp-doc details.source-details > p { font-size: 13px; margin: 4px 0 2px 8px; color: var(--vp-c-text-2); }
+.vp-doc details.source-details[open] { padding-bottom: 10px; }
+.vp-doc details.source-details > p { font-size: 13px; margin: 6px 0 2px 8px; color: var(--vp-c-text-2); }
+
+/* 表格：档案馆式的细边框行 */
+.vp-doc table {
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.vp-doc th {
+  background: var(--vp-c-bg-soft);
+}
 
 /* 小屏适配：收窄字距与编号块，避免长标题挤压 */
 @media (max-width: 640px) {
   .vp-doc h2 {
-    font-size: 15.5px;
-    letter-spacing: 0.05em;
-    padding-right: 10px !important;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    padding-right: 12px !important;
   }
   .vp-doc h2::before {
-    min-width: 34px;
+    min-width: 36px;
     font-size: 11px;
-    padding: 0 8px;
+    padding: 0 9px;
     margin-right: 10px;
   }
   .vp-doc h2 .header-anchor {
@@ -156,22 +157,9 @@
     background-color 0.35s ease, border-color 0.35s ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .vp-doc * { animation: none !important; }
-}
-
-/* ---------- 首页卡片 hover：旧站 .home-item 标准（上浮 2px + 阴影 + 红边） ---------- */
-.VPFeature {
-  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s ease,
-    border-color 0.2s ease, background-color 0.2s ease;
-}
-.VPFeature:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  border-color: var(--vp-c-brand-1) !important;
-  background: var(--mio-soft);
-}
-.VPFeature:active {
-  transform: translateY(0);
-  box-shadow: none;
-  transition-duration: 0.08s;
+  .vp-doc *,
+  .home * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

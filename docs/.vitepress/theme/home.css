@@ -1,92 +1,240 @@
-/* ---------- 首页自定义布局：参考 Minecraft 中文 Wiki 的「欢迎区 + 板块导航 + 公告」结构 ---------- */
+/* ============================================================
+   首页布局 —— Dark Editorial Archive
+   结构：Hero → 数据统计 → 档案导航 → 最近更新 → 社区共创
+   间距采用 8px 体系；所有颜色引用 style-vars.css 变量
+   ============================================================ */
 
-/* 欢迎横幅：暗面板底色，与档案页 module-bar 同一视觉语言 */
+/* ---------- Hero：暗面板 + 点阵纹理，档案编号收尾 ---------- */
 .home-hero {
-  background: var(--mio-panel);
-  color: var(--mio-on-panel);
-  border-radius: 2px;
-  padding: 34px 28px 30px;
-  margin-bottom: 8px;
-  animation: mio-fadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  position: relative;
+  margin-top: 16px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--radius-card);
+  background-color: var(--vp-c-bg-elv);
+  overflow: hidden;
+  animation: mio-fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
-.home-hero h1 {
-  color: var(--mio-on-panel);
-  border: none !important;
-  padding-bottom: 0 !important;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  margin: 6px 0 12px !important;
-  line-height: 1.3;
-}
-.home-hero-eyebrow {
-  color: var(--mio-red);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  margin: 0;
-}
-.home-hero-eyebrow::after {
+.home-hero::before {
   content: "";
-  display: block;
-  width: 46px;
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(232, 235, 240, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+/* 左上角红色档案标记 */
+.home-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
   height: 3px;
   background: var(--mio-red);
-  margin-top: 10px;
 }
-.home-hero-lead {
-  color: var(--mio-on-panel);
-  opacity: 0.82;
+.home-hero-inner {
+  position: relative;
+  padding: 48px 48px 40px;
+}
+.home-eyebrow {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--mio-red);
+  margin: 0 0 14px;
+}
+.home-hero-title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--vp-c-text-1);
+  margin: 0 0 14px !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.home-hero-sub {
+  font-size: 18px;
+  color: var(--vp-c-text-1);
+  margin: 0 0 10px;
+}
+.home-hero-intro {
   font-size: 15px;
-  line-height: 1.8;
-  margin: 0;
+  color: var(--vp-c-text-2);
   max-width: 640px;
+  margin: 0 0 28px;
+}
+.home-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.home-hero-file {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--vp-c-text-3);
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--vp-c-border);
 }
 
-/* 板块导航卡片：扁平网格，hover 上浮 + 红边 */
+/* ---------- 按钮：正常 / 悬停 / 按下状态 ---------- */
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    transform 0.08s ease;
+}
+.home-btn-primary {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+.home-btn-primary:hover {
+  background: var(--vp-c-brand-2);
+  color: #fff;
+}
+.home-btn-primary:active {
+  transform: translateY(1px);
+}
+.home-btn-ghost {
+  border: 1px solid var(--vp-c-border);
+  color: var(--vp-c-text-1);
+}
+.home-btn-ghost:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.home-btn-ghost:active {
+  transform: translateY(1px);
+}
+
+/* ---------- 数据统计：上下细线夹住的等分条，非仪表盘 ---------- */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 40px;
+  border-top: 1px solid var(--vp-c-border);
+  border-bottom: 1px solid var(--vp-c-border);
+  animation: mio-fadeUp 0.5s 0.08s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 32px;
+}
+.home-stat + .home-stat {
+  border-left: 1px solid var(--vp-c-border);
+}
+.home-stat-num {
+  font-family: var(--vp-font-family-mono);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--vp-c-text-1);
+}
+.home-stat-label {
+  font-size: 15px;
+  color: var(--vp-c-text-2);
+}
+.home-stat-en {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--mio-red);
+  margin-top: 4px;
+}
+
+/* ---------- 区块标题：等宽英文眉题 + 中文标题 + 延伸细线 ---------- */
+.home-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 56px 0 24px;
+}
+.home-sec-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--vp-c-border);
+  align-self: center;
+}
+.home-sec-en {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--mio-red);
+}
+.home-sec-zh {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 档案导航：2×2 卡片网格，图标 + 数量 + 说明 ---------- */
 .home-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 16px 0 8px;
+  gap: 16px;
 }
 .home-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
   border: 1px solid var(--vp-c-border);
-  border-radius: 2px;
-  padding: 16px 18px;
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
   background: var(--vp-c-bg-soft);
-  transition: border-color 0.2s ease, transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
-    background-color 0.35s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .home-card:hover {
-  border-color: var(--mio-red);
-  background: var(--mio-soft);
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-elv);
   transform: translateY(-2px);
 }
-.home-card-hero {
-  grid-column: 1 / -1;
+.home-card:active {
+  transform: translateY(0);
 }
-.home-card-head {
+.home-card-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: 12px;
+  margin-bottom: 4px;
 }
-.home-card-title {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--vp-c-text-1);
+.home-card-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 .home-card-count {
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
-  color: var(--mio-red);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-3);
+}
+.home-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
 }
 .home-card-desc {
   font-size: 13.5px;
@@ -94,104 +242,217 @@
   color: var(--vp-c-text-2);
 }
 
-/* 公告摘要：日期块 + 标题 + 摘要，日期块沿用编号块的红底样式 */
-.home-ann {
+/* ---------- 最近更新：档案更新日志时间轴 ---------- */
+.home-tl {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 16px 0 8px;
 }
-.home-ann-item {
+.home-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 20px;
+  padding: 16px 0 16px 28px;
+}
+/* 时间轴竖线与节点 */
+.home-tl-item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--vp-c-border);
+}
+.home-tl-item:first-child::before {
+  top: 24px;
+}
+.home-tl-item:last-child::before {
+  bottom: auto;
+  height: 24px;
+}
+.home-tl-item::after {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vp-c-bg);
+  border: 2px solid var(--mio-red);
+}
+.home-tl-date {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vp-c-text-3);
+  padding-top: 2px;
+}
+.home-tl-body {
   display: flex;
-  align-items: stretch;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 2px;
-  background: var(--vp-c-bg-soft);
-  overflow: hidden;
+  flex-direction: column;
+  gap: 4px;
 }
-.home-ann-date {
-  flex: none;
+.home-tl-title {
   display: flex;
   align-items: center;
-  background: var(--mio-panel);
-  color: var(--mio-on-panel);
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  padding: 0 14px;
-}
-.home-ann-body {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 16px;
-}
-.home-ann-title {
-  font-size: 14.5px;
+  gap: 10px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--vp-c-text-1);
 }
-.home-ann-text {
-  font-size: 13px;
+.home-tl-tag {
+  flex: none;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--radius-tag);
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  font-weight: 400;
+}
+.home-tl-text {
+  font-size: 13.5px;
   line-height: 1.7;
   color: var(--vp-c-text-2);
 }
 .home-more {
-  margin: 12px 0 0;
-  font-size: 13.5px;
+  margin: 20px 0 0;
+  font-size: 14px;
 }
 .home-more a {
-  color: var(--mio-red);
+  color: var(--vp-c-brand-1);
   font-weight: 600;
 }
+.home-more a:hover {
+  color: var(--vp-c-brand-2);
+}
 
-/* 快速链接列表 */
-.home-links {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 8px;
-  display: flex;
-  flex-direction: column;
+/* ---------- 社区共创：左侧导语 + 右侧入口链接 ---------- */
+.home-community {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--radius-card);
+  background: var(--vp-c-bg-elv);
+  padding: 32px 36px;
+  animation: mio-fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
-.home-links li {
+.home-community-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--vp-c-text-1);
+  margin: 0 0 14px;
+}
+.home-community-note {
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+  margin: 0;
+}
+.home-community-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 24px;
+}
+.home-community-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  padding: 14px 2px;
   border-bottom: 1px solid var(--vp-c-border);
-  padding: 12px 2px;
+  transition: border-color 0.2s ease;
 }
-.home-links li:first-child {
-  border-top: 1px solid var(--vp-c-border);
+.home-community-item:hover {
+  border-bottom-color: var(--vp-c-brand-1);
 }
-.home-links a {
+.home-community-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14.5px;
   font-weight: 700;
   color: var(--vp-c-text-1);
-  width: fit-content;
+  transition: color 0.2s ease;
 }
-.home-links a:hover {
-  color: var(--mio-red);
+.home-community-item:hover .home-community-title {
+  color: var(--vp-c-brand-1);
 }
-.home-links span {
+.home-community-desc {
   font-size: 13px;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-3);
 }
 
-/* 小屏适配：单列布局 + 横幅收窄 */
-@media (max-width: 640px) {
+/* ---------- 响应式：1440 笔记本 / 768 平板 / 375 手机 ---------- */
+@media (max-width: 960px) {
+  .home-hero-inner {
+    padding: 36px 32px 32px;
+  }
+  .home-hero-title {
+    font-size: 32px;
+  }
+  .home-stat {
+    padding: 20px 24px;
+  }
+  .home-stat-num {
+    font-size: 36px;
+  }
+  .home-community {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px;
+  }
+}
+@media (max-width: 768px) {
   .home-grid {
     grid-template-columns: 1fr;
   }
+  .home-community-links {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
   .home-hero {
-    padding: 26px 20px 24px;
+    margin-top: 8px;
   }
-  .home-hero h1 {
-    font-size: 26px;
+  .home-hero-inner {
+    padding: 28px 20px 26px;
   }
-  .home-ann-item {
+  .home-hero-title {
+    font-size: 27px;
+  }
+  .home-hero-sub {
+    font-size: 16px;
+  }
+  .home-hero-actions {
     flex-direction: column;
+    align-items: stretch;
   }
-  .home-ann-date {
-    padding: 8px 14px;
+  .home-btn {
+    justify-content: center;
+  }
+  /* 统计条改为纵向堆叠 */
+  .home-stats {
+    grid-template-columns: 1fr;
+  }
+  .home-stat + .home-stat {
+    border-left: none;
+    border-top: 1px solid var(--vp-c-border);
+  }
+  .home-stat {
+    padding: 16px 20px;
+  }
+  .home-sec-head {
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  /* 时间轴在小屏改为日期上置 */
+  .home-tl-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-left: 24px;
   }
 }

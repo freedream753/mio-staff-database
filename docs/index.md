@@ -3,88 +3,164 @@ layout: page
 sidebar: false
 ---
 
-<div class="home-hero">
-  <p class="home-hero-eyebrow">RXSEND MIO 服 · 玩家社区共建</p>
-  <h1>角色档案库</h1>
-  <p class="home-hero-lead">
-    收录 239 名角色、47 个事件与 167 件物品。数据整理自游戏实测、RXSEND WIKI 及网络公开资料，更新可能存在延迟，以服务器内实际为准。
-  </p>
+<!-- ============ Hero ============ -->
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <p class="home-eyebrow">RXSEND MIO · COMMUNITY ARCHIVE</p>
+    <h1 class="home-hero-title">RXSEND MIO 角色档案库</h1>
+    <p class="home-hero-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
+    <p class="home-hero-intro">一个由玩家社区共同维护的开放式资料档案库，致力于整理、记录和保存 MIO 世界中的各类资料。所有数据整理自游戏实测、RXSEND WIKI 及网络公开资料，以服务器内实际更新为准。</p>
+    <div class="home-hero-actions">
+      <HomeHeroSearch />
+      <a class="home-btn home-btn-primary" href="/factions/SCP">浏览档案</a>
+      <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
+    </div>
+    <p class="home-hero-file">ARCHIVE NO. RX-MIO-2026 · CC BY-SA 3.0</p>
+  </div>
+</section>
+
+<!-- ============ 数据统计 ============ -->
+<section class="home-stats" aria-label="站点数据统计">
+  <div class="home-stat">
+    <span class="home-stat-num">239</span>
+    <span class="home-stat-label">名角色</span>
+    <span class="home-stat-en">CHARACTERS</span>
+  </div>
+  <div class="home-stat">
+    <span class="home-stat-num">47</span>
+    <span class="home-stat-label">个事件</span>
+    <span class="home-stat-en">EVENTS</span>
+  </div>
+  <div class="home-stat">
+    <span class="home-stat-num">167</span>
+    <span class="home-stat-label">件物品</span>
+    <span class="home-stat-en">ITEMS</span>
+  </div>
+</section>
+
+<!-- ============ 核心功能导航 ============ -->
+<div class="home-sec-head">
+  <span class="home-sec-en">ARCHIVE INDEX</span>
+  <span class="home-sec-zh">档案导航</span>
 </div>
 
-## 站点导航
-
-<div class="home-grid">
-  <a class="home-card home-card-hero" href="/factions/SCP">
-    <span class="home-card-head">
-      <span class="home-card-title">角色档案</span>
+<section class="home-grid">
+  <a class="home-card" href="/factions/SCP">
+    <span class="home-card-top">
+      <span class="home-card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S13.9 16 14.5 19" />
+          <circle cx="16.5" cy="9.5" r="2.4" />
+          <path d="M16.5 14.2c2.2 0 3.9 1.3 4.4 3.6" />
+        </svg>
+      </span>
       <span class="home-card-count">239 名角色 · 48 个阵营</span>
     </span>
+    <span class="home-card-title">角色档案</span>
     <span class="home-card-desc">开局阵营、基金会支援、外部势力、事件角色与 5K 模式角色，含技能、快捷键与基础数据</span>
   </a>
   <a class="home-card" href="/events/">
-    <span class="home-card-head">
-      <span class="home-card-title">事件百科</span>
+    <span class="home-card-top">
+      <span class="home-card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 9.8V12l1.6 1.2" />
+        </svg>
+      </span>
       <span class="home-card-count">47 个事件</span>
     </span>
+    <span class="home-card-title">事件百科</span>
     <span class="home-card-desc">按 前言 / 常规 / 支援 / 撤离 / 联动 分类整理，说明内含角色与物品跳转</span>
   </a>
   <a class="home-card" href="/items/">
-    <span class="home-card-head">
-      <span class="home-card-title">物品图鉴</span>
+    <span class="home-card-top">
+      <span class="home-card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3Z" />
+          <path d="M4.5 7 12 11l7.5-4M12 11v10" />
+        </svg>
+      </span>
       <span class="home-card-count">167 件物品</span>
     </span>
+    <span class="home-card-title">物品图鉴</span>
     <span class="home-card-desc">武器与物品按 14 个类别归档，标注携带角色</span>
   </a>
   <a class="home-card" href="/meta/navigation">
-    <span class="home-card-head">
-      <span class="home-card-title">站务中心</span>
+    <span class="home-card-top">
+      <span class="home-card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5L12 3Z" />
+          <path d="m9.2 11.8 2 2 3.6-4" />
+        </svg>
+      </span>
       <span class="home-card-count">条例 · 格式 · 公告</span>
     </span>
+    <span class="home-card-title">站务中心</span>
     <span class="home-card-desc">使用条例、内容格式指导、开发计划、站长公告与全站页面导航汇总</span>
   </a>
-  <a class="home-card" href="/guides/contribution">
-    <span class="home-card-head">
-      <span class="home-card-title">投稿指南</span>
-      <span class="home-card-count">三种方式</span>
-    </span>
-    <span class="home-card-desc">报告错误、补充资料、新增角色，全部不需要命令行</span>
-  </a>
+</section>
+
+<!-- ============ 最近更新 ============ -->
+<div class="home-sec-head">
+  <span class="home-sec-en">UPDATES</span>
+  <span class="home-sec-zh">最近更新</span>
 </div>
 
-## 站长公告
-
-<div class="home-ann">
-  <div class="home-ann-item">
-    <span class="home-ann-date">2026-11-28</span>
-    <span class="home-ann-body">
-      <span class="home-ann-title">站务板块上线</span>
-      <span class="home-ann-text">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
+<section class="home-tl">
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-28</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">站务板块上线<span class="home-tl-tag">站务</span></span>
+      <span class="home-tl-text">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
     </span>
   </div>
-  <div class="home-ann-item">
-    <span class="home-ann-date">2026-11-25</span>
-    <span class="home-ann-body">
-      <span class="home-ann-title">全站数据迁移完成</span>
-      <span class="home-ann-text">全量数据已从旧版站点迁移，旧版站点保留入口仅作存档，不再更新。</span>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-25</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">全站数据迁移完成<span class="home-tl-tag">数据</span></span>
+      <span class="home-tl-text">全量数据已从旧版站点迁移，旧版站点保留入口仅作存档，不再更新。</span>
     </span>
   </div>
-  <div class="home-ann-item">
-    <span class="home-ann-date">2026-11-20</span>
-    <span class="home-ann-body">
-      <span class="home-ann-title">站点启用 CC BY-SA 3.0 协议</span>
-      <span class="home-ann-text">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-20</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span></span>
+      <span class="home-tl-text">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
     </span>
   </div>
-</div>
+</section>
 
 <p class="home-more"><a href="/meta/announcements">查看全部公告</a></p>
 
-## 快速链接
+<!-- ============ 社区共创 ============ -->
+<div class="home-sec-head">
+  <span class="home-sec-en">COMMUNITY CONTRIBUTION</span>
+  <span class="home-sec-zh">让档案由社区共同书写</span>
+</div>
 
-<ul class="home-links">
-  <li><a href="/meta/rules">Wiki使用条例</a><span>使用站点前请先阅读，了解站点性质与行为规范</span></li>
-  <li><a href="/meta/format">内容格式指导</a><span>角色、物品、事件页的数据组织方式与命名规范</span></li>
-  <li><a href="/meta/roadmap">未来开发计划</a><span>站点建设方向与进度记录</span></li>
-  <li><a href="https://github.com/freedream753/mio-staff-database">GitHub 仓库</a><span>源码与工单入口</span></li>
-  <li><a href="/legacy/index.html">旧版站点</a><span>迁移前的旧版存档，仅作参考</span></li>
-</ul>
+<section class="home-community">
+  <div class="home-community-lead">
+    <p class="home-community-text">无论是补充角色资料、修正错误，还是提供新的发现，都欢迎参与 RXSEND MIO 档案库建设。所有贡献都会经过维护者核实后发布，站点内容遵循 CC BY-SA 3.0 协议。</p>
+    <p class="home-community-note">不会命令行也能参与——每个档案页底部都提供「报告错误 / 补充资料」入口。</p>
+  </div>
+  <div class="home-community-links">
+    <a class="home-community-item" href="/guides/contribution">
+      <span class="home-community-title">投稿指南</span>
+      <span class="home-community-desc">三种投稿方式，均不需要命令行</span>
+    </a>
+    <a class="home-community-item" href="/meta/format">
+      <span class="home-community-title">内容格式规范</span>
+      <span class="home-community-desc">角色、物品、事件页的数据组织方式</span>
+    </a>
+    <a class="home-community-item" href="https://github.com/freedream753/mio-staff-database/issues/new/choose" target="_blank" rel="noopener noreferrer">
+      <span class="home-community-title">资料纠错<span class="home-tl-tag">GitHub</span></span>
+      <span class="home-community-desc">提交工单，维护者核实后更新页面</span>
+    </a>
+    <a class="home-community-item" href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer">
+      <span class="home-community-title">GitHub 仓库<span class="home-tl-tag">GitHub</span></span>
+      <span class="home-community-desc">源码、工单与贡献记录</span>
+    </a>
+  </div>
+</section>

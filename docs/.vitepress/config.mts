@@ -51,8 +51,10 @@ export default defineConfig({
     docFooter: { prev: '上一名角色', next: '下一名角色' },
     returnToTop: true,
     footer: {
-      message: '档案整理于游戏内F2菜单、RXSEND WIKI、游戏视频 · 遵守 CC BY-SA 3.0 协议',
-      copyright: '由玩家社区维护，更新可能存在延迟，以服务器内实际更新为准',
+      message:
+        'RXSEND MIO ARCHIVE · 开放式玩家社区数字档案馆<br>数据整理自游戏实测、RXSEND WIKI 及网络公开资料，更新可能存在延迟，以服务器内实际更新为准',
+      copyright:
+        '遵循 <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 协议发布 · <a href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="/meta/rules.html">Wiki使用条例</a>',
     },
   },
 });

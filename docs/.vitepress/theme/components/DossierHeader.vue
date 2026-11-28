@@ -49,7 +49,7 @@ const badges = [
 .dossier-status {
   font-size: 13px;
   padding: 8px 14px;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   margin-bottom: 12px;
   border: 1px solid;
 }
@@ -73,7 +73,7 @@ const badges = [
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
   padding: 3px 10px;
-  border-radius: 2px;
+  border-radius: var(--radius-tag);
   letter-spacing: 0.04em;
   border: 1px solid var(--vp-c-border);
   color: var(--vp-c-text-2);
@@ -95,14 +95,14 @@ const badges = [
   color: var(--mio-red);
   border: 2px solid var(--mio-red);
   padding: 6px 10px;
-  border-radius: 2px;
+  border-radius: var(--radius-tag);
   letter-spacing: 0.1em;
   line-height: 1.4;
   transform: rotate(-4deg);
   animation: mio-stampIn 0.55s 0.4s cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 .dossier-name {
-  font-size: 32px !important;
+  font-size: 34px !important;
   line-height: 1.2;
   margin: 4px 0 12px !important;
   border: none !important;
@@ -115,7 +115,7 @@ const badges = [
   align-items: baseline;
   gap: 7px;
   padding: 4px 12px;
-  border-radius: 2px;
+  border-radius: var(--radius-tag);
   line-height: 1.3;
 }
 .badge i {
@@ -145,6 +145,6 @@ const badges = [
   object-fit: contain;
   display: block;
   border: 1px solid var(--vp-c-border);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
 }
 </style>
