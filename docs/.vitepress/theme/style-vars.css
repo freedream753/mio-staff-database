@@ -278,6 +278,12 @@ html {
   }
 }
 
+/* ---------- 警示框：角色页「注意事项」标题下的 warning 容器均未带自定义标题，
+   默认渲染的「WARNING」标题栏与上方标题重复且为无意义英文，隐藏之 ---------- */
+.vp-doc .custom-block.warning .custom-block-title {
+  display: none;
+}
+
 /* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
 .vp-doc img.legend {
   width: 96px;
