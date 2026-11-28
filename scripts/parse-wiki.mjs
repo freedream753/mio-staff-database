@@ -609,10 +609,10 @@ function renderChar(c) {
   }
   const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
-  // 数据来源固定页尾，默认展开的折叠块（与正文拉开间距）
-  if (x.source) L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', x.source, '', '</details>', '');
-  // 引用：页尾 SCP 文档式编号列表
-  if (x.refs.length) L.push('## 引用', '', x.refs.map((r, i) => `${i + 1}. ${r}`).join('\n'), '');
+  // 数据来源 / 数据引用统一收纳进页尾折叠块（站务指定：全体更换为该组件），默认展开
+  const srcLines = [...(x.source ? [x.source] : []), ...x.refs.map((r, i) => `${i + 1}. ${r}`)];
+  if (srcLines.length)
+    L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', srcLines.join('\n'), '', '</details>', '');
   return L.join('\n');
 }
 
@@ -707,7 +707,9 @@ function renderFaction(f) {
   // 角色列表提前至阵营关系之后，通用说明殿后（站务指定）
   if (charList) L.push('## 角色列表', '', tblMd({ header: charList.header, rows: charList.rows.map((r) => r.map((cell) => convertLinks(cell))) }), '');
   if (notes.length) { L.push('## 通用说明', ''); notes.forEach((co) => L.push(renderCallout({ ...co, title: co.title === '通用说明' ? '' : co.title, content: co.content.map((l) => convertLinks(fixImg(l))) }), '')); }
-  if (refs.length) L.push('## 引用', '', refs.map((r, i) => `${i + 1}. ${r}`).join('\n'), '');
+  // 数据引用统一收纳进页尾「数据来源」折叠块（站务指定：全体更换为该组件），默认展开
+  if (refs.length)
+    L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', refs.map((r, i) => `${i + 1}. ${r}`).join('\n'), '', '</details>', '');
   return L.join('\n');
 }
 

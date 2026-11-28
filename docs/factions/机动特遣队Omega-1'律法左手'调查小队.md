@@ -45,6 +45,9 @@ site19的官僚体系复杂且腐败，伦理委员会注意到了这点，正�
 5. 紧急撤离时才可进行抓捕行动
 :::
 
-## 引用
+<details class="source-details" open>
+<summary>数据来源</summary>
 
 1. [【rxsend】Mio服律法左手装备演示_哔哩哔哩bilibili](https://www.bilibili.com/video/BV15F61BHEPd/)
+
+</details>

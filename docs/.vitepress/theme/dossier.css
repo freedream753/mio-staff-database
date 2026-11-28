@@ -159,6 +159,18 @@
 .vp-doc details.source-details > summary:hover { color: var(--vp-c-text-1); }
 .vp-doc details.source-details[open] { padding-bottom: 10px; }
 .vp-doc details.source-details > p { font-size: 13px; margin: 6px 0 2px 8px; color: var(--vp-c-text-2); }
+/* 折叠块展开/收起动效：::details-content 高度 0 ↔ auto 过渡
+   （依赖 :root 的 interpolate-size，Chromium 129+ 平滑，其他浏览器退化为瞬间切换） */
+.vp-doc details.source-details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+.vp-doc details.source-details[open]::details-content {
+  block-size: auto;
+}
 
 /* 小屏适配：收窄字距与编号块，避免长标题挤压 */
 @media (max-width: 640px) {

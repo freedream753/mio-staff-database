@@ -119,6 +119,9 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 
 <StatGrid :stats='{"生命":"150","体力":"105","速度":"-","背包":"8","出生地点":"外围战场","常用外号":"-"}' />
 
-## 引用
+<details class="source-details" open>
+<summary>数据来源</summary>
 
 1. [Mio服新事件"外围战事"支援装备演示_游戏热门视频](https://www.bilibili.com/video/BV1Fv8F65ER1/)
+
+</details>

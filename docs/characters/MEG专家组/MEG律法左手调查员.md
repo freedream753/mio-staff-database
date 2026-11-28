@@ -43,6 +43,9 @@ status: "verified"
 
 <StatGrid :stats='{"生命":"175","体力":"120","速度":"242","背包":"8","出生地点":"办公区MTF房","常用外号":"律法"}' />
 
-## 引用
+<details class="source-details" open>
+<summary>数据来源</summary>
 
 1. [【RX Neo】mio服0.7.5版本律法左手游玩指南_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV13THd6aEGu/)
+
+</details>

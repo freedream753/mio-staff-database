@@ -56,6 +56,9 @@ D级人员，你们是没有人权的"消耗品"，你们是为基金会进行�
 2. 道德伦理检察官可以调动2名D级人员至科研阵营，所有技能（如摔跤手的摔跤技能）和特殊道具（如黑客的骇入设备）都会停止使用并消失。
 :::
 
-## 引用
+<details class="source-details" open>
+<summary>数据来源</summary>
 
 1. [【NEO RX】MIO服D级人员介绍_演示](https://www.bilibili.com/video/BV1yqJyzeEx2/)
+
+</details>
