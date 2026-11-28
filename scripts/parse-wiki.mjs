@@ -591,8 +591,10 @@ function renderChar(c) {
   }
   // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
   // 分组标签（换装前/换装后等）严格保留在所属表格之前，装备表与补充信息表均适用
+  // 归类判定：表格含图例图片即出生物品表——兼容「栏/图例/物品」「栏/物品/出生物品」
+  // 等表头变体（如特殊科研人员的源数据表头无「图例」列名）
   const equip = [], others = [];
-  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t)));
+  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') || t.md.includes('class="legend"') ? equip.push(t) : others.push(t)));
   if (equip.length) {
     L.push('## 出生物品', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
   }

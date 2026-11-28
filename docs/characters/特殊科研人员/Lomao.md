@@ -26,9 +26,9 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/特科/special_sprint.webp","name":"加速","key":null,"desc":"使附近的人类单位在一段时间内获得3级加速提升","cd":"45s"}]' />
 
-## 补充信息
+## 出生物品
 
-| 栏 | 物品 | 出生物品 |
+|  |  |  |
 | --- | --- | --- |
 | 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
 

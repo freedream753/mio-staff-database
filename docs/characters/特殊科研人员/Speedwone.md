@@ -26,9 +26,9 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/特科/special_slow.webp","name":"减速","key":null,"desc":"使周围SCP减速，持续10s","cd":"85s"}]' />
 
-## 补充信息
+## 出生物品
 
-| 栏 | 物品 | 出生物品 |
+|  |  |  |
 | --- | --- | --- |
 | 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
 

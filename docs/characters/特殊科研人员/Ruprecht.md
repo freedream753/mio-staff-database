@@ -28,13 +28,13 @@ status: "verified"
 1. 隐身特科在隐身状态下交互、触碰、使用物品都不会解除隐身
 :::
 
-## 补充信息
+## 出生物品
 
-| 图标 | 技能 | 简介 | 冷却 |
+|  |  |  |  |
 | --- | --- | --- | --- |
 | <img class="legend" src="/mio/技能/特科/special_invisible.webp" alt="隐匿踪迹" loading="lazy"> | 隐匿踪迹 | 使自己隐身一段时间 | 150s |
 
-| 栏 | 物品 | 出生物品 |
+|  |  |  |
 | --- | --- | --- |
 | 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
 
