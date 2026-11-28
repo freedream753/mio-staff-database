@@ -338,7 +338,7 @@ const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
 const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
 function extractChar(c) {
-  const out = { image: null, desc: [], gameplay: [], abilities: [], abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], seq: [], source: null, refs: [] };
+  const out = { image: null, desc: [], gameplay: [], abilities: [], abilityTable: null, abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], seq: [], source: null, refs: [] };
   let mode = null;
   let pendingLabel = null; // 紧邻表格的加粗分组标签（如「换装前装备」），随下一个表格输出
   const grpBuf = []; // SCP-2012 分形态技能：形态标签与说明文字暂存区，随下一个技能表输出
@@ -481,20 +481,8 @@ function extractChar(c) {
       } else if (c.name === '落锤特战A连指挥官' && t.header[0] === '图例' && t.header.includes('简介')) {
         // 单角色特例（站务指定，仅 落锤特战A连指挥官）：「智能操作平台」四项子功能表表头为
         // 「图例 | 智能操作平台 | 简介 | 冷却」变体（第二列为技能名而非「技能」字样），
-        // 按技能卡片并入技能模块，避免落入出生物品兜底
-        const iDesc = t.header.indexOf('简介'), iCd = t.header.indexOf('冷却');
-        const cards = t.rows.map((r) => {
-          const icon = r[0]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
-          return {
-            icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
-            name: r[1] || null,
-            key: null,
-            desc: iDesc >= 0 && r[iDesc] ? convertLinks(r[iDesc]) : null,
-            uses: null,
-            cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
-          };
-        });
-        out.abilities.push(...cards);
+        // 保留为技能模块内的单张表格（站务指定：四个技能合成一张表格），不落入出生物品兜底
+        out.abilityTable = tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) });
       } else if (t.header[0] === '图例' && t.header.includes('升级项')) {
         // 升级项表（如 SCP-062-FR）：带快捷键/图例的主动升级项并入技能卡片列表尾部，
         // 仅保留无快捷键的分支升级项（如「不浪费」「感知提升」）为独立「升级项」模块
@@ -646,7 +634,12 @@ function renderChar(c) {
     }
     L.push('## 技能', '', parts.join('\n'), '');
   } else if (x.abilityGroups.length) L.push('## 技能', '', `<AbilityList :groups='${JSON.stringify(x.abilityGroups).replaceAll("'", '&#39;')}' />`, '');
-  else if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
+  else if (x.abilities.length) {
+    L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
+    // 单角色特例（站务指定，仅 落锤特战A连指挥官）：「智能操作平台」四项子功能表
+    // 跟在技能卡片之后同属技能模块输出
+    if (x.abilityTable) L.push(x.abilityTable, '');
+  }
   if (x.upgrades.length) L.push('## 升级项', '', `<UpgradeList :upgrades='${JSON.stringify(x.upgrades).replaceAll("'", '&#39;')}' />`, '');
   // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
   // 分组标签（换装前/换装后等）严格保留在所属表格之前，装备表与补充信息表均适用
