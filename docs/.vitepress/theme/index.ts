@@ -37,9 +37,9 @@ export default {
             if (window.innerWidth < 960) return;
             const target = e.target;
             if (!(target instanceof Element)) return;
-            const group = target.closest('.VPNavBarMenuGroup');
-            if (!group) return;
-            const btn = group.querySelector(':scope > button.button');
+            // 仅拦截主按钮本身的点击；下拉菜单内的链接点击必须放行，
+            // 否则会误跳到角色集成页（下拉面板位于 .VPNavBarMenuGroup 内部）
+            const btn = target.closest('.VPNavBarMenuGroup > button.button');
             if (!btn) return;
             const text = btn.querySelector('.text')?.textContent?.trim();
             if (text !== '角色') return;
