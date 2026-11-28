@@ -30,8 +30,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000突击步枪" loading="lazy"> | [FN2000突击步枪](/items/#fn2000突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 ## 属性
 
 <StatGrid :stats='{"转生":"1","生命":"160","体力":"100","速度":"-","背包":"8","出生地点":"A门底部空间","常用外号":"-"}' />

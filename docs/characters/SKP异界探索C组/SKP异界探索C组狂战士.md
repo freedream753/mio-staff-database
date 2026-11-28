@@ -39,8 +39,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/特殊物品/SKP-500.webp" alt="SKP-500 Plus" loading="lazy"> | [SKP-500 Plus](/items/#skp-500-plus) |
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
 | 武器 | <img class="legend" src="/mio/武器/mg42.webp" alt="MG42机枪" loading="lazy"> | [MG42机枪](/items/#mg42机枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"200","体力":"130","速度":"219","背包":"8","出生地点":"支援平台","常用外号":"狂战"}' />

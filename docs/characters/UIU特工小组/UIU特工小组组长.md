@@ -29,8 +29,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/办公医疗包.webp" alt="办公医疗包" loading="lazy"> | [办公医疗包](/items/#办公医疗包) |
 |  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/#m84闪光弹) |
 | 武器 | <img class="legend" src="/mio/武器/l85.webp" alt="L85突击步枪" loading="lazy"> | [L85突击步枪](/items/#l85突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"135","体力":"100","速度":"-","背包":"8","出生地点":"支援平台","常用外号":"-"}' />

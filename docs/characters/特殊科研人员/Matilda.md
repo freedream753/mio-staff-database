@@ -30,7 +30,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | 三级科研权限卡 |
+| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/便携式除颤仪.webp" alt="除颤仪" loading="lazy"> | [除颤仪](/items/#除颤仪) |
 
 ## 属性

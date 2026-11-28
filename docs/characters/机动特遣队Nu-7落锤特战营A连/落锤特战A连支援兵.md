@@ -36,8 +36,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
 | 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/#xm8突击步枪) |
 | | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/#at4火箭筒) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | 落锤权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"170","体力":"130","速度":"203","背包":"8","出生地点":"D门避难所地下车站","常用外号":"-"}' />

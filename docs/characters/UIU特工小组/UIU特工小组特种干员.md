@@ -41,8 +41,7 @@ status: "verified"
 | 物品栏 | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/#蓝色夜视仪) |
 |  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/#m84闪光弹) |
 | 武器 | <img class="legend" src="/mio/武器/m1014.webp" alt="M1014霰弹枪" loading="lazy"> | [M1014霰弹枪](/items/#m1014霰弹枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -50,8 +49,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/#m84闪光弹) |
 |  | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/#通用医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/m4a1.webp" alt="M4A1突击步枪" loading="lazy"> | [M4A1突击步枪](/items/#m4a1突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -60,8 +58,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/#通用医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/止痛药.webp" alt="止痛药" loading="lazy"> | [止痛药](/items/#止痛药) |
 | 武器 | <img class="legend" src="/mio/武器/m249.webp" alt="M249机枪" loading="lazy"> | [M249机枪](/items/#m249机枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 ## 补充信息
 
 | 名称 | 常用外号 |

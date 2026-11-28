@@ -27,8 +27,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"215","体力":"122","速度":"-","背包":"8","出生地点":"D门避难所地下车站","常用外号":"-"}' />

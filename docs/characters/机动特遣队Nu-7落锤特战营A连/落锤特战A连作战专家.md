@@ -42,8 +42,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
 | 武器 | <img class="legend" src="/mio/武器/aa12.webp" alt="AA12霰弹枪" loading="lazy"> | [AA12霰弹枪](/items/#aa12霰弹枪) |
 | | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | 落锤权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"180","体力":"130","速度":"214","背包":"8","出生地点":"D门避难所地下车站","常用外号":"战专"}' />

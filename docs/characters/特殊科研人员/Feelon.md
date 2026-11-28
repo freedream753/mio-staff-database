@@ -30,8 +30,7 @@ status: "verified"
 
 | 栏 | 物品 | 出生物品 |
 | --- | --- | --- |
-| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | 三级科研权限卡 |
-
+| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"160","体力":"100","速度":"-","背包":"8","出生地点":"轻收容区随机刷新","常用外号":"地雷特科"}' />

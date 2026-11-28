@@ -54,8 +54,8 @@ UIU间谍会伪装为以下人物：
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="内部权限卡" loading="lazy"> | 内部权限卡 |
-| 物品栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | 科研人员ID卡 |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="内部权限卡" loading="lazy"> | [内部权限卡](/items/#内部权限卡) |
+| 物品栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | [科研人员ID卡](/items/#科研人员id卡) |
 | 钥匙卡 | - | 科研权限卡（随刷新角色决定） |
 
 ## 属性

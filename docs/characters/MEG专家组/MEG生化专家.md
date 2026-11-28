@@ -37,8 +37,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
 | 武器 | <img class="legend" src="/mio/武器/vector.webp" alt="维克托冲锋枪" loading="lazy"> | [维克托冲锋枪](/items/#维克托冲锋枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | 三级警卫权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
 ## 属性
 
 <StatGrid :stats='{"生命":"135","体力":"150","速度":"250","背包":"8","出生地点":"办公区MTF房","常用外号":"胶衣男"}' />

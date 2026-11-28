@@ -56,8 +56,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/goc_m4a1.webp" alt="M4A1-GOC突击步枪" loading="lazy"> | [M4A1-GOC突击步枪](/items/#m4a1-goc突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -65,8 +64,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/m1014.webp" alt="M1014霰弹枪" loading="lazy"> | [M1014霰弹枪](/items/#m1014霰弹枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -74,8 +72,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/goc_aug.webp" alt="AUG-GOC突击步枪" loading="lazy"> | [AUG-GOC突击步枪](/items/#aug-goc突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -83,8 +80,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/arx.webp" alt="ARX-160突击步枪" loading="lazy"> | [ARX-160突击步枪](/items/#arx-160突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -92,8 +88,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/nv4.webp" alt="NV4突击步枪" loading="lazy"> | [NV4突击步枪](/items/#nv4突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -102,8 +97,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/goc_stonerlmg.webp" alt="LMG-A1-GOC轻机枪" loading="lazy"> | [LMG-A1-GOC轻机枪](/items/#lmg-a1-goc轻机枪) |
 | | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/#at4火箭筒) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
-
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 ## 补充信息
 
 | 栏 | 值 |
