@@ -481,8 +481,9 @@ function extractChar(c) {
       } else if (c.name === '落锤特战A连指挥官' && t.header[0] === '图例' && t.header.includes('简介')) {
         // 单角色特例（站务指定，仅 落锤特战A连指挥官）：「智能操作平台」四项子功能表表头为
         // 「图例 | 智能操作平台 | 简介 | 冷却」变体（第二列为技能名而非「技能」字样），
-        // 保留为技能模块内的单张表格（站务指定：四个技能合成一张表格），不落入出生物品兜底
-        out.abilityTable = tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) });
+        // 保留为技能模块内的单张无表头表格（站务指定：四个技能合成一张表格、去头栏，
+        // 图例与技能卡图标同规格），ability-table 标记类供主题层定向样式
+        out.abilityTable = `<div class="ability-table">\n\n${tblNoHeaderMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) })}\n\n</div>`;
       } else if (t.header[0] === '图例' && t.header.includes('升级项')) {
         // 升级项表（如 SCP-062-FR）：带快捷键/图例的主动升级项并入技能卡片列表尾部，
         // 仅保留无快捷键的分支升级项（如「不浪费」「感知提升」）为独立「升级项」模块

@@ -326,6 +326,24 @@ html {
   vertical-align: top;
 }
 
+/* 技能模块子功能表（落锤特战A连指挥官「智能操作平台」，站务指定）：
+   无表头，图例与技能卡图标同规格（60px / 2px圆角 / 同灰底描边），
+   图例列收窄至刚好容纳图标，其余列（技能名/简介/冷却）分摊剩余空间 */
+.vp-doc .ability-table tbody td:first-child {
+  width: auto;
+}
+.vp-doc .ability-table :is(td, th):has(> img.legend) {
+  width: 1px;
+  min-width: max-content;
+  white-space: nowrap;
+}
+.vp-doc .ability-table img.legend {
+  width: 60px;
+  height: 60px;
+  border-radius: 2px;
+  max-width: none;
+}
+
 /* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
 .vp-doc .item-card {
   margin: 36px 0 28px;
