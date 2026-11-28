@@ -306,10 +306,13 @@ html {
   justify-content: center;
   margin: 14px 0;
 }
-/* 出生物品表格（无表头）：图例列收窄至刚好容纳 96×96 图例，剩余空间让给物品名列 */
+/* 出生物品表格（无表头）：图例列收窄至刚好容纳 96×96 图例，剩余空间让给物品名列。
+   width:1px/min-width:max-content 只是下限，auto 表格布局仍会把富余宽度按比例分给该列，
+   需 max-width 封顶（96 图标 + 左右内边距14×2 + 左右描边1×2 = 126px）确保图例列恒为最窄列 */
 .vp-doc table:has(thead th:empty) :is(td, th):has(> img.legend) {
   width: 1px;
   min-width: max-content;
+  max-width: calc(96px + 28px + 2px);
   white-space: nowrap;
 }
 /* 解除默认主题 img max-width:100% 限制，避免图例随列宽被压缩成竖条 */
