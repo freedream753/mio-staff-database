@@ -32,9 +32,9 @@ export default {
       watch(() => route.path, updateTocFlag, { immediate: true });
 
       /* ---------- 侧边栏手风琴：同一时间只展开一个阵营分组，上一个自动折叠 ---------- */
-      // 折叠单个阵营分组（level-1 可折叠组）：无链接分组靠点击 .item 行切换，
+      // 对阵营分组（level-1 可折叠组）派发一次切换点击：无链接分组靠点击 .item 行切换，
       // 带链接的分组靠点击 .caret 箭头切换
-      const collapseOne = (g: Element) => {
+      const toggleOne = (g: Element) => {
         const hit = g.classList.contains('is-link')
           ? g.querySelector(':scope > .item > .caret')
           : g.querySelector(':scope > .item');
@@ -50,14 +50,14 @@ export default {
               .querySelectorAll(
                 '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed):not(.has-active)'
               )
-              .forEach((g) => collapseOne(g));
+              .forEach((g) => toggleOne(g));
           }, 0);
         }
       );
       onMounted(() => {
         // 手风琴：点击使某阵营展开时，收起其余已展开的阵营
         document.addEventListener('click', (e) => {
-          if (!e.isTrusted) return; // 忽略折叠其他阵营时程序派发的点击，避免死循环
+          if (!e.isTrusted) return; // 忽略程序派发的点击，避免死循环
           const target = e.target;
           if (!(target instanceof Element)) return;
           const group = target.closest('.VPSidebar .VPSidebarItem.level-1.collapsible');
@@ -70,11 +70,33 @@ export default {
                   '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
                 )
                 .forEach((g) => {
-                  if (g !== group) collapseOne(g);
+                  if (g !== group) toggleOne(g);
                 });
             }, 0);
           }
         });
+        /* ---------- 悬停展开 / 划走折叠（仅桌面端精确指针设备） ---------- */
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          // 当前悬停的阵营分组；行内子项间移动属于同一分组，不重复触发
+          let hoverGroup: Element | null = null;
+          document.addEventListener('mouseover', (e) => {
+            const t = e.target instanceof Element ? e.target : null;
+            const group = t?.closest('.VPSidebar .VPSidebarItem.level-1.collapsible') ?? null;
+            if (group === hoverGroup) return;
+            const prev = hoverGroup;
+            hoverGroup = group;
+            // 划离上一个阵营行：自动折叠
+            if (prev && !prev.classList.contains('collapsed')) toggleOne(prev);
+            // 划入新的阵营行：自动展开
+            if (group && group.classList.contains('collapsed')) toggleOne(group);
+          });
+          document.addEventListener('mouseout', (e) => {
+            // relatedTarget 为空说明鼠标已离开窗口，折叠当前悬停的阵营
+            if (e.relatedTarget instanceof Element) return;
+            if (hoverGroup && !hoverGroup.classList.contains('collapsed')) toggleOne(hoverGroup);
+            hoverGroup = null;
+          });
+        }
         document.addEventListener(
           'click',
           (e) => {
