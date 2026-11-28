@@ -32,23 +32,26 @@ export default {
       watch(() => route.path, updateTocFlag, { immediate: true });
 
       /* ---------- 侧边栏手风琴：同一时间只展开一个阵营分组，上一个自动折叠 ---------- */
-      /* ---------- 展开/折叠高度动效：切换瞬间先锁定当前像素高度，下一帧过渡到目标高度，
-         结束后清除行内样式交还给 CSS 基础规则；代数计数避免快速连续切换时互相打断 ---------- */
-      const animGen = new WeakMap<Element, number>();
+      /* ---------- 展开/折叠高度动效：用 Web Animations API 直接驱动 max-height 过渡，
+         不依赖 CSS transition 的触发时机（类名翻转与行内样式同帧竞争会导致展开动画
+         偶发丢失）；记录运行中的动画对象，快速连续切换时从当前高度平滑反向 ---------- */
+      const runningAnims = new WeakMap<Element, Animation>();
       const animateItems = (g: Element, expanding: boolean) => {
         const items = g.querySelector(':scope > .items') as HTMLElement | null;
         if (!items || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const gen = (animGen.get(g) ?? 0) + 1;
-        animGen.set(g, gen);
-        const cur = items.getBoundingClientRect().height;
-        items.style.maxHeight = `${cur < 1 ? 0 : cur}px`;
-        requestAnimationFrame(() => {
-          if (animGen.get(g) !== gen) return;
-          items.style.maxHeight = expanding ? `${items.scrollHeight}px` : '0px';
-        });
-        window.setTimeout(() => {
-          if (animGen.get(g) === gen) items.style.maxHeight = '';
-        }, 300);
+        const prev = runningAnims.get(g);
+        const from =
+          prev && prev.playState === 'running'
+            ? parseFloat(getComputedStyle(items).maxHeight) || 0
+            : items.getBoundingClientRect().height;
+        prev?.cancel();
+        const to = expanding ? items.scrollHeight : 0;
+        if (Math.abs(to - from) < 1) return;
+        const anim = items.animate(
+          [{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }],
+          { duration: 240, easing: 'ease' }
+        );
+        runningAnims.set(g, anim);
       };
       // 对阵营分组（level-1 可折叠组）派发一次切换点击：无链接分组靠点击 .item 行切换，
       // 带链接的分组靠点击 .caret 箭头切换
