@@ -379,6 +379,9 @@ function extractChar(c) {
           if (item.key || item.icon) out.abilities.push(item);
           else out.upgrades.push(item);
         }
+      } else if (c.name === 'SCP-062-DE' && t.header[0] === '武器' && t.header.includes('血量')) {
+        // 单角色特例（站务指定，仅 SCP-062-DE）：武器选型表并入基础玩法尾部，不落入补充信息
+        out.gameplay.push('', tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }));
       } else if (t.header[0] === '属性') {
         for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
       } else {
