@@ -32,6 +32,48 @@
   font-size: 13px;
 }
 
+/* ---------- 侧边栏：统一贴左通高，取消宽屏下的向内缩进 ---------- */
+/* 默认主题使用 .VPSidebar[data-v-xxx] 这类带属性选择器的规则，必须用 !important 压过 */
+.VPSidebar {
+  padding-left: 24px !important;
+  padding-right: 16px !important;
+}
+@media (min-width: 1440px) {
+  .VPSidebar {
+    padding-left: 24px !important;
+    padding-right: 16px !important;
+    width: var(--vp-sidebar-width) !important;
+  }
+  /* 内容区偏移与贴左后的侧边栏宽度保持一致 */
+  .VPContent.has-sidebar {
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+}
+
+/* ---------- 侧边栏滚动条：默认隐藏，悬停时淡入细条 ---------- */
+.VPSidebar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent !important;
+}
+.VPSidebar:hover,
+.VPSidebar:focus-within {
+  scrollbar-color: var(--vp-c-border) transparent !important;
+}
+.VPSidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.VPSidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.VPSidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+}
+.VPSidebar:hover::-webkit-scrollbar-thumb,
+.VPSidebar:focus-within::-webkit-scrollbar-thumb {
+  background: var(--vp-c-border);
+}
+
 /* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
 .vp-doc img.legend {
   width: 96px;
