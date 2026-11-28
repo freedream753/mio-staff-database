@@ -25,6 +25,7 @@ const sections = computed(() =>
           <span class="ability-name">{{ ab.name || '未命名技能' }}</span>
           <span class="ability-chips">
             <span v-if="ab.key" class="chip chip-key">快捷键 <b>{{ ab.key }}</b></span>
+            <span v-if="ab.rage" class="chip">消耗怒气 {{ ab.rage }}</span>
             <span v-if="ab.cost" class="chip">消耗点数 {{ ab.cost }}</span>
             <span v-if="ab.hp" class="chip">血量上限 {{ ab.hp }}</span>
             <span v-if="ab.cd" class="chip chip-cd">冷却 {{ ab.cd }}</span>

@@ -109,6 +109,18 @@
 .vp-doc table:has(thead th:empty) tbody td:first-child {
   white-space: nowrap;
 }
+/* 技能模块分支标签（如 SCP-973 的警棍分支/电击棒分支/M1911分支）：墨色加粗小标签 */
+.vp-doc .mio-group-label {
+  margin: 18px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  letter-spacing: 0.02em;
+}
+.vp-doc .mio-group-label + .custom-block,
+.vp-doc .mio-group-label + .ability-list {
+  margin-top: 8px;
+}
 
 /* 阵营总览页的阵营标识（仅阵营图标根目录的 5K 规格图标）：
    纯色扁平、无边框无底色无内边距，底部不留边距 */

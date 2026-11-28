@@ -318,7 +318,7 @@ const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
 const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
 function extractChar(c) {
-  const out = { image: null, desc: [], gameplay: [], abilities: [], abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
+  const out = { image: null, desc: [], gameplay: [], abilities: [], abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], seq: [], source: null, refs: [] };
   let mode = null;
   let pendingLabel = null; // 紧邻表格的加粗分组标签（如「换装前装备」），随下一个表格输出
   const grpBuf = []; // SCP-2012 分形态技能：形态标签与说明文字暂存区，随下一个技能表输出
@@ -338,7 +338,7 @@ function extractChar(c) {
       }
       if (!/^>/.test(lines[i] ?? '')) i--;
       const co = parseCallout(block);
-      if (co) out.callouts.push(co);
+      if (co) (c.name === 'SCP-973' ? out.seq.push({ type: 'callout', co }) : out.callouts.push(co));
       mode = null;
       continue;
     }
@@ -346,7 +346,35 @@ function extractChar(c) {
       const { table: t, next } = collectTable(lines, i);
       i = next - 1;
       if (!t) continue;
-      if (t.header[0] === '图例' && t.header.includes('技能')) {
+      if (c.name === 'SCP-973') {
+        // 单角色特例（站务指定，仅 SCP-973）：严格按源数据顺序渲染——分支标签、注意事项、
+        // 升级项表、技能表按源排列进「技能」模块；表头兼容加粗变体（**图例** 等）
+        const hdr = t.header.map((h) => h.replaceAll('*', ''));
+        const col = (h) => hdr.findIndex((x) => x === h);
+        if (hdr[0] === '属性') {
+          for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
+        } else if (hdr[0] === '图例' && hdr.includes('技能')) {
+          const iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却'), iRage = col('消耗怒气');
+          const cards = [];
+          for (const r of t.rows) {
+            const icon = r[0]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
+            cards.push({
+              icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
+              name: r[iName] || null,
+              key: iKey >= 0 && r[iKey] && r[iKey] !== '-' ? r[iKey] : null,
+              desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
+              rage: iRage >= 0 && r[iRage] && r[iRage] !== '-' ? r[iRage] : null,
+              cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
+            });
+          }
+          out.seq.push({ type: 'abilities', items: cards });
+        } else if (hdr[0] === '升级项') {
+          out.seq.push({ type: 'table', md: tblMd({ header: hdr, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }) });
+        } else {
+          out.extras.push({ label: pendingLabel, md: tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }) });
+          pendingLabel = null;
+        }
+      } else if (t.header[0] === '图例' && t.header.includes('技能')) {
         // 按表头名定位列，兼容有无「快捷键」列的变体
         const col = (h) => t.header.findIndex((x) => x === h);
         const iIcon = 0, iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却');
@@ -424,6 +452,8 @@ function extractChar(c) {
       if (/^数据引用[:：]/.test(text)) { out.refs.push(text.replace(/^数据引用[:：]\s*/, '')); continue; }
       // SCP-2012 分形态技能：形态标签与说明文字（非编号行）暂存，随下一个技能表输出为分组
       if (c.name === 'SCP-2012' && mode !== 'desc' && !/^\d+\.\s/.test(text)) { grpBuf.push(text); continue; }
+      // SCP-973 分支标签（警棍分支/电击棒分支/M1911分支）按源顺序进技能模块序列
+      if (c.name === 'SCP-973' && /^.{1,12}分支$/.test(text)) { out.seq.push({ type: 'label', text }); continue; }
       if (mode === 'gameplay') out.gameplay.push(text);
       else out.desc.push(text);
     }
@@ -472,7 +502,17 @@ function renderChar(c) {
 
   if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
   if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
-  if (x.abilityGroups.length) L.push('## 技能', '', `<AbilityList :groups='${JSON.stringify(x.abilityGroups).replaceAll("'", '&#39;')}' />`, '');
+  if (c.name === 'SCP-973' && x.seq.length) {
+    // 单角色特例：严格按源数据顺序输出技能模块（分支标签 → 注意事项 → 升级项表 → 技能卡片）
+    const parts = [];
+    for (const b of x.seq) {
+      if (b.type === 'label') parts.push(`<p class="mio-group-label">${b.text}</p>`, '');
+      else if (b.type === 'callout') parts.push(renderCallout(b.co), '');
+      else if (b.type === 'table') parts.push(b.md, '');
+      else if (b.type === 'abilities') parts.push(`<AbilityList :abilities='${JSON.stringify(b.items).replaceAll("'", '&#39;')}' />`, '');
+    }
+    L.push('## 技能', '', parts.join('\n'), '');
+  } else if (x.abilityGroups.length) L.push('## 技能', '', `<AbilityList :groups='${JSON.stringify(x.abilityGroups).replaceAll("'", '&#39;')}' />`, '');
   else if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
   if (x.upgrades.length) L.push('## 升级项', '', `<UpgradeList :upgrades='${JSON.stringify(x.upgrades).replaceAll("'", '&#39;')}' />`, '');
   const renderCalloutLinked = (co) => renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) });
