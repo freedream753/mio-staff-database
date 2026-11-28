@@ -37,7 +37,7 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/GOC-HEOF-主力/goc_detection.webp","name":"异常侦测","key":null,"desc":"使用头顶的特殊目镜可以长时间透视SCP的位置","cd":"80s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_crazy.webp","name":"狂躁压制","key":null,"desc":"在15秒内让一定范围内的SCP失去大部分攻击能力","cd":"120s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_boost.webp","name":"作战增强药剂","key":null,"desc":"使附近的所有GOC单位恢复生命值，获得3级子弹护盾与3级后座力降低，并清除所有610的感染层数","cd":"70s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/GOC-HEOF-主力/goc_detection.webp","name":"异常侦测","key":null,"desc":"使用头顶的特殊目镜可以长时间透视SCP的位置","uses":null,"cd":"80s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_crazy.webp","name":"狂躁压制","key":null,"desc":"在15秒内让一定范围内的SCP失去大部分攻击能力","uses":null,"cd":"120s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_boost.webp","name":"作战增强药剂","key":null,"desc":"使附近的所有GOC单位恢复生命值，获得3级子弹护盾与3级后座力降低，并清除所有610的感染层数","uses":null,"cd":"70s"}]' />
 
 ## 出生物品
 

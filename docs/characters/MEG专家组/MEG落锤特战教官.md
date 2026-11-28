@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_nu7.webp","name":"精确射击","key":null,"desc":"获得6级后坐力降低、3级子弹护盾效果，同时使周围的己方单位小幅度降低枪械后坐力","cd":"50s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_nu7.webp","name":"精确射击","key":null,"desc":"获得6级后坐力降低、3级子弹护盾效果，同时使周围的己方单位小幅度降低枪械后坐力","uses":null,"cd":"50s"}]' />
 
 ## 出生物品
 

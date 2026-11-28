@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_heal.webp","name":"范围治疗","key":null,"desc":"为附近人员进行一次过量治疗，恢复45HP","cd":"65s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_heal.webp","name":"范围治疗","key":null,"desc":"为附近人员进行一次过量治疗，恢复45HP","uses":null,"cd":"65s"}]' />
 
 ## 出生物品
 

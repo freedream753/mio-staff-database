@@ -22,7 +22,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/BUFF/buff/effect_survivor.webp","name":"生存者本能","key":null,"desc":"被动，受到非致命伤害时立刻获得3s5级SCP抗性，5s3级子弹抗性和5s3级移速增加","cd":"60s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/BUFF/buff/effect_survivor.webp","name":"生存者本能","key":null,"desc":"被动，受到非致命伤害时立刻获得3s5级SCP抗性，5s3级子弹抗性和5s3级移速增加","uses":null,"cd":"60s"}]' />
 
 ## 注意事项
 

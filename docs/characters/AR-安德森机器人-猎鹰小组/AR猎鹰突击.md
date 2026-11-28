@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_assault.webp","name":"猎杀协议","key":null,"desc":"扫描周围敌人并持续提供其位置，同时获得4级后坐力降低，2级换弹加速，4级子弹护盾，直至所有扫描敌人被消灭，若持续时间内未消灭所有被扫描的敌人，则获得10级后坐力提升","cd":"70s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_assault.webp","name":"猎杀协议","key":null,"desc":"扫描周围敌人并持续提供其位置，同时获得4级后坐力降低，2级换弹加速，4级子弹护盾，直至所有扫描敌人被消灭，若持续时间内未消灭所有被扫描的敌人，则获得10级后坐力提升","uses":null,"cd":"70s"}]' />
 
 ## 出生物品
 

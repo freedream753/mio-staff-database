@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/humans_hoc_list.webp","name":"Beta1安全系统","key":null,"desc":"通过平板直观的得知**处于**设施中的不同阵营的具体数量内（UIU/GRU/CI/GOC/蛇之手/未知/间谍）","cd":null}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/humans_hoc_list.webp","name":"Beta1安全系统","key":null,"desc":"通过平板直观的得知**处于**设施中的不同阵营的具体数量内（UIU/GRU/CI/GOC/蛇之手/未知/间谍）","uses":null,"cd":null}]' />
 
 ## 出生物品
 

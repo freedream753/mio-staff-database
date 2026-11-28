@@ -23,7 +23,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/sprint.webp","name":"切换跑步模式","key":null,"desc":"跑的快，或者慢下来","cd":null}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/sprint.webp","name":"切换跑步模式","key":null,"desc":"跑的快，或者慢下来","uses":null,"cd":null}]' />
 
 ## 注意事项
 

@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_prosthesis.webp","name":"强化","key":null,"desc":"获得一级伤害加成，2级加速，六级换弹速度加成，持续20秒","cd":"80s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_prosthesis.webp","name":"强化","key":null,"desc":"获得一级伤害加成，2级加速，六级换弹速度加成，持续20秒","uses":null,"cd":"80s"}]' />
 
 ## 出生物品
 

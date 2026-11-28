@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_search.webp","name":"遥感扫描","key":null,"desc":"发现所有AR阵营的人员","cd":"50s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_search.webp","name":"遥感扫描","key":null,"desc":"发现所有AR阵营的人员","uses":null,"cd":"50s"}]' />
 
 ## 出生物品
 

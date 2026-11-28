@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_invisible.webp","name":"隐匿踪迹","key":null,"desc":"使自己隐身一段时间","cd":"150s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_invisible.webp","name":"隐匿踪迹","key":null,"desc":"使自己隐身一段时间","uses":null,"cd":"150s"}]' />
 
 ## 出生物品
 

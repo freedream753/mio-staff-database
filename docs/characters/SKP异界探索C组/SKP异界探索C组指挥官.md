@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rem88.webp","name":"治疗装置","key":null,"desc":"部署小型装置，为范围内的友方(包含scp)持续回血，同时伤害进入范围的敌对scp","cd":null},{"icon":"/mio/技能/SKP/skp_com_shield.webp","name":"单兵护盾","key":null,"desc":"开启单兵护盾,在未被击碎情况下可永久存在，再次使用收回护盾","cd":"依据护盾当时血量进入3s-90s的冷却时间"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rem88.webp","name":"治疗装置","key":null,"desc":"部署小型装置，为范围内的友方(包含scp)持续回血，同时伤害进入范围的敌对scp","uses":null,"cd":null},{"icon":"/mio/技能/SKP/skp_com_shield.webp","name":"单兵护盾","key":null,"desc":"开启单兵护盾,在未被击碎情况下可永久存在，再次使用收回护盾","uses":null,"cd":"依据护盾当时血量进入3s-90s的冷却时间"}]' />
 
 ## 出生物品
 

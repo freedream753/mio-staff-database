@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_deadshot.webp","name":"死亡之眼","key":null,"desc":"激活后持续15秒，高亮视野内敌人的头部要害位置，并对准星产生微吸附效果辅助瞄准，仅对指定武器生效","cd":"75s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_deadshot.webp","name":"死亡之眼","key":null,"desc":"激活后持续15秒，高亮视野内敌人的头部要害位置，并对准星产生微吸附效果辅助瞄准，仅对指定武器生效","uses":null,"cd":"75s"}]' />
 
 ## 出生物品
 

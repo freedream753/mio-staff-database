@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_sprint.webp","name":"加速","key":null,"desc":"使附近的人类单位在一段时间内获得3级加速提升","cd":"45s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_sprint.webp","name":"加速","key":null,"desc":"使附近的人类单位在一段时间内获得3级加速提升","uses":null,"cd":"45s"}]' />
 
 ## 出生物品
 

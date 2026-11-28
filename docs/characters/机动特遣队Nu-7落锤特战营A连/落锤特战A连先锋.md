@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_charge.webp","name":"突破","key":null,"desc":"立即清除自身负面BUFF，获得15秒的3级\"子弹护盾\"效果和\"SCP护盾\"效果以及1级速度提升效果","cd":"90s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_charge.webp","name":"突破","key":null,"desc":"立即清除自身负面BUFF，获得15秒的3级\"子弹护盾\"效果和\"SCP护盾\"效果以及1级速度提升效果","uses":null,"cd":"90s"}]' />
 
 ## 出生物品
 

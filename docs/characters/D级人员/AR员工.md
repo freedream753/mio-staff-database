@@ -26,7 +26,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_activation.webp","name":"激活","key":null,"desc":"当周围有人时进行读条，对周围的人尝试激活","cd":null}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_activation.webp","name":"激活","key":null,"desc":"当周围有人时进行读条，对周围的人尝试激活","uses":null,"cd":null}]' />
 
 ## 注意事项
 

@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_machingun.webp","name":"哨戒机枪","key":null,"desc":"部署可回收的哨戒机枪","cd":null}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_machingun.webp","name":"哨戒机枪","key":null,"desc":"部署可回收的哨戒机枪","uses":"1次","cd":null}]' />
 
 ## 出生物品
 

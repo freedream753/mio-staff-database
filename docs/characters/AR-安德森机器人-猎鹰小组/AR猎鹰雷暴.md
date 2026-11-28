@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_thunder.webp","name":"核心过载","key":null,"desc":"蓄力一段时间后以自身为中心释放一道强电流（期间减速且不可攻击)使附近所有单位受到电流痉挛数秒，过载后自身获得10级后坐力提升和5级脆弱效果","cd":"100s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_thunder.webp","name":"核心过载","key":null,"desc":"蓄力一段时间后以自身为中心释放一道强电流（期间减速且不可攻击)使附近所有单位受到电流痉挛数秒，过载后自身获得10级后坐力提升和5级脆弱效果","uses":null,"cd":"100s"}]' />
 
 ## 出生物品
 

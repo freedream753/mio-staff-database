@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_imbalance.webp","name":"机械失衡","key":null,"desc":"启动后使你周围安德森机器人获得10秒的2级减速，2级易伤，以及花屏的视觉效果","cd":"70s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_imbalance.webp","name":"机械失衡","key":null,"desc":"启动后使你周围安德森机器人获得10秒的2级减速，2级易伤，以及花屏的视觉效果","uses":null,"cd":"70s"}]' />
 
 ## 出生物品
 

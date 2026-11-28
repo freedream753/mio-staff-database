@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_healingstation.webp","name":"&#39;守护者&#39;治疗站","key":null,"desc":"搭载两种治疗模式的治疗站，优先选择武装单位中血量最少的队员（可回收）","cd":"1s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_healingstation.webp","name":"&#39;守护者&#39;治疗站","key":null,"desc":"搭载两种治疗模式的治疗站，优先选择武装单位中血量最少的队员（可回收）","uses":"1次","cd":"1s"}]' />
 
 ## 出生物品
 

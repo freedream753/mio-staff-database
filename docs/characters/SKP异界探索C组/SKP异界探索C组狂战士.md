@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rage.webp","name":"狂暴","key":null,"desc":"获得二级减速，三级加伤，五级双抗性，持续30秒，结束后将血量变为30，获得20秒三级易损","cd":"150s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rage.webp","name":"狂暴","key":null,"desc":"获得二级减速，三级加伤，五级双抗性，持续30秒，结束后将血量变为30，获得20秒三级易损","uses":null,"cd":"150s"}]' />
 
 ## 出生物品
 

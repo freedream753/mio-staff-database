@@ -23,7 +23,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/special_bor_takedown.webp","name":"抱摔","key":null,"desc":"摔跤手使用技能后将锁定一名玩家进行肘击","cd":"65s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/special_bor_takedown.webp","name":"抱摔","key":null,"desc":"摔跤手使用技能后将锁定一名玩家进行肘击","uses":null,"cd":"65s"}]' />
 
 ## 注意事项
 

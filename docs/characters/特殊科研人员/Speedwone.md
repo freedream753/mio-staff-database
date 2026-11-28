@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_slow.webp","name":"减速","key":null,"desc":"使周围SCP减速，持续10s","cd":"85s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_slow.webp","name":"减速","key":null,"desc":"使周围SCP减速，持续10s","uses":null,"cd":"85s"}]' />
 
 ## 出生物品
 

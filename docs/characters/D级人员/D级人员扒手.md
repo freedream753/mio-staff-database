@@ -22,7 +22,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/pickpacket.webp","name":"偷窃","key":null,"desc":"对玩家进行偷窃，从其背包中偷一个物品，如果玩家中途移动会打断技能","cd":"45s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/pickpacket.webp","name":"偷窃","key":null,"desc":"对玩家进行偷窃，从其背包中偷一个物品，如果玩家中途移动会打断技能","uses":null,"cd":"45s"}]' />
 
 ## 注意事项
 

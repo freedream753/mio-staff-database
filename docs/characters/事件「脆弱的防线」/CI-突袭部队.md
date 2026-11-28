@@ -35,7 +35,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/CI/special_chaos_commander.webp","name":"入伍","key":null,"desc":"武装D级,并将D级人员转换成混沌分裂者（改变阵营）","cd":"3s"},{"icon":"/mio/技能/CI/special_chaos_juggernaut.webp","name":"高能弹药","key":null,"desc":"通过使用携带的[数据删除]异常能够在25秒加强使用者所发射的子弹","cd":"70s"},{"icon":"/mio/技能/CI/ci_claymore.webp","name":"阔剑地雷","key":null,"desc":"放置一枚高伤害的阔剑地雷","cd":"3s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/CI/special_chaos_commander.webp","name":"入伍","key":null,"desc":"武装D级,并将D级人员转换成混沌分裂者（改变阵营）","uses":"3次","cd":"3s"},{"icon":"/mio/技能/CI/special_chaos_juggernaut.webp","name":"高能弹药","key":null,"desc":"通过使用携带的[数据删除]异常能够在25秒加强使用者所发射的子弹","uses":"3次","cd":"70s"},{"icon":"/mio/技能/CI/ci_claymore.webp","name":"阔剑地雷","key":null,"desc":"放置一枚高伤害的阔剑地雷","uses":"3次","cd":"3s"}]' />
 
 ## 出生物品
 
@@ -96,10 +96,7 @@ status: "verified"
 
 ::: warning
 1. 自带SCP-409和毒气（轻收或其他类型）防护
-:::
 
-::: warning
-1. 自带SCP-409和毒气（轻收或其他类型）防护
 2. 头盔可以防止大口径子弹爆头
 :::
 

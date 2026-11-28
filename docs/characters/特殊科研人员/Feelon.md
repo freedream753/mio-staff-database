@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_mine.webp","name":"反制地雷","key":null,"desc":"部署一枚半透明的反制SCP的特殊地雷（可回收）","cd":"3s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_mine.webp","name":"反制地雷","key":null,"desc":"部署一枚半透明的反制SCP的特殊地雷（可回收）","uses":"3次","cd":"3s"}]' />
 
 ## 出生物品
 

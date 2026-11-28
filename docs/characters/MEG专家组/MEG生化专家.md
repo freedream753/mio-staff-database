@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_chemist.webp","name":"寒冰毒雾","key":null,"desc":"向前投掷一枚寒冰烟雾弹，烟雾范围内的生物受到2级减速、2级虚弱、四级后坐力提升效果","cd":"55s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_chemist.webp","name":"寒冰毒雾","key":null,"desc":"向前投掷一枚寒冰烟雾弹，烟雾范围内的生物受到2级减速、2级虚弱、四级后坐力提升效果","uses":null,"cd":"55s"}]' />
 
 ## 出生物品
 

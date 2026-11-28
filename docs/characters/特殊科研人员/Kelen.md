@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_debuffscp.webp","name":"愤恨","key":null,"desc":"增加周围人的伤害","cd":"65s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_debuffscp.webp","name":"愤恨","key":null,"desc":"增加周围人的伤害","uses":null,"cd":"65s"}]' />
 
 ## 出生物品
 

@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_ntf.webp","name":"-","key":null,"desc":"向前射出一枚特殊靶向物，被命中的SCP获得2级易伤，部分技能被禁止无法使用的效果","cd":"60s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_ntf.webp","name":"-","key":null,"desc":"向前射出一枚特殊靶向物，被命中的SCP获得2级易伤，部分技能被禁止无法使用的效果","uses":null,"cd":"60s"}]' />
 
 ## 出生物品
 

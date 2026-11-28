@@ -26,7 +26,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/O1/ability_recruiter.webp","name":"招募","key":null,"desc":"招募一名科研或者安保成为临时Omega-1成员","cd":null}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/O1/ability_recruiter.webp","name":"招募","key":null,"desc":"招募一名科研或者安保成为临时Omega-1成员","uses":"1次","cd":null}]' />
 
 ## 出生物品
 

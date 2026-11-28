@@ -18,9 +18,9 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_commander.webp","name":"智能操作平台","key":null,"desc":"佩戴在手臂上的便携式的智能平板，其搭载的四项功能，能够辅助佩戴者应对收容失效时的危险情况","cd":"1s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_commander.webp","name":"智能操作平台","key":null,"desc":"佩戴在手臂上的便携式的智能平板，其搭载的四项功能，能够辅助佩戴者应对收容失效时的危险情况","uses":null,"cd":"1s"}]' />
 
-## 出生物品
+<div class="ability-table">
 
 |  |  |  |  |
 | --- | --- | --- | --- |
@@ -28,6 +28,10 @@ status: "verified"
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_2.webp" alt="无线电干扰" loading="lazy"> | 无线电干扰 | 使附近所有敌对单位对讲机发出杂音一段时间 | 30s |
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_3.webp" alt="SCP状态检查" loading="lazy"> | SCP状态检查 | 检查所有SCP单位的大概位置和大致血量 | 45s |
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_4.webp" alt="敌对武装检查" loading="lazy"> | 敌对武装检查 | 持续15s，扫描附近所有持有武器（包括冷兵器）的敌对单位并标记 | 60s |
+
+</div>
+
+## 出生物品
 
 |  |  |  |
 | --- | --- | --- |
@@ -46,9 +50,7 @@ status: "verified"
 
 ::: warning
 1. 智能操作平台界面使用退格键（BACKSPACE）退出
-:::
 
-::: warning
 2. 特种夜视仪：针对SCP-096的夜视仪
 :::
 

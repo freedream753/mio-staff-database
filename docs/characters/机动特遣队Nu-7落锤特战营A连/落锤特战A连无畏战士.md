@@ -18,18 +18,20 @@ status: "verified"
 
 ## 出生物品
 
-|  |  |  |  |  |
-| --- | --- | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) | - | - |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/#手铐-缴械装置) | - | - |
-| 物品栏 | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |  |  |
-|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |  |  |
-|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |  |  |
-|  | <img class="legend" src="/mio/物品/医疗物品/咖啡.webp" alt="咖啡" loading="lazy"> | [咖啡](/items/#咖啡) |  |  |
-|  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" loading="lazy"> | [苏打水](/items/#苏打水) |  |  |
-|  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |  |  |
-| 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) | <img class="legend" src="/mio/武器/m_134.webp" alt="M134机枪" loading="lazy"> | [M134（转轮机枪）](/items/#m134机枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) | - | - |
+|  |  |  |
+| --- | --- | --- |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
+| 物品栏 | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
+|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
+|  | <img class="legend" src="/mio/物品/医疗物品/咖啡.webp" alt="咖啡" loading="lazy"> | [咖啡](/items/#咖啡) |
+|  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" loading="lazy"> | [苏打水](/items/#苏打水) |
+|  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+| 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) |
+|  |  | 或 |
+|  | <img class="legend" src="/mio/武器/m_134.webp" alt="M134机枪" loading="lazy"> | [M134（转轮机枪）](/items/#m134机枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 注意事项
 

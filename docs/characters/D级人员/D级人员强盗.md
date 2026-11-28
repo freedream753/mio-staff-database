@@ -22,7 +22,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_thief.webp","name":"夺取","key":null,"desc":"使用技能对一名持有手中物品的玩家进行夺取，如果玩家中途移动会打断技能","cd":"120s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_thief.webp","name":"夺取","key":null,"desc":"使用技能对一名持有手中物品的玩家进行夺取，如果玩家中途移动会打断技能","uses":null,"cd":"120s"}]' />
 
 ## 注意事项
 

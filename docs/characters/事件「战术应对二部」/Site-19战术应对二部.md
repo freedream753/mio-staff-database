@@ -35,7 +35,7 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/MTF一部/engineer_turret.webp","name":"自动炮台","key":null,"desc":"二部工程师可放置一座自动炮台（可能为无限子弹，会被攻击损坏，损坏后无法回收），炮台会自动攻击SCP和敌对角色（可回收）","cd":"5s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/MTF一部/engineer_turret.webp","name":"自动炮台","key":null,"desc":"二部工程师可放置一座自动炮台（可能为无限子弹，会被攻击损坏，损坏后无法回收），炮台会自动攻击SCP和敌对角色（可回收）","uses":"1","cd":"5s"}]' />
 
 ## 出生物品
 

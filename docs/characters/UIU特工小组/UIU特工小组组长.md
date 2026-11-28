@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/special_fbi_commander.webp","name":"-","key":null,"desc":"显示启用对讲机人员15秒","cd":"45s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/UIU特工组/special_fbi_commander.webp","name":"-","key":null,"desc":"显示启用对讲机人员15秒","uses":null,"cd":"45s"}]' />
 
 ## 出生物品
 

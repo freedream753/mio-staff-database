@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_signal.webp","name":"侦测","key":null,"desc":"透视员工与潜伏机器人以及附近周围的敌人的位置，持续10秒","cd":"70s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_signal.webp","name":"侦测","key":null,"desc":"透视员工与潜伏机器人以及附近周围的敌人的位置，持续10秒","uses":null,"cd":"70s"}]' />
 
 ## 出生物品
 

@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_shield.webp","name":"护盾","key":null,"desc":"生成一个圆形护盾，保护附近的人，持续15s","cd":"200s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_shield.webp","name":"护盾","key":null,"desc":"生成一个圆形护盾，保护附近的人，持续15s","uses":null,"cd":"200s"}]' />
 
 ## 出生物品
 

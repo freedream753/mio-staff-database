@@ -22,7 +22,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_uniform_steal.webp","name":"伪装","key":null,"desc":"窃取一具尸体的模型","cd":"30s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_uniform_steal.webp","name":"伪装","key":null,"desc":"窃取一具尸体的模型","uses":null,"cd":"30s"}]' />
 
 ## 出生物品
 

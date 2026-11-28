@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_armorbox.webp","name":"防弹插板","key":null,"desc":"（饭来喽！）在地上放置一个装有10个防弹插板的盒子，任何武装单位或穿着MTF衣服的人员都能使用其中的防弹插板（可回收）","cd":"1s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_armorbox.webp","name":"防弹插板","key":null,"desc":"（饭来喽！）在地上放置一个装有10个防弹插板的盒子，任何武装单位或穿着MTF衣服的人员都能使用其中的防弹插板（可回收）","uses":"1次","cd":"1s"}]' />
 
 ## 出生物品
 

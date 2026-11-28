@@ -22,7 +22,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/classd_soldier.webp","name":"老兵本能","key":null,"desc":"后坐力更小，换弹速度更快，获得35s3级后坐力降低，35秒5级换弹加速","cd":"50s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/ClassD/classd_soldier.webp","name":"老兵本能","key":null,"desc":"后坐力更小，换弹速度更快，获得35s3级后坐力降低，35秒5级换弹加速","uses":null,"cd":"50s"}]' />
 
 ## 注意事项
 

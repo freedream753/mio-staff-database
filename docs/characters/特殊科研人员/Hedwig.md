@@ -24,7 +24,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/特科/spy_chaos_focus.webp","name":"休谟眼镜","key":null,"desc":"持续透视一段时间的SCP位置","cd":"60s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/spy_chaos_focus.webp","name":"休谟眼镜","key":null,"desc":"持续透视一段时间的SCP位置","uses":null,"cd":"60s"}]' />
 
 ## 出生物品
 

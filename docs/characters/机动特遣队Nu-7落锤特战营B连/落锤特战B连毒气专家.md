@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_gas.webp","name":"毒气手雷","key":null,"desc":"扔出一枚毒气手雷，在其范围内的人类呼吸后持续掉血（防毒面具可防御）","cd":"5s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_gas.webp","name":"毒气手雷","key":null,"desc":"扔出一枚毒气手雷，在其范围内的人类呼吸后持续掉血（防毒面具可防御）","uses":"3次","cd":"5s"}]' />
 
 ## 出生物品
 

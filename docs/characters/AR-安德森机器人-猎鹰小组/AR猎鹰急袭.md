@@ -18,7 +18,7 @@ status: "verified"
 
 ## 技能
 
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_rush.webp","name":"Let&#39;s dance","key":null,"desc":"将能量剑拔出，并获得7级子弹护盾和SCP护盾，1级移动速度提升","cd":"100s"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/falcon_rush.webp","name":"Let&#39;s dance","key":null,"desc":"将能量剑拔出，并获得7级子弹护盾和SCP护盾，1级移动速度提升","uses":null,"cd":"100s"}]' />
 
 ## 出生物品
 
