@@ -5,9 +5,9 @@ const { page } = useData();
 const fm = page.value.frontmatter;
 
 const statusMap = {
-  verified: { cls: 'ok', icon: '✅', text: '资料已验证' },
-  draft: { cls: 'warn', icon: '⚠️', text: '本页待补充，欢迎通过页面底部「补充资料」提交' },
-  outdated: { cls: 'stale', icon: '🔄', text: '版本可能过期，以服务器内实际更新为准' },
+  verified: { cls: 'ok', text: '资料已验证' },
+  draft: { cls: 'warn', text: '本页待补充，欢迎通过页面底部「补充资料」提交' },
+  outdated: { cls: 'stale', text: '版本可能过期，以服务器内实际更新为准' },
 };
 const st = statusMap[fm.status] ?? statusMap.draft;
 
@@ -23,7 +23,7 @@ const badges = [
 <template>
   <div class="dossier">
     <div v-if="st" class="dossier-status" :class="st.cls">
-      <span>{{ st.icon }} {{ st.text }}</span>
+      <span>{{ st.text }}</span>
     </div>
 
     <header class="dossier-header">

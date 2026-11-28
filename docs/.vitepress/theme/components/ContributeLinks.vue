@@ -12,9 +12,9 @@ const addUrl = `https://github.com/${REPO}/issues/new?template=supplement.yml&ti
 
 <template>
   <div class="contrib-links">
-    <a :href="errorUrl" target="_blank" rel="noopener">🐛 报告错误</a>
-    <a :href="addUrl" target="_blank" rel="noopener">📝 补充资料</a>
-    <span class="contrib-note">不会 Git？点上面的链接提 Issue 即可，由维护者代为修改</span>
+    <a :href="errorUrl" target="_blank" rel="noopener">报告错误</a>
+    <a :href="addUrl" target="_blank" rel="noopener">补充资料</a>
+    <span class="contrib-note">不会 Git？点上面的链接提交工单即可，由维护者代为修改</span>
   </div>
 </template>
 

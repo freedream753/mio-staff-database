@@ -23,7 +23,7 @@ function factionGroup(entry) {
   const dir = path.join(CHAR_DIR, entry.dir);
   const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
   const items = [
-    { text: '📋 阵营总览', link: `/factions/${enc(entry.dir)}` },
+    { text: '阵营总览', link: `/factions/${enc(entry.dir)}` },
     ...files.map((n) => ({
       text: parseName(path.join(dir, n)),
       link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
@@ -40,7 +40,7 @@ function itemsGroup(entry) {
     text: entry.label,
     collapsed: true,
     items: [
-      { text: '📦 分类总览', link: `/items/${enc(entry.dir)}` },
+      { text: '分类总览', link: `/items/${enc(entry.dir)}` },
       ...files.map((n) => ({ text: n.slice(0, -3), link: `/items/${enc(entry.dir)}/${enc(n.slice(0, -3))}` })),
     ],
   };
@@ -70,6 +70,6 @@ export function buildSidebar() {
   }
   // 事件一览放最前
   const ev = groups.get('事件');
-  if (ev) ev.items.unshift({ text: '📘 事件一览', link: '/events/' });
+  if (ev) ev.items.unshift({ text: '事件一览', link: '/events/' });
   return [...groups.values()];
 }

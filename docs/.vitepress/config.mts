@@ -6,7 +6,7 @@ const REPO = 'freedream753/mio-staff-database';
 export default defineConfig({
   lang: 'zh-CN',
   title: 'RXSEND MIO服角色档案库',
-  description: 'INTERNAL PERSONNEL DATABASE · 由玩家社区维护的角色档案',
+  description: '由玩家社区维护的 MIO 服角色档案库',
   lastUpdated: true,
   cleanUrls: true,
   // 迁移期放宽死链检查：旧版备份路径 + 中文编码链接可能产生误报
