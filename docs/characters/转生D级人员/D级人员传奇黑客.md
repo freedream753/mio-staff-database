@@ -3,6 +3,7 @@ name: "D级人员传奇黑客"
 group: "开局阵营"
 faction: "转生D级人员"
 factionLabel: "转生D级人员"
+icon: "/mio/阵营图标/D%E7%BA%A7%E4%BA%BA%E5%91%98.webp"
 image: "/mio/人物模型/D-Class_Legendary-Hacker.webp"
 level: "2转"
 roleType: "转生D级人员"
@@ -24,9 +25,9 @@ status: "verified"
 3.你拥有一个入侵装置，此设备允许访问锁定需要权限卡的门，入侵时间取决于安全门访问权限等级
 :::
 
-## 补充信息
+## 物品栏
 
-| 图例 | 物品 | 简介 |
+|  |  |  |
 | --- | --- | --- |
 | <img class="legend" src="/mio/物品/特殊物品/骇入装置.webp" alt="黑客工具" loading="lazy"> | [黑客工具](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E9%BB%91%E5%AE%A2%E5%B7%A5%E5%85%B7) | 可以骇入设施内所有的门，相比普通黑客的工具，你所持有的黑客工具骇入所需时间更少，且骇入期间不会发出任何声音 |
 

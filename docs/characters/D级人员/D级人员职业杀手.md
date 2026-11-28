@@ -3,6 +3,7 @@ name: "D级人员职业杀手"
 group: "开局阵营"
 faction: "D级人员"
 factionLabel: "D级人员"
+icon: "/mio/阵营图标/D%E7%BA%A7%E4%BA%BA%E5%91%98.webp"
 image: "/mio/人物模型/D-Class_Hitman.webp"
 level: "36"
 roleType: "初始角色"
@@ -31,9 +32,9 @@ status: "verified"
 3. 可被道德伦理执行官招募成为科研人员，技能会被消除无法使用
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" loading="lazy"> | [自制小刀](/items/%E7%89%B9%E6%AE%8A%E4%B8%8E%E4%B8%93%E5%B1%9E%E6%AD%A6%E5%99%A8/%E8%87%AA%E5%88%B6%E5%B0%8F%E5%88%80) |
 

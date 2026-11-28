@@ -15,9 +15,9 @@ status: "verified"
 
 特异事故处（UIU）的联络单位，可在骇入带UIU标志的电脑后呼叫特异事故处收容小组支援。
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | 科研人员ID卡 |
 | 武器 | <img class="legend" src="/mio/武器/usp.webp" alt="USP手枪" loading="lazy"> | [USP手枪](/items/%E6%89%8B%E6%9E%AA/USP%E6%89%8B%E6%9E%AA) |

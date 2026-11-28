@@ -1,15 +1,18 @@
 ---
 title: "Children of The Scarlet King 深红王之子"
 group: "未知支援阵营"
+icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 ---
 
 # Children of The Scarlet King 深红王之子
+
+<img class="faction-logo" src="/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp" alt="Children of The Scarlet King 深红王之子 阵营标识" loading="lazy">
 
 深红王之子是一个小而危险的组织，他们的多数成员由前蛇之手人员构成，极端信奉SCP-001『深红之王』。
 
 ## 阵营信息
 
-| 栏 | 值 |
+|  |  |
 | --- | --- |
 | 目标 | 前往位于重收容区域的召唤点位，通过**祭祀**和**助祭**完成召唤仪式，召唤你们的『主』 |
 | 刷新条件 | 第一次支援概率刷新 |
@@ -17,7 +20,7 @@ group: "未知支援阵营"
 
 ## 阵营关系
 
-| 栏 | 值 |
+|  |  |
 | --- | --- |
 | 敌对派系 | #混沌分裂者 #基金会单位 #蛇之手 #特异事故处 #AR机器人 #D级人员 #GOC #GRU #SCP #SKP |
 | 中立派系 | 无 |

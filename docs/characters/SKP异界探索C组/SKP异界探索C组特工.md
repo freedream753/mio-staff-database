@@ -3,6 +3,7 @@ name: "SKP异界探索C组特工"
 group: "未知支援阵营"
 faction: "SKP异界探索C组"
 factionLabel: "SKP异界探索C组"
+icon: "/mio/阵营图标/SKP%E5%BC%82%E5%B8%B8%E7%89%B9%E9%81%A3%E9%98%9F.webp"
 image: "/mio/人物模型/SKP-Exploration-C_Agent.webp"
 level: "16"
 roleType: "支援角色"
@@ -26,9 +27,9 @@ status: "verified"
 2. 特工自带永久5级后坐力减弱。
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/内部名单和情报.webp" alt="人员检测器" loading="lazy"> | [人员检测器](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E4%BA%BA%E5%91%98%E6%A3%80%E6%B5%8B%E5%99%A8) |

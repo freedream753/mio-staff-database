@@ -4,13 +4,6 @@ import { useData } from 'vitepress';
 const { page } = useData();
 const fm = page.value.frontmatter;
 
-const statusMap = {
-  verified: { cls: 'ok', text: '资料已验证' },
-  draft: { cls: 'warn', text: '本页待补充，欢迎通过页面底部「补充资料」提交' },
-  outdated: { cls: 'stale', text: '版本可能过期，以服务器内实际更新为准' },
-};
-const st = statusMap[fm.status] ?? statusMap.draft;
-
 // 徽章四色体系，与旧站 styles.css 的 .badge-lv/-fac/-role/-scp 一致
 const badges = [
   { key: '等级', value: fm.level, cls: 'badge-lv' },
@@ -22,14 +15,12 @@ const badges = [
 
 <template>
   <div class="dossier">
-    <div v-if="st" class="dossier-status" :class="st.cls">
-      <span>{{ st.text }}</span>
-    </div>
-
     <header class="dossier-header">
       <div class="dossier-top">
         <span v-if="fm.mode" class="chip chip-mode">{{ fm.mode }}</span>
-        <span class="stamp">第三方<br>维护</span>
+        <!-- 阵营标识：仅使用阵营图标根目录的 5K 规格图标；无匹配图标时保留维护印章 -->
+        <img v-if="fm.icon" class="emblem" :src="fm.icon" :alt="`${fm.factionLabel} 阵营标识`" loading="lazy">
+        <span v-else class="stamp">第三方<br>维护</span>
       </div>
       <h1 class="dossier-name">{{ fm.name }}</h1>
       <div class="dossier-badges">
@@ -46,16 +37,18 @@ const badges = [
 </template>
 
 <style scoped>
-.dossier-status {
-  font-size: 13px;
-  padding: 8px 14px;
+/* 阵营标识：替代原「第三方维护」印章，右置显示 */
+.emblem {
+  margin-left: auto;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border: 1px solid var(--vp-c-border);
   border-radius: var(--radius-control);
-  margin-bottom: 12px;
-  border: 1px solid;
+  background: var(--vp-c-bg-soft);
+  padding: 4px;
+  box-sizing: border-box;
 }
-.dossier-status.ok { color: #1a7f37; border-color: #1a7f37; background: rgba(26, 127, 55, 0.08); }
-.dossier-status.warn { color: #9a6700; border-color: #9a6700; background: rgba(154, 103, 0, 0.08); }
-.dossier-status.stale { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 
 /* 旧站 .doc-header：2px 实线下边框 */
 .dossier-header {

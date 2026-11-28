@@ -3,6 +3,7 @@ name: "AR猎鹰\"急袭\""
 group: "未知支援阵营"
 faction: "AR-安德森机器人-猎鹰小组"
 factionLabel: "AR-安德森机器人-猎鹰小组"
+icon: "/mio/阵营图标/AR.webp"
 image: "/mio/人物模型/AR_Falcon-Blitz.webp"
 level: "35"
 roleType: "初始角色"
@@ -26,9 +27,9 @@ status: "verified"
 2. 机器人死亡后可以使用工具箱维修复活
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%89%B9%E7%A7%8D%E5%A4%9C%E8%A7%86%E4%BB%AA) |
 | - | <img class="legend" src="/mio/武器/energysword.webp" alt="能量剑" loading="lazy"> | [能量剑](/items/%E7%89%B9%E6%AE%8A%E4%B8%8E%E4%B8%93%E5%B1%9E%E6%AD%A6%E5%99%A8/%E8%83%BD%E9%87%8F%E5%89%91) |

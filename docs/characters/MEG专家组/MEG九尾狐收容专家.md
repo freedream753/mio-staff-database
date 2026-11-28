@@ -3,6 +3,7 @@ name: "MEG九尾狐收容专家"
 group: "开局阵营"
 faction: "MEG专家组"
 factionLabel: "MEG专家组"
+icon: "/mio/阵营图标/MEG%E4%B8%93%E5%AE%B6%E7%BB%84.webp"
 image: "/mio/人物模型/MEG_Nine-Tailed-Fox_Containment-Specialist.webp"
 level: "25"
 roleType: "初始角色"
@@ -25,9 +26,9 @@ status: "verified"
 1. 妖狐之舞仅有三个弹匣
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |

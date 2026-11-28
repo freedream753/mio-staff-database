@@ -3,6 +3,7 @@ name: "落锤特战B连指挥官"
 group: "基金会常规支援"
 faction: "机动特遣队Nu-7落锤特战营B连"
 factionLabel: "机动特遣队 Nu-7 \"落锤\" 特战营B连"
+icon: "/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5B%E8%BF%9E.webp"
 image: "/mio/人物模型/Hammer-Down-B_Commander.webp"
 level: "40"
 roleType: "支援角色"
@@ -19,9 +20,9 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_com.webp","name":"无痛神经","key":null,"desc":"给予所有附近友方4级生命回复、6级子弹护盾以及受击不减速效果，持续25秒","cd":"100s"}]' />
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |

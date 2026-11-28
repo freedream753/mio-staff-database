@@ -200,13 +200,51 @@ const DOC_ALIASES = {
   'RXSEND MIO服 全事件文档WIKI（MarkDown草版）': 'events',
 };
 
+// 阵营标识：仅使用 docs/public/mio/阵营图标/ 根目录下的 5K 规格图标，
+// 禁止使用 icon / 其他 子目录内的资源；未命中的阵营不显示标识
+const FACTION_ICONS = {
+  'SCP': 'SCP',
+  'D级人员': 'D级人员',
+  '转生D级人员': 'D级人员',
+  '安保部门': '安保部门',
+  '转生安保部门': '安保部门',
+  '科研部门': '科研部门',
+  '转生科研部门': '科研部门',
+  '特殊科研人员': '特殊科研人员',
+  'MEG专家组': 'MEG专家组',
+  '快速反应小组': '快速反应小组',
+  '机动特遣队Epsilon-11NineTailedFox九尾狐': 'Epsilon-11Nine Tailed Fox九尾狐',
+  '机动特遣队Nu-7落锤特战营A连': 'Nu-7 落锤 特战营A连',
+  '机动特遣队Nu-7落锤特战营B连': 'Nu-7 落锤 特战营B连',
+  '机动特遣队GAMMA13阿西莫夫执法队': 'GAMMA13阿西莫夫执法队',
+  '机动特遣队GAMMA13快速反应部队': 'GAMMA13快速反应部队',
+  "机动特遣队Omega-1'律法左手'调查小队": 'Omega-1 律法左手',
+  'P部门': 'P部门',
+  'ChildrenofTheScarletKing深红王之子': '深红王之子',
+  '全球超自然联盟': '全球超自然联盟',
+  'FBI特异事故处': 'FBI特异事故处',
+  'UIU特工小组': 'UIU特工小组',
+  '蛇之手': '蛇之手',
+  'AR-安德森机器人-回收小组': 'AR',
+  'AR-安德森机器人-猎鹰小组': 'AR',
+  'SKP异界探索C组': 'SKP异常特遣队',
+  '事件「脆弱的防线」': 'CI',
+  '事件「外围战事」': 'CI-机动部队',
+  '事件「极限维修」': 'NU-7 落锤特战B连 维修3组',
+  '事件「支援协商」': 'GOC-HEOF-支援',
+};
+const factionIconOf = (dir) => {
+  const name = FACTION_ICONS[dir];
+  return name ? `/mio/阵营图标/${enc(name)}.webp` : null;
+};
+
 // ---------------- 角色渲染 ----------------
 
 const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
 const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
 function extractChar(c) {
-  const out = { image: null, desc: [], gameplay: [], abilities: [], callouts: [], stats: [], extras: [], source: null };
+  const out = { image: null, desc: [], gameplay: [], abilities: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
   let mode = null;
   const lines = c.lines;
   for (let i = 0; i < lines.length; i++) {
@@ -257,10 +295,26 @@ function extractChar(c) {
     const im = line.match(/!\[[^\]]*\]\((mio\/[^)]+)\)/);
     if (im && !out.image && im[1].startsWith('mio/人物模型/')) { out.image = '/' + im[1]; continue; }
     if (line.trim()) {
-      if (mode === 'gameplay') out.gameplay.push(convertLinks(fixImg(line.trim())));
-      else out.desc.push(convertLinks(fixImg(line.trim())));
+      const text = convertLinks(fixImg(line.trim()));
+      // 数据引用统一抽取到页尾（参考 SCP 文档的引用规范）
+      if (/^数据引用[:：]/.test(text)) { out.refs.push(text.replace(/^数据引用[:：]\s*/, '')); continue; }
+      if (mode === 'gameplay') out.gameplay.push(text);
+      else out.desc.push(text);
     }
   }
+  // 注意事项去重（相同类型+内容的 callout 只保留一条），并抽取其中的数据引用
+  const seen = new Set();
+  out.callouts = out.callouts.flatMap((co) => {
+    const kept = co.content.filter((l) => {
+      if (/^数据引用[:：]/.test(l.trim())) { out.refs.push(l.trim().replace(/^数据引用[:：]\s*/, '')); return false; }
+      return true;
+    });
+    if (!kept.length) return [];
+    const key = `${co.type}|${kept.join('\n')}`;
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [{ ...co, content: kept }];
+  });
   return out;
 }
 
@@ -272,6 +326,7 @@ function renderChar(c) {
     group: c.group,
     faction: sanitize(c.factionLabel),
     factionLabel: c.factionLabel,
+    icon: factionIconOf(sanitize(c.factionLabel)),
     image: x.image,
     level: val('等级'),
     roleType: val('角色类型'),
@@ -282,6 +337,13 @@ function renderChar(c) {
   for (const [k, v] of Object.entries(fm)) if (v !== undefined && v !== null && v !== '') L.push(`${k}: ${yamlStr(v)}`);
   L.push('---', '', '<DossierHeader />', '');
 
+  // 5K 模式：保留档案头（列表头部），正文内容以维护提示代替
+  if (c.group === '5K模式') {
+    L.push('::: info 正在维护，即将上线', '', '5K 模式资料正在整理中，相关内容即将上线，敬请期待。', ':::', '');
+    if (x.source) L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', x.source, '', '</details>', '');
+    return L.join('\n');
+  }
+
   if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
   if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
   if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
@@ -290,28 +352,50 @@ function renderChar(c) {
     L.push('## 注意事项', '');
     x.callouts.forEach((co) => L.push(renderCalloutLinked(co), ''));
   }
-  if (x.extras.length) {
-    L.push('## 补充信息', '');
-    x.extras.forEach((t) => L.push(t, ''));
-  }
+  // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示
+  const equip = [], others = [];
+  x.extras.forEach((t) => (t.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t)));
+  if (equip.length) L.push('## 物品栏', '', equip.map(stripTableHead).join('\n\n'), '');
+  if (others.length) L.push('## 补充信息', '', others.join('\n\n'), '');
   const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
   // 数据来源固定页尾，默认展开的折叠块（与正文拉开间距）
   if (x.source) L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', x.source, '', '</details>', '');
+  // 引用：页尾 SCP 文档式编号列表
+  if (x.refs.length) L.push('## 引用', '', x.refs.map((r, i) => `${i + 1}. ${r}`).join('\n'), '');
   return L.join('\n');
 }
 
 // ---------------- 阵营渲染 ----------------
 
+const mdCell = (c) => mdImgToHtml(String(c)).replaceAll('|', '\\|');
+
 const tblMd = (t) => {
-  const esc = (c) => mdImgToHtml(String(c)).replaceAll('|', '\\|');
   const sep = `| ${t.header.map(() => '---').join(' | ')} |`;
-  return [`| ${t.header.map(esc).join(' | ')} |`, sep, ...t.rows.map((r) => `| ${r.map(esc).join(' | ')} |`)].join('\n');
+  return [`| ${t.header.map(mdCell).join(' | ')} |`, sep, ...t.rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`)].join('\n');
+};
+// 无表头表格：用于「栏/值」类两列信息表，表头行置空并在前端隐藏
+const tblNoHeaderMd = (t) => {
+  const cols = t.header.length;
+  const head = `| ${Array(cols).fill('').join(' | ')} |`;
+  const sep = `| ${Array(cols).fill('---').join(' | ')} |`;
+  return [head, sep, ...t.rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`)].join('\n');
+};
+// 去除 tblMd 产物的前两行（表头 + 分隔行），用于角色页物品栏表格
+const stripTableHead = (t) => {
+  const lines = t.split('\n');
+  const cols = lines[0].split('|').filter((c) => c.trim() !== '').length;
+  return [`| ${Array(cols).fill('').join(' | ')} |`, `| ${Array(cols).fill('---').join(' | ')} |`, ...lines.slice(2)].join('\n');
 };
 
 function renderFaction(f) {
   let intro = [], info = null, relations = null, charList = null, notes = [];
+  const refs = [];
   let inCharList = false;
+  const grabRefs = (lines) => lines.filter((l) => {
+    if (/^数据引用[:：]/.test(l.trim())) { refs.push(l.trim().replace(/^数据引用[:：]\s*/, '')); return false; }
+    return true;
+  });
   const blocks = f.blocks;
 
   for (let i = 0; i < blocks.length; i++) {
@@ -341,12 +425,36 @@ function renderFaction(f) {
     if (!inCharList) intro.push(convertLinks(fixImg(line)));
   }
 
-  const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`, '---', '', `# ${f.label}`, ''];
+  // 通用说明去重 + 数据引用抽取
+  const seen = new Set();
+  notes = notes.flatMap((co) => {
+    const kept = grabRefs(co.content);
+    if (!kept.length) return [];
+    const key = `${co.type}|${kept.join('\n')}`;
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [{ ...co, content: kept }];
+  });
+  intro = grabRefs(intro);
+
+  const icon = factionIconOf(sanitize(f.label));
+  const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
+  if (icon) L.push(`icon: ${yamlStr(icon)}`);
+  L.push('---', '', `# ${f.label}`, '');
+  if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${f.label} 阵营标识" loading="lazy">`, '');
+
+  // 5K 模式：仅保留列表头部，内容以维护提示代替
+  if (f.group === '5K模式') {
+    L.push('::: info 正在维护，即将上线', '', '5K 模式资料正在整理中，相关内容即将上线，敬请期待。', ':::', '');
+    return L.join('\n');
+  }
+
   if (intro.length) L.push(intro.join('\n'), '');
-  if (info) L.push('## 阵营信息', '', tblMd({ header: info.header, rows: info.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
-  if (relations) L.push('## 阵营关系', '', tblMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
+  if (info) L.push('## 阵营信息', '', tblNoHeaderMd({ header: info.header, rows: info.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
+  if (relations) L.push('## 阵营关系', '', tblNoHeaderMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
   if (notes.length) { L.push('## 通用说明', ''); notes.forEach((co) => L.push(renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) }), '')); }
   if (charList) L.push('## 角色列表', '', tblMd({ header: charList.header, rows: charList.rows.map((r) => r.map((cell) => convertLinks(cell))) }), '');
+  if (refs.length) L.push('## 引用', '', refs.map((r, i) => `${i + 1}. ${r}`).join('\n'), '');
   return L.join('\n');
 }
 
@@ -366,8 +474,8 @@ function parseTableSafe(rows) {
   return { header: parsed[0], rows: parsed.slice(1) };
 }
 
-function renderItem(it, cat) {
-  const L = ['---', `title: ${yamlStr(it.name)}`, `group: 物品`, `category: ${yamlStr(cat.name)}`, '---', '', `# ${it.name}`, ''];
+function renderItemBody(it) {
+  const L = [];
   let note = null;
   const lines = it.lines;
   for (let i = 0; i < lines.length; i++) {
@@ -390,6 +498,10 @@ function renderItem(it, cat) {
   }
   if (note) L.push(`> 备注：${note}`, '');
   return L.join('\n');
+}
+
+function renderItem(it, cat) {
+  return ['---', `title: ${yamlStr(it.name)}`, `group: 物品`, `category: ${yamlStr(cat.name)}`, '---', '', `# ${it.name}`, '', renderItemBody(it)].join('\n');
 }
 
 // ---------------- 写盘 ----------------
@@ -460,10 +572,25 @@ for (const cat of itemCats) {
   );
 }
 {
-  const evList = eventCats.map((c) => `- [${c.name}](/events/${enc(sanitize(c.name))})（${c.rows.length} 个）`).join('\n');
-  fs.writeFileSync(path.join(OUT.events, 'index.md'), `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n${evList}\n`);
-  const itList = itemCats.map((c) => `- [${c.name}](/items/${enc(sanitize(c.name))})（${c.items.length} 件）`).join('\n');
-  fs.writeFileSync(path.join(OUT.items, 'index.md'), `---\ntitle: 物品一览\ngroup: 物品\n---\n\n# 物品一览\n\n共 ${nItems} 件物品：\n\n${itList}\n`);
+  // 事件 / 物品采用单页长滚动布局：所有分类内容聚合进 index，侧边栏锚点定位
+  const evSections = eventCats.map((cat) => {
+    const t = parseTableSafe(cat.rows);
+    const body = t ? tblMd({ header: t.header, rows: t.rows.map((r) => [`**${convertLinks(r[0] ?? '')}**`, convertLinks(fixImg(r[1] ?? ''))]) }) : '';
+    return `## ${cat.name}\n\n${body}`;
+  });
+  fs.writeFileSync(
+    path.join(OUT.events, 'index.md'),
+    `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n共 47 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
+  );
+  const itSections = itemCats.map((cat) => {
+    const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
+    const body = cat.items.map((it) => `### ${it.name}\n\n${renderItemBody(it)}`).join('\n');
+    return `## ${cat.name}\n\n${intro}${body}`;
+  });
+  fs.writeFileSync(
+    path.join(OUT.items, 'index.md'),
+    `---\ntitle: 物品一览\ngroup: 物品\n---\n\n# 物品一览\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
+  );
 }
 
 // 阵营总览页（按大类分组）

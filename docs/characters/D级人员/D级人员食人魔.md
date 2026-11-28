@@ -3,6 +3,7 @@ name: "D级人员食人魔"
 group: "开局阵营"
 faction: "D级人员"
 factionLabel: "D级人员"
+icon: "/mio/阵营图标/D%E7%BA%A7%E4%BA%BA%E5%91%98.webp"
 image: "/mio/人物模型/D-Class_Cannibal.webp"
 level: "12"
 roleType: "初始角色"
@@ -27,9 +28,9 @@ status: "verified"
 3. 食人魔事件下一具尸体可吃两次。
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/吃尸体.webp" alt="吃尸体" loading="lazy"> | [吃尸体](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E5%90%83%E5%B0%B8%E4%BD%93) |
 

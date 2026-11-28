@@ -3,6 +3,7 @@ name: "D级人员胖逼"
 group: "开局阵营"
 faction: "D级人员"
 factionLabel: "D级人员"
+icon: "/mio/阵营图标/D%E7%BA%A7%E4%BA%BA%E5%91%98.webp"
 image: "/mio/人物模型/D-Class_Heavyset.webp"
 level: "1"
 roleType: "初始角色"
@@ -27,9 +28,9 @@ status: "verified"
 2. 只能佩戴防毒面具，但可以穿戴重型防化服。
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/汉堡包.webp" alt="蟹黄堡" loading="lazy"> | [蟹黄堡](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/%E8%9F%B9%E9%BB%84%E5%A0%A1) |
 

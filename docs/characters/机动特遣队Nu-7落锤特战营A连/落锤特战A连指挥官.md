@@ -3,6 +3,7 @@ name: "落锤特战A连指挥官"
 group: "基金会常规支援"
 faction: "机动特遣队Nu-7落锤特战营A连"
 factionLabel: "机动特遣队 Nu-7 \"落锤\" 特战营A连"
+icon: "/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5A%E8%BF%9E.webp"
 image: "/mio/人物模型/Hammer-Down-A_Commander.webp"
 level: "30"
 roleType: "支援角色"
@@ -29,16 +30,16 @@ status: "verified"
 2. 特种夜视仪：针对SCP-096的夜视仪
 :::
 
-## 补充信息
+## 物品栏
 
-| 图例 | 智能操作平台 | 简介 | 冷却 |
+|  |  |  |  |
 | --- | --- | --- | --- |
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_1.webp" alt="人员资料库查询" loading="lazy"> | 人员资料库查询 | 可连接基金会数据库，查询目标身份（无法查出UIU间谍） | 10s |
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_2.webp" alt="无线电干扰" loading="lazy"> | 无线电干扰 | 使附近所有敌对单位对讲机发出杂音一段时间 | 30s |
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_3.webp" alt="SCP状态检查" loading="lazy"> | SCP状态检查 | 检查所有SCP单位的大概位置和大致血量 | 45s |
 | <img class="legend" src="/mio/技能/落锤A连/nu7com_4.webp" alt="敌对武装检查" loading="lazy"> | 敌对武装检查 | 持续15s，扫描附近所有持有武器（包括冷兵器）的敌对单位并标记 | 60s |
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |

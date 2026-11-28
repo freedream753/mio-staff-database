@@ -3,6 +3,7 @@ name: "D级人员黑客"
 group: "开局阵营"
 faction: "D级人员"
 factionLabel: "D级人员"
+icon: "/mio/阵营图标/D%E7%BA%A7%E4%BA%BA%E5%91%98.webp"
 image: "/mio/人物模型/D-Class_Hacker.webp"
 level: "10"
 roleType: "初始角色"
@@ -28,9 +29,9 @@ status: "verified"
 3. 被道德伦理执行官招募成为科研人员时，入侵装置会被销毁无法使用。
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/骇入装置.webp" alt="骇入装置" loading="lazy"> | [骇入装置](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E9%AA%87%E5%85%A5%E8%A3%85%E7%BD%AE) |
 

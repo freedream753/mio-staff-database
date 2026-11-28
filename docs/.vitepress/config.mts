@@ -23,7 +23,7 @@ const metaSidebar = [
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'RXSEND MIO服角色档案库',
+  title: 'RXSEND MIO服 档案库',
   description: '由玩家社区维护的 MIO 服角色档案库',
   lastUpdated: true,
   cleanUrls: true,
@@ -35,7 +35,18 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '角色', link: '/characters/' },
+      {
+        text: '角色',
+        items: [
+          { text: '角色档案总览', link: '/characters/' },
+          { text: '开局阵营', link: '/characters/#开局阵营' },
+          { text: '基金会常规支援', link: '/characters/#基金会常规支援' },
+          { text: '未知支援阵营', link: '/characters/#未知支援阵营' },
+          { text: '事件支援阵营', link: '/characters/#事件支援阵营' },
+          { text: '事件特殊角色', link: '/characters/#事件特殊角色' },
+          { text: '5K模式', link: '/characters/#5k模式' },
+        ],
+      },
       { text: '事件', link: '/events/' },
       { text: '物品', link: '/items/' },
       {
@@ -77,7 +88,7 @@ export default defineConfig({
     returnToTop: true,
     footer: {
       message:
-        '更新可能存在延迟，以服务器内实际更新为准<br>RXSEND MIO 角色档案库 · 开放式玩家社区数字档案馆',
+        '更新可能存在延迟，以服务器内实际更新为准<br>RXSEND MIO服 档案库 · 开放式玩家社区数字档案馆',
       copyright:
         '遵循 <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 协议发布 · <a href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="/meta/rules.html">Wiki使用条例</a>',
     },

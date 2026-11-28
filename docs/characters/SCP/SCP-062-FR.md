@@ -3,6 +3,7 @@ name: "SCP-062-FR"
 group: "开局阵营"
 faction: "SCP"
 factionLabel: "SCP"
+icon: "/mio/阵营图标/SCP.webp"
 image: "/mio/人物模型/SCP-062-FR_Perfect-Predator.webp"
 level: "0"
 roleType: "初始角色"
@@ -35,9 +36,9 @@ SCP-062-FR是一种近战型异常，初始移动速度缓慢，无法使用shif
 4. SCP-062-FR 使用技能会导致其他技能进入短时间冷却。
 :::
 
-## 补充信息
+## 物品栏
 
-| 图例 | 升级项 | 快捷键 | 简介 | 消耗点数 | 血量上限 | 冷却 |
+|  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
 | <img class="legend" src="/mio/技能/SCP/scp062fr/scp_682_speedup.webp" alt="捕食者的怒火" loading="lazy"> | 捕食者的怒火 | G | 短时间内加速自身，并对第一个被撞击的敌人造成大量伤害 | 3 | 1750 | 65s |
 | - | 不浪费 | - | 吃尸体时获得额外100HP恢复，且有小概率获得额外的升级点（捕食者的怒火分支） | 1 | - | - |

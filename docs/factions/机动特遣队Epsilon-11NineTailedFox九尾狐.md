@@ -1,15 +1,18 @@
 ---
 title: "机动特遣队Epsilon-11\"Nine Tailed Fox九尾狐\""
 group: "基金会常规支援"
+icon: "/mio/阵营图标/Epsilon-11Nine%20Tailed%20Fox%E4%B9%9D%E5%B0%BE%E7%8B%90.webp"
 ---
 
 # 机动特遣队Epsilon-11"Nine Tailed Fox九尾狐"
+
+<img class="faction-logo" src="/mio/阵营图标/Epsilon-11Nine%20Tailed%20Fox%E4%B9%9D%E5%B0%BE%E7%8B%90.webp" alt="机动特遣队Epsilon-11"Nine Tailed Fox九尾狐" 阵营标识" loading="lazy">
 
 一支专门为基金会各收容设施提供机动武装力量的特殊小队；在多个SCP收容失效、标准协议执行失败时，该小组将被派遣到设施。Epsilon-11的行动一般被列为机密，以减少收容失效的相关信息被其他组织得知的情况。（套狗大队来袭，我们来做局你了O4）
 
 ## 阵营信息
 
-| 栏 | 值 |
+|  |  |
 | --- | --- |
 | 目标 | 收容SCP，遏制异常，疏散科研人员并撤离 |
 | 刷新条件 | 第一次或第二次支援概率刷新 |
@@ -17,7 +20,7 @@ group: "基金会常规支援"
 
 ## 阵营关系
 
-| 栏 | 值 |
+|  |  |
 | --- | --- |
 | 敌对派系 | #特异事故处/陆军 #特异事故处/特工组 #D级人员 #深红王之子 #混沌分裂者 #GRU #GOC/攻击组 #SKP #蛇之手 #AR机器人 |
 | 中立派系 | 无 |

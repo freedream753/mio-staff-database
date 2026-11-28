@@ -3,6 +3,7 @@ name: "UIU间谍"
 group: "开局阵营"
 faction: "科研部门"
 factionLabel: "科研部门"
+icon: "/mio/阵营图标/%E7%A7%91%E7%A0%94%E9%83%A8%E9%97%A8.webp"
 image: "/mio/人物模型/UIU_Spy.webp"
 level: "30"
 roleType: "初始角色"
@@ -49,9 +50,9 @@ UIU间谍会伪装为以下人物：
 完成黑入陆军电脑的任务后内部权限卡升级为?权限卡
 :::
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="内部权限卡" loading="lazy"> | 内部权限卡 |
 | 物品栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | 科研人员ID卡 |

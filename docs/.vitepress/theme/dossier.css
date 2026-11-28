@@ -72,6 +72,54 @@
   line-height: 1.75;
 }
 
+/* 表格：统一宽度规格与间隔配色，消除不同表格宽度不一致的问题 */
+.vp-doc table {
+  width: 100%;
+  display: table;
+  border-collapse: collapse;
+}
+.vp-doc th,
+.vp-doc td {
+  padding: 9px 14px;
+  border: 1px solid var(--vp-c-border);
+  text-align: left;
+  vertical-align: middle;
+}
+.vp-doc thead th {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.vp-doc tbody tr:nth-child(2n) td {
+  background: var(--vp-c-bg-soft);
+}
+.vp-doc tbody tr {
+  transition: background-color 0.2s ease;
+}
+.vp-doc tbody tr:hover td {
+  background: var(--vp-c-bg-elv);
+}
+/* 无表头表格（栏/值类信息表、物品栏）：隐藏置空的表头行 */
+.vp-doc thead:has(th:empty) {
+  display: none;
+}
+
+/* 阵营总览页的阵营标识（仅阵营图标根目录的 5K 规格图标） */
+.vp-doc img.faction-logo {
+  float: right;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 4px 4px 12px 16px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--radius-control);
+  background: var(--vp-c-bg-soft);
+  padding: 6px;
+  box-sizing: border-box;
+}
+
 /* ---------- 数据来源折叠块：页尾、与正文留距、紧凑小巧 ---------- */
 .vp-doc details.source-details {
   margin-top: 40px;
@@ -95,15 +143,6 @@
 .vp-doc details.source-details > summary:hover { color: var(--vp-c-text-1); }
 .vp-doc details.source-details[open] { padding-bottom: 10px; }
 .vp-doc details.source-details > p { font-size: 13px; margin: 6px 0 2px 8px; color: var(--vp-c-text-2); }
-
-/* 表格：档案馆式的细边框行 */
-.vp-doc table {
-  border-radius: var(--radius-control);
-  overflow: hidden;
-}
-.vp-doc th {
-  background: var(--vp-c-bg-soft);
-}
 
 /* 小屏适配：收窄字距与编号块，避免长标题挤压 */
 @media (max-width: 640px) {

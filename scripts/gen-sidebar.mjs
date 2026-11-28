@@ -35,17 +35,8 @@ function factionGroup(entry) {
 }
 
 function itemsGroup(entry) {
-  // 类别目录下的角色页 + 类别索引页
-  const dir = path.join(ITEMS_DIR, entry.dir);
-  const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
-  return {
-    text: entry.label,
-    collapsed: false,
-    items: [
-      { text: '分类总览', link: `/items/${enc(entry.dir)}` },
-      ...files.map((n) => ({ text: n.slice(0, -3), link: `/items/${enc(entry.dir)}/${enc(n.slice(0, -3))}` })),
-    ],
-  };
+  // 长页布局：分类条目锚点定位到 /items/ 页对应区块（slug 中 ASCII 字母会转小写）
+  return { text: entry.label, link: `/items/#${entry.dir.toLowerCase()}` };
 }
 
 export function buildSidebar(scope) {
@@ -60,7 +51,7 @@ export function buildSidebar(scope) {
       groups.set(entry.group, g);
     } else if (entry.type === 'events') {
       const g = groups.get('事件') ?? { text: '事件', collapsed: false, items: [] };
-      g.items.push({ text: entry.label, link: `/events/${enc(entry.dir)}` });
+      g.items.push({ text: entry.label, link: `/events/#${entry.dir.toLowerCase()}` });
       groups.set('事件', g);
     } else if (entry.type === 'items') {
       const dir = path.join(ITEMS_DIR, entry.dir);
@@ -70,9 +61,11 @@ export function buildSidebar(scope) {
       groups.set('物品', g);
     }
   }
-  // 事件一览放最前
+  // 一览页放最前
   const ev = groups.get('事件');
   if (ev) ev.items.unshift({ text: '事件一览', link: '/events/' });
+  const it = groups.get('物品');
+  if (it) it.items.unshift({ text: '物品图鉴', link: '/items/' });
   const all = [...groups.values()];
   if (scope === 'characters') return all.filter((g) => g.text !== '事件' && g.text !== '物品');
   if (scope === 'events') return all.filter((g) => g.text === '事件');

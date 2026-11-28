@@ -3,6 +3,7 @@ name: "UIU特工小组干员"
 group: "未知支援阵营"
 faction: "UIU特工小组"
 factionLabel: "UIU特工小组"
+icon: "/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp"
 image: "/mio/人物模型/UIU-Team_Operator.webp"
 level: "7"
 roleType: "支援角色"
@@ -15,9 +16,9 @@ status: "verified"
 
 进入设施后需要在办公区域找寻拥有基金会标志的电脑并骇入电脑以将电脑内资料传入总部（不允许在地表苟活），可选择骇入设施内带有**UIU标志的电脑**以呼叫**UIU陆军部队**支援，当五台电脑全部骇入完成后整个设施ABCD大门将被锁定
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |

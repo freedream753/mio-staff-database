@@ -9,7 +9,7 @@ sidebar: false
 <section class="home-hero">
   <div class="home-hero-inner">
     <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
-    <h1 class="home-hero-title">RXSEND MIO 角色档案库</h1>
+    <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
     <p class="home-hero-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
     <p class="home-hero-intro">一个由玩家社区共同维护的开放式资料档案库，致力于整理、记录和保存 MIO 世界中的各类资料。所有数据整理自游戏实测、RXSEND WIKI 及网络公开资料，以服务器内实际更新为准。</p>
     <div class="home-hero-actions">

@@ -3,6 +3,7 @@ name: "Matilda"
 group: "开局阵营"
 faction: "特殊科研人员"
 factionLabel: "特殊科研人员"
+icon: "/mio/阵营图标/%E7%89%B9%E6%AE%8A%E7%A7%91%E7%A0%94%E4%BA%BA%E5%91%98.webp"
 image: "/mio/人物模型/Matilda.webp"
 level: "5"
 roleType: "初始角色"
@@ -25,9 +26,9 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/特科/special_heal.webp","name":"范围治疗","key":null,"desc":"为附近人员进行一次过量治疗，恢复45HP","cd":"65s"}]' />
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 出生物品 |
+|  |  |  |
 | --- | --- | --- |
 | 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | 三级科研权限卡 |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/便携式除颤仪.webp" alt="除颤仪" loading="lazy"> | [除颤仪](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%99%A4%E9%A2%A4%E4%BB%AA) |

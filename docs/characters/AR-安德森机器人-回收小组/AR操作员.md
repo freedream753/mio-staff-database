@@ -3,6 +3,7 @@ name: "AR操作员"
 group: "未知支援阵营"
 faction: "AR-安德森机器人-回收小组"
 factionLabel: "AR-安德森机器人-回收小组"
+icon: "/mio/阵营图标/AR.webp"
 image: "/mio/人物模型/AR_Operator.webp"
 level: "25"
 roleType: "支援角色"
@@ -19,9 +20,9 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_shttp.webp","name":"安超协议","key":null,"desc":"使周围的所有友方机器人立即获得10秒的4级生命恢复和后坐力减免，以及2级加速和子弹护盾；效果结束后获得20秒的2级脆弱","cd":"60s"}]' />
 
-## 补充信息
+## 物品栏
 
-| 栏 | 图例 | 物品 |
+|  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
 | 物品栏 | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
