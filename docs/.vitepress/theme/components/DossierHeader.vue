@@ -47,11 +47,12 @@ const badges = [
   object-fit: contain;
 }
 
-/* 旧站 .doc-header：2px 实线下边框；relative 用于右上角盖印阵营标识 */
+/* 旧站 .doc-header：2px 实线下边框；relative 用于右上角盖印阵营标识。
+   右侧预留标识宽度（96px + 16px 间距），避免窄比例下名称/徽章延伸到标识下方被遮挡 */
 .dossier-header {
   position: relative;
   border-bottom: 2px solid var(--vp-c-text-1);
-  padding: 10px 0 14px;
+  padding: 10px 112px 14px 0;
   margin-bottom: 16px;
 }
 .dossier-top {
@@ -128,6 +129,17 @@ const badges = [
 .badge-fac { background: var(--vp-c-text-1); color: var(--vp-c-bg); }
 .badge-role { background: var(--vp-c-bg); border: 1px solid var(--vp-c-text-1); color: var(--vp-c-text-1); }
 .badge-scp { background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-border); color: var(--vp-c-text-1); }
+
+/* 窄屏下同步缩小标识与预留宽度，避免标识挤占过多正文宽度 */
+@media (max-width: 560px) {
+  .emblem {
+    width: 64px;
+    height: 64px;
+  }
+  .dossier-header {
+    padding-right: 80px;
+  }
+}
 
 /* 旧站 .portrait：居中、max-height 300px、contain */
 .dossier-portrait { margin: 0 0 20px; text-align: center; }
