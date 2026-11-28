@@ -83,38 +83,26 @@ function factionGroup(entry) {
     link: `/factions/${enc(entry.dir)}`,
     rel: 'faction-overview',
   };
-  // 事件板块三层结构：事件 → 具体阵营行 → 具体角色（页内 #### 子条目锚点）。
-  // 页面无子条目（如事件特殊角色）时保持单层角色链接
-  if (entry.dir.startsWith('事件')) {
-    return {
-      text: entry.label,
-      collapsed: true,
-      items: [
-        overview,
-        ...files.map((n) => {
-          const name = parseName(path.join(dir, n));
-          const link = `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`;
-          const subs = parseCharSubItems(path.join(dir, n));
-          if (!subs.length) return { text: name, link };
-          return {
-            text: name,
-            collapsed: true,
-            items: subs.map((s) => ({ text: s, link: `${link}#${slugify(s)}` })),
-          };
-        }),
-      ],
-    };
-  }
-  const items = [
-    // rel 标记供 CSS 定位：侧边栏「阵营总览」固定红字标识
-    overview,
-    ...files.map((n) => ({
-      text: parseName(path.join(dir, n)),
-      link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
-    })),
-  ];
-  /* 默认展开至 H2 阵营行：阵营分组默认折叠，仅当前浏览页所在阵营自动展开 */
-  return { text: entry.label, collapsed: true, items };
+  // 三层结构：阵营 → 页面（含 #### 子角色时为可折叠阵营行）→ 具体角色锚点。
+  // 适用事件板块与 UIU特工小组特种干员等一页多角色的特殊层级
+  return {
+    text: entry.label,
+    collapsed: true,
+    items: [
+      overview,
+      ...files.map((n) => {
+        const name = parseName(path.join(dir, n));
+        const link = `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`;
+        const subs = parseCharSubItems(path.join(dir, n));
+        if (!subs.length) return { text: name, link };
+        return {
+          text: name,
+          collapsed: true,
+          items: subs.map((s) => ({ text: s, link: `${link}#${slugify(s)}` })),
+        };
+      }),
+    ],
+  };
 }
 
 function itemsGroup(entry, itemsCats) {
