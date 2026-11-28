@@ -112,26 +112,6 @@ body {
    首页与档案页导航均使用默认主题的 1200px 居中容器
    （calc(var(--vp-layout-max-width) - 64px)），不再做通栏覆盖 */
 
-/* ---------- 导航栏标题：最左对齐（默认主题在宽屏下会将标题向内缩进） ---------- */
-@media (min-width: 960px) {
-  .VPNavBar.has-sidebar .title {
-    padding-left: 24px !important;
-    width: var(--vp-sidebar-width) !important;
-  }
-}
-
-/* ---------- 导航栏布局统一：搜索框最左置（紧跟「档案库」标题右侧）/ 导航菜单最右 ---------- */
-/* 桌面端生效：content-body 改为左对齐排列，导航菜单用 auto 外边距推至最右 */
-@media (min-width: 960px) {
-  .VPNavBar .content-body {
-    justify-content: flex-start;
-  }
-  /* 仅匹配 content-body 的直接子元素（导航菜单本体），不影响下拉面板 */
-  .VPNavBar .content-body > .menu {
-    margin-left: auto;
-  }
-}
-
 /* ---------- 角色下拉菜单：阵营条目较多，限制高度并可滚动 ---------- */
 .VPNavBarMenuGroup .menu {
   max-height: calc(100vh - var(--vp-nav-height) - 32px);
