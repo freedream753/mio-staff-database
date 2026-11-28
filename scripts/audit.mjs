@@ -129,7 +129,11 @@ for (const g of genChars) {
   if (!sc) { add(g.file, '对照失败', '源数据中找不到同名角色节', '检查是否重名/被 5K 单角色列表吞并'); continue; }
   // 5K 模式页面按显示规则隐藏正文内容（保留档案头 + 维护提示），跳过内容核对
   if (g.fm.group === '5K模式') continue;
-  const srcSkill = sc.lines.some((l) => l.trim().startsWith('| 图例') && l.includes('技能'));
+  const srcSkill = sc.lines.some((l) => {
+    const t = l.trim();
+    // 技能表头两种形态：以「图例」开头，或「类型|图例|技能|...」变体（如全球超自然联盟特工的分甲型表）
+    return t.startsWith('|') && t.includes('图例') && t.includes('技能') && !t.includes('升级项');
+  });
   const genAb = g.raw.includes('<AbilityList');
   if (srcSkill !== genAb) add(g.file, '内容偏差', `技能节不符（源含技能表=${srcSkill}，生成含技能组件=${genAb}）`, '重新解析该节');
   const srcStats = sc.lines.some((l) => l.trim().startsWith('| 属性'));

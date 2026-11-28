@@ -352,7 +352,11 @@ function extractChar(c) {
       }
       if (!/^>/.test(lines[i] ?? '')) i--;
       const co = parseCallout(block);
-      if (co) (c.name === 'SCP-973' ? out.seq.push({ type: 'callout', co }) : out.callouts.push(co));
+      if (co) {
+        if (c.name === 'SCP-973') out.seq.push({ type: 'callout', co });
+        else if (c.name === '全球超自然联盟特工') out.seq.push({ type: 'callout', title: '注意事项', co });
+        else out.callouts.push(co);
+      }
       mode = null;
       continue;
     }
@@ -386,6 +390,38 @@ function extractChar(c) {
           out.seq.push({ type: 'table', md: tblMd({ header: hdr, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }) });
         } else {
           out.extras.push({ label: pendingLabel, md: tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }) });
+          pendingLabel = null;
+        }
+      } else if (c.name === '全球超自然联盟特工') {
+        // 单角色特例（站务指定）：严格按源数据顺序——注意事项 → 装备说明表（保留表头，
+        // 附分组标签）→ 分甲型（轻/中/重）技能分组；技能表表头为「类型|图例|技能|...」变体
+        if (t.header[0] === '属性') {
+          for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
+        } else if (t.header.includes('图例') && t.header.includes('技能')) {
+          const col = (h) => t.header.findIndex((x) => x === h);
+          const iIcon = col('图例'), iName = col('技能'), iDesc = col('简介'), iCd = col('冷却');
+          const groups = t.rows.map((r) => {
+            const icon = r[iIcon]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
+            return {
+              label: r[0] || null,
+              desc: null,
+              items: [{
+                icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
+                name: r[iName] || null,
+                key: null,
+                desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
+                cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
+              }],
+            };
+          });
+          out.seq.push({ type: 'abilities', title: '技能', groups });
+        } else {
+          out.seq.push({
+            type: 'table',
+            title: '补充信息',
+            label: pendingLabel,
+            md: tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }),
+          });
           pendingLabel = null;
         }
       } else if (t.header[0] === '图例' && t.header.includes('技能')) {
@@ -468,6 +504,8 @@ function extractChar(c) {
       if (c.name === 'SCP-2012' && mode !== 'desc' && !/^\d+\.\s/.test(text)) { grpBuf.push(text); continue; }
       // SCP-973 分支标签（警棍分支/电击棒分支/M1911分支）按源顺序进技能模块序列
       if (c.name === 'SCP-973' && /^.{1,12}分支$/.test(text)) { out.seq.push({ type: 'label', text }); continue; }
+      // 全球超自然联盟特工：装备表后的「（通用装备：...）」行按源顺序进补充信息模块
+      if (c.name === '全球超自然联盟特工' && /^（通用装备/.test(text)) { out.seq.push({ type: 'text', title: '补充信息', text }); continue; }
       if (mode === 'gameplay') out.gameplay.push(text);
       else out.desc.push(text);
     }
@@ -514,9 +552,22 @@ function renderChar(c) {
     return L.join('\n');
   }
 
-  if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
-  if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
-  if (c.name === 'SCP-973' && x.seq.length) {
+  const isGocSeq = c.name === '全球超自然联盟特工' && x.seq.length;
+  if (x.desc.length && !isGocSeq) L.push('## 描述', '', x.desc.join('\n'), '');
+  if (x.gameplay.length && !isGocSeq) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
+  if (isGocSeq) {
+    // 单角色特例：模块严格按源数据顺序（描述 → 基础玩法 → 注意事项 → 补充信息 → 技能）
+    if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
+    if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
+    let lastTitle = null;
+    for (const b of x.seq) {
+      if (b.title && b.title !== lastTitle) { L.push(`## ${b.title}`, ''); lastTitle = b.title; }
+      if (b.type === 'callout') L.push(renderCallout(b.co), '');
+      else if (b.type === 'table') L.push(b.label ? `**${b.label}**\n\n${b.md}` : b.md, '');
+      else if (b.type === 'text') L.push(b.text, '');
+      else if (b.type === 'abilities') L.push(`<AbilityList :groups='${JSON.stringify(b.groups).replaceAll("'", '&#39;')}' />`, '');
+    }
+  } else if (c.name === 'SCP-973' && x.seq.length) {
     // 单角色特例：严格按源数据顺序输出技能模块（分支标签 → 注意事项 → 升级项表 → 技能卡片）
     const parts = [];
     for (const b of x.seq) {
