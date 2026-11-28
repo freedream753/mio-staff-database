@@ -1,0 +1,454 @@
+/**
+ * 从 src/RXSEND MIO服 WIKI 的 Markdown 数据源重建站点内容。
+ * 用法: node scripts/parse-wiki.mjs
+ *
+ * 输入:
+ *   RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md        H1大类 → H2阵营 → H3角色
+ *   RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md   H3分组/独立角色 → H4角色
+ *   RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md         H2分类 → 事件表格
+ *   RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md         H2类别 → H3物品
+ * 输出: docs/characters、factions、events、items 下的 Markdown + docs/.vitepress/factions.json
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
+const OUT = {
+  chars: path.join(ROOT, 'docs/characters'),
+  factions: path.join(ROOT, 'docs/factions'),
+  events: path.join(ROOT, 'docs/events'),
+  items: path.join(ROOT, 'docs/items'),
+};
+for (const d of Object.values(OUT)) fs.mkdirSync(d, { recursive: true });
+
+const readRaw = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
+const sanitize = (s) => s.replace(/[\\/:*?"<>|\s]+/g, '').replace(/^[.]+/, '');
+const enc = encodeURIComponent;
+// YAML 双引号转义（角色名含 " 时必须转义，否则 frontmatter 解析失败）
+const yamlStr = (v) => `"${String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
+// 源数据中个别图片引用与实际文件名不符的修正表（源路径 → 实际路径）
+const IMG_FIX = {
+  '/mio/武器/famas%20(2).webp': '/mio/武器/famas.webp',
+  '/mio/武器/famas%20(2': '/mio/武器/famas.webp',
+};
+const read = (f) =>
+  readRaw(f)
+    .replaceAll('mio/武器/famas%20(2).webp', 'mio/武器/famas.webp'); // 源引用错误修正
+const fixImg = (t) =>
+  t
+    .replaceAll('](mio/', '](/mio/')
+    // 路径内允许一层成对括号（如 g36%20(2).webp）
+    .replace(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g, (m, p) => {
+      const fixed = IMG_FIX[p] ?? p;
+      return '](' + fixed.replace(/ /g, '%20') + ')';
+    });
+
+// ---------------- 通用解析工具 ----------------
+
+function splitCells(line) {
+  return line
+    .replace(/^\s*\|/, '')
+    .replace(/\|\s*$/, '')
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim().replaceAll('\\|', '|'));
+}
+
+/** 收集以 lines[i] 开始的完整表格。先把行内的 Obsidian 双链转掉，避免未转义的 | 破坏分列 */
+function collectTable(lines, i) {
+  const raw = [];
+  while (i < lines.length && lines[i].trim().startsWith('|')) raw.push(fixImg(convertLinks(lines[i++])));
+  const rows = raw.map(splitCells).filter((r) => !r.every((c) => /^-{2,}$/.test(c) || c === ''));
+  if (rows.length < 2) return { table: null, next: i };
+  return { table: { header: rows[0], rows: rows.slice(1) }, next: i };
+}
+
+const CALLOUT_MAP = { 注意: 'warning', 警告: 'danger', 危险: 'danger', 提示: 'tip', 技巧: 'tip' };
+
+/** "> [!X]" callout 块 → {type, title, content} */
+function parseCallout(lines) {
+  const first = lines[0]?.match(/^>\s*\[!(.+?)\]\s*(.*)$/);
+  if (!first) return null;
+  const title = first[1].trim();
+  const body = [first[2], ...lines.slice(1).map((l) => l.replace(/^>\s?/, ''))].filter(Boolean);
+  return { type: CALLOUT_MAP[title] ?? 'info', title, content: body };
+}
+
+const renderCallout = (c) =>
+  [`::: ${c.type}${c.title && c.title !== '注意' ? ' ' + c.title : ''}`, c.content.join('\n'), ':::'].join('\n');
+
+// ---------------- 第一遍：解析结构 ----------------
+
+const factions = []; // {group, label, blocks}
+const chars = [];    // {name, group, factionLabel, lines}
+
+function parseDoc(file, mode) {
+  const lines = read(file).split(/\r?\n/);
+  let target = null;
+  const flush = () => { if (target) (target.type === 'char' ? chars : factions).push(target); target = null; };
+  // mode 'main': H1大类→H2阵营→H3角色；mode '5k': H2分组→H3分组或独立角色→H4角色
+  // 特例：main 模式下 H1「事件特殊角色」内没有 H2 阵营层，H2 直接是角色，H1 自身内容作为阵营页
+  let h1 = null, h2 = null, h3 = null, h1Intro = null;
+  const SPECIAL_H1 = '事件特殊角色';
+  for (const line of lines) {
+    let m;
+    if (mode === 'main' && (m = line.match(/^# (?!#)(.+)/))) {
+      flush();
+      if (h1 === SPECIAL_H1 && h1Intro?.length) factions.push({ type: 'faction', group: h1, label: h1, blocks: h1Intro });
+      h1 = m[1].trim(); h2 = null;
+      h1Intro = h1 === SPECIAL_H1 ? [] : null;
+    } else if ((m = line.match(/^## (?!#)(.+)/))) {
+      flush();
+      if (mode === 'main' && h1 === SPECIAL_H1) {
+        target = { type: 'char', group: h1, factionLabel: h1, name: m[1].trim(), lines: [] };
+      } else if (mode === 'main') { h2 = m[1].trim(); target = { type: 'faction', group: h1, label: h2, blocks: [] }; }
+      else h2 = m[1].trim();
+    } else if ((m = line.match(/^### (?!#)(.+)/))) {
+      flush();
+      h3 = m[1].trim();
+      if (mode === 'main') target = { type: 'char', group: h1, factionLabel: h2, name: h3, lines: [] };
+      else target = { type: 'char', group: '5K模式', factionLabel: h2 ? `5K模式 · ${h2}` : '5K模式', name: h3, lines: [], h3ref: h3 };
+    } else if (mode === '5k' && (m = line.match(/^#### (?!#)(.+)/))) {
+      flush();
+      target = { type: 'char', group: '5K模式', factionLabel: h3, name: m[1].trim(), lines: [] };
+    } else if (target && mode === '5k' && target.type === 'char' && /单个角色列表/.test(line)) {
+      target.type = 'faction'; target.label = target.h3ref; target.group = '5K模式'; target.blocks = target.lines;
+      delete target.lines; delete target.name; delete target.factionLabel;
+    } else if (target) {
+      if (target.type === 'char') target.lines.push(line); else target.blocks.push(line);
+    } else if (h1Intro && line.trim() && !/^---\s*$/.test(line)) {
+      h1Intro.push(line);
+    }
+  }
+  flush();
+  if (mode === 'main' && h1 === SPECIAL_H1 && h1Intro?.length) factions.push({ type: 'faction', group: h1, label: h1, blocks: h1Intro });
+}
+
+parseDoc('RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md', 'main');
+parseDoc('RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md', '5k');
+
+const eventCats = [];
+{
+  const lines = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md').split(/\r?\n/);
+  let cat = null;
+  for (const line of lines) {
+    const m = line.match(/^## (?!#)(.+)/);
+    if (m) { cat = { name: m[1].trim().replace(/（\d+）$/, ''), rows: [] }; eventCats.push(cat); continue; }
+    if (cat && line.trim().startsWith('|') && !/^\s*\|[\s-|]+\|\s*$/.test(line)) cat.rows.push(line);
+  }
+}
+
+const itemCats = [];
+{
+  const lines = read('RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md').split(/\r?\n/);
+  let cat = null, item = null;
+  const flush = () => { if (item) { cat.items.push(item); item = null; } };
+  for (const line of lines) {
+    let m;
+    if ((m = line.match(/^## (?!#)(.+)/))) { flush(); cat = { name: m[1].trim(), intro: [], items: [] }; itemCats.push(cat); }
+    else if ((m = line.match(/^### (?!#)(.+)/))) { flush(); item = { name: m[1].trim(), lines: [] }; }
+    else if (item) item.lines.push(line);
+    else if (cat && line.trim() && !/^#{1,3} /.test(line)) cat.intro.push(line);
+  }
+  flush();
+}
+// 过滤空分类（如「目录」）
+for (let i = itemCats.length - 1; i >= 0; i--) if (!itemCats[i].items.length) itemCats.splice(i, 1);
+
+// ---------------- 路径索引（供 Obsidian [[#链接]] 解析） ----------------
+
+const charPathOf = (c) => `/characters/${enc(sanitize(c.factionLabel))}/${enc(sanitize(c.name))}`;
+const factionPathOf = (f) => `/factions/${enc(sanitize(f.label))}`;
+const itemPathOf = (it, cat) => `/items/${enc(sanitize(cat.name))}/${enc(sanitize(it.name))}`;
+
+const charIndex = new Map(), factionIndex = new Map(), itemIndex = new Map();
+for (const c of chars) if (!charIndex.has(c.name)) charIndex.set(c.name, charPathOf(c));
+for (const f of factions) if (!factionIndex.has(f.label)) factionIndex.set(f.label, factionPathOf(f));
+for (const cat of itemCats) for (const it of cat.items) if (!itemIndex.has(it.name)) itemIndex.set(it.name, itemPathOf(it, cat));
+
+function convertLinks(text) {
+  // 兼容 [[target]]、[[target|alias]] 以及表格内未转义的 [[target | alias]]
+  return text.replace(/\[\[([^\[\]]+?)\]\]/g, (_, inner) => {
+    const parts = inner.split('|');
+    const rawTarget = parts[0].trim().replace(/\\$/, '');
+    const alias = (parts[1] ?? parts[0]).trim();
+    const [rawDoc, rawAnchor] = rawTarget.includes('#') ? rawTarget.split('#') : [null, rawTarget];
+    const docType = rawDoc ? (DOC_ALIASES[rawDoc.trim()] ?? null) : null;
+    const anchor = rawAnchor.trim();
+    const label = alias || anchor;
+    if (!docType || docType === 'chars') {
+      if (charIndex.has(anchor)) return `[${label}](${charIndex.get(anchor)})`;
+      if (factionIndex.has(anchor)) return `[${label}](${factionIndex.get(anchor)})`;
+    } else if (docType === 'items') {
+      if (itemIndex.has(anchor)) return `[${label}](${itemIndex.get(anchor)})`;
+    }
+    return label;
+  });
+}
+
+const DOC_ALIASES = {
+  'RXSEND MIO服 全角色文档WIKI（MarkDown草版）': 'chars',
+  'RXSEND MIO服 全物品文档WIKI（MarkDown草版）': 'items',
+  'RXSEND MIO服 全事件文档WIKI（MarkDown草版）': 'events',
+};
+
+// ---------------- 角色渲染 ----------------
+
+const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
+
+function extractChar(c) {
+  const out = { image: null, desc: [], gameplay: [], abilities: [], callouts: [], stats: [], extras: [], source: null };
+  let mode = null;
+  const lines = c.lines;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
+    if (/^\*\*基础玩法：?\*\*/.test(line)) { mode = 'gameplay'; continue; }
+    if (/^\*\*数据来源/.test(line) || /^>\s*\*\*?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
+    if (/^>\s*\[!/.test(line)) {
+      const block = [];
+      while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '')) { if (lines[i].startsWith('>')) block.push(lines[i]); i++; }
+      i--;
+      const co = parseCallout(block);
+      if (co) out.callouts.push(co);
+      mode = null;
+      continue;
+    }
+    if (line.trim().startsWith('|')) {
+      const { table: t, next } = collectTable(lines, i);
+      i = next - 1;
+      if (!t) continue;
+      if (t.header[0] === '图例' && t.header.includes('技能')) {
+        // 按表头名定位列，兼容有无「快捷键」列的变体
+        const col = (h) => t.header.findIndex((x) => x === h);
+        const iIcon = 0, iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却');
+        for (const r of t.rows) {
+          const icon = r[iIcon]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
+          out.abilities.push({
+            icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
+            name: r[iName] || null,
+            key: iKey >= 0 && r[iKey] && r[iKey] !== '-' ? r[iKey] : null,
+            desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
+            cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
+          });
+        }
+      } else if (t.header[0] === '属性') {
+        for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
+      } else {
+        // 其他表格（如装备栏）原样保留为 Markdown 表格
+        out.extras.push(tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }));
+      }
+      mode = null;
+      continue;
+    }
+    const im = line.match(/!\[[^\]]*\]\((mio\/[^)]+)\)/);
+    if (im && !out.image && im[1].startsWith('mio/人物模型/')) { out.image = '/' + im[1]; continue; }
+    if (line.trim()) {
+      if (mode === 'gameplay') out.gameplay.push(convertLinks(fixImg(line.trim())));
+      else out.desc.push(convertLinks(fixImg(line.trim())));
+    }
+  }
+  return out;
+}
+
+function renderChar(c) {
+  const x = extractChar(c);
+  const val = (k) => x.stats.find(([key]) => key === k)?.[1]?.replace(/^#/, '') ?? undefined;
+  const fm = {
+    name: c.name,
+    group: c.group,
+    faction: sanitize(c.factionLabel),
+    factionLabel: c.factionLabel,
+    image: x.image,
+    level: val('等级'),
+    roleType: val('角色类型'),
+    scpClass: val('项目等级'),
+    status: x.stats.length ? 'verified' : 'draft',
+  };
+  const L = ['---'];
+  for (const [k, v] of Object.entries(fm)) if (v !== undefined && v !== null && v !== '') L.push(`${k}: ${yamlStr(v)}`);
+  L.push('---', '', '<DossierHeader />', '');
+
+  if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
+  if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
+  if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
+  if (x.source) L.push(`> ${x.source}`, '');
+  const renderCalloutLinked = (co) => renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) });
+  if (x.callouts.length) {
+    L.push('## 注意事项', '');
+    x.callouts.forEach((co) => L.push(renderCalloutLinked(co), ''));
+  }
+  if (x.extras.length) {
+    L.push('## 补充信息', '');
+    x.extras.forEach((t) => L.push(t, ''));
+  }
+  const stats = Object.fromEntries(x.stats.filter(([k]) => !BADGE_KEYS.includes(k)));
+  if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
+  return L.join('\n');
+}
+
+// ---------------- 阵营渲染 ----------------
+
+const tblMd = (t) => {
+  const esc = (c) => String(c).replaceAll('|', '\\|');
+  const sep = `| ${t.header.map(() => '---').join(' | ')} |`;
+  return [`| ${t.header.map(esc).join(' | ')} |`, sep, ...t.rows.map((r) => `| ${r.map(esc).join(' | ')} |`)].join('\n');
+};
+
+function renderFaction(f) {
+  let intro = [], info = null, relations = null, charList = null, notes = [];
+  let inCharList = false;
+  const blocks = f.blocks;
+
+  for (let i = 0; i < blocks.length; i++) {
+    const line = blocks[i];
+    if (/单个角色列表/.test(line)) { inCharList = true; continue; }
+    if (line.trim().startsWith('|')) {
+      const { table: t, next } = collectTable(blocks, i);
+      i = next - 1;
+      if (!t) continue;
+      if (inCharList || t.header.some((h) => h.includes('名称') || h.includes('编号'))) charList = t;
+      else if (t.header[0] === '栏') {
+        const keys = t.rows.map((r) => r[0]);
+        if (keys.some((k) => /派系/.test(k))) relations = t; else info = t;
+      }
+      continue;
+    }
+    if (/^>\s*\[!/.test(line)) {
+      const block = [];
+      while (i < blocks.length && (blocks[i].startsWith('>') || blocks[i].trim() === '')) { if (blocks[i].startsWith('>')) block.push(blocks[i]); i++; }
+      i--;
+      const co = parseCallout(block);
+      if (co) notes.push(co);
+      inCharList = false;
+      continue;
+    }
+    if (/^---\s*$/.test(line) || !line.trim() || /^#\S/.test(line.trim()) || /^阵营关系\s*$/.test(line.trim())) continue;
+    if (!inCharList) intro.push(convertLinks(fixImg(line)));
+  }
+
+  const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`, '---', '', `# ${f.label}`, ''];
+  if (intro.length) L.push(intro.join('\n'), '');
+  if (info) L.push('## 阵营信息', '', tblMd({ header: info.header, rows: info.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
+  if (relations) L.push('## 阵营关系', '', tblMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
+  if (notes.length) { L.push('## 通用说明', ''); notes.forEach((co) => L.push(renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) }), '')); }
+  if (charList) L.push('## 角色列表', '', tblMd({ header: charList.header, rows: charList.rows.map((r) => r.map((cell) => convertLinks(cell))) }), '');
+  return L.join('\n');
+}
+
+// ---------------- 事件 / 物品渲染 ----------------
+
+function renderEventCat(cat) {
+  const t = parseTableSafe(cat.rows);
+  const L = ['---', `title: 事件 · ${cat.name}`, `group: 事件`, '---', '', `# ${cat.name}`, ''];
+  if (t) L.push(`共 ${t.rows.length} 个事件：`, '', tblMd({ header: t.header, rows: t.rows.map((r) => [`**${convertLinks(r[0] ?? '')}**`, convertLinks(fixImg(r[1] ?? ''))]) }), '');
+  return L.join('\n');
+}
+
+function parseTableSafe(rows) {
+  if (!rows.length) return null;
+  const parsed = rows.map(splitCells).filter((r) => !r.every((c) => /^-{2,}$/.test(c) || c === ''));
+  if (parsed.length < 2) return null;
+  return { header: parsed[0], rows: parsed.slice(1) };
+}
+
+function renderItem(it, cat) {
+  const L = ['---', `title: ${yamlStr(it.name)}`, `group: 物品`, `category: ${yamlStr(cat.name)}`, '---', '', `# ${it.name}`, ''];
+  let note = null;
+  const lines = it.lines;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^>\s*原文写法/.test(line)) { L.push(line, ''); continue; }
+    if (/^\*\*备注：?\*\*/.test(line)) { note = convertLinks(line.replace(/^\*\*备注：?\*\*/, '')); continue; }
+    if (/^\*\*携带角色：?\*\*/.test(line)) { L.push(`**携带角色：** ${convertLinks(line.replace(/^\*\*携带角色：?\*\*/, ''))}`, ''); continue; }
+    if (line.trim().startsWith('|')) {
+      const { table: t, next } = collectTable(lines, i);
+      i = next - 1;
+      if (t && t.header[0] === '图例') {
+        for (const r of t.rows) L.push(fixImg(r[0] ?? '').replace(/\\\|/g, '|'), '');
+      }
+      continue;
+    }
+    if (line.trim()) L.push(convertLinks(fixImg(line.trim())), '');
+  }
+  if (note) L.push(`> 备注：${note}`, '');
+  return L.join('\n');
+}
+
+// ---------------- 写盘 ----------------
+
+// 先清空旧产物，避免残留过期文件
+for (const d of Object.values(OUT)) {
+  fs.rmSync(d, { recursive: true, force: true });
+  fs.mkdirSync(d, { recursive: true });
+}
+
+let nChars = 0, nFactions = 0;
+const usedPaths = new Set();
+for (const c of chars) {
+  let suffix = '';
+  while (usedPaths.has(charPathOf(c) + suffix)) suffix = `-${Number(suffix.slice(1) || 0) + 1}`;
+  usedPaths.add(charPathOf(c) + suffix);
+  const fp = path.join(OUT.chars, sanitize(c.factionLabel), `${sanitize(c.name)}${suffix}.md`);
+  fs.mkdirSync(path.dirname(fp), { recursive: true });
+  fs.writeFileSync(fp, renderChar(c), 'utf8');
+  nChars++;
+}
+for (const f of factions) {
+  const fp = path.join(OUT.factions, `${sanitize(f.label)}.md`);
+  fs.mkdirSync(path.dirname(fp), { recursive: true });
+  fs.writeFileSync(fp, renderFaction(f), 'utf8');
+  nFactions++;
+}
+for (const cat of eventCats) {
+  const d = path.join(OUT.events);
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, `${sanitize(cat.name)}.md`), renderEventCat(cat), 'utf8');
+}
+let nItems = 0;
+for (const cat of itemCats) {
+  fs.mkdirSync(path.join(OUT.items, sanitize(cat.name)), { recursive: true });
+  for (const it of cat.items) {
+    fs.writeFileSync(path.join(OUT.items, sanitize(cat.name), `${sanitize(it.name)}.md`), renderItem(it, cat), 'utf8');
+    nItems++;
+  }
+  const list = cat.items.map((it) => `- [${it.name}](${itemPathOf(it, cat)})`).join('\n');
+  fs.writeFileSync(
+    path.join(OUT.items, `${sanitize(cat.name)}.md`),
+    `---\ntitle: 物品 · ${cat.name}\ngroup: 物品\n---\n\n# ${cat.name}\n\n共 ${cat.items.length} 件：\n\n${list}\n`,
+    'utf8'
+  );
+}
+{
+  const evList = eventCats.map((c) => `- [${c.name}](/events/${enc(sanitize(c.name))})（${c.rows.length} 个）`).join('\n');
+  fs.writeFileSync(path.join(OUT.events, 'index.md'), `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n${evList}\n`);
+  const itList = itemCats.map((c) => `- [${c.name}](/items/${enc(sanitize(c.name))})（${c.items.length} 件）`).join('\n');
+  fs.writeFileSync(path.join(OUT.items, 'index.md'), `---\ntitle: 物品一览\ngroup: 物品\n---\n\n# 物品一览\n\n共 ${nItems} 件物品：\n\n${itList}\n`);
+}
+
+// 阵营总览页（按大类分组）
+{
+  const countOf = (f) => chars.filter((c) => c.factionLabel === f.label).length;
+  const byGroup = new Map();
+  for (const f of factions) {
+    const g = byGroup.get(f.group) ?? [];
+    g.push(`- [${f.label}](${factionPathOf(f)})（${countOf(f)} 名角色）`);
+    byGroup.set(f.group, g);
+  }
+  const body = [...byGroup.entries()].map(([g, items]) => `## ${g}\n\n${items.join('\n')}`).join('\n\n');
+  fs.writeFileSync(
+    path.join(OUT.factions, 'index.md'),
+    `---\ntitle: 阵营总览\n---\n\n# 阵营总览\n\n共 ${factions.length} 个阵营 / ${nChars} 名角色：\n\n${body}\n`
+  );
+}
+
+// factions.json（供 gen-sidebar 构建 3 级侧边栏：大类 → 阵营/分类 → 页面）
+const manifest = [
+  ...factions.map((f) => ({ group: f.group, label: f.label, dir: sanitize(f.label), type: 'faction' })),
+  ...eventCats.map((c) => ({ group: '事件', label: c.name, dir: sanitize(c.name), type: 'events' })),
+  ...itemCats.map((c) => ({ group: '物品', label: c.name, dir: sanitize(c.name), type: 'items' })),
+];
+fs.writeFileSync(path.join(ROOT, 'docs/.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
+
+const evCount = eventCats.reduce((n, c) => n + c.rows.length, 0);
+console.log(`完成：${nChars} 角色 / ${nFactions} 阵营页 / ${evCount} 事件 / ${nItems} 物品 / ${itemCats.length} 物品分类 / ${eventCats.length} 事件分类`);

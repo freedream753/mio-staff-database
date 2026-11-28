@@ -1,0 +1,13 @@
+---
+title: "EVO-3冲锋枪"
+group: 物品
+category: "冲锋枪"
+---
+
+# EVO-3冲锋枪
+
+> 原文写法：EVO3
+
+![EVO-3冲锋枪|100](/mio/武器/evo3.webp)
+
+**携带角色：**  [落锤特战A连先锋](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FNu-7%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98%E8%90%A5A%E8%BF%9E/%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98A%E8%BF%9E%E5%85%88%E9%94%8B)、[Gamma-13特工](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E7%89%B9%E5%B7%A5)、[Gamma-13黑客](/characters/%E6%9C%BA%E5%8A%A8%E7%89%B9%E9%81%A3%E9%98%9FGAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F/Gamma-13%E9%BB%91%E5%AE%A2)、落锤特战B连3组组员

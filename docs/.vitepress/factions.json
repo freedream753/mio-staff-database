@@ -1,0 +1,416 @@
+[
+  {
+    "group": "开局阵营",
+    "label": "SCP",
+    "dir": "SCP",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "D级人员",
+    "dir": "D级人员",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "转生D级人员",
+    "dir": "转生D级人员",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "安保部门",
+    "dir": "安保部门",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "转生安保部门",
+    "dir": "转生安保部门",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "科研部门",
+    "dir": "科研部门",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "转生科研部门",
+    "dir": "转生科研部门",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "特殊科研人员",
+    "dir": "特殊科研人员",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "Site-19战术应对部门",
+    "dir": "Site-19战术应对部门",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "转生战术应对一部",
+    "dir": "转生战术应对一部",
+    "type": "faction"
+  },
+  {
+    "group": "开局阵营",
+    "label": "MEG专家组",
+    "dir": "MEG专家组",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "快速反应小组",
+    "dir": "快速反应小组",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "机动特遣队Epsilon-11\"Nine Tailed Fox九尾狐\"",
+    "dir": "机动特遣队Epsilon-11NineTailedFox九尾狐",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "机动特遣队 Nu-7 \"落锤\" 特战营A连",
+    "dir": "机动特遣队Nu-7落锤特战营A连",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "机动特遣队 Nu-7 \"落锤\" 特战营B连",
+    "dir": "机动特遣队Nu-7落锤特战营B连",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "机动特遣队GAMMA13\"阿西莫夫执法队\"",
+    "dir": "机动特遣队GAMMA13阿西莫夫执法队",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "机动特遣队GAMMA13快速反应部队",
+    "dir": "机动特遣队GAMMA13快速反应部队",
+    "type": "faction"
+  },
+  {
+    "group": "基金会常规支援",
+    "label": "机动特遣队Omega-1'律法左手'调查小队",
+    "dir": "机动特遣队Omega-1'律法左手'调查小队",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "混沌分裂者",
+    "dir": "混沌分裂者",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "\"P\"部门",
+    "dir": "P部门",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "P-035\"近卫\"分遣队",
+    "dir": "P-035近卫分遣队",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "Children of The Scarlet King 深红王之子",
+    "dir": "ChildrenofTheScarletKing深红王之子",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "全球超自然联盟",
+    "dir": "全球超自然联盟",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "SKP异界探索C组",
+    "dir": "SKP异界探索C组",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "FBI特异事故处",
+    "dir": "FBI特异事故处",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "UIU特工小组",
+    "dir": "UIU特工小组",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "蛇之手",
+    "dir": "蛇之手",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "AR-安德森机器人-回收小组",
+    "dir": "AR-安德森机器人-回收小组",
+    "type": "faction"
+  },
+  {
+    "group": "未知支援阵营",
+    "label": "AR-安德森机器人-猎鹰小组",
+    "dir": "AR-安德森机器人-猎鹰小组",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件「脆弱的防线」",
+    "dir": "事件「脆弱的防线」",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件「未完全失败的传送」",
+    "dir": "事件「未完全失败的传送」",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件 「战术应对二部」",
+    "dir": "事件「战术应对二部」",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件「支援协商」",
+    "dir": "事件「支援协商」",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件「外围战事」",
+    "dir": "事件「外围战事」",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件「极限维修」",
+    "dir": "事件「极限维修」",
+    "type": "faction"
+  },
+  {
+    "group": "事件支援阵营",
+    "label": "事件「精锐快反」",
+    "dir": "事件「精锐快反」",
+    "type": "faction"
+  },
+  {
+    "group": "事件特殊角色",
+    "label": "事件特殊角色",
+    "dir": "事件特殊角色",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "机动特遣队 Alpha-9 \"最后的希望\"",
+    "dir": "机动特遣队Alpha-9最后的希望",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "机动特遣队 Nu-22 \"火箭侠\"",
+    "dir": "机动特遣队Nu-22火箭侠",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "STS-5队 \"清理者\"",
+    "dir": "STS-5队清理者",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "FBI特异事故处 NGSW班组",
+    "dir": "FBI特异事故处NGSW班组",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "蛇之手 折跃小队",
+    "dir": "蛇之手折跃小队",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "GOC奇术打击2组",
+    "dir": "GOC奇术打击2组",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "反叛之狐小队",
+    "dir": "反叛之狐小队",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "CI-护送小组",
+    "dir": "CI-护送小组",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "GRU-CI \"偿还者\" 增援部队",
+    "dir": "GRU-CI偿还者增援部队",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "GRU-CI 救援小队",
+    "dir": "GRU-CI救援小队",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "GRU-CI 突袭部队",
+    "dir": "GRU-CI突袭部队",
+    "type": "faction"
+  },
+  {
+    "group": "事件",
+    "label": "前言",
+    "dir": "前言",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "常规",
+    "dir": "常规",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "支援",
+    "dir": "支援",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "撤离",
+    "dir": "撤离",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "联动",
+    "dir": "联动",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "其他",
+    "dir": "其他",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "未分类",
+    "dir": "未分类",
+    "type": "events"
+  },
+  {
+    "group": "事件",
+    "label": "跨槽事件",
+    "dir": "跨槽事件",
+    "type": "events"
+  },
+  {
+    "group": "物品",
+    "label": "手枪",
+    "dir": "手枪",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "冲锋枪",
+    "dir": "冲锋枪",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "步枪",
+    "dir": "步枪",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "狙击与精确步枪",
+    "dir": "狙击与精确步枪",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "机枪",
+    "dir": "机枪",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "霰弹枪",
+    "dir": "霰弹枪",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "重武器",
+    "dir": "重武器",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "特殊与专属武器",
+    "dir": "特殊与专属武器",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "权限卡与ID卡",
+    "dir": "权限卡与ID卡",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "医疗与恢复",
+    "dir": "医疗与恢复",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "功能与防护装备",
+    "dir": "功能与防护装备",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "特殊物品",
+    "dir": "特殊物品",
+    "type": "items"
+  },
+  {
+    "group": "物品",
+    "label": "消耗品与投掷物",
+    "dir": "消耗品与投掷物",
+    "type": "items"
+  }
+]

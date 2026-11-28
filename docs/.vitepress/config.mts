@@ -1,0 +1,48 @@
+import { defineConfig } from 'vitepress';
+import { buildSidebar } from '../../scripts/gen-sidebar.mjs';
+
+const REPO = 'freedream753/mio-staff-database';
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: 'RXSEND MIO服角色档案库',
+  description: 'INTERNAL PERSONNEL DATABASE · 由玩家社区维护的角色档案',
+  lastUpdated: true,
+  cleanUrls: true,
+  // 迁移期放宽死链检查：旧版备份路径 + 中文编码链接可能产生误报
+  ignoreDeadLinks: true,
+
+  head: [['meta', { name: 'theme-color', content: '#202329' }]],
+
+  themeConfig: {
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '角色', link: '/factions/SCP' },
+      { text: '事件', link: '/events/' },
+      { text: '物品', link: '/items/' },
+      { text: '投稿指南', link: '/guides/contribution' },
+      { text: '旧版站点', link: '/legacy/index.html' },
+    ],
+    sidebar: buildSidebar(),
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          search: { placeholder: '搜索角色 / 技能 / 阵营…' },
+        },
+      },
+    },
+    outline: { level: [2, 3], label: '本页目录' },
+    editLink: {
+      pattern: `https://github.com/${REPO}/edit/main/docs/:path`,
+      text: '在 GitHub 上编辑此页',
+    },
+    lastUpdated: { text: '最后更新' },
+    docFooter: { prev: '上一名角色', next: '下一名角色' },
+    returnToTop: true,
+    footer: {
+      message: '档案整理于游戏内F2菜单、RXSEND WIKI、游戏视频 · 遵守 CC BY-SA 3.0 协议',
+      copyright: '由玩家社区维护，更新可能存在延迟，以服务器内实际更新为准',
+    },
+  },
+});

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 不熟悉 GitHub？去玩家群讨论
+    url: https://example.com/your-group # 需根据你的实际情况调整
+    about: 群内反馈会被维护者整理成 Issue 后建档

@@ -1,0 +1,33 @@
+/* MIO 档案库视觉变量 —— 提取自旧版 styles.css，覆盖 VitePress 默认主题 */
+:root {
+  --vp-c-brand-1: #b3262d;
+  --vp-c-brand-2: #c6454b;
+  --vp-c-brand-3: #b3262d;
+  --vp-c-brand-soft: rgba(179, 38, 45, 0.14);
+  --vp-font-family-base: "微软雅黑", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+  --vp-font-family-mono: "Cascadia Mono", "Consolas", "微软雅黑", monospace;
+  /* 密档风：直角边框 */
+  --vp-border-radius: 2px;
+}
+
+.dark {
+  --vp-c-brand-1: #c6454b;
+  --vp-c-brand-2: #d4656b;
+  --vp-c-brand-3: #c6454b;
+  --vp-c-brand-soft: rgba(198, 69, 75, 0.16);
+  /* 旧站暗色底色 */
+  --vp-c-bg: #121417;
+  --vp-c-bg-elv: #1b1e22;
+  --vp-c-bg-soft: #23272c;
+  --vp-c-border: #363b42;
+  --vp-c-text-1: #e7e9ec;
+  --vp-c-text-2: #b3b9c1;
+  --vp-c-text-3: #8b929b;
+  --vp-c-divider: #363b42;
+}
+
+/* 侧边栏分组标题等宽风格 */
+.VPSidebarItem .text,
+.VPSidebarGroup .text {
+  font-size: 13px;
+}

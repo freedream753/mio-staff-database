@@ -1,0 +1,30 @@
+name: 报告错误
+description: 页面数据与游戏实际不符、错别字、图片失效等
+labels: ['错误报告', 'triage']
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 出错页面
+      description: 例: characters/SCP/c1-SCP-912.md（点角色页底部「报告错误」会自动填好）
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 错误类型
+      options:
+        - 数据与游戏不符
+        - 文案/错别字
+        - 图片问题
+        - 技能冷却/数值错误
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 正确信息是什么？
+      description: 请附依据（游戏内截图、实测记录、视频时间点等）
+    validations:
+      required: true

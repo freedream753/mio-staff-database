@@ -1,0 +1,59 @@
+name: 新增角色
+description: 档案库中还没有的角色，提交资料由维护者建档
+labels: ['新增角色', 'triage']
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 角色名称
+      description: 游戏内显示名称
+    validations:
+      required: true
+  - type: dropdown
+    id: faction
+    attributes:
+      label: 所属阵营
+      options:
+        - SCP
+        - D级人员
+        - 转生D级人员
+        - 安保部门
+        - 科研部门
+        - 其他（请在简介中说明）
+    validations:
+      required: true
+  - type: textarea
+    id: intro
+    attributes:
+      label: 简介
+      description: 该角色的定位、玩法特点等
+    validations:
+      required: true
+  - type: textarea
+    id: abilities
+    attributes:
+      label: 技能列表
+      description: 每行一条，格式：技能名 | 冷却秒数（没有写0） | 效果描述
+    validations:
+      required: false
+  - type: textarea
+    id: stats
+    attributes:
+      label: 基础数据
+      description: 生命、常用外号、出生地等，能提供多少写多少
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 档案图 / 截图
+      description: 可直接把图片粘贴/拖拽到本输入框，会自动上传为 Issue 附件
+    validations:
+      required: false
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 授权确认
+      options:
+        - label: 我同意以上内容以 CC BY-SA 3.0 协议随本站发布
+          required: true

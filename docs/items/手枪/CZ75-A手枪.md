@@ -1,0 +1,13 @@
+---
+title: "CZ75-A手枪"
+group: 物品
+category: "手枪"
+---
+
+# CZ75-A手枪
+
+> 原文写法：CZ75-A
+
+![CZ75-A手枪|100](/mio/武器/cz75a.webp)
+
+**携带角色：**  [快速反应小组盾牌手](/characters/%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E5%B0%8F%E7%BB%84/%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E5%B0%8F%E7%BB%84%E7%9B%BE%E7%89%8C%E6%89%8B)

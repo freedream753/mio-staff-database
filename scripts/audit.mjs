@@ -1,0 +1,215 @@
+/**
+ * 全站卡片审查脚本：对照源数据校验生成内容。
+ * 用法: node scripts/audit.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
+const DOCS = path.join(ROOT, 'docs');
+const PUB = path.join(DOCS, 'public');
+
+const read = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
+const sanitize = (s) => s.replace(/[\\/:*?"<>|\s]+/g, '').replace(/^[.]+/, '');
+
+const issues = [];
+const add = (loc, type, detail, fix) => issues.push({ loc, type, detail, fix });
+
+// ---------------- 源数据提取（独立于 parse-wiki 的简化版，用于交叉核对） ----------------
+
+function extractSourceChars() {
+  const out = [];
+  const files = [
+    ['RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md', 'main'],
+    ['RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md', '5k'],
+  ];
+  for (const [file, mode] of files) {
+    const lines = read(file).split(/\r?\n/);
+    let h1 = null, h2 = null, h3 = null, cur = null;
+    const flush = () => { if (cur) out.push(cur); cur = null; };
+    for (const line of lines) {
+      let m;
+      if (mode === 'main' && (m = line.match(/^# (?!#)(.+)/))) { flush(); h1 = m[1].trim(); }
+      else if ((m = line.match(/^## (?!#)(.+)/))) {
+        flush();
+        h2 = m[1].trim();
+        // 「事件特殊角色」大类下 H2 直接是角色
+        if (mode === 'main' && h1 === '事件特殊角色') cur = { name: h2, group: h1, faction: h1, lines: [] };
+      } else if ((m = line.match(/^### (?!#)(.+)/))) {
+        flush();
+        h3 = m[1].trim();
+        cur = { name: h3, group: mode === 'main' ? h1 : '5K模式', faction: mode === 'main' ? h2 : h3, lines: [], is5kStandalone: mode === '5k' };
+      } else if (mode === '5k' && (m = line.match(/^#### (?!#)(.+)/))) {
+        flush();
+        cur = { name: m[1].trim(), group: '5K模式', faction: h3, lines: [] };
+      } else if (cur) {
+        if (/单个角色列表/.test(line) && cur.is5kStandalone) { cur = null; continue; } // 5K 分组非角色，直接丢弃
+        cur.lines.push(line);
+      }
+    }
+    flush();
+  }
+  return out;
+}
+
+// ---------------- 1. 角色页校验 ----------------
+
+const charDirs = fs.readdirSync(path.join(DOCS, 'characters'));
+const genChars = []; // {file, factionDir, fm, body}
+for (const d of charDirs) {
+  for (const f of fs.readdirSync(path.join(DOCS, 'characters', d))) {
+    if (!f.endsWith('.md')) continue;
+    const full = path.join(DOCS, 'characters', d, f);
+    const raw = fs.readFileSync(full, 'utf8');
+    const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    if (!m) { add(`characters/${d}/${f}`, '格式', '缺少 frontmatter', '补齐 --- 块'); continue; }
+    const fm = {};
+    for (const l of m[1].split('\n')) {
+      const kv = l.match(/^(\w+):\s*(.*)$/);
+      if (!kv) continue;
+      let v = kv[2].trim();
+      try { v = JSON.parse(v); } catch { /* 保留原值 */ }
+      fm[kv[1]] = String(v);
+    }
+    genChars.push({ file: `characters/${d}/${f}`, dir: d, name: f.slice(0, -3), fm, body: m[2], raw });
+  }
+}
+
+const srcChars = extractSourceChars();
+const srcByName = new Map(srcChars.map((c) => [c.name, c]));
+
+for (const g of genChars) {
+  // frontmatter 必填字段
+  for (const k of ['name', 'group', 'faction', 'factionLabel', 'status']) {
+    if (!g.fm[k]) add(g.file, 'frontmatter', `缺少必填字段 ${k}`, '重新生成或手动补齐');
+  }
+  if (!['verified', 'draft', 'outdated'].includes(g.fm.status)) add(g.file, 'frontmatter', `status 非法值: ${g.fm.status}`, '应为 verified/draft/outdated');
+  // Obsidian 语法残留
+  // Obsidian 语法残留（[[..]] 双链；[[x](url) 形式的普通 Markdown 链接不算）
+  if (/\[\[[^\]\[]*\]\]/.test(g.raw)) add(g.file, '语法残留', '存在未转换的 [[...]] 双链', '检查链接目标是否在索引中');
+  if (g.raw.includes('[!') && / competition/.test('')) { /* noop */ }
+  if (/>\s*\[!/.test(g.raw)) add(g.file, '语法残留', '存在未转换的 > [!callout]', '转为 ::: 容器');
+  if (g.raw.includes('](mio/')) add(g.file, '路径', '存在未重写的 mio/ 相对路径', '应为 /mio/');
+  // ::: 配对
+  const opens = (g.raw.match(/^::: /gm) || []).length;
+  const closes = (g.raw.match(/^:::\s*$/gm) || []).length;
+  if (opens !== closes) add(g.file, '格式', `::: 容器不配对 (${opens} 开 / ${closes} 合)`, '补齐闭合标记');
+  // 组件 JSON 合法性
+  for (const comp of ['AbilityList', 'StatGrid']) {
+    const mm = g.raw.match(new RegExp(`<${comp} :\\w+='([^']*)'`));
+    if (mm) {
+      try { JSON.parse(mm[1].replaceAll('&#39;', "'")); } catch { add(g.file, '组件', `${comp} props JSON 解析失败`, '修正 JSON'); }
+    }
+  }
+  // 图片存在性
+  const imgPaths = [...g.raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g)].map((x) => x[1]);
+  for (const p of imgPaths) {
+    if (!fs.existsSync(path.join(PUB, decodeURIComponent(p.slice(1))))) add(g.file, '资源缺失', `图片不存在: ${p}`, '核对素材文件名');
+  }
+  // 图标路径（abilities JSON 内）
+  const ab = g.raw.match(/<AbilityList :abilities='([^']*)'/);
+  if (ab) {
+    try {
+      const arr = JSON.parse(ab[1].replaceAll('&#39;', "'"));
+      for (const a of arr) {
+        if (a.icon && !fs.existsSync(path.join(PUB, a.icon.slice(1)))) add(g.file, '资源缺失', `技能图标不存在: ${a.icon}`, '核对 mio/技能 路径');
+      }
+    } catch { /* 已在上面报 */ }
+  }
+  // 与源数据核对
+  const sc = srcByName.get(g.fm.name);
+  if (!sc) { add(g.file, '对照失败', '源数据中找不到同名角色节', '检查是否重名/被 5K 单角色列表吞并'); continue; }
+  const srcSkill = sc.lines.some((l) => l.trim().startsWith('| 图例') && l.includes('技能'));
+  const genAb = g.raw.includes('<AbilityList');
+  if (srcSkill !== genAb) add(g.file, '内容偏差', `技能节不符（源含技能表=${srcSkill}，生成含技能组件=${genAb}）`, '重新解析该节');
+  const srcStats = sc.lines.some((l) => l.trim().startsWith('| 属性'));
+  const genStats = g.raw.includes('<StatGrid');
+  if (srcStats && !genStats) add(g.file, '内容偏差', '源数据有属性表但页面缺属性节', '重新解析该节');
+  const srcDesc = sc.lines.some((l) => /^\*\*描述/.test(l));
+  if (srcDesc && !/## 描述/.test(g.raw)) add(g.file, '内容偏差', '源数据有描述但页面缺描述节', '重新解析该节');
+}
+
+// ---------------- 2. 覆盖率：源角色 vs 生成页 ----------------
+
+const genNames = new Set(genChars.map((g) => g.fm.name).filter(Boolean));
+for (const sc of srcChars) {
+  if (!genNames.has(sc.name)) add(`characters/(${sc.faction})`, '遗漏', `源数据角色「${sc.name}」没有生成页面`, '检查重名覆盖或解析丢失');
+}
+// 重复名
+const nameCount = new Map();
+for (const sc of srcChars) nameCount.set(sc.name, (nameCount.get(sc.name) || 0) + 1);
+for (const [n, c] of nameCount) if (c > 1) add('characters/', '重名', `角色名「${n}」在源数据出现 ${c} 次`, '生成时已加 -1 后缀，需人工确认');
+
+// ---------------- 3. 阵营页校验 ----------------
+
+const factionFiles = fs.readdirSync(path.join(DOCS, 'factions')).filter((f) => f.endsWith('.md') && f !== 'index.md');
+for (const f of factionFiles) {
+  const raw = fs.readFileSync(path.join(DOCS, 'factions', f), 'utf8');
+  if (/\[\[[^\]\[]*\]\]/.test(raw)) add(`factions/${f}`, '语法残留', '存在未转换的 [[...]]', '检查链接解析');
+  if (/>\s*\[!/.test(raw)) add(`factions/${f}`, '语法残留', '存在未转换 callout', '转 ::: 容器');
+  // 角色列表链接有效性
+  const links = [...raw.matchAll(/\]\(\/characters\/([^/)]+)\/([^/)]+)\)/g)];
+  for (const [, d, n] of links) {
+    const p = path.join(DOCS, 'characters', decodeURIComponent(d), decodeURIComponent(n) + '.md');
+    if (!fs.existsSync(p)) add(`factions/${f}`, '死链', `角色链接无效: /characters/${decodeURIComponent(d)}/${decodeURIComponent(n)}`, '修正目标或补页面');
+  }
+}
+
+// ---------------- 4. 事件 / 物品页校验 ----------------
+
+const evSrc = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md');
+const srcEvCats = [...evSrc.matchAll(/^## (?!#)(.+)（(\d+)）/gm)];
+for (const [, cat, cnt] of srcEvCats) {
+  const gen = path.join(DOCS, 'events', sanitize(cat) + '.md');
+  if (!fs.existsSync(gen)) { add(`events/${cat}`, '遗漏', '事件分类页缺失', '重新生成'); continue; }
+  const raw = fs.readFileSync(gen, 'utf8');
+  const rows = (raw.match(/^\| \*\*/gm) || []).length;
+  if (rows !== Number(cnt)) add(`events/${sanitize(cat)}`, '数量偏差', `源标注 ${cnt} 个事件，页面表格 ${rows} 行`, '核对解析是否丢行');
+  if (/\[\[[^\]\[]*\]\]/.test(raw)) add(`events/${sanitize(cat)}`, '语法残留', '存在未转换双链', '检查链接解析');
+}
+
+const itSrc = read('RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md');
+const srcItems = [...itSrc.matchAll(/^### (?!#)(.+)/gm)].map((m) => m[1].trim());
+for (const name of srcItems) {
+  const d = [...fs.readdirSync(path.join(DOCS, 'items'))].find((x) => fs.existsSync(path.join(DOCS, 'items', x, sanitize(name) + '.md')));
+  if (!d) add('items/', '遗漏', `源物品「${name}」没有生成页面`, '检查重名/解析丢失');
+}
+const itemFiles = [];
+for (const d of fs.readdirSync(path.join(DOCS, 'items'))) {
+  const p = path.join(DOCS, 'items', d);
+  if (!fs.statSync(p).isDirectory()) continue;
+  for (const f of fs.readdirSync(p)) itemFiles.push(`items/${d}/${f}`);
+}
+for (const rel of itemFiles) {
+  const raw = fs.readFileSync(path.join(DOCS, rel), 'utf8');
+  for (const mm of raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g)) {
+    if (!fs.existsSync(path.join(PUB, decodeURIComponent(mm[1].slice(1))))) add(rel, '资源缺失', `图片不存在: ${mm[1]}`, '核对素材');
+  }
+  const links = [...raw.matchAll(/\]\(\/characters\/([^/)]+)\/([^/)]+)\)/g)];
+  for (const [, d, n] of links) {
+    const p = path.join(DOCS, 'characters', decodeURIComponent(d), decodeURIComponent(n) + '.md');
+    if (!fs.existsSync(p)) add(rel, '死链', `携带角色链接无效: ${decodeURIComponent(n)}`, '修正目标');
+  }
+}
+
+// ---------------- 5. 与旧版 HTML 覆盖对照 ----------------
+
+const legacy = fs.readFileSync(path.join(PUB, 'legacy/index.html'), 'utf8');
+const legacyChars = [...legacy.matchAll(/class="ol-char"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
+const legacyNames = new Set(legacyChars);
+const missing = legacyChars.filter((n) => !genNames.has(n));
+// 旧版名与源名可能有细微差异（空格等），做一次宽松匹配
+const loose = new Set([...genNames].map((n) => n.replace(/\s+/g, '')));
+const reallyMissing = missing.filter((n) => !loose.has(n.replace(/\s+/g, '')));
+console.log(`旧版 HTML 角色数: ${legacyChars.length}，新站角色数: ${genNames.size}，宽松匹配后仍缺失: ${reallyMissing.length}`);
+
+// ---------------- 输出 ----------------
+
+console.log(`\n生成统计: 角色 ${genChars.length} 页 / 阵营 ${factionFiles.length} 页 / 事件 ${fs.readdirSync(path.join(DOCS, 'events')).length} 文件 / 物品 ${itemFiles.length} 页`);
+console.log(`发现问题: ${issues.length} 项\n`);
+const byType = {};
+for (const it of issues) byType[it.type] = (byType[it.type] || 0) + 1;
+for (const [t, n] of Object.entries(byType)) console.log(`  [${t}] ${n}`);
+console.log('');
+for (const it of issues) console.log(`▸ ${it.loc}\n  类型: ${it.type}\n  问题: ${it.detail}\n  建议: ${it.fix}\n`);

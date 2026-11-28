@@ -1,0 +1,36 @@
+name: 补充资料
+description: 为已有角色页面补充技能、说明、数据等内容
+labels: ['补充资料', 'triage']
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 目标页面
+      description: 例: characters/SCP/c1-SCP-912.md（点角色页底部「补充资料」会自动填好）
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 补充内容
+      description: 直接写你想补充的文字即可，维护者会帮你排进页面
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 资料来源
+      options:
+        - 游戏内实测
+        - 游戏内截图
+        - 其他服友提供
+        - RXSEND WIKI / 视频
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 授权确认
+      options:
+        - label: 我同意以上内容以 CC BY-SA 3.0 协议随本站发布
+          required: true
