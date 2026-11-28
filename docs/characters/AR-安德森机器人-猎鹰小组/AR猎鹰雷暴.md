@@ -31,8 +31,8 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%89%B9%E7%A7%8D%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-| 武器 | <img class="legend" src="/mio/武器/m600.webp" alt="M600轻机枪" loading="lazy"> | [M600轻机枪](/items/%E6%9C%BA%E6%9E%AA/M600%E8%BD%BB%E6%9C%BA%E6%9E%AA) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
+| 武器 | <img class="legend" src="/mio/武器/m600.webp" alt="M600轻机枪" loading="lazy"> | [M600轻机枪](/items/#m600轻机枪) |
 
 ## 属性
 

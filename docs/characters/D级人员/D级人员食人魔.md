@@ -32,7 +32,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/吃尸体.webp" alt="吃尸体" loading="lazy"> | [吃尸体](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E5%90%83%E5%B0%B8%E4%BD%93) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/吃尸体.webp" alt="吃尸体" loading="lazy"> | [吃尸体](/items/#吃尸体) |
 
 ## 属性
 

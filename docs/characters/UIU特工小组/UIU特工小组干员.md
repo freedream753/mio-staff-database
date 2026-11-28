@@ -20,10 +20,10 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-| 武器 | <img class="legend" src="/mio/武器/aug.webp" alt="AUG突击步枪" loading="lazy"> | [AUG突击步枪](/items/%E6%AD%A5%E6%9E%AA/AUG%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/#通用医疗包) |
+|  | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/#蓝色夜视仪) |
+| 武器 | <img class="legend" src="/mio/武器/aug.webp" alt="AUG突击步枪" loading="lazy"> | [AUG突击步枪](/items/#aug突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 属性

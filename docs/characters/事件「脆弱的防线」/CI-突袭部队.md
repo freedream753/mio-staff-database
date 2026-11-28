@@ -57,50 +57,50 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
-|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"> | [AK-alf步枪](/items/%E6%AD%A5%E6%9E%AA/AK-alf%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
+|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"> | [AK-alf步枪](/items/#ak-alf步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
-|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | <img class="legend" src="/mio/武器/m67_nade.webp" alt="M67手榴弹" loading="lazy"> | [M67手榴弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M67%E6%89%8B%E6%A6%B4%E5%BC%B9) |
-| 武器 | <img class="legend" src="/mio/武器/scarl.webp" alt="SCAR-L步枪" loading="lazy"> | [SCAR-L步枪](/items/%E6%AD%A5%E6%9E%AA/SCAR-L%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/#通用医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
+|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
+|  | <img class="legend" src="/mio/武器/m67_nade.webp" alt="M67手榴弹" loading="lazy"> | [M67手榴弹](/items/#m67手榴弹) |
+| 武器 | <img class="legend" src="/mio/武器/scarl.webp" alt="SCAR-L步枪" loading="lazy"> | [SCAR-L步枪](/items/#scar-l步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
-|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" loading="lazy"> | [F1手榴弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/F1%E6%89%8B%E6%A6%B4%E5%BC%B9) |
-| 武器 | <img class="legend" src="/mio/武器/m60.webp" alt="M60机枪" loading="lazy"> | [M60机枪](/items/%E6%9C%BA%E6%9E%AA/M60%E6%9C%BA%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
+|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
+|  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" loading="lazy"> | [F1手榴弹](/items/#f1手榴弹) |
+| 武器 | <img class="legend" src="/mio/武器/m60.webp" alt="M60机枪" loading="lazy"> | [M60机枪](/items/#m60机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/武器/m67_nade.webp" alt="M67手榴弹" loading="lazy"> | [M67手榴弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M67%E6%89%8B%E6%A6%B4%E5%BC%B9) |
-|  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-| 武器 | <img class="legend" src="/mio/武器/ak27.webp" alt="AK27突击步枪" loading="lazy"> | [AK27突击步枪](/items/%E6%AD%A5%E6%9E%AA/AK27%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| - | <img class="legend" src="/mio/武器/anm14.webp" alt="燃烧弹" loading="lazy"> | [燃烧弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/%E7%87%83%E7%83%A7%E5%BC%B9) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/武器/m67_nade.webp" alt="M67手榴弹" loading="lazy"> | [M67手榴弹](/items/#m67手榴弹) |
+|  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
+| 武器 | <img class="legend" src="/mio/武器/ak27.webp" alt="AK27突击步枪" loading="lazy"> | [AK27突击步枪](/items/#ak27突击步枪) |
+| - | <img class="legend" src="/mio/武器/anm14.webp" alt="燃烧弹" loading="lazy"> | [燃烧弹](/items/#燃烧弹) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" loading="lazy"> | [F1手榴弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/F1%E6%89%8B%E6%A6%B4%E5%BC%B9) |
-| 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"> | [AK-alf步枪](/items/%E6%AD%A5%E6%9E%AA/AK-alf%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" loading="lazy"> | [F1手榴弹](/items/#f1手榴弹) |
+| 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"> | [AK-alf步枪](/items/#ak-alf步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 补充信息

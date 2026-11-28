@@ -27,10 +27,10 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%89%B9%E7%A7%8D%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-| 物品栏 | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" loading="lazy"> | [M18烟雾弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M18%E7%83%9F%E9%9B%BE%E5%BC%B9) |
-| 武器 | <img class="legend" src="/mio/武器/r301.webp" alt="R-301突击步枪" loading="lazy"> | [R-301突击步枪](/items/%E6%AD%A5%E6%9E%AA/R-301%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
+| 物品栏 | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" loading="lazy"> | [M18烟雾弹](/items/#m18烟雾弹) |
+| 武器 | <img class="legend" src="/mio/武器/r301.webp" alt="R-301突击步枪" loading="lazy"> | [R-301突击步枪](/items/#r-301突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 属性

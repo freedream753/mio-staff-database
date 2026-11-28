@@ -31,9 +31,9 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%89%B9%E7%A7%8D%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-| - | <img class="legend" src="/mio/武器/energysword.webp" alt="能量剑" loading="lazy"> | [能量剑](/items/%E7%89%B9%E6%AE%8A%E4%B8%8E%E4%B8%93%E5%B1%9E%E6%AD%A6%E5%99%A8/%E8%83%BD%E9%87%8F%E5%89%91) |
-| 武器 | <img class="legend" src="/mio/武器/re45.webp" alt="RE-45手枪" loading="lazy"> | [RE-45手枪](/items/%E6%89%8B%E6%9E%AA/RE-45%E6%89%8B%E6%9E%AA) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
+| - | <img class="legend" src="/mio/武器/energysword.webp" alt="能量剑" loading="lazy"> | [能量剑](/items/#能量剑) |
+| 武器 | <img class="legend" src="/mio/武器/re45.webp" alt="RE-45手枪" loading="lazy"> | [RE-45手枪](/items/#re-45手枪) |
 
 ## 属性
 

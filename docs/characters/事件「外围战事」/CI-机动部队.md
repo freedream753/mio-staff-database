@@ -50,51 +50,51 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/svd.webp" alt="SVD射手步枪" loading="lazy"> | [SVD射手步枪](/items/%E7%8B%99%E5%87%BB%E4%B8%8E%E7%B2%BE%E7%A1%AE%E6%AD%A5%E6%9E%AA/SVD%E5%B0%84%E6%89%8B%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/svd.webp" alt="SVD射手步枪" loading="lazy"> | [SVD射手步枪](/items/#svd射手步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/%E6%AD%A5%E6%9E%AA/AK-74UModern%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/#ak-74umodern步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/%E6%AD%A5%E6%9E%AA/AK-74UModern%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/ak74_modern.webp" alt="AK-74U Modern步枪" loading="lazy"> | [AK-74U Modern步枪](/items/#ak-74umodern步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/ak5d.webp" alt="AK-5D自动步枪" loading="lazy"> | [AK-5D自动步枪](/items/%E6%AD%A5%E6%9E%AA/AK-5D%E8%87%AA%E5%8A%A8%E6%AD%A5%E6%9E%AA) |
-| - | <img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"> | [M32MGL榴弹枪](/items/%E9%87%8D%E6%AD%A6%E5%99%A8/M32MGL%E6%A6%B4%E5%BC%B9%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/ak5d.webp" alt="AK-5D自动步枪" loading="lazy"> | [AK-5D自动步枪](/items/#ak-5d自动步枪) |
+| - | <img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"> | [M32MGL榴弹枪](/items/#m32mgl榴弹枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/pecheneg.webp" alt="Pecheneg通用机枪" loading="lazy"> | [Pecheneg通用机枪](/items/%E6%9C%BA%E6%9E%AA/Pecheneg%E9%80%9A%E7%94%A8%E6%9C%BA%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/pecheneg.webp" alt="Pecheneg通用机枪" loading="lazy"> | [Pecheneg通用机枪](/items/#pecheneg通用机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | <img class="legend" src="/mio/武器/ak74z.webp" alt="AK-74 Zenith步枪" loading="lazy"> | [AK-74 Zenith步枪](/items/%E6%AD%A5%E6%9E%AA/AK-74Zenith%E6%AD%A5%E6%9E%AA) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/ak74z.webp" alt="AK-74 Zenith步枪" loading="lazy"> | [AK-74 Zenith步枪](/items/#ak-74zenith步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 补充信息
