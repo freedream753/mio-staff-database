@@ -338,6 +338,7 @@
   border-radius: var(--radius-card);
   background: var(--vp-c-bg-elv);
   padding: 32px 36px;
+  margin-bottom: 64px;
   animation: mio-fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 .home-community-text {
@@ -402,6 +403,7 @@
     grid-template-columns: 1fr;
     gap: 24px;
     padding: 28px;
+    margin-bottom: 48px;
   }
 }
 @media (max-width: 768px) {
