@@ -99,34 +99,6 @@ export default {
             animateItems(group, false);
           }
         });
-        /* ---------- 悬停展开 / 划走折叠（仅桌面端精确指针设备） ---------- */
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          // 当前悬停的阵营分组；行内子项间移动属于同一分组，不重复触发
-          let hoverGroup: Element | null = null;
-          document.addEventListener('mouseover', (e) => {
-            const t = e.target instanceof Element ? e.target : null;
-            const group = t?.closest('.VPSidebar .VPSidebarItem.level-1.collapsible') ?? null;
-            if (group === hoverGroup) return;
-            const prev = hoverGroup;
-            hoverGroup = group;
-            // 划离上一个阵营行：自动折叠（当前选中角色所在的阵营除外，保持常展开）
-            if (prev && !prev.classList.contains('collapsed') && !prev.classList.contains('has-active'))
-              toggleOne(prev);
-            // 划入新的阵营行：自动展开
-            if (group && group.classList.contains('collapsed')) toggleOne(group);
-          });
-          document.addEventListener('mouseout', (e) => {
-            // relatedTarget 为空说明鼠标已离开窗口，折叠当前悬停的阵营（当前选中阵营除外）
-            if (e.relatedTarget instanceof Element) return;
-            if (
-              hoverGroup &&
-              !hoverGroup.classList.contains('collapsed') &&
-              !hoverGroup.classList.contains('has-active')
-            )
-              toggleOne(hoverGroup);
-            hoverGroup = null;
-          });
-        }
         // 当前选中角色所在的阵营始终展开：拦截阵营行点击折叠（行内角色链接不受影响）
         document.addEventListener(
           'click',
