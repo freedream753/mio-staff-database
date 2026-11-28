@@ -110,6 +110,45 @@ export default {
           true
         );
 
+        /* ---------- 出生物品表同类栏合并 ---------- */
+        // 生成产物是 Markdown 表格（不支持 rowspan）：同分类的后续行首列为空单元格。
+        // 渲染后把「非空首列开始、连续空首列」的行组做 rowspan 合并，删除续行的空首列，
+        // 分类名在合并单元格内垂直居中（站务指定，同阵营页通用说明灰块规则互不影响）
+        const mergeEquipRows = () => {
+          document.querySelectorAll('.vp-doc table').forEach((tbl) => {
+            // 仅命中出生物品表：无表头 + 含图例图片（阵营信息等无表头信息表不合并）
+            if (
+              !tbl.querySelector('thead th:empty') ||
+              !tbl.querySelector('img.legend')
+            )
+              return;
+            const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+            let i = 0;
+            while (i < rows.length) {
+              let span = 1;
+              while (
+                i + span < rows.length &&
+                !rows[i + span].cells[0]?.textContent?.trim()
+              )
+                span++;
+              if (span > 1) {
+                const lead = rows[i].cells[0];
+                if (lead) {
+                  lead.rowSpan = span;
+                  for (let k = 1; k < span; k++) rows[i + k].cells[0]?.remove();
+                }
+              }
+              i += span;
+            }
+          });
+        };
+        mergeEquipRows();
+        // 路由切换后页面内容重新渲染，需对新 DOM 再次合并
+        watch(
+          () => route.path,
+          () => nextTick(mergeEquipRows)
+        );
+
         // 手风琴：点击使某分组展开时，收起同层其余已展开的分组。
         // 事件板块的具体阵营行（level-2）互斥范围限定在同一事件内。
         // 监听必须用捕获阶段：冒泡阶段的 document 监听会被侧边栏内部的
