@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress';
-import { buildSidebar } from '../../scripts/gen-sidebar.mjs';
+import { buildSidebar, buildFactionNav } from '../../scripts/gen-sidebar.mjs';
 
 const REPO = 'freedream753/mio-staff-database';
 
@@ -37,14 +37,11 @@ export default defineConfig({
       { text: '首页', link: '/' },
       {
         text: '角色',
+        link: '/characters/',
         items: [
           { text: '角色档案总览', link: '/characters/' },
-          { text: '开局阵营', link: '/characters/#开局阵营' },
-          { text: '基金会常规支援', link: '/characters/#基金会常规支援' },
-          { text: '未知支援阵营', link: '/characters/#未知支援阵营' },
-          { text: '事件支援阵营', link: '/characters/#事件支援阵营' },
-          { text: '事件特殊角色', link: '/characters/#事件特殊角色' },
-          { text: '5K模式', link: '/characters/#5k模式' },
+          // 点击阵营选项直达对应阵营总览页（/factions/<阵营>）
+          ...buildFactionNav(),
         ],
       },
       { text: '事件', link: '/events/' },

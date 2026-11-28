@@ -21,6 +21,47 @@ function parseName(mdPath) {
 
 const enc = (s) => encodeURIComponent(s);
 
+/* 与 VitePress 内置 slugify 保持一致（node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js），
+   保证侧边栏锚点与页面标题锚点完全对应 */
+const rControl = /[\u0000-\u001f]/g;
+const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'"“”‘’<>,.?/]+/g;
+const rCombining = /[\u0300-\u036F]/g;
+const slugify = (str) =>
+  str
+    .normalize('NFKD')
+    .replace(rCombining, '')
+    .replace(rControl, '')
+    .replace(rSpecial, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase();
+
+/* 解析物品一览页的标题结构：## 分类 → ### 条目 → #### 子条目，
+   用于把原「本页目录」的子项整合进左侧导航栏 */
+function parseItemsIndex() {
+  const INDEX = path.join(ROOT, 'docs/items/index.md');
+  const lines = fs.readFileSync(INDEX, 'utf8').split(/\r?\n/);
+  const cats = [];
+  let curCat = null;
+  let curItem = null;
+  for (const line of lines) {
+    let m;
+    if ((m = line.match(/^## (.+)$/))) {
+      curCat = { text: m[1].trim(), children: [] };
+      cats.push(curCat);
+      curItem = null;
+    } else if ((m = line.match(/^### (.+)$/))) {
+      if (!curCat) continue;
+      curItem = { text: m[1].trim(), children: [] };
+      curCat.children.push(curItem);
+    } else if ((m = line.match(/^#### (.+)$/))) {
+      if (curItem) curItem.children.push({ text: m[1].trim() });
+    }
+  }
+  return cats;
+}
+
 function factionGroup(entry) {
   const dir = path.join(CHAR_DIR, entry.dir);
   const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
@@ -34,13 +75,52 @@ function factionGroup(entry) {
   return { text: entry.label, collapsed: false, items };
 }
 
-function itemsGroup(entry) {
-  // 长页布局：分类条目锚点定位到 /items/ 页对应区块（slug 中 ASCII 字母会转小写）
-  return { text: entry.label, link: `/items/#${entry.dir.toLowerCase()}` };
+function itemsGroup(entry, itemsCats) {
+  // 分类挂载原「本页目录」中的子项（### 条目 / #### 子条目），锚点定位到 /items/ 页对应区块
+  const cat = itemsCats.find((c) => c.text === entry.label);
+  const children = (cat?.children ?? []).map((child) =>
+    child.children.length
+      ? {
+          text: child.text,
+          link: `/items/#${slugify(child.text)}`,
+          collapsed: true,
+          items: child.children.map((sub) => ({
+            text: sub.text,
+            link: `/items/#${slugify(sub.text)}`,
+          })),
+        }
+      : { text: child.text, link: `/items/#${slugify(child.text)}` }
+  );
+  return {
+    text: entry.label,
+    link: `/items/#${slugify(entry.dir)}`,
+    collapsed: true,
+    items: children,
+  };
+}
+
+/* 顶部导航「角色」下拉：按分组罗列全部阵营，点击阵营直达阵营总览页 */
+export function buildFactionNav() {
+  const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
+  const groups = [];
+  const map = new Map();
+  for (const entry of manifest) {
+    if (entry.type !== 'faction') continue;
+    const dir = path.join(CHAR_DIR, entry.dir);
+    if (!fs.existsSync(dir)) continue;
+    if (!map.has(entry.group)) {
+      const g = { text: entry.group, items: [] };
+      map.set(entry.group, g);
+      groups.push(g);
+    }
+    map.get(entry.group).items.push({ text: entry.label, link: `/factions/${enc(entry.dir)}` });
+  }
+  return groups;
 }
 
 export function buildSidebar(scope) {
   const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
+  const itemsCats = scope === 'items' || scope == null ? parseItemsIndex() : [];
   const groups = new Map();
   for (const entry of manifest) {
     if (entry.type === 'faction') {
@@ -57,7 +137,7 @@ export function buildSidebar(scope) {
       const dir = path.join(ITEMS_DIR, entry.dir);
       if (!fs.existsSync(dir)) continue;
       const g = groups.get('物品') ?? { text: '物品', collapsed: false, items: [] };
-      g.items.push(itemsGroup(entry));
+      g.items.push(itemsGroup(entry, itemsCats));
       groups.set('物品', g);
     }
   }
