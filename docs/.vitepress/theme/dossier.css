@@ -80,6 +80,27 @@
   padding-bottom: 12px;
 }
 
+/* ---------- 数据来源折叠块：页尾、与正文留距、默认展开 ---------- */
+.vp-doc details.source-details {
+  margin-top: 36px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 2px;
+  padding: 10px 14px;
+  background: var(--vp-c-bg-soft);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.vp-doc details.source-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--vp-c-text-2);
+  user-select: none;
+}
+.vp-doc details.source-details summary:hover { color: var(--vp-c-text-1); }
+.vp-doc details.source-details[open] summary { margin-bottom: 8px; }
+.vp-doc details.source-details p { font-size: 13.5px; margin: 0; color: var(--vp-c-text-2); }
+
 /* 小屏适配：收窄字距与编号块，避免长标题挤压 */
 @media (max-width: 640px) {
   .vp-doc h2 {

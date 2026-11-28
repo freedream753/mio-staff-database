@@ -71,6 +71,9 @@ status: "verified"
 
 <StatGrid :stats='{"生命":"165","体力":"100","速度":"-","背包":"8","出生地点":"支援平台","常用外号":"-"}' />
 
-::: details 数据来源
+<details class="source-details" open>
+<summary>数据来源</summary>
+
 数据来源：[【RX/MIO】全角色演示 UIU特工小组_游戏热门视频](https://www.bilibili.com/video/BV1K17e6HEpY)
-:::
+
+</details>

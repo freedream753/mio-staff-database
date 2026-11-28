@@ -50,6 +50,9 @@ SCP-062-FR是一种近战型异常，初始移动速度缓慢，无法使用shif
 
 <StatGrid :stats='{"生命":"1500","出生地":"重收容区及二楼收容间","常用外号":"小馋猫"}' />
 
-::: details 数据来源
+<details class="source-details" open>
+<summary>数据来源</summary>
+
 数据来源：[【RXMIO】062-FR 「完美捕食者」技能组演示_游戏热门视频](https://www.bilibili.com/video/BV1rneX6uE8h)
-:::
+
+</details>

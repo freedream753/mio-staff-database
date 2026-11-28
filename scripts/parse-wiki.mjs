@@ -296,8 +296,8 @@ function renderChar(c) {
   }
   const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
-  // 数据来源固定页尾，可折叠（不占用编号章节）
-  if (x.source) L.push('::: details 数据来源', x.source, ':::', '');
+  // 数据来源固定页尾，默认展开的折叠块（与正文拉开间距）
+  if (x.source) L.push('<details class="source-details" open>', '<summary>数据来源</summary>', '', x.source, '', '</details>', '');
   return L.join('\n');
 }
 
