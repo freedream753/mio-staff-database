@@ -154,6 +154,48 @@ export default {
         );
         mergeEquipRows(document.body);
 
+        /* ---------- 出生物品表合并组整组悬停点亮 ---------- */
+        // 原生 tr:hover 只点亮单行，rowspan 分组内其余行不响应（站务要求整组点亮）。
+        // 悬停任意行时向上回溯找到该组的首行（rowspan>1 的分类单元格所在行），
+        // 给组内全部行挂 mio-grp-hover 类，由 CSS 统一亮起；移出即清除
+        let grpHoverRows: HTMLTableRowElement[] | null = null;
+        const clearGrpHover = () => {
+          grpHoverRows?.forEach((r) => r.classList.remove('mio-grp-hover'));
+          grpHoverRows = null;
+        };
+        document.addEventListener(
+          'mouseover',
+          (e) => {
+            const t = e.target;
+            if (!(t instanceof Element)) return;
+            clearGrpHover();
+            const tr = t.closest('.vp-doc tbody tr');
+            const tbl = tr?.closest('table');
+            // 仅出生物品表（无表头 + 含图例）需要整组点亮
+            if (
+              !tr ||
+              !tbl ||
+              !tbl.querySelector('thead th:empty') ||
+              !tbl.querySelector('img.legend')
+            )
+              return;
+            const rows = Array.from(tr.parentElement!.children) as HTMLTableRowElement[];
+            const idx = rows.indexOf(tr as HTMLTableRowElement);
+            // 回溯到组首行：其首个单元格 rowSpan>1 且覆盖当前行
+            let start = idx;
+            while (
+              start > 0 &&
+              !((rows[start - 1].cells[0]?.rowSpan ?? 0) > 1 && start - 1 + (rows[start - 1].cells[0]?.rowSpan ?? 0) > idx)
+            )
+              start--;
+            const span = rows[start].cells[0]?.rowSpan ?? 1;
+            grpHoverRows = rows.slice(start, start + span);
+            grpHoverRows.forEach((r) => r.classList.add('mio-grp-hover'));
+          },
+          true
+        );
+        document.documentElement.addEventListener('mouseleave', clearGrpHover);
+
         // 手风琴：点击使某分组展开时，收起同层其余已展开的分组。
         // 事件板块的具体阵营行（level-2）互斥范围限定在同一事件内。
         // 监听必须用捕获阶段：冒泡阶段的 document 监听会被侧边栏内部的

@@ -101,6 +101,10 @@
 .vp-doc tbody tr:hover td {
   background: var(--vp-c-bg-elv);
 }
+/* 出生物品表：合并分组整组点亮（组内任意行悬停，全部行高亮，类名由主题 JS 挂载） */
+.vp-doc tbody tr.mio-grp-hover td {
+  background: var(--vp-c-bg-elv);
+}
 /* 无表头表格（栏/值类信息表、物品栏）：隐藏置空的表头行 */
 .vp-doc thead:has(th:empty) {
   display: none;
