@@ -105,21 +105,15 @@ body {
   }
 }
 
-/* ---------- 导航栏布局统一：标题最左 / 导航最右 / 搜索框居中 ---------- */
-/* 仅在桌面宽度生效：960~1080px 区间导航项较多，搜索框保持默认位置避免重叠 */
-@media (min-width: 1080px) {
-  .VPNavBar .container {
-    position: relative;
-  }
-  /* 取消 content-body 自身的定位，让搜索框以整条头部栏为基准居中 */
+/* ---------- 导航栏布局统一：搜索框最左置（紧跟「档案库」标题右侧）/ 导航菜单最右 ---------- */
+/* 桌面端生效：content-body 改为左对齐排列，导航菜单用 auto 外边距推至最右 */
+@media (min-width: 960px) {
   .VPNavBar .content-body {
-    position: static !important;
+    justify-content: flex-start;
   }
-  .VPNavBar .content-body .search {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+  /* 仅匹配 content-body 的直接子元素（导航菜单本体），不影响下拉面板 */
+  .VPNavBar .content-body > .menu {
+    margin-left: auto;
   }
 }
 
