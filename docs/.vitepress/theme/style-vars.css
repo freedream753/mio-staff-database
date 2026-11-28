@@ -284,6 +284,11 @@ html {
   justify-content: center;
   margin: 14px 0;
 }
+/* 出生物品表格（无表头）：图例列收窄至刚好容纳 96×96 图例，剩余空间让给物品名列 */
+.vp-doc table:has(thead th:empty) :is(td, th):has(> img.legend) {
+  width: 1px;
+  white-space: nowrap;
+}
 
 /* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
 .vp-doc .item-card {
