@@ -328,6 +328,10 @@ html {
 .vp-doc table:has(thead th:empty) td.mio-grp-lead {
   vertical-align: top;
 }
+/* 「或」分隔行（落锤特战A连无畏战士武器二选一）：横跨整行、居中 */
+.vp-doc td.mio-or-cell {
+  text-align: center;
+}
 
 /* 技能模块子功能表（落锤特战A连指挥官「智能操作平台」，站务指定）：
    无表头，图例与技能卡图标同规格（60px / 2px圆角 / 同灰底描边），

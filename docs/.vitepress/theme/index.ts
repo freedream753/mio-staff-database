@@ -153,6 +153,19 @@ export default {
               }
               i += span;
             }
+            // 「或」分隔行（落锤特战A连无畏战士武器二选一）：删除其余空单元格，
+            // 合并为横跨整行的单元格（扣除分类列 rowspan 占用的首列）并居中
+            rows.forEach((tr) => {
+              if (tr.textContent.trim() !== '或') return;
+              const orCell = Array.from(tr.cells).find((c) => c.textContent.trim() === '或');
+              if (!orCell) return;
+              const totalCols = tbl.rows[0]?.cells.length ?? tr.cells.length;
+              Array.from(tr.cells).forEach((c) => {
+                if (c !== orCell) c.remove();
+              });
+              orCell.colSpan = Math.max(1, totalCols - 1);
+              orCell.classList.add('mio-or-cell');
+            });
             // 分类名定位：保持在组首行的原位，并在首行高度内垂直居中
             //（即未合并时单行格子的居中位置）。合并后单元格顶对齐，用「首行高度与
             // 文字行高之差的一半」作为上内边距精确校准；图标固定 96px，首行高度稳定
