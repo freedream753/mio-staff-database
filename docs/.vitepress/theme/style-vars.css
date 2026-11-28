@@ -105,6 +105,15 @@ body {
   .VPNavBar:not(.has-sidebar) .title {
     padding-left: 24px;
   }
+  /* 右侧内边距与档案页（has-sidebar 默认 32px）保持一致，导航菜单右缘对齐 */
+  .VPNavBar:not(.has-sidebar) .content {
+    padding-right: 32px;
+  }
+}
+@media (min-width: 1440px) {
+  .VPNavBar:not(.has-sidebar) .content {
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + 32px);
+  }
 }
 
 /* ---------- 导航栏标题：最左对齐（默认主题在宽屏下会将标题向内缩进） ---------- */
