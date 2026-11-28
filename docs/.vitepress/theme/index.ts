@@ -32,63 +32,84 @@ export default {
       watch(() => route.path, updateTocFlag, { immediate: true });
 
       /* ---------- 侧边栏手风琴：同一时间只展开一个阵营分组，上一个自动折叠 ---------- */
-      /* ---------- 展开/折叠高度动效：用 Web Animations API 直接驱动 max-height 过渡，
-         不依赖 CSS transition 的触发时机（类名翻转与行内样式同帧竞争会导致展开动画
-         偶发丢失）；记录运行中的动画对象，快速连续切换时从当前高度平滑反向 ---------- */
-      const runningAnims = new WeakMap<Element, Animation>();
-      const animateItems = (g: Element, expanding: boolean) => {
-        const items = g.querySelector(':scope > .items') as HTMLElement | null;
-        if (!items) return;
-        const prev = runningAnims.get(g);
+      /* ---------- 展开/折叠高度动效：不依赖点击监听器与 Vue 类名翻转的时序，
+         改用 MutationObserver 在类名翻转完成后、绘制前驱动 Web Animations API——
+         展开方向从 0 过渡到全高，折叠方向先行内强制显示测得全高再过渡到 0，
+         快速连续切换时从当前动画高度平滑反向 ---------- */
+      const runningAnims = new WeakMap<HTMLElement, Animation>();
+      const animateItems = (items: HTMLElement, expanding: boolean) => {
+        const prev = runningAnims.get(items);
+        // 折叠后主题规则会把 .items 置为 display:none，动画期间行内强制显示并裁剪
+        if (!expanding) {
+          items.style.setProperty('display', 'block', 'important');
+          items.style.setProperty('overflow', 'hidden');
+        }
         const from =
           prev && prev.playState === 'running'
             ? parseFloat(getComputedStyle(items).maxHeight) || 0
-            : items.getBoundingClientRect().height;
+            : expanding
+              ? 0
+              : items.scrollHeight;
         prev?.cancel();
         const to = expanding ? items.scrollHeight : 0;
-        if (Math.abs(to - from) < 1) return;
+        const cleanup = () => {
+          items.style.removeProperty('display');
+          items.style.removeProperty('overflow');
+        };
+        if (Math.abs(to - from) < 1) {
+          cleanup();
+          return;
+        }
         const anim = items.animate(
           [{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }],
           { duration: 240, easing: 'ease' }
         );
-        runningAnims.set(g, anim);
+        anim.finished.catch(() => {});
+        anim.onfinish = cleanup;
+        anim.oncancel = cleanup;
+        runningAnims.set(items, anim);
       };
       // 对阵营分组（level-1 可折叠组）派发一次切换点击：无链接分组靠点击 .item 行切换，
-      // 带链接的分组靠点击 .caret 箭头切换
+      // 带链接的分组靠点击 .caret 箭头切换（动效由 MutationObserver 统一驱动）
       const toggleOne = (g: Element) => {
-        const expanding = g.classList.contains('collapsed');
         const hit = g.classList.contains('is-link')
           ? g.querySelector(':scope > .item > .caret')
           : g.querySelector(':scope > .item');
         (hit as HTMLElement | null)?.click();
-        animateItems(g, expanding);
       };
-      watch(
-        () => route.path,
-        () => {
-          if (typeof document === 'undefined') return;
-          // 跳转到其他阵营的页面后（含自动展开当前阵营），收起未包含当前页的阵营
-          setTimeout(() => {
-            document
-              .querySelectorAll(
-                '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed):not(.has-active)'
-              )
-              .forEach((g) => toggleOne(g));
-          }, 0);
-        }
-      );
       onMounted(() => {
-        // 手风琴：点击使某阵营展开时，收起其余已展开的阵营
+        // 类名翻转 → 驱动高度动效（观察器回调在绘制前运行，动画从本帧开始）
+        const sidebar = document.querySelector('.VPSidebar');
+        if (sidebar) {
+          const mo = new MutationObserver((muts) => {
+            for (const m of muts) {
+              const section = m.target as Element;
+              if (!section.classList.contains('collapsible')) continue;
+              const items = section.querySelector(
+                ':scope > .items'
+              ) as HTMLElement | null;
+              if (!items) continue;
+              animateItems(items, !section.classList.contains('collapsed'));
+            }
+          });
+          mo.observe(sidebar, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class']
+          });
+        }
+        // 手风琴：点击使某阵营展开时，收起其余已展开的阵营。
+        // 点击引发的类名翻转在宏任务中必然已完成，此时读类名判断最终状态
         document.addEventListener('click', (e) => {
           if (!e.isTrusted) return; // 忽略程序派发的点击，避免死循环
           const target = e.target;
           if (!(target instanceof Element)) return;
-          const group = target.closest('.VPSidebar .VPSidebarItem.level-1.collapsible');
+          const group = target.closest(
+            '.VPSidebar .VPSidebarItem.level-1.collapsible'
+          );
           if (!group) return;
-          // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它
-          if (group.classList.contains('collapsed')) {
-            animateItems(group, true);
-            setTimeout(() => {
+          setTimeout(() => {
+            if (!group.classList.contains('collapsed')) {
               document
                 .querySelectorAll(
                   '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
@@ -96,11 +117,8 @@ export default {
                 .forEach((g) => {
                   if (g !== group) toggleOne(g);
                 });
-            }, 0);
-          } else {
-            // 点击折叠已展开的分组：同样驱动高度过渡
-            animateItems(group, false);
-          }
+            }
+          }, 0);
         });
         document.addEventListener(
           'click',
@@ -121,6 +139,20 @@ export default {
           true
         );
       });
+      // 跳转到其他阵营的页面后（含页尾上一名/下一名角色切换），收起未包含当前页的阵营
+      watch(
+        () => route.path,
+        () => {
+          if (typeof document === 'undefined') return;
+          setTimeout(() => {
+            document
+              .querySelectorAll(
+                '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed):not(.has-active)'
+              )
+              .forEach((g) => toggleOne(g));
+          }, 0);
+        }
+      );
       return () =>
         h(DefaultTheme.Layout, null, {
           // 页面切换过渡的触发器（隐藏元素）
