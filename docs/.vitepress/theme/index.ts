@@ -184,13 +184,16 @@ export default {
               return;
             const rows = Array.from(tr.parentElement!.children) as HTMLTableRowElement[];
             const idx = rows.indexOf(tr as HTMLTableRowElement);
-            // 回溯到组首行：其首个单元格 rowSpan>1 且覆盖当前行
+            // 回溯到覆盖当前行的组首行：其首个单元格 rowSpan>1 且覆盖范围包含当前行。
+            // 组首行自身被悬停时 k=idx 即命中；找不到覆盖行则组就是当前行（单行分类）
             let start = idx;
-            while (
-              start > 0 &&
-              !((rows[start - 1].cells[0]?.rowSpan ?? 0) > 1 && start - 1 + (rows[start - 1].cells[0]?.rowSpan ?? 0) > idx)
-            )
-              start--;
+            for (let k = idx; k >= 0; k--) {
+              const rs = rows[k].cells[0]?.rowSpan ?? 1;
+              if (rs > 1 && k + rs > idx) {
+                start = k;
+                break;
+              }
+            }
             const span = rows[start].cells[0]?.rowSpan ?? 1;
             grpHoverRows = rows.slice(start, start + span);
             grpHoverRows.forEach((r) => r.classList.add('mio-grp-hover'));
