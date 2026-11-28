@@ -318,9 +318,10 @@ const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
 const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
 function extractChar(c) {
-  const out = { image: null, desc: [], gameplay: [], abilities: [], upgrades: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
+  const out = { image: null, desc: [], gameplay: [], abilities: [], abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
   let mode = null;
   let pendingLabel = null; // 紧邻表格的加粗分组标签（如「换装前装备」），随下一个表格输出
+  const grpBuf = []; // SCP-2012 分形态技能：形态标签与说明文字暂存区，随下一个技能表输出
   const lines = c.lines;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -348,15 +349,24 @@ function extractChar(c) {
         // 按表头名定位列，兼容有无「快捷键」列的变体
         const col = (h) => t.header.findIndex((x) => x === h);
         const iIcon = 0, iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却');
+        const cards = [];
         for (const r of t.rows) {
           const icon = r[iIcon]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
-          out.abilities.push({
+          cards.push({
             icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
             name: r[iName] || null,
             key: iKey >= 0 && r[iKey] && r[iKey] !== '-' ? r[iKey] : null,
             desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
             cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
           });
+        }
+        if (c.name === 'SCP-2012') {
+          // 单角色特例（站务指定，仅 SCP-2012）：技能按源数据的形态分段（剑/盾剑/弩），
+          // 暂存区的形态标签与说明文字随本表输出为分组
+          out.abilityGroups.push({ label: grpBuf[0] ?? null, desc: grpBuf.slice(1).join('\n') || null, items: cards });
+          grpBuf.length = 0;
+        } else {
+          out.abilities.push(...cards);
         }
       } else if (t.header[0] === '图例' && t.header.includes('升级项')) {
         // 升级项表（如 SCP-062-FR）：带快捷键/图例的主动升级项并入技能卡片列表尾部，
@@ -411,6 +421,8 @@ function extractChar(c) {
       const text = convertLinks(fixImg(line.trim()));
       // 数据引用统一抽取到页尾（参考 SCP 文档的引用规范）
       if (/^数据引用[:：]/.test(text)) { out.refs.push(text.replace(/^数据引用[:：]\s*/, '')); continue; }
+      // SCP-2012 分形态技能：形态标签与说明文字（非编号行）暂存，随下一个技能表输出为分组
+      if (c.name === 'SCP-2012' && mode !== 'desc' && !/^\d+\.\s/.test(text)) { grpBuf.push(text); continue; }
       if (mode === 'gameplay') out.gameplay.push(text);
       else out.desc.push(text);
     }
@@ -459,7 +471,8 @@ function renderChar(c) {
 
   if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
   if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
-  if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
+  if (x.abilityGroups.length) L.push('## 技能', '', `<AbilityList :groups='${JSON.stringify(x.abilityGroups).replaceAll("'", '&#39;')}' />`, '');
+  else if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
   if (x.upgrades.length) L.push('## 升级项', '', `<UpgradeList :upgrades='${JSON.stringify(x.upgrades).replaceAll("'", '&#39;')}' />`, '');
   const renderCalloutLinked = (co) => renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) });
   if (x.callouts.length) {
