@@ -274,19 +274,16 @@ html {
 
 /* ---------- 警示框：角色页「注意事项」标题下的 warning 容器均未带自定义标题，
    默认渲染的「WARNING」标题栏与上方标题重复且为无意义英文，隐藏之；
-   同时去掉默认黄底黄边，统一为档案风格的红边扁平提示框 ---------- */
+   容器样式全部去掉（无底色无边框无内边距），条目按普通列表带序号呈现 ---------- */
 .vp-doc .custom-block.warning .custom-block-title {
   display: none;
 }
 .vp-doc .custom-block.warning {
   background: transparent;
-  border: 1px solid var(--vp-c-border);
-  border-left: 3px solid var(--mio-red);
+  border: none;
+  border-radius: 0;
+  padding: 0;
   color: var(--vp-c-text-1);
-  padding: 12px 16px;
-}
-.vp-doc .custom-block.warning div[class*='language-'] {
-  background: var(--vp-c-bg-soft);
 }
 
 /* ---------- 角色页「描述」与立绘同行：立绘右浮、描述居左 ----------
