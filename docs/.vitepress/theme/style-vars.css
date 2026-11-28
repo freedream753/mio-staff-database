@@ -161,17 +161,6 @@ html {
   }
 }
 
-/* ---------- 档案页内容列：外框统一 1200px（与导航容器精确对齐） ----------
-   归零默认主题 .content 左右各 32px 内边距，正文实际可用宽度保持 1200px */
-@media (min-width: 1280px) {
-  .VPDoc.has-sidebar .content {
-    flex: 0 1 1200px;
-    max-width: 1200px;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-}
-
 /* ---------- 页脚容器：与 1200px 内容列对齐（容器自身 48px 内边距计入） ---------- */
 .VPFooter .container {
   max-width: 1248px;
@@ -184,28 +173,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
     animation: none !important;
-  }
-}
-
-/* ---------- 侧边栏：统一贴左通高，取消宽屏下的向内缩进 ---------- */
-/* 默认主题使用 .VPSidebar[data-v-xxx] 这类带属性选择器的规则，必须用 !important 压过 */
-.VPSidebar {
-  padding-left: 24px !important;
-  padding-right: 16px !important;
-  border-right: 1px solid var(--vp-c-divider);
-}
-@media (min-width: 1440px) {
-  .VPSidebar {
-    padding-left: 24px !important;
-    padding-right: 16px !important;
-    width: var(--vp-sidebar-width) !important;
-  }
-  /* 内容区偏移与贴左后的侧边栏宽度保持一致；
-     padding-right 必须同步归零，否则基础样式的 calc((100vw - 1264px)/2) 右留白
-     会让居中区域本身不对称，正文整体偏左 */
-  .VPContent.has-sidebar {
-    padding-left: var(--vp-sidebar-width) !important;
-    padding-right: 0 !important;
   }
 }
 
@@ -262,23 +229,6 @@ html {
   .VPSidebar .VPSidebarItem.collapsible > .items,
   .VPSidebar .VPSidebarItem.collapsible:not(.collapsed) > .items {
     transition: none;
-  }
-}
-
-/* ---------- 档案页阅读列：正文 1200px 与首页内容列同宽，右栏目录保持 248px ---------- */
-@media (min-width: 1280px) {
-  /* 默认主题 .VPDoc.has-aside .content-container 带 scoped 属性选择器（编译后 0,4,0），
-     普通选择器压不过其 688px 上限，必须用 !important */
-  .VPDoc .content-container {
-    max-width: 1200px !important;
-  }
-  .VPDoc .aside {
-    /* 默认主题 aside 带 flex-grow:1 + width:100%，会吸走全部剩余空间把正文挤到最左，
-       必须改为定宽不伸缩，才能让容器 justify-content:center 真正居中 */
-    flex: none;
-    width: 248px;
-    padding-left: 24px;
-    max-width: 248px;
   }
 }
 
@@ -383,9 +333,3 @@ html {
   display: none;
 }
 
-/* ---------- 无右侧目录页面（物品/事件一览）：正文列在剩余空间内水平居中 ---------- */
-@media (min-width: 1280px) {
-  .VPDoc.has-sidebar:not(.has-aside) .container {
-    justify-content: center;
-  }
-}
