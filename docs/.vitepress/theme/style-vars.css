@@ -110,9 +110,11 @@ body {
     padding-right: 32px;
   }
 }
+/* ---------- 宽屏（≥1440px）：取消默认主题把导航栏向居中内容列对齐的内收规则，
+   让导航菜单与切换开关始终贴住窗口最右缘（覆盖首页与档案页两种布局） ---------- */
 @media (min-width: 1440px) {
-  .VPNavBar:not(.has-sidebar) .content {
-    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + 32px);
+  .VPNavBar .content {
+    padding-right: 32px !important;
   }
 }
 
