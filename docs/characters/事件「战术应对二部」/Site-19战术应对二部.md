@@ -73,7 +73,7 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E9%98%B2%E6%AF%92%E9%9D%A2%E5%85%B7) |
-| 武器 | <img class="legend" src="/mio/武器/USR.webp" alt="M40A1狙击步枪" loading="lazy"> | [USR狙击步枪](/items/%E7%8B%99%E5%87%BB%E4%B8%8E%E7%B2%BE%E7%A1%AE%E6%AD%A5%E6%9E%AA/USR%E7%8B%99%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 武器 | <img class="legend" src="/mio/武器/usr.webp" alt="M40A1狙击步枪" loading="lazy"> | [USR狙击步枪](/items/%E7%8B%99%E5%87%BB%E4%B8%8E%E7%B2%BE%E7%A1%AE%E6%AD%A5%E6%9E%AA/USR%E7%8B%99%E5%87%BB%E6%AD%A5%E6%9E%AA) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | 三级警卫权限卡 |
 
 |  |  |  |

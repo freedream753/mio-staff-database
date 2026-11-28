@@ -32,6 +32,28 @@ const IMG_FIX = {
   '/mio/武器/famas%20(2).webp': '/mio/武器/famas.webp',
   '/mio/武器/famas%20(2': '/mio/武器/famas.webp',
 };
+
+// /mio/ 资源真实文件名索引：对引用做大小写校正。
+// Windows 文件系统大小写不敏感，源数据的错误大小写在本地难以察觉；
+// 但 VitePress dev 的模块解析与 GitHub Pages 的文件服务均区分大小写，
+// 错误大小写会导致 dev 下整页 404（import 失败）或生产环境图片 404。
+const MIO_DIR = path.join(ROOT, 'docs/public/mio');
+const mioFileIndex = new Map(); // 小写相对路径 → 实际相对路径
+(function indexMio(dir, rel = '') {
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const r = rel ? `${rel}/${f.name}` : f.name;
+    if (f.isDirectory()) indexMio(path.join(dir, f.name), r);
+    else mioFileIndex.set(r.toLowerCase().replaceAll('\\', '/'), r.replaceAll('\\', '/'));
+  }
+})(MIO_DIR);
+const correctMioCase = (url) => {
+  const m = url.match(/^\/mio\/(.+)$/);
+  if (!m) return url;
+  const rel = decodeURIComponent(m[1]).replaceAll('\\', '/');
+  const fixed = mioFileIndex.get(rel.toLowerCase());
+  // 命中实际文件时按真实大小写返回；未命中（资源确实缺失）保持原样，交由 audit 报告
+  return fixed ? '/mio/' + fixed.replace(/ /g, '%20') : url;
+};
 const read = (f) =>
   readRaw(f)
     .replaceAll('mio/武器/famas%20(2).webp', 'mio/武器/famas.webp') // 源引用错误：URL 缺闭合括号、以 (2 结尾
@@ -41,8 +63,8 @@ const fixImg = (t) =>
     .replaceAll('](mio/', '](/mio/')
     // 路径内允许一层成对括号（如 g36%20(2).webp）
     .replace(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g, (m, p) => {
-      const fixed = IMG_FIX[p] ?? p;
-      return '](' + fixed.replace(/ /g, '%20') + ')';
+      const mapped = IMG_FIX[p] ?? p;
+      return '](' + correctMioCase(mapped) + ')';
     });
 
 // ---------------- 通用解析工具 ----------------
@@ -78,11 +100,15 @@ function parseCallout(lines) {
 const renderCallout = (c) =>
   [`::: ${c.type}${c.title && c.title !== '注意' ? ' ' + c.title : ''}`, c.content.join('\n'), ':::'].join('\n');
 
+/** 图片路径修正：源数据中的大小写笔误（Vite 资源解析区分大小写，Windows 文件系统不区分） */
+const SRC_FIXES = { '/mio/武器/usr.webp': '/mio/武器/usr.webp' };
+const fixSrcCase = (t) => t.replace(/\/mio\/[^"'()\s]+\.webp/gi, (m) => SRC_FIXES[m.toLowerCase()] ?? m);
+
 /** 把 Markdown 图例图片统一转为固定尺寸的 <img class="legend">（旧站 |100 / |60 尺寸语义 → 统一 96×96） */
 const mdImgToHtml = (t, cls = 'legend') =>
   t.replace(
     /!\[([^|\]]*)(?:\|(\d+))?\]\(((?:[^()\s]|\([^)]*\))+)\)/g,
-    (m, alt, size, src) => `<img class="${cls}" src="${src}" alt="${(alt || '').trim()}" loading="lazy">`
+    (m, alt, size, src) => `<img class="${cls}" src="${fixSrcCase(src)}" alt="${(alt || '').trim()}" loading="lazy">`
   );
 
 // ---------------- 第一遍：解析结构 ----------------

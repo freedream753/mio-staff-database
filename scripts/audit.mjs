@@ -200,7 +200,42 @@ for (const rel of itemFiles) {
   }
 }
 
-// ---------------- 5. 与旧版 HTML 覆盖对照 ----------------
+// ---------------- 5. 全站图片引用校验（含大小写） ----------------
+// Windows 文件系统大小写不敏感，existsSync 查不出大小写错误；
+// 但 VitePress dev 的模块解析与 GitHub Pages 的文件服务均区分大小写：
+// 错误大小写会导致 dev 下整页 404（import 失败）或生产环境图片 404。
+{
+  const mioIndex = new Map(); // 小写相对路径 → 实际相对路径
+  (function indexMio(dir, rel = '') {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${f.name}` : f.name;
+      if (f.isDirectory()) indexMio(path.join(dir, f.name), r);
+      else mioIndex.set(r.toLowerCase().replaceAll('\\', '/'), r.replaceAll('\\', '/'));
+    }
+  })(path.join(PUB, 'mio'));
+  const mdFiles = [];
+  const walk = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (f.name.endsWith('.md')) mdFiles.push(p);
+    }
+  };
+  for (const d of ['characters', 'items', 'events', 'factions', 'meta', 'guides']) walk(path.join(DOCS, d));
+  for (const f of mdFiles) {
+    const raw = fs.readFileSync(f, 'utf8');
+    for (const mm of raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)|src="(\/mio\/[^"]+)"/g)) {
+      const ref = mm[1] ?? mm[2];
+      const rel = decodeURIComponent(ref.slice('/mio/'.length)).replaceAll('\\', '/');
+      const actual = mioIndex.get(rel.toLowerCase());
+      const loc = path.relative(ROOT, f).replaceAll('\\', '/');
+      if (!actual) add(loc, '资源缺失', `图片不存在: ${ref}`, '核对素材文件名');
+      else if (actual !== rel) add(loc, '大小写错误', `图片引用 ${ref} 实际文件为 ${actual}`, '重新运行 parse-wiki.mjs 自动校正');
+    }
+  }
+}
+
+// ---------------- 6. 与旧版 HTML 覆盖对照 ----------------
 
 const legacy = fs.readFileSync(path.join(PUB, 'legacy/index.html'), 'utf8');
 const legacyChars = [...legacy.matchAll(/class="ol-char"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
