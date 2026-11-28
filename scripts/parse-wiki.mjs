@@ -287,7 +287,7 @@ function convertLinks(text) {
       const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
       if (slug) return `[${label}](/items/#${slug})`;
     } else if (docType === 'events') {
-      // 事件文档整体引用（如阵营页「事件档案」行）：指向事件一览页
+      // 事件文档整体引用（如阵营页「事件档案」行）：指向事件档案库页
       return `[${label}](/events/)`;
     }
     return label;
@@ -1005,7 +1005,7 @@ for (const cat of itemCats) {
   const evIntroBlock = eventIntro.length ? `${convertLinks(eventIntro.join('\n'))}\n\n` : '';
   fs.writeFileSync(
     path.join(OUT.events, 'index.md'),
-    `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
+    `---\ntitle: 事件档案库\ngroup: 事件\n---\n\n# 事件档案库\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
   );
   const itSections = itemCats.map((cat) => {
     const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
