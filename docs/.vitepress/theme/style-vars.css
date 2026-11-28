@@ -268,11 +268,22 @@ html {
 .vp-doc h2:not(#描述) {
   clear: both;
 }
-/* 5K 维护页布局（站务指定）：立绘右浮贯穿维护块与页脚贡献区（报告错误/GitHub 编辑）
-   形成左列同行布局；页脚不在 .vp-doc 内部（VPDocFooter 是 main.main 的兄弟节点），
+/* 5K 维护页双列布局（站务指定）：立绘右浮，维护提示块与页脚贡献区
+   （报告错误/GitHub 编辑/最后更新）宽度限定在左列，背景与分隔线不再延伸到立绘下方；
+   页脚不在 .vp-doc 内部（VPDocFooter 是 main.main 的兄弟节点），需经 main:has 定位；
    仅上一篇/下一篇导航清除浮动，整行置于立绘下方 */
+.vp-doc .dossier:has(+ .custom-block.info) + .custom-block.info,
+main.main:has(> .vp-doc > .dossier + .custom-block.info) + .VPDocFooter > :not(.prev-next) {
+  width: calc(100% - min(40%, 420px) - 20px);
+}
 main.main:has(> .vp-doc > .dossier + .custom-block.info) + .VPDocFooter .prev-next {
   clear: both;
+}
+@media (max-width: 767px) {
+  .vp-doc .dossier:has(+ .custom-block.info) + .custom-block.info,
+  main.main:has(> .vp-doc > .dossier + .custom-block.info) + .VPDocFooter > :not(.prev-next) {
+    width: auto;
+  }
 }
 @media (max-width: 767px) {
   .vp-doc .dossier:has(+ h2#描述) .dossier-portrait,
