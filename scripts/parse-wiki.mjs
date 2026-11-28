@@ -203,6 +203,7 @@ const DOC_ALIASES = {
 // ---------------- 角色渲染 ----------------
 
 const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
+const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
 function extractChar(c) {
   const out = { image: null, desc: [], gameplay: [], abilities: [], callouts: [], stats: [], extras: [], source: null };
@@ -293,7 +294,7 @@ function renderChar(c) {
     L.push('## 补充信息', '');
     x.extras.forEach((t) => L.push(t, ''));
   }
-  const stats = Object.fromEntries(x.stats.filter(([k]) => !BADGE_KEYS.includes(k)));
+  const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
   // 数据来源固定页尾，可折叠（不占用编号章节）
   if (x.source) L.push('::: details 数据来源', x.source, ':::', '');
