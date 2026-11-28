@@ -52,7 +52,7 @@ export default defineConfig({
     returnToTop: true,
     footer: {
       message:
-        'RXSEND MIO 角色档案库 · 开放式玩家社区数字档案馆<br>数据整理自游戏实测、RXSEND WIKI 及网络公开资料，更新可能存在延迟，以服务器内实际更新为准',
+        'RXSEND MIO 角色档案库 · 开放式玩家社区数字档案馆<br>更新可能存在延迟，以服务器内实际更新为准',
       copyright:
         '遵循 <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 协议发布 · <a href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="/meta/rules.html">Wiki使用条例</a>',
     },
