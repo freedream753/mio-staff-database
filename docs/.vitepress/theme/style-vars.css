@@ -295,11 +295,19 @@ html {
   margin: 0 0 12px 20px;
   break-inside: avoid;
 }
+/* 「正在维护，即将上线」提示与立绘同行：立绘右浮、提示居左（紧随档案头时启用） */
+.vp-doc .dossier:has(+ .custom-block.info) .dossier-portrait {
+  float: right;
+  width: min(40%, 420px);
+  margin: 0 0 12px 20px;
+  break-inside: avoid;
+}
 .vp-doc h2:not(#描述) {
   clear: both;
 }
 @media (max-width: 767px) {
-  .vp-doc .dossier:has(+ h2#描述) .dossier-portrait {
+  .vp-doc .dossier:has(+ h2#描述) .dossier-portrait,
+  .vp-doc .dossier:has(+ .custom-block.info) .dossier-portrait {
     float: none;
     width: auto;
     margin: 0 0 20px;
