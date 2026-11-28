@@ -72,7 +72,8 @@ function factionGroup(entry) {
       link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
     })),
   ];
-  return { text: entry.label, collapsed: false, items };
+  /* 默认展开至 H2 阵营行：阵营分组默认折叠，仅当前浏览页所在阵营自动展开 */
+  return { text: entry.label, collapsed: true, items };
 }
 
 function itemsGroup(entry, itemsCats) {
