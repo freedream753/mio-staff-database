@@ -31,7 +31,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" loading="lazy"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
-|  | - | [P99手枪](/items/#p99手枪) |
+|  | <img class="legend" src="/mio/武器/p99.webp" alt="P99手枪" loading="lazy"> | [P99手枪](/items/#p99手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 注意事项

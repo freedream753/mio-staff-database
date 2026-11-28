@@ -4587,7 +4587,7 @@ MEG专家组是Site19的外聘专家，负责处理设施棘手事务，训练�
 |  | ![绿色夜视仪\|60](mio/物品/夜视仪/绿色夜视仪.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#绿色夜视仪\|绿色夜视仪]] |
 |  | ![特殊护理医疗包\|60](mio/物品/医疗物品/特殊护理医疗包.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#特殊护理医疗包\|特殊护理医疗包]] |
 | 武器 | ![SIGMPX冲锋枪\|60](mio/武器/sig_mpx.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#SIGMPX冲锋枪\|SIGMPX冲锋枪]] |
-| - | - | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#P99手枪\|P99手枪]] |
+| - | ![P99手枪\|60](mio/武器/p99.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#P99手枪\|P99手枪]] |
 | 钥匙卡 | ![未知权限卡\|60](mio/物品/权限卡/未知权限卡.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#未知权限卡\|未知权限卡]] |
 
 | 属性 | 数值 |
