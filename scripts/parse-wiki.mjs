@@ -324,11 +324,20 @@ function extractChar(c) {
   const grpBuf = []; // SCP-2012 分形态技能：形态标签与说明文字暂存区，随下一个技能表输出
   // 单角色特例（站务指定，仅 SCP-542）：描述中「医生」的文档内跳转不需要引用，还原为纯文本
   // 单角色特例（站务指定，仅 D级人员摔跤手）：注意事项中 SCP-049 的文档内跳转引用错误，还原为纯文本
-  const lines = c.name === 'SCP-542'
-    ? c.lines.map((l) => l.replaceAll('[[#医生|医生]]', '医生'))
-    : c.name === 'D级人员摔跤手'
-      ? c.lines.map((l) => l.replaceAll('[[#SCP-049|SCP-049]]', 'SCP-049'))
-      : c.lines;
+  // 阵营级特例（站务指定，仅 D级人员阵营档案）：批量补引用——
+  //   「道德伦理执行官 / 道德伦理检察官」指向伦理道德检察官角色页，「科研人员」指向科研部门阵营页
+  let lines = c.lines;
+  if (c.name === 'SCP-542') lines = lines.map((l) => l.replaceAll('[[#医生|医生]]', '医生'));
+  else if (c.name === 'D级人员摔跤手') lines = lines.map((l) => l.replaceAll('[[#SCP-049|SCP-049]]', 'SCP-049'));
+  if (c.factionLabel === 'D级人员') {
+    lines = lines.map((l) => l
+      // 既有 wiki 引用 [[#科研人员|科研人员]] 先转为占位符，避免被下方纯文本替换二次命中
+      .replaceAll('[[#科研人员|科研人员]]', '\u0000R\u0000')
+      .replaceAll('科研人员', '[科研人员](/factions/科研部门)')
+      .replaceAll('\u0000R\u0000', '[科研人员](/factions/科研部门)')
+      .replaceAll('道德伦理执行官', '[道德伦理执行官](/characters/科研部门/伦理道德检察官)')
+      .replaceAll('道德伦理检察官', '[道德伦理检察官](/characters/科研部门/伦理道德检察官)'));
+  }
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
