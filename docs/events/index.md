@@ -1,6 +1,7 @@
 ---
 title: 事件档案库
 group: 事件
+aside: false
 ---
 
 # 事件档案库

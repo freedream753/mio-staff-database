@@ -891,9 +891,10 @@ function parseTableSafe(rows) {
   return { header: parsed[0], rows: parsed.slice(1) };
 }
 
-function renderItemBody(it) {
+function renderItemBody(it, card = false) {
   const L = [];
   let note = null;
+  let headLegend = ''; // 卡片模式：图例收进卡片头部，与物品名同行展示
   const lines = it.lines;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -906,7 +907,11 @@ function renderItemBody(it) {
       if (t && t.header[0] === '图例') {
         for (const r of t.rows) {
           const html = mdImgToHtml(fixImg(r[0] ?? ''));
-          if (html !== (r[0] ?? '')) L.push(`<div class="legend-wrap">${html}</div>`, '');
+          if (html !== (r[0] ?? '')) {
+            const wrap = `<div class="legend-wrap">${html}</div>`;
+            if (card) headLegend += wrap;
+            else L.push(wrap, '');
+          }
         }
       }
       continue;
@@ -914,6 +919,20 @@ function renderItemBody(it) {
     if (line.trim()) L.push(convertLinks(fixImg(line.trim())), '');
   }
   if (note) L.push(`> 备注：${note}`, '');
+  // 卡片化布局（物品档案库一览页专用，站务指定）：图例居左、名称居右、正文整行居底；
+  // 单物品详情页保持普通布局
+  if (card) {
+    return [
+      '<div class="item-card">',
+      '<div class="item-head">',
+      headLegend,
+      `<div class="item-name">${it.name}</div>`,
+      '</div>',
+      '',
+      ...L,
+      '</div>',
+    ].join('\n');
+  }
   return L.join('\n');
 }
 
@@ -1005,16 +1024,18 @@ for (const cat of itemCats) {
   const evIntroBlock = eventIntro.length ? `${convertLinks(eventIntro.join('\n'))}\n\n` : '';
   fs.writeFileSync(
     path.join(OUT.events, 'index.md'),
-    `---\ntitle: 事件档案库\ngroup: 事件\n---\n\n# 事件档案库\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
+    `---\ntitle: 事件档案库\ngroup: 事件\naside: false\n---\n\n# 事件档案库\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
   );
   const itSections = itemCats.map((cat) => {
     const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
-    const body = cat.items.map((it) => `### ${it.name}\n\n${renderItemBody(it)}`).join('\n');
+    // 一览页卡片化布局：卡片模式渲染，### 标题保留供锚点定位（CSS 隐藏视觉展示）；
+    // 卡片间必须空行分隔，否则相邻 ### 会被 Markdown 归入未结束的 HTML 块导致锚点失效
+    const body = cat.items.map((it) => `### ${it.name}\n\n${renderItemBody(it, true)}`).join('\n\n');
     return `## ${cat.name}\n\n${intro}${body}`;
   });
   fs.writeFileSync(
     path.join(OUT.items, 'index.md'),
-    `---\ntitle: 物品档案库\ngroup: 物品\n---\n\n# 物品档案库\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
+    `---\ntitle: 物品档案库\ngroup: 物品\naside: false\n---\n\n# 物品档案库\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
   );
 }
 
