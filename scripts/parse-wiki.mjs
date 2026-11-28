@@ -171,8 +171,11 @@ function parseDoc(file, mode) {
       if (mode === 'main') target = { type: 'char', group: h1, factionLabel: h2, name: h3, h3ref: h3, lines: [] };
       else target = { type: 'char', group: '5K模式', factionLabel: h2 ? `5K模式 · ${h2}` : '5K模式', name: h3, lines: [], h3ref: h3 };
     } else if (target && (mode === '5k' || mode === 'main') && target.type === 'char' && /单个角色列表/.test(line)) {
-      // H3「子阵营」转换：含「单个角色列表」的 H3 节是阵营而非角色，其后 #### 标题为具体角色
-      target.type = 'faction'; target.label = target.h3ref; target.group = mode === '5k' ? '5K模式' : h1; target.blocks = target.lines;
+      // H3「子阵营」转换：含「单个角色列表」的 H3 节是阵营而非角色，其后 #### 标题为具体角色。
+      // main 模式记录所属 H2（parent），供侧边栏还原「事件/父阵营 → 子阵营 → 角色」层级
+      target.type = 'faction'; target.label = target.h3ref; target.group = mode === '5k' ? '5K模式' : h1;
+      if (mode === 'main') target.parent = h2;
+      target.blocks = target.lines;
       delete target.lines; delete target.name; delete target.factionLabel;
     } else if ((m = line.match(/^#### (?!#)(.+)/)) && (mode === '5k' || mode === 'main')) {
       flush();
@@ -1021,7 +1024,9 @@ const GROUP_INTRO = {
 
 // factions.json（供 gen-sidebar 构建 3 级侧边栏：大类 → 阵营/分类 → 页面）
 const manifest = [
-  ...factions.map((f) => ({ group: f.group, label: f.label, dir: sanitize(f.label), type: 'faction' })),
+  ...factions.map((f) => (f.parent
+    ? { group: f.group, label: f.label, dir: sanitize(f.label), parent: f.parent, type: 'faction' }
+    : { group: f.group, label: f.label, dir: sanitize(f.label), type: 'faction' })),
   ...eventCats.map((c) => ({ group: '事件', label: c.name, dir: sanitize(c.name), type: 'events' })),
   ...itemCats.map((c) => ({ group: '物品', label: c.name, dir: sanitize(c.name), type: 'items' })),
 ];

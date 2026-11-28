@@ -50,28 +50,30 @@ function parseItemsIndex() {
   return cats;
 }
 
-function factionGroup(entry) {
+function factionGroup(entry, subEntries = []) {
   const dir = path.join(CHAR_DIR, entry.dir);
-  const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
+  const hasDir = fs.existsSync(dir);
+  const files = hasDir ? fs.readdirSync(dir).filter((n) => n.endsWith('.md')) : [];
   const overview = {
     text: '阵营总览',
     link: `/factions/${enc(entry.dir)}`,
     rel: 'faction-overview',
   };
-  // 标准三级结构：阵营行（可折叠）→ 阵营总览 + 角色页。
-  // 事件板块子阵营与 UIU特工小组特种干员已由 parse-wiki 拆分为独立阵营（一角色一卡片），
-  // 不再存在一页多角色的 #### 锚点层级
-  return {
-    text: entry.label,
-    collapsed: true,
-    items: [
-      overview,
-      ...files.map((n) => ({
-        text: parseName(path.join(dir, n)),
-        link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
-      })),
-    ],
-  };
+  // 层级严格遵循原始元数据结构（站务指定）：
+  //   事件板块 =「事件行(H2) → 具体阵营行(H3) → 具体角色页」；UIU特工小组 → 特种干员 同理。
+  //   有直属角色页的阵营行 = 阵营总览 + 角色页（+ 子阵营行）；
+  //   无直属角色页的容器行（事件页，仅事件档案链接）= 行本身链接事件页 + 子阵营行
+  const items = [];
+  if (files.length) items.push(overview, ...files.map((n) => ({
+    text: parseName(path.join(dir, n)),
+    link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
+  })));
+  items.push(...subEntries.map((s) => factionGroup(s)));
+  if (!items.length) return null;
+  const row = { text: entry.label, collapsed: true, items };
+  // 容器行（无角色页）行本身链接到该页，保证事件档案链接可达
+  if (!files.length) row.link = `/factions/${enc(entry.dir)}`;
+  return row;
 }
 
 function itemsGroup(entry, itemsCats) {
@@ -118,13 +120,21 @@ export function buildSidebar(scope) {
   const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
   const itemsCats = scope === 'items' || scope == null ? parseItemsIndex() : [];
   const groups = new Map();
+  // 子阵营索引：按 parent（所属 H2 阵营/事件）分组，随父阵营行嵌套渲染
+  const subsByParent = new Map();
+  for (const entry of manifest) {
+    if (entry.type === 'faction' && entry.parent) {
+      if (!subsByParent.has(entry.parent)) subsByParent.set(entry.parent, []);
+      subsByParent.get(entry.parent).push(entry);
+    }
+  }
   for (const entry of manifest) {
     if (entry.type === 'faction') {
-      const dir = path.join(CHAR_DIR, entry.dir);
-      if (!fs.existsSync(dir)) continue;
+      if (entry.parent) continue; // 子阵营随父阵营行渲染，不在大类下平铺
       /* 6 个大分类（H1）不折叠：不设 collapsed 字段即渲染为固定展开的非折叠分组 */
       const g = groups.get(entry.group) ?? { text: entry.group, items: [] };
-      g.items.push(factionGroup(entry));
+      const row = factionGroup(entry, subsByParent.get(entry.label) ?? []);
+      if (row) g.items.push(row);
       groups.set(entry.group, g);
     } else if (entry.type === 'events') {
       const g = groups.get('事件') ?? { text: '事件', collapsed: false, items: [] };

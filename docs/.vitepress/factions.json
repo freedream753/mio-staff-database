@@ -159,6 +159,7 @@
     "group": "未知支援阵营",
     "label": "UIU特工小组特种干员",
     "dir": "UIU特工小组特种干员",
+    "parent": "UIU特工小组",
     "type": "faction"
   },
   {
@@ -189,6 +190,7 @@
     "group": "事件支援阵营",
     "label": "CI-突袭部队",
     "dir": "CI-突袭部队",
+    "parent": "事件「脆弱的防线」",
     "type": "faction"
   },
   {
@@ -201,6 +203,7 @@
     "group": "事件支援阵营",
     "label": "P-422\"传送石\"分遣队",
     "dir": "P-422传送石分遣队",
+    "parent": "事件「未完全失败的传送」",
     "type": "faction"
   },
   {
@@ -213,6 +216,7 @@
     "group": "事件支援阵营",
     "label": "Site-19战术应对二部",
     "dir": "Site-19战术应对二部",
+    "parent": "事件 「战术应对二部」",
     "type": "faction"
   },
   {
@@ -225,18 +229,21 @@
     "group": "事件支援阵营",
     "label": "GOC危险环境作战部队",
     "dir": "GOC危险环境作战部队",
+    "parent": "事件「支援协商」",
     "type": "faction"
   },
   {
     "group": "事件支援阵营",
     "label": "GOC侦查小队",
     "dir": "GOC侦查小队",
+    "parent": "事件「支援协商」",
     "type": "faction"
   },
   {
     "group": "事件支援阵营",
     "label": "GOC火力支援部队",
     "dir": "GOC火力支援部队",
+    "parent": "事件「支援协商」",
     "type": "faction"
   },
   {
@@ -249,12 +256,14 @@
     "group": "事件支援阵营",
     "label": "CI-机动部队",
     "dir": "CI-机动部队",
+    "parent": "事件「外围战事」",
     "type": "faction"
   },
   {
     "group": "事件支援阵营",
     "label": "QRT-德尔塔防御部队",
     "dir": "QRT-德尔塔防御部队",
+    "parent": "事件「外围战事」",
     "type": "faction"
   },
   {
@@ -267,6 +276,7 @@
     "group": "事件支援阵营",
     "label": "机动特遣队 NU-7 落锤特战B连 维修3组",
     "dir": "机动特遣队NU-7落锤特战B连维修3组",
+    "parent": "事件「极限维修」",
     "type": "faction"
   },
   {
@@ -279,6 +289,7 @@
     "group": "事件支援阵营",
     "label": "精锐-快速反应部队",
     "dir": "精锐-快速反应部队",
+    "parent": "事件「精锐快反」",
     "type": "faction"
   },
   {
