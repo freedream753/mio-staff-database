@@ -20,7 +20,7 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_shttp.webp","name":"安超协议","key":null,"desc":"使周围的所有友方机器人立即获得10秒的4级生命恢复和后坐力减免，以及2级加速和子弹护盾；效果结束后获得20秒的2级脆弱","cd":"60s"}]' />
 
-## 物品栏
+## 出生物品
 
 |  |  |  |
 | --- | --- | --- |

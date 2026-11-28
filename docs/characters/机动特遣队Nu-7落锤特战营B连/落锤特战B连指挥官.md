@@ -20,7 +20,7 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_com.webp","name":"无痛神经","key":null,"desc":"给予所有附近友方4级生命回复、6级子弹护盾以及受击不减速效果，持续25秒","cd":"100s"}]' />
 
-## 物品栏
+## 出生物品
 
 |  |  |  |
 | --- | --- | --- |

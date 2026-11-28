@@ -20,7 +20,7 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_ultimatum.webp","name":"最后通牒","key":null,"desc":"使周围AR在15s内无法拥有任意增益buff并使其无法自动回血","cd":"60s"}]' />
 
-## 物品栏
+## 出生物品
 
 |  |  |  |
 | --- | --- | --- |

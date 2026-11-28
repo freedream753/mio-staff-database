@@ -20,7 +20,7 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_sec_com.webp","name":"稳定射击","key":null,"desc":"给予周围己方单位六级换弹速度和后坐力降低效果，持续20秒","cd":"80s"}]' />
 
-## 物品栏
+## 出生物品
 
 |  |  |  |
 | --- | --- | --- |

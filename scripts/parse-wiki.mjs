@@ -539,7 +539,7 @@ function renderChar(c) {
   const equip = [], others = [];
   x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t)));
   if (equip.length) {
-    L.push('## 物品栏', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
+    L.push('## 出生物品', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
   }
   if (others.length) {
     L.push('## 补充信息', '', others.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + md).join('\n\n'), '');

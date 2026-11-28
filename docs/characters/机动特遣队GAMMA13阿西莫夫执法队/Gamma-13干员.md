@@ -20,7 +20,7 @@ status: "verified"
 
 <AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_zerorule.webp","name":"第零法则","key":null,"desc":"启动技能后所有安德森机器人对你的伤害-80%，持续8s","cd":"55s"}]' />
 
-## 物品栏
+## 出生物品
 
 |  |  |  |
 | --- | --- | --- |
