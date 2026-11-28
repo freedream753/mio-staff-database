@@ -304,6 +304,11 @@ html {
   }
 }
 
+/* ---------- 侧边栏「阵营总览」固定红字标识（经 rel 标记定位，不受选中态影响） ---------- */
+.VPSidebar a[rel='faction-overview'] .text {
+  color: var(--mio-red) !important;
+}
+
 /* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
 .vp-doc img.legend {
   width: 96px;

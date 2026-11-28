@@ -66,7 +66,8 @@ function factionGroup(entry) {
   const dir = path.join(CHAR_DIR, entry.dir);
   const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
   const items = [
-    { text: '阵营总览', link: `/factions/${enc(entry.dir)}` },
+    // rel 标记供 CSS 定位：侧边栏「阵营总览」固定红字标识
+    { text: '阵营总览', link: `/factions/${enc(entry.dir)}`, rel: 'faction-overview' },
     ...files.map((n) => ({
       text: parseName(path.join(dir, n)),
       link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
