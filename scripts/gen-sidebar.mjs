@@ -26,6 +26,9 @@ function parseName(mdPath) {
 import { slugify } from './slugify.mjs';
 
 const enc = (s) => encodeURIComponent(s);
+/* 物品详情页文件名规则（与 parse-wiki renderItem 写盘一致）：
+   剥离非法字符与空白、去前导点（如「.38左轮手枪」→「38左轮手枪.md」） */
+const sanitizeFileName = (s) => s.replace(/[\\/:*?"<>|\s]+/g, '').replace(/^[.]+/, '');
 
 /* 解析物品一览页的标题结构：## 分类 → ### 条目 → #### 子条目，
    用于把原「本页目录」的子项整合进左侧导航栏 */
@@ -84,28 +87,31 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
 }
 
 function itemsGroup(entry, itemsCats) {
-  // 分类挂载原「本页目录」中的子项（### 条目 / #### 子条目），锚点定位到 /items/ 页对应区块；
-  // 复刻角色侧边栏形态（站务指定）：分类行 collapsed:true 默认折叠，选中自动展开；
-  // 锚点必须编码：isActive 对带 hash 的链接会比对 location.hash（编码形式），
-  // 原文中文 hash 永远匹配不上，主题的激活判定与选中高亮全部失效
+  /* 复刻角色侧边栏逻辑（站务指定）：物品条目直接链接真实物品详情页
+     /items/<类别>/<物品名>，与角色页同构——主题的激活判定（has-active
+     强制展开分类）、选中高亮、路由互斥监听全部原生生效，无需锚点特判。
+     #### 子条目为详情页内的四级标题，链接到父物品页 + 编码锚点
+     （isActive 对带 hash 的链接比对 location.hash 编码形式，原文中文
+     永远匹配不上，必须编码）；分类行仍链到档案库对应分类锚点 */
   const cat = itemsCats.find((c) => c.text === entry.label);
-  const anchor = (t) => `/items/#${encodeURIComponent(slugify(t))}`;
+  const base = `/items/${enc(entry.dir)}`;
+  const page = (t) => `${base}/${enc(sanitizeFileName(t))}`;
   const children = (cat?.children ?? []).map((child) =>
     child.children.length
       ? {
           text: child.text,
-          link: anchor(child.text),
+          link: page(child.text),
           collapsed: true,
           items: child.children.map((sub) => ({
             text: sub.text,
-            link: anchor(sub.text),
+            link: `${page(child.text)}#${encodeURIComponent(slugify(sub.text))}`,
           })),
         }
-      : { text: child.text, link: anchor(child.text) }
+      : { text: child.text, link: page(child.text) }
   );
   return {
     text: entry.label,
-    link: anchor(entry.dir),
+    link: `/items/#${encodeURIComponent(slugify(entry.dir))}`,
     collapsed: true,
     items: children,
   };
