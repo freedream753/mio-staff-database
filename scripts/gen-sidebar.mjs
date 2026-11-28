@@ -21,6 +21,17 @@ function parseName(mdPath) {
   return m[1].replace(/\\(["\\])/g, '$1');
 }
 
+/* 解析角色页内的 #### 具体角色子条目（事件阵营页一页含多角色） */
+function parseCharSubItems(mdPath) {
+  const lines = fs.readFileSync(mdPath, 'utf8').split(/\r?\n/);
+  const subs = [];
+  for (const line of lines) {
+    const m = line.match(/^#### (.+)$/);
+    if (m) subs.push(m[1].trim());
+  }
+  return subs;
+}
+
 const enc = (s) => encodeURIComponent(s);
 
 /* 与 VitePress 内置 slugify 保持一致（node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js），
@@ -67,9 +78,36 @@ function parseItemsIndex() {
 function factionGroup(entry) {
   const dir = path.join(CHAR_DIR, entry.dir);
   const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md'));
+  const overview = {
+    text: '阵营总览',
+    link: `/factions/${enc(entry.dir)}`,
+    rel: 'faction-overview',
+  };
+  // 事件板块三层结构：事件 → 具体阵营行 → 具体角色（页内 #### 子条目锚点）。
+  // 页面无子条目（如事件特殊角色）时保持单层角色链接
+  if (entry.dir.startsWith('事件')) {
+    return {
+      text: entry.label,
+      collapsed: true,
+      items: [
+        overview,
+        ...files.map((n) => {
+          const name = parseName(path.join(dir, n));
+          const link = `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`;
+          const subs = parseCharSubItems(path.join(dir, n));
+          if (!subs.length) return { text: name, link };
+          return {
+            text: name,
+            collapsed: true,
+            items: subs.map((s) => ({ text: s, link: `${link}#${slugify(s)}` })),
+          };
+        }),
+      ],
+    };
+  }
   const items = [
     // rel 标记供 CSS 定位：侧边栏「阵营总览」固定红字标识
-    { text: '阵营总览', link: `/factions/${enc(entry.dir)}`, rel: 'faction-overview' },
+    overview,
     ...files.map((n) => ({
       text: parseName(path.join(dir, n)),
       link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,

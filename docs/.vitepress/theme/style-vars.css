@@ -311,8 +311,10 @@ html {
   color: var(--mio-red) !important;
 }
 
-/* ---------- 当前页所在阵营若被折叠，将该阵营行标红以便定位 ---------- */
-.VPSidebar .VPSidebarItem.level-1.collapsed.has-active > .item .text {
+/* ---------- 当前页所在阵营若被折叠，将该阵营行标红以便定位
+   （角色板块阵营行为 level-1，事件板块具体阵营行为 level-2） ---------- */
+.VPSidebar .VPSidebarItem.level-1.collapsed.has-active > .item .text,
+.VPSidebar .VPSidebarItem.level-2.collapsed.has-active > .item .text {
   color: var(--mio-red) !important;
 }
 

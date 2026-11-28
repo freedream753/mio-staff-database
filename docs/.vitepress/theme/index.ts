@@ -88,24 +88,39 @@ export default {
         }
       );
       onMounted(() => {
-        // 手风琴：点击使某阵营展开时，收起其余已展开的阵营
+        // 手风琴：点击使某分组展开时，收起同层其余已展开的分组。
+        // 事件板块的具体阵营行（level-2）互斥范围限定在同一事件内
         document.addEventListener('click', (e) => {
           if (!e.isTrusted) return; // 忽略程序派发的点击，避免死循环
           const target = e.target;
           if (!(target instanceof Element)) return;
-          const group = target.closest('.VPSidebar .VPSidebarItem.level-1.collapsible');
+          const group = target.closest(
+            '.VPSidebar .VPSidebarItem.level-1.collapsible, .VPSidebar .VPSidebarItem.level-2.collapsible'
+          );
           if (!group) return;
           // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它
           if (group.classList.contains('collapsed')) {
             animateItems(group, true);
             setTimeout(() => {
-              document
-                .querySelectorAll(
-                  '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
-                )
-                .forEach((g) => {
-                  if (g !== group) toggleOne(g);
-                });
+              if (group.classList.contains('level-2')) {
+                const eventGroup =
+                  group.parentElement?.closest('.VPSidebarItem.level-1') ?? group;
+                eventGroup
+                  .querySelectorAll(
+                    ':scope > .items > .VPSidebarItem.level-2.collapsible:not(.collapsed)'
+                  )
+                  .forEach((g) => {
+                    if (g !== group) toggleOne(g);
+                  });
+              } else {
+                document
+                  .querySelectorAll(
+                    '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
+                  )
+                  .forEach((g) => {
+                    if (g !== group) toggleOne(g);
+                  });
+              }
             }, 0);
           } else {
             // 点击折叠已展开的分组：同样驱动高度过渡
