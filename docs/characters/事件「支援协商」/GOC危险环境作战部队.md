@@ -71,58 +71,58 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![绿色夜视仪\|60](/mio/物品/夜视仪/绿色夜视仪.webp) | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![肾上腺素注射器\|60](/mio/物品/医疗物品/肾上腺素.webp) | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-|  | ![医疗注射器\|60](/mio/物品/医疗物品/医疗注射器.webp) | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | ![M4A1-GOC突击步枪\|60](/mio/武器/goc_m4a1.webp) | [M4A1-GOC突击步枪](/items/%E6%AD%A5%E6%9E%AA/M4A1-GOC%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
+|  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
+| 武器 | <img class="legend" src="/mio/武器/goc_m4a1.webp" alt="M4A1-GOC突击步枪" loading="lazy"> | [M4A1-GOC突击步枪](/items/%E6%AD%A5%E6%9E%AA/M4A1-GOC%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![绿色夜视仪\|60](/mio/物品/夜视仪/绿色夜视仪.webp) | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![超人针\|60](/mio/物品/医疗物品/超人针.webp) | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
-|  | ![医疗注射器\|60](/mio/物品/医疗物品/医疗注射器.webp) | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | ![M1014霰弹枪\|60](/mio/武器/m1014.webp) | [M1014霰弹枪](/items/%E9%9C%B0%E5%BC%B9%E6%9E%AA/M1014%E9%9C%B0%E5%BC%B9%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
+|  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
+| 武器 | <img class="legend" src="/mio/武器/m1014.webp" alt="M1014霰弹枪" loading="lazy"> | [M1014霰弹枪](/items/%E9%9C%B0%E5%BC%B9%E6%9E%AA/M1014%E9%9C%B0%E5%BC%B9%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![原型夜视仪\|60](/mio/物品/夜视仪/原型夜视仪.webp) | [原型夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%8E%9F%E5%9E%8B%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![肾上腺素注射器\|60](/mio/物品/医疗物品/肾上腺素.webp) | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-|  | ![医疗注射器\|60](/mio/物品/医疗物品/医疗注射器.webp) | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | ![AUG-GOC突击步枪\|60](/mio/武器/goc_aug.webp) | [AUG-GOC突击步枪](/items/%E6%AD%A5%E6%9E%AA/AUG-GOC%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/原型夜视仪.webp" alt="原型夜视仪" loading="lazy"> | [原型夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%8E%9F%E5%9E%8B%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
+|  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
+| 武器 | <img class="legend" src="/mio/武器/goc_aug.webp" alt="AUG-GOC突击步枪" loading="lazy"> | [AUG-GOC突击步枪](/items/%E6%AD%A5%E6%9E%AA/AUG-GOC%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![绿色夜视仪\|60](/mio/物品/夜视仪/绿色夜视仪.webp) | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![肾上腺素注射器\|60](/mio/物品/医疗物品/肾上腺素.webp) | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-|  | ![医疗注射器\|60](/mio/物品/医疗物品/医疗注射器.webp) | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | ![ARX-160突击步枪\|60](/mio/武器/arx.webp) | [ARX-160突击步枪](/items/%E6%AD%A5%E6%9E%AA/ARX-160%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
+|  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
+| 武器 | <img class="legend" src="/mio/武器/arx.webp" alt="ARX-160突击步枪" loading="lazy"> | [ARX-160突击步枪](/items/%E6%AD%A5%E6%9E%AA/ARX-160%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![绿色夜视仪\|60](/mio/物品/夜视仪/绿色夜视仪.webp) | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![肾上腺素注射器\|60](/mio/物品/医疗物品/肾上腺素.webp) | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-|  | ![医疗注射器\|60](/mio/物品/医疗物品/医疗注射器.webp) | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | ![NV4突击步枪\|60](/mio/武器/nv4.webp) | [NV4突击步枪](/items/%E6%AD%A5%E6%9E%AA/NV4%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
+|  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
+| 武器 | <img class="legend" src="/mio/武器/nv4.webp" alt="NV4突击步枪" loading="lazy"> | [NV4突击步枪](/items/%E6%AD%A5%E6%9E%AA/NV4%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![绿色夜视仪\|60](/mio/物品/夜视仪/绿色夜视仪.webp) | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![超人针\|60](/mio/物品/医疗物品/超人针.webp) | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
-|  | ![医疗注射器\|60](/mio/物品/医疗物品/医疗注射器.webp) | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
-| 武器 | ![LMG-A1-GOC轻机枪\|60](/mio/武器/goc_stonerlmg.webp) | [LMG-A1-GOC轻机枪](/items/%E6%9C%BA%E6%9E%AA/LMG-A1-GOC%E8%BD%BB%E6%9C%BA%E6%9E%AA) |
-| - | ![AT4火箭筒\|60](/mio/武器/at4.webp) | [AT4火箭筒](/items/%E9%87%8D%E6%AD%A6%E5%99%A8/AT4%E7%81%AB%E7%AE%AD%E7%AD%92) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
+|  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E5%8C%BB%E7%96%97%E6%B3%A8%E5%B0%84%E5%99%A8) |
+| 武器 | <img class="legend" src="/mio/武器/goc_stonerlmg.webp" alt="LMG-A1-GOC轻机枪" loading="lazy"> | [LMG-A1-GOC轻机枪](/items/%E6%9C%BA%E6%9E%AA/LMG-A1-GOC%E8%BD%BB%E6%9C%BA%E6%9E%AA) |
+| - | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/%E9%87%8D%E6%AD%A6%E5%99%A8/AT4%E7%81%AB%E7%AE%AD%E7%AD%92) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 属性
 

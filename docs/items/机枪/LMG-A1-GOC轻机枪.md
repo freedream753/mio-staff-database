@@ -6,7 +6,7 @@ category: "机枪"
 
 # LMG-A1-GOC轻机枪
 
-![LMG-A1-GOC轻机枪|100](/mio/武器/goc_stonerlmg.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/goc_stonerlmg.webp" alt="LMG-A1-GOC轻机枪" loading="lazy"></div>
 
 **携带角色：**  HEOF主力部队支援兵
 

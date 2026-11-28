@@ -19,10 +19,10 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![科研人员ID卡\|60](/mio/物品/杂项/科研人员ID.webp) | 科研人员ID卡 |
-| 武器 | ![USP手枪\|60](/mio/武器/usp.webp) | [USP手枪](/items/%E6%89%8B%E6%9E%AA/USP%E6%89%8B%E6%9E%AA) |
-| 钥匙卡 | ![三级警卫权限卡\|60](/mio/物品/权限卡/三级警卫权限卡.webp) | 三级警卫权限卡 |
-| - | ![一级科研权限卡\|60](/mio/物品/权限卡/一级科研权限卡.webp) | 一级科研权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | 科研人员ID卡 |
+| 武器 | <img class="legend" src="/mio/武器/usp.webp" alt="USP手枪" loading="lazy"> | [USP手枪](/items/%E6%89%8B%E6%9E%AA/USP%E6%89%8B%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | 三级警卫权限卡 |
+| - | <img class="legend" src="/mio/物品/权限卡/一级科研权限卡.webp" alt="一级科研权限卡" loading="lazy"> | 一级科研权限卡 |
 
 ## 属性
 

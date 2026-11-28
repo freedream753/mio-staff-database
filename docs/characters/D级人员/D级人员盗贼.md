@@ -29,8 +29,8 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 物品栏 | ![一级权限卡\|60](/mio/物品/权限卡/一级权限卡.webp) | 一级权限卡 |
-|  | ![螺丝刀\|60](/mio/物品/杂项/螺丝刀.webp) | [螺丝刀](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%9E%BA%E4%B8%9D%E5%88%80) |
+| 物品栏 | <img class="legend" src="/mio/物品/权限卡/一级权限卡.webp" alt="一级权限卡" loading="lazy"> | 一级权限卡 |
+|  | <img class="legend" src="/mio/物品/杂项/螺丝刀.webp" alt="螺丝刀" loading="lazy"> | [螺丝刀](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%9E%BA%E4%B8%9D%E5%88%80) |
 
 ## 属性
 

@@ -6,7 +6,7 @@ category: "重武器"
 
 # M32MGL榴弹枪
 
-![M32MGL榴弹枪|100](/mio/武器/m32mgl.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"></div>
 
 **携带角色：**  CI-机动部队榴弹手、QRT-德尔塔榴弹手
 

@@ -6,7 +6,7 @@ category: "步枪"
 
 # BAL-27突击步枪
 
-![BAL-27突击步枪|100](/mio/武器/bal27.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/bal27.webp" alt="BAL-27突击步枪" loading="lazy"></div>
 
 **携带角色：**  HEOF侦察小队队长
 

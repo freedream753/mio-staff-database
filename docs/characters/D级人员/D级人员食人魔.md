@@ -31,7 +31,7 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 特殊物品栏 | ![吃尸体\|60](/mio/物品/特殊物品/吃尸体.webp) | [吃尸体](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E5%90%83%E5%B0%B8%E4%BD%93) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/吃尸体.webp" alt="吃尸体" loading="lazy"> | [吃尸体](/items/%E7%89%B9%E6%AE%8A%E7%89%A9%E5%93%81/%E5%90%83%E5%B0%B8%E4%BD%93) |
 
 ## 属性
 

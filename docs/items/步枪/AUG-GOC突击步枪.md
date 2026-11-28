@@ -6,7 +6,7 @@ category: "步枪"
 
 # AUG-GOC突击步枪
 
-![AUG-GOC突击步枪|100](/mio/武器/goc_aug.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/goc_aug.webp" alt="AUG-GOC突击步枪" loading="lazy"></div>
 
 **携带角色：**  HEOF主力部队探测专家
 

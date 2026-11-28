@@ -103,7 +103,10 @@ for (const g of genChars) {
     }
   }
   // 图片存在性
-  const imgPaths = [...g.raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g)].map((x) => x[1]);
+  const imgPaths = [
+    ...g.raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g),
+    ...g.raw.matchAll(/src="(\/mio\/[^"]+)"/g),
+  ].map((x) => x[1]);
   for (const p of imgPaths) {
     if (!fs.existsSync(path.join(PUB, decodeURIComponent(p.slice(1))))) add(g.file, '资源缺失', `图片不存在: ${p}`, '核对素材文件名');
   }
@@ -183,7 +186,7 @@ for (const d of fs.readdirSync(path.join(DOCS, 'items'))) {
 }
 for (const rel of itemFiles) {
   const raw = fs.readFileSync(path.join(DOCS, rel), 'utf8');
-  for (const mm of raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g)) {
+  for (const mm of [...raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g), ...raw.matchAll(/src="(\/mio\/[^"]+)"/g)]) {
     if (!fs.existsSync(path.join(PUB, decodeURIComponent(mm[1].slice(1))))) add(rel, '资源缺失', `图片不存在: ${mm[1]}`, '核对素材');
   }
   const links = [...raw.matchAll(/\]\(\/characters\/([^/)]+)\/([^/)]+)\)/g)];

@@ -29,13 +29,13 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 特殊物品栏 | ![手铐（缴械装置）\|60](/mio/物品/特殊物品/手铐.webp) | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |
-| 物品栏 | ![特殊护理医疗包\|60](/mio/物品/医疗物品/特殊护理医疗包.webp) | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | ![超人针\|60](/mio/物品/医疗物品/超人针.webp) | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
-| 武器 | ![XM8突击步枪\|60](/mio/武器/xm8.webp) | [XM8突击步枪](/items/%E6%AD%A5%E6%9E%AA/XM8%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| - | ![AT4火箭筒\|60](/mio/武器/at4.webp) | [AT4火箭筒](/items/%E9%87%8D%E6%AD%A6%E5%99%A8/AT4%E7%81%AB%E7%AE%AD%E7%AD%92) |
-| 钥匙卡 | ![落锤权限卡\|60](/mio/物品/权限卡/落锤权限卡.webp) | 落锤权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%B6%85%E4%BA%BA%E9%92%88) |
+| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/%E6%AD%A5%E6%9E%AA/XM8%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| - | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/%E9%87%8D%E6%AD%A6%E5%99%A8/AT4%E7%81%AB%E7%AE%AD%E7%AD%92) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | 落锤权限卡 |
 
 ## 属性
 

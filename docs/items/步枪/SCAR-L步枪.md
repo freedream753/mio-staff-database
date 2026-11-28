@@ -6,7 +6,7 @@ category: "步枪"
 
 # SCAR-L步枪
 
-![SCAR-L步枪|100](/mio/武器/scarl.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/scarl.webp" alt="SCAR-L步枪" loading="lazy"></div>
 
 **携带角色：**  CI-突袭部队指挥官
 

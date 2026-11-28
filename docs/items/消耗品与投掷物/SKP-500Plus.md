@@ -6,7 +6,7 @@ category: "消耗品与投掷物"
 
 # SKP-500 Plus
 
-![SKP-500 Plus|100](/mio/物品/特殊物品/SKP-500.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/物品/特殊物品/SKP-500.webp" alt="SKP-500 Plus" loading="lazy"></div>
 
 **携带角色：**  [SKP异界探索C组狂战士](/characters/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84%E7%8B%82%E6%88%98%E5%A3%AB)
 

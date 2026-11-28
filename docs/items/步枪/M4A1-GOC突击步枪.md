@@ -6,7 +6,7 @@ category: "步枪"
 
 # M4A1-GOC突击步枪
 
-![M4A1-GOC突击步枪|100](/mio/武器/goc_m4a1.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/goc_m4a1.webp" alt="M4A1-GOC突击步枪" loading="lazy"></div>
 
 **携带角色：**  HEOF主力部队士兵
 

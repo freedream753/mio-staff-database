@@ -19,13 +19,13 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 特殊物品栏 | ![手铐（缴械装置）\|60](/mio/物品/特殊物品/手铐.webp) | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |
-| 物品栏 | ![肾上腺素注射器\|60](/mio/物品/医疗物品/肾上腺素.webp) | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
-|  | ![绿色夜视仪\|60](/mio/物品/夜视仪/绿色夜视仪.webp) | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![特殊护理医疗包\|60](/mio/物品/医疗物品/特殊护理医疗包.webp) | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
-| 武器 | ![XM8突击步枪\|60](/mio/武器/xm8.webp) | [XM8突击步枪](/items/%E6%AD%A5%E6%9E%AA/XM8%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E6%89%8B%E9%93%90%EF%BC%88%E7%BC%B4%E6%A2%B0%E8%A3%85%E7%BD%AE%EF%BC%89) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E8%82%BE%E4%B8%8A%E8%85%BA%E7%B4%A0%E6%B3%A8%E5%B0%84%E5%99%A8) |
+|  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%BB%BF%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E7%89%B9%E6%AE%8A%E6%8A%A4%E7%90%86%E5%8C%BB%E7%96%97%E5%8C%85) |
+| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/%E6%AD%A5%E6%9E%AA/XM8%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 属性
 

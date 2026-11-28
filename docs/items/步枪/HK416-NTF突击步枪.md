@@ -6,7 +6,7 @@ category: "步枪"
 
 # HK416-NTF突击步枪
 
-![HK416-NTF突击步枪|100](/mio/武器/hk416_ntf.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/hk416_ntf.webp" alt="HK416-NTF突击步枪" loading="lazy"></div>
 
 **携带角色：**  精锐快反指挥官
 

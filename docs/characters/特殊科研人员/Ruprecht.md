@@ -31,11 +31,11 @@ status: "verified"
 
 | 图标 | 技能 | 简介 | 冷却 |
 | --- | --- | --- | --- |
-| ![隐匿踪迹\|60](/mio/技能/特科/special_invisible.webp) | 隐匿踪迹 | 使自己隐身一段时间 | 150s |
+| <img class="legend" src="/mio/技能/特科/special_invisible.webp" alt="隐匿踪迹" loading="lazy"> | 隐匿踪迹 | 使自己隐身一段时间 | 150s |
 
 | 栏 | 物品 | 出生物品 |
 | --- | --- | --- |
-| 权限卡 | ![三级科研权限卡\|60](/mio/物品/权限卡/三级科研权限卡.webp) | 三级科研权限卡 |
+| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | 三级科研权限卡 |
 
 ## 属性
 

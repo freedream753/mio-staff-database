@@ -43,30 +43,30 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![蓝色夜视仪\|60](/mio/物品/夜视仪/蓝色夜视仪.webp) | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![M84闪光弹\|60](/mio/武器/m84_nade.webp) | [M84闪光弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M84%E9%97%AA%E5%85%89%E5%BC%B9) |
-| 武器 | ![M1014霰弹枪\|60](/mio/武器/m1014.webp) | [M1014霰弹枪](/items/%E9%9C%B0%E5%BC%B9%E6%9E%AA/M1014%E9%9C%B0%E5%BC%B9%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M84%E9%97%AA%E5%85%89%E5%BC%B9) |
+| 武器 | <img class="legend" src="/mio/武器/m1014.webp" alt="M1014霰弹枪" loading="lazy"> | [M1014霰弹枪](/items/%E9%9C%B0%E5%BC%B9%E6%9E%AA/M1014%E9%9C%B0%E5%BC%B9%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![蓝色夜视仪\|60](/mio/物品/夜视仪/蓝色夜视仪.webp) | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![M84闪光弹\|60](/mio/武器/m84_nade.webp) | [M84闪光弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M84%E9%97%AA%E5%85%89%E5%BC%B9) |
-|  | ![通用医疗包\|60](/mio/物品/医疗物品/通用医疗包.webp) | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |
-| 武器 | ![M4A1突击步枪\|60](/mio/武器/m4a1.webp) | [M4A1突击步枪](/items/%E6%AD%A5%E6%9E%AA/M4A1%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M84%E9%97%AA%E5%85%89%E5%BC%B9) |
+|  | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |
+| 武器 | <img class="legend" src="/mio/武器/m4a1.webp" alt="M4A1突击步枪" loading="lazy"> | [M4A1突击步枪](/items/%E6%AD%A5%E6%9E%AA/M4A1%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 装备栏 | ![对讲机\|60](/mio/物品/杂项/对讲机.webp) | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
-| 物品栏 | ![蓝色夜视仪\|60](/mio/物品/夜视仪/蓝色夜视仪.webp) | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-|  | ![M84闪光弹\|60](/mio/武器/m84_nade.webp) | [M84闪光弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M84%E9%97%AA%E5%85%89%E5%BC%B9) |
-|  | ![通用医疗包\|60](/mio/物品/医疗物品/通用医疗包.webp) | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |
-|  | ![止痛药\|60](/mio/物品/医疗物品/止痛药.webp) | [止痛药](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E6%AD%A2%E7%97%9B%E8%8D%AF) |
-| 武器 | ![M249机枪\|60](/mio/武器/m249.webp) | [M249机枪](/items/%E6%9C%BA%E6%9E%AA/M249%E6%9C%BA%E6%9E%AA) |
-| 钥匙卡 | ![未知权限卡\|60](/mio/物品/权限卡/未知权限卡.webp) | 未知权限卡 |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E5%AF%B9%E8%AE%B2%E6%9C%BA) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E8%93%9D%E8%89%B2%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+|  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/%E6%B6%88%E8%80%97%E5%93%81%E4%B8%8E%E6%8A%95%E6%8E%B7%E7%89%A9/M84%E9%97%AA%E5%85%89%E5%BC%B9) |
+|  | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" loading="lazy"> | [通用医疗包](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%80%9A%E7%94%A8%E5%8C%BB%E7%96%97%E5%8C%85) |
+|  | <img class="legend" src="/mio/物品/医疗物品/止痛药.webp" alt="止痛药" loading="lazy"> | [止痛药](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E6%AD%A2%E7%97%9B%E8%8D%AF) |
+| 武器 | <img class="legend" src="/mio/武器/m249.webp" alt="M249机枪" loading="lazy"> | [M249机枪](/items/%E6%9C%BA%E6%9E%AA/M249%E6%9C%BA%E6%9E%AA) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | 未知权限卡 |
 
 ## 属性
 

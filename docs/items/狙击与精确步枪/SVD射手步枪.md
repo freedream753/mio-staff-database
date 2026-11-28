@@ -6,7 +6,7 @@ category: "狙击与精确步枪"
 
 # SVD射手步枪
 
-![SVD射手步枪|100](/mio/武器/svd.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/svd.webp" alt="SVD射手步枪" loading="lazy"></div>
 
 **携带角色：**  CI-机动部队射手
 

@@ -29,8 +29,8 @@ status: "verified"
 
 | 栏 | 图例 | 出生物品 |
 | --- | --- | --- |
-| 权限卡 | ![三级科研权限卡\|60](/mio/物品/权限卡/三级科研权限卡.webp) | 三级科研权限卡 |
-| 物品栏 | ![除颤仪\|60](/mio/物品/医疗物品/便携式除颤仪.webp) | [除颤仪](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%99%A4%E9%A2%A4%E4%BB%AA) |
+| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | 三级科研权限卡 |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/便携式除颤仪.webp" alt="除颤仪" loading="lazy"> | [除颤仪](/items/%E5%8C%BB%E7%96%97%E4%B8%8E%E6%81%A2%E5%A4%8D/%E9%99%A4%E9%A2%A4%E4%BB%AA) |
 
 ## 属性
 

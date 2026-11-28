@@ -40,12 +40,12 @@ SCP-062-FR是一种近战型异常，初始移动速度缓慢，无法使用shif
 
 | 图例 | 升级项 | 快捷键 | 简介 | 消耗点数 | 血量上限 | 冷却 |
 | --- | --- | --- | --- | --- | --- | --- |
-| ![捕食者的怒火\|60](/mio/技能/SCP/scp062fr/scp_682_speedup.webp) | 捕食者的怒火 | G | 短时间内加速自身，并对第一个被撞击的敌人造成大量伤害 | 3 | 1750 | 65s |
+| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_682_speedup.webp" alt="捕食者的怒火" loading="lazy"> | 捕食者的怒火 | G | 短时间内加速自身，并对第一个被撞击的敌人造成大量伤害 | 3 | 1750 | 65s |
 | - | 不浪费 | - | 吃尸体时获得额外100HP恢复，且有小概率获得额外的升级点（捕食者的怒火分支） | 1 | - | - |
-| ![狩猎本能\|60](/mio/技能/SCP/scp062fr/scp_062_fr_level2.webp) | 狩猎本能 | 2 | 能够在短时间内透过障碍物看到附近的敌人 | 4 | 2000 | 75s |
+| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_062_fr_level2.webp" alt="狩猎本能" loading="lazy"> | 狩猎本能 | 2 | 能够在短时间内透过障碍物看到附近的敌人 | 4 | 2000 | 75s |
 | - | 感知提升 | - | -（狩猎本能分支） | - | - | - |
-| ![死亡飞扑\|60](/mio/技能/SCP/scp062fr/scp_062_fr_level3.webp) | 死亡飞扑 | 3 | 进行一次高跳 | 5 | 2250 | 35s |
-| ![尖锐咆哮\|60](/mio/技能/SCP/scp062fr/scp_062_fr_level4.webp) | 尖锐咆哮 | 4 | 发出一声响亮的尖叫，使附近的人类耳聋失明11秒，并使其速度减慢8秒 | 13 | 2500 | -s |
+| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_062_fr_level3.webp" alt="死亡飞扑" loading="lazy"> | 死亡飞扑 | 3 | 进行一次高跳 | 5 | 2250 | 35s |
+| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_062_fr_level4.webp" alt="尖锐咆哮" loading="lazy"> | 尖锐咆哮 | 4 | 发出一声响亮的尖叫，使附近的人类耳聋失明11秒，并使其速度减慢8秒 | 13 | 2500 | -s |
 
 ## 属性
 

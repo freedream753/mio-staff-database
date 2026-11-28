@@ -30,8 +30,8 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 特殊物品栏 | ![特种夜视仪\|60](/mio/物品/夜视仪/特种夜视仪.webp) | [特种夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%89%B9%E7%A7%8D%E5%A4%9C%E8%A7%86%E4%BB%AA) |
-| 武器 | ![R-301突击步枪\|60](/mio/武器/r301.webp) | [R-301突击步枪](/items/%E6%AD%A5%E6%9E%AA/R-301%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/%E5%8A%9F%E8%83%BD%E4%B8%8E%E9%98%B2%E6%8A%A4%E8%A3%85%E5%A4%87/%E7%89%B9%E7%A7%8D%E5%A4%9C%E8%A7%86%E4%BB%AA) |
+| 武器 | <img class="legend" src="/mio/武器/r301.webp" alt="R-301突击步枪" loading="lazy"> | [R-301突击步枪](/items/%E6%AD%A5%E6%9E%AA/R-301%E7%AA%81%E5%87%BB%E6%AD%A5%E6%9E%AA) |
 
 ## 属性
 

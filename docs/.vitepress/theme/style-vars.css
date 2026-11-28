@@ -31,3 +31,22 @@
 .VPSidebarGroup .text {
   font-size: 13px;
 }
+
+/* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
+.vp-doc img.legend {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: inline-block;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 2px;
+  background: var(--vp-c-bg-soft);
+  vertical-align: middle;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.vp-doc .legend-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0;
+}

@@ -37,5 +37,5 @@ group: "未知支援阵营"
 
 | 图例 | 阵营特殊物品 | 介绍 |
 | --- | --- | --- |
-| ![污秽深红之血\|60](/mio/武器/syringe_poison.webp) | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
-| ![纯净深红之血\|60](/mio/武器/syringe_scarlet.webp) | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |
+| <img class="legend" src="/mio/武器/syringe_poison.webp" alt="污秽深红之血" loading="lazy"> | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
+| <img class="legend" src="/mio/武器/syringe_scarlet.webp" alt="纯净深红之血" loading="lazy"> | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |

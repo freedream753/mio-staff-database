@@ -8,6 +8,6 @@ category: "步枪"
 
 > 原文写法：ACR
 
-![ACR突击步枪|100](/mio/武器/acr.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/acr.webp" alt="ACR突击步枪" loading="lazy"></div>
 
 **携带角色：**  [深红王之子祭祀](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E7%A5%AD%E7%A5%80)

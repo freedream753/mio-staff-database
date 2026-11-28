@@ -6,7 +6,7 @@ category: "步枪"
 
 # AK-alf步枪
 
-![AK-alf步枪|100](/mio/武器/akalf.webp)
+<div class="legend-wrap"><img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"></div>
 
 **携带角色：**  CI-突袭部队士兵、CI-突袭部队爆破专家
 

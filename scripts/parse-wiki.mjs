@@ -34,7 +34,8 @@ const IMG_FIX = {
 };
 const read = (f) =>
   readRaw(f)
-    .replaceAll('mio/武器/famas%20(2).webp', 'mio/武器/famas.webp'); // 源引用错误修正
+    .replaceAll('mio/武器/famas%20(2).webp', 'mio/武器/famas.webp') // 源引用错误：URL 缺闭合括号、以 (2 结尾
+    .replaceAll('mio/武器/famas%20(2)', 'mio/武器/famas.webp');
 const fixImg = (t) =>
   t
     .replaceAll('](mio/', '](/mio/')
@@ -76,6 +77,13 @@ function parseCallout(lines) {
 
 const renderCallout = (c) =>
   [`::: ${c.type}${c.title && c.title !== '注意' ? ' ' + c.title : ''}`, c.content.join('\n'), ':::'].join('\n');
+
+/** 把 Markdown 图例图片统一转为固定尺寸的 <img class="legend">（旧站 |100 / |60 尺寸语义 → 统一 96×96） */
+const mdImgToHtml = (t, cls = 'legend') =>
+  t.replace(
+    /!\[([^|\]]*)(?:\|(\d+))?\]\(((?:[^()\s]|\([^)]*\))+)\)/g,
+    (m, alt, size, src) => `<img class="${cls}" src="${src}" alt="${(alt || '').trim()}" loading="lazy">`
+  );
 
 // ---------------- 第一遍：解析结构 ----------------
 
@@ -290,7 +298,7 @@ function renderChar(c) {
 // ---------------- 阵营渲染 ----------------
 
 const tblMd = (t) => {
-  const esc = (c) => String(c).replaceAll('|', '\\|');
+  const esc = (c) => mdImgToHtml(String(c)).replaceAll('|', '\\|');
   const sep = `| ${t.header.map(() => '---').join(' | ')} |`;
   return [`| ${t.header.map(esc).join(' | ')} |`, sep, ...t.rows.map((r) => `| ${r.map(esc).join(' | ')} |`)].join('\n');
 };
@@ -365,7 +373,10 @@ function renderItem(it, cat) {
       const { table: t, next } = collectTable(lines, i);
       i = next - 1;
       if (t && t.header[0] === '图例') {
-        for (const r of t.rows) L.push(fixImg(r[0] ?? '').replace(/\\\|/g, '|'), '');
+        for (const r of t.rows) {
+          const html = mdImgToHtml(fixImg(r[0] ?? ''));
+          if (html !== (r[0] ?? '')) L.push(`<div class="legend-wrap">${html}</div>`, '');
+        }
       }
       continue;
     }

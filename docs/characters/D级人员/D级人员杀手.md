@@ -31,7 +31,7 @@ status: "verified"
 
 | 栏 | 图例 | 物品 |
 | --- | --- | --- |
-| 特殊物品栏 | ![自制小刀\|60](/mio/物品/特殊物品/自制小刀.webp) | [自制小刀](/items/%E7%89%B9%E6%AE%8A%E4%B8%8E%E4%B8%93%E5%B1%9E%E6%AD%A6%E5%99%A8/%E8%87%AA%E5%88%B6%E5%B0%8F%E5%88%80) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" loading="lazy"> | [自制小刀](/items/%E7%89%B9%E6%AE%8A%E4%B8%8E%E4%B8%93%E5%B1%9E%E6%AD%A6%E5%99%A8/%E8%87%AA%E5%88%B6%E5%B0%8F%E5%88%80) |
 
 ## 属性
 
