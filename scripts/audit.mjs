@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { slugify } from './slugify.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -66,7 +67,8 @@ for (const d of charDirs) {
     if (!f.endsWith('.md')) continue;
     const full = path.join(DOCS, 'characters', d, f);
     const raw = fs.readFileSync(full, 'utf8');
-    const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    // frontmatter 兼容 CRLF 行尾（避免个别文件行尾差异导致整页漏检）
+    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
     if (!m) { add(`characters/${d}/${f}`, '格式', '缺少 frontmatter', '补齐 --- 块'); continue; }
     const fm = {};
     for (const l of m[1].split('\n')) {
@@ -135,6 +137,11 @@ for (const g of genChars) {
   if (srcStats && !genStats) add(g.file, '内容偏差', '源数据有属性表但页面缺属性节', '重新解析该节');
   const srcDesc = sc.lines.some((l) => /^\*\*描述/.test(l));
   if (srcDesc && !/## 描述/.test(g.raw)) add(g.file, '内容偏差', '源数据有描述但页面缺描述节', '重新解析该节');
+  // 装备分组标签守护：源数据中的独立加粗标签（换装前装备等）必须随表格进入物品栏，
+  // 不得混入描述 / 基础玩法正文，也不得丢失
+  const srcLabels = sc.lines.filter((l) => /^\*\*[^*：:]+\*\*$/.test(l.trim())).length;
+  const genLabels = (g.raw.match(/^\*\*[^*\n：:]+\*\*$/gm) || []).length;
+  if (srcLabels !== genLabels) add(g.file, '内容偏差', `装备分组标签数量不符（源 ${srcLabels} 处 / 生成 ${genLabels} 处）`, '重新运行 parse-wiki.mjs');
 }
 
 // ---------------- 2. 覆盖率：源角色 vs 生成页 ----------------
@@ -167,6 +174,7 @@ for (const f of factionFiles) {
 
 const evSrc = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md');
 const srcEvCats = [...evSrc.matchAll(/^## (?!#)(.+)（(\d+)）/gm)];
+const eventRowsTotal = srcEvCats.reduce((n, [, , cnt]) => n + Number(cnt), 0);
 for (const [, cat, cnt] of srcEvCats) {
   const gen = path.join(DOCS, 'events', sanitize(cat) + '.md');
   if (!fs.existsSync(gen)) { add(`events/${cat}`, '遗漏', '事件分类页缺失', '重新生成'); continue; }
@@ -224,15 +232,94 @@ for (const rel of itemFiles) {
   for (const d of ['characters', 'items', 'events', 'factions', 'meta', 'guides']) walk(path.join(DOCS, d));
   for (const f of mdFiles) {
     const raw = fs.readFileSync(f, 'utf8');
+    const loc = path.relative(ROOT, f).replaceAll('\\', '/');
+    // 行尾守护：生成产物统一 LF，CRLF 多为手工编辑引入，会导致部分校验正则失效
+    if (raw.includes('\r')) add(loc, '行尾符', '文件包含 CRLF 行尾（应为 LF）', '重新运行 parse-wiki.mjs 统一为 LF');
     for (const mm of raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)|src="(\/mio\/[^"]+)"/g)) {
       const ref = mm[1] ?? mm[2];
       const rel = decodeURIComponent(ref.slice('/mio/'.length)).replaceAll('\\', '/');
       const actual = mioIndex.get(rel.toLowerCase());
-      const loc = path.relative(ROOT, f).replaceAll('\\', '/');
       if (!actual) add(loc, '资源缺失', `图片不存在: ${ref}`, '核对素材文件名');
       else if (actual !== rel) add(loc, '大小写错误', `图片引用 ${ref} 实际文件为 ${actual}`, '重新运行 parse-wiki.mjs 自动校正');
     }
   }
+}
+
+// ---------------- 5.5 物品锚点链接校验 ----------------
+// 所有 /items/ 跳转必须是「物品一览页锚点」格式（/items/#锚点），
+// 锚点必须由某个物品名经 slugify 生成，杜绝手改链接与脚本逻辑漂移
+{
+  // 物品名 → slug 索引 + 重名检测（重名会让第二个标题锚点带上后缀，链接错位）
+  const slugOf = new Map();
+  const dupNames = new Set();
+  for (const cat of fs.readdirSync(path.join(DOCS, 'items'), { withFileTypes: true })) {
+    if (!cat.isDirectory()) continue;
+    for (const f of fs.readdirSync(path.join(DOCS, 'items', cat.name))) {
+      if (!f.endsWith('.md')) continue;
+      const m = fs.readFileSync(path.join(DOCS, 'items', cat.name, f), 'utf8').match(/^title:\s*"(.+?)"\s*$/m);
+      const name = m ? m[1].replace(/\\"/g, '"') : f.slice(0, -3);
+      if (slugOf.has(name)) dupNames.add(name);
+      else slugOf.set(name, slugify(name));
+    }
+  }
+  for (const n of dupNames) add('items/', '重名', `物品名「${n}」重复，锚点会错位`, '人工确认是否刻意同名，必要时合并条目');
+  const mdAll = [];
+  const walkMd = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walkMd(p);
+      else if (f.name.endsWith('.md')) mdAll.push(p);
+    }
+  };
+  for (const d of ['characters', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
+  for (const f of mdAll) {
+    const raw = fs.readFileSync(f, 'utf8');
+    const loc = path.relative(ROOT, f).replaceAll('\\', '/');
+    for (const mm of raw.matchAll(/\]\((\/items\/[^)]*)\)/g)) {
+      const href = mm[1];
+      if (!href.startsWith('/items/#')) { add(loc, '链接格式', `物品链接应为一览页锚点格式: ${href}`, '重新运行 parse-wiki.mjs 统一为 /items/#锚点'); continue; }
+      const anchor = decodeURIComponent(href.slice('/items/#'.length));
+      if (![...slugOf.values()].includes(anchor) && !anchor.startsWith('_')) {
+        add(loc, '锚点错位', `物品锚点 /items/#${anchor} 无法命中任何物品标题`, '核对物品名或 slugify 结果');
+      }
+    }
+  }
+}
+
+// ---------------- 5.6 首页统计数字守护 ----------------
+// 统计数字禁止硬编码过期：页面数字必须与生成产物实测一致
+{
+  const home = fs.readFileSync(path.join(DOCS, 'index.md'), 'utf8');
+  const actual = {
+    名角色: mdPageCount(path.join(DOCS, 'characters')),
+    个阵营: fs.readdirSync(path.join(DOCS, 'factions')).filter((f) => f.endsWith('.md') && f !== 'index.md').length,
+    个事件: eventRowsTotal,
+    件物品: itemPageCount(path.join(DOCS, 'items')),
+    个类别: fs.readdirSync(path.join(DOCS, 'items'), { withFileTypes: true }).filter((d) => d.isDirectory()).length,
+  };
+  const shown = {};
+  for (const m of home.matchAll(/(\d+)\s*(名角色|个阵营|个事件|件物品|个类别)/g)) shown[m[2]] = Number(m[1]);
+  for (const [k, v] of Object.entries(actual)) {
+    if (shown[k] !== undefined && shown[k] !== v) add('index.md(首页)', '统计过期', `页面写「${shown[k]} ${k}」，实测 ${v}`, '同步首页数字或改为脚本注入');
+  }
+}
+
+function mdPageCount(dir) {
+  let n = 0;
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, f.name);
+    if (f.isDirectory()) n += mdPageCount(p);
+    else if (f.name.endsWith('.md') && f.name !== 'index.md') n++;
+  }
+  return n;
+}
+function itemPageCount(dir) {
+  let n = 0;
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    n += fs.readdirSync(path.join(dir, d.name)).filter((f) => f.endsWith('.md')).length;
+  }
+  return n;
 }
 
 // ---------------- 6. 与旧版 HTML 覆盖对照 ----------------

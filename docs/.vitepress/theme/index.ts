@@ -1,6 +1,6 @@
 import DefaultTheme from 'vitepress/theme';
 import { useRoute, useRouter } from 'vitepress';
-import { h, onMounted, watch } from 'vue';
+import { h, nextTick, onMounted, watch } from 'vue';
 import './style-vars.css';
 import './dossier.css';
 import './home.css';
@@ -52,14 +52,14 @@ export default {
           if (typeof document === 'undefined') return;
           // 用户手动展开的非活动分组不会随路由切换自动收起（默认主题只对
           // 含当前页的分组强制展开），跳转后统一收起以维持手风琴单开状态；
-          // 延时等待 Vue 完成本次路由的渲染，避免读到尚未更新的旧类名
-          setTimeout(() => {
+          // nextTick 等待 Vue 完成本次路由的渲染，避免读到尚未更新的旧类名
+          nextTick(() => {
             document
               .querySelectorAll(
                 '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed):not(.has-active)'
               )
               .forEach((g) => toggleOne(g));
-          }, 0);
+          });
         }
       );
       onMounted(() => {
@@ -87,9 +87,9 @@ export default {
             if (!caret || !caret.contains(target)) return;
           }
           // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它，
-          // 随后延迟到 Vue 渲染完成后收起同层其余分组（折叠方向由 CSS 过渡自动接管）
+          // 随后等 Vue 渲染完成后收起同层其余分组（折叠方向由 CSS 过渡自动接管）
           if (group.classList.contains('collapsed')) {
-            setTimeout(() => {
+            nextTick(() => {
               if (group.classList.contains('level-2')) {
                 const eventGroup =
                   group.parentElement?.closest('.VPSidebarItem.level-1') ?? group;
@@ -109,7 +109,7 @@ export default {
                     if (g !== group) toggleOne(g);
                   });
               }
-            }, 0);
+            });
           }
         });
         document.addEventListener(

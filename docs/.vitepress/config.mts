@@ -80,7 +80,7 @@ export default defineConfig({
       text: '在 GitHub 上编辑此页',
     },
     lastUpdated: { text: '最后更新' },
-    docFooter: { prev: '上一名角色', next: '下一名角色' },
+    docFooter: { prev: '上一篇', next: '下一篇' },
     returnToTop: true,
     footer: {
       message:

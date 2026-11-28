@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { slugify } from './slugify.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -100,15 +101,19 @@ function parseCallout(lines) {
 const renderCallout = (c) =>
   [`::: ${c.type}${c.title && c.title !== '注意' ? ' ' + c.title : ''}`, c.content.join('\n'), ':::'].join('\n');
 
-/** 图片路径修正：源数据中的大小写笔误（Vite 资源解析区分大小写，Windows 文件系统不区分） */
-const SRC_FIXES = { '/mio/武器/usr.webp': '/mio/武器/usr.webp' };
-const fixSrcCase = (t) => t.replace(/\/mio\/[^"'()\s]+\.webp/gi, (m) => SRC_FIXES[m.toLowerCase()] ?? m);
+/** HTML 属性转义：阵营名 / 图片说明含双引号时会截断 img 标签，必须转义后输出 */
+const escAttr = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
 /** 把 Markdown 图例图片统一转为固定尺寸的 <img class="legend">（旧站 |100 / |60 尺寸语义 → 统一 96×96） */
 const mdImgToHtml = (t, cls = 'legend') =>
   t.replace(
     /!\[([^|\]]*)(?:\|(\d+))?\]\(((?:[^()\s]|\([^)]*\))+)\)/g,
-    (m, alt, size, src) => `<img class="${cls}" src="${fixSrcCase(src)}" alt="${(alt || '').trim()}" loading="lazy">`
+    (m, alt, size, src) => `<img class="${cls}" src="${src}" alt="${escAttr((alt || '').trim())}" loading="lazy">`
   );
 
 // ---------------- 第一遍：解析结构 ----------------
@@ -193,12 +198,23 @@ for (let i = itemCats.length - 1; i >= 0; i--) if (!itemCats[i].items.length) it
 
 const charPathOf = (c) => `/characters/${enc(sanitize(c.factionLabel))}/${enc(sanitize(c.name))}`;
 const factionPathOf = (f) => `/factions/${enc(sanitize(f.label))}`;
-const itemPathOf = (it, cat) => `/items/${enc(sanitize(cat.name))}/${enc(sanitize(it.name))}`;
+/* 物品统一跳转到物品一览页锚点（物品/事件采用单页长滚动布局），
+   锚点由 slugify(item.name) 生成，与 VitePress 渲染的标题 id 一致 */
+const itemPathOf = (it) => `/items/#${slugify(it.name)}`;
 
 const charIndex = new Map(), factionIndex = new Map(), itemIndex = new Map();
 for (const c of chars) if (!charIndex.has(c.name)) charIndex.set(c.name, charPathOf(c));
 for (const f of factions) if (!factionIndex.has(f.label)) factionIndex.set(f.label, factionPathOf(f));
-for (const cat of itemCats) for (const it of cat.items) if (!itemIndex.has(it.name)) itemIndex.set(it.name, itemPathOf(it, cat));
+for (const cat of itemCats) for (const it of cat.items) {
+  if (!itemIndex.has(it.name)) itemIndex.set(it.name, slugify(it.name));
+}
+/* 宽松回退索引：源数据引用的物品名可能存在空格变体（如「SR-2Veresk冲锋枪」缺空格），
+   命中变体时仍按物品真名生成规范锚点，避免漏链 */
+const itemIndexLoose = new Map();
+for (const [name, slug] of itemIndex) {
+  const key = name.replaceAll(' ', '').toLowerCase();
+  if (!itemIndexLoose.has(key)) itemIndexLoose.set(key, slug);
+}
 
 function convertLinks(text) {
   // 兼容 [[target]]、[[target|alias]] 以及表格内未转义的 [[target | alias]]
@@ -214,7 +230,8 @@ function convertLinks(text) {
       if (charIndex.has(anchor)) return `[${label}](${charIndex.get(anchor)})`;
       if (factionIndex.has(anchor)) return `[${label}](${factionIndex.get(anchor)})`;
     } else if (docType === 'items') {
-      if (itemIndex.has(anchor)) return `[${label}](${itemIndex.get(anchor)})`;
+      const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
+      if (slug) return `[${label}](/items/#${slug})`;
     }
     return label;
   });
@@ -272,6 +289,7 @@ const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-�
 function extractChar(c) {
   const out = { image: null, desc: [], gameplay: [], abilities: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
   let mode = null;
+  let pendingLabel = null; // 紧邻表格的加粗分组标签（如「换装前装备」），随下一个表格输出
   const lines = c.lines;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -312,11 +330,25 @@ function extractChar(c) {
       } else if (t.header[0] === '属性') {
         for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
       } else {
-        // 其他表格（如装备栏）原样保留为 Markdown 表格
-        out.extras.push(tblMd({ header: t.header, rows: t.rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }));
+        // 装备 / 信息表：附带紧邻的加粗分组标签；装备表清除类名列的「-」占位符
+        const isEquip = t.header.includes('图例');
+        const rows = isEquip ? t.rows.map((r) => (r[0] === '-' ? ['', ...r.slice(1)] : r)) : t.rows;
+        out.extras.push({
+          label: pendingLabel,
+          md: tblMd({ header: t.header, rows: rows.map((r) => r.map((cell) => convertLinks(fixImg(cell)))) }),
+        });
+        pendingLabel = null;
       }
       mode = null;
       continue;
+    }
+    /* 加粗独立行（如「**换装前装备**」）：紧跟表格时作为该表分组标签，
+       不再混入描述 / 基础玩法正文；含冒号的加粗行（如「解锁转生等级：2」）不受影响 */
+    const boldLabel = line.trim().match(/^\*\*([^*：:]+)\*\*$/);
+    if (boldLabel) {
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === '') j++;
+      if (lines[j]?.trim().startsWith('|')) { pendingLabel = boldLabel[1].trim(); continue; }
     }
     const im = line.match(/!\[[^\]]*\]\((mio\/[^)]+)\)/);
     if (im && !out.image && im[1].startsWith('mio/人物模型/')) { out.image = '/' + im[1]; continue; }
@@ -378,10 +410,13 @@ function renderChar(c) {
     L.push('## 注意事项', '');
     x.callouts.forEach((co) => L.push(renderCalloutLinked(co), ''));
   }
-  // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示
+  // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
+  // 分组标签（换装前/换装后等）严格保留在所属表格之前
   const equip = [], others = [];
-  x.extras.forEach((t) => (t.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t)));
-  if (equip.length) L.push('## 物品栏', '', equip.map(stripTableHead).join('\n\n'), '');
+  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t.md)));
+  if (equip.length) {
+    L.push('## 物品栏', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
+  }
   if (others.length) L.push('## 补充信息', '', others.join('\n\n'), '');
   const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
@@ -467,7 +502,7 @@ function renderFaction(f) {
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
   if (icon) L.push(`icon: ${yamlStr(icon)}`);
   L.push('---', '', `# ${f.label}`, '');
-  if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${f.label} 阵营标识" loading="lazy">`, '');
+  if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
 
   // 5K 模式：仅保留列表头部，内容以维护提示代替
   if (f.group === '5K模式') {
@@ -590,7 +625,7 @@ for (const cat of itemCats) {
     fs.writeFileSync(path.join(OUT.items, sanitize(cat.name), `${sanitize(it.name)}.md`), renderItem(it, cat), 'utf8');
     nItems++;
   }
-  const list = cat.items.map((it) => `- [${it.name}](${itemPathOf(it, cat)})`).join('\n');
+  const list = cat.items.map((it) => `- [${it.name}](${itemPathOf(it)})`).join('\n');
   fs.writeFileSync(
     path.join(OUT.items, `${sanitize(cat.name)}.md`),
     `---\ntitle: 物品 · ${cat.name}\ngroup: 物品\n---\n\n# ${cat.name}\n\n共 ${cat.items.length} 件：\n\n${list}\n`,

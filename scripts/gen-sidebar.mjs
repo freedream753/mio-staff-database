@@ -32,23 +32,9 @@ function parseCharSubItems(mdPath) {
   return subs;
 }
 
-const enc = (s) => encodeURIComponent(s);
+import { slugify } from './slugify.mjs';
 
-/* 与 VitePress 内置 slugify 保持一致（node_modules/vitepress/dist/node/chunk-D3CUZ4fa.js），
-   保证侧边栏锚点与页面标题锚点完全对应 */
-const rControl = /[\u0000-\u001f]/g;
-const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'"“”‘’<>,.?/]+/g;
-const rCombining = /[\u0300-\u036F]/g;
-const slugify = (str) =>
-  str
-    .normalize('NFKD')
-    .replace(rCombining, '')
-    .replace(rControl, '')
-    .replace(rSpecial, '-')
-    .replace(/-{2,}/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .replace(/^(\d)/, '_$1')
-    .toLowerCase();
+const enc = (s) => encodeURIComponent(s);
 
 /* 解析物品一览页的标题结构：## 分类 → ### 条目 → #### 子条目，
    用于把原「本页目录」的子项整合进左侧导航栏 */
