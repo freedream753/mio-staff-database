@@ -400,7 +400,7 @@ function extractChar(c) {
         if (hdr[0] === '属性') {
           for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
         } else if (hdr[0] === '图例' && hdr.includes('技能')) {
-          const iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却'), iRage = col('消耗怒气');
+          const iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却'), iRage = col('消耗怒气'), iUses = col('可用次数');
           const cards = [];
           for (const r of t.rows) {
             const icon = r[0]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
@@ -410,6 +410,7 @@ function extractChar(c) {
               key: iKey >= 0 && r[iKey] && r[iKey] !== '-' ? r[iKey] : null,
               desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
               rage: iRage >= 0 && r[iRage] && r[iRage] !== '-' ? r[iRage] : null,
+              uses: iUses >= 0 && r[iUses] && r[iUses] !== '-' ? r[iUses] : null,
               cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
             });
           }
@@ -456,7 +457,7 @@ function extractChar(c) {
         // 按表头名定位列，兼容有无「快捷键」列的变体；首列名兼容「图例/图标」两种写法
         // （如 Ruprecht 的技能表首列为「图标」）
         const col = (h) => t.header.findIndex((x) => x === h);
-        const iIcon = 0, iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却');
+        const iIcon = 0, iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却'), iUses = col('可用次数');
         const cards = [];
         for (const r of t.rows) {
           const icon = r[iIcon]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
@@ -465,6 +466,7 @@ function extractChar(c) {
             name: r[iName] || null,
             key: iKey >= 0 && r[iKey] && r[iKey] !== '-' ? r[iKey] : null,
             desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
+            uses: iUses >= 0 && r[iUses] && r[iUses] !== '-' ? r[iUses] : null,
             cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
           });
         }
