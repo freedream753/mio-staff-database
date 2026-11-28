@@ -56,7 +56,7 @@ sidebar: false
       <span class="home-card-count">275 名角色 · 61 个阵营</span>
     </span>
     <span class="home-card-title">角色档案</span>
-    <span class="home-card-desc">开局阵营、基金会支援、外部势力、事件角色与 5K 模式角色，含技能、快捷键与基础数据</span>
+    <span class="home-card-desc">开局阵营、基金会支援、外部势力与事件角色，含技能、快捷键与基础数据；5K模式角色经顶部导航「5K」入口访问</span>
   </a>
   <a class="home-card" href="/events/">
     <span class="home-card-top">

@@ -20,6 +20,7 @@ const OUT = {
   factions: path.join(ROOT, 'docs/factions'),
   events: path.join(ROOT, 'docs/events'),
   items: path.join(ROOT, 'docs/items'),
+  fivek: path.join(ROOT, 'docs/5k'),
 };
 for (const d of Object.values(OUT)) fs.mkdirSync(d, { recursive: true });
 
@@ -230,8 +231,18 @@ for (let i = itemCats.length - 1; i >= 0; i--) if (!itemCats[i].items.length) it
 
 // ---------------- 路径索引（供 Obsidian [[#链接]] 解析） ----------------
 
-const charPathOf = (c) => `/characters/${enc(sanitize(c.factionLabel))}/${enc(sanitize(c.name))}`;
-const factionPathOf = (f) => `/factions/${enc(sanitize(f.label))}`;
+/* 5K模式独立板块（站务指定）：阵营页与角色页迁移至 /5k/ 命名空间，导航入口「5K」。
+   角色归属判定用 group（H4 角色的 factionLabel 为 H3 名，不含「5K模式」前缀）；
+   阵营页判定用 group/label（合成阵营「5K模式 · X」的 label 带前缀而 group 同为 5K模式） */
+const is5K = (v) => v === '5K模式' || String(v).startsWith('5K模式 ·');
+const is5KChar = (c) => c.group === '5K模式' || is5K(c.factionLabel);
+const is5KFaction = (f) => is5K(f.group) || is5K(f.label);
+const charPathOf = (c) => is5KChar(c)
+  ? `/5k/${enc(sanitize(c.factionLabel))}/${enc(sanitize(c.name))}`
+  : `/characters/${enc(sanitize(c.factionLabel))}/${enc(sanitize(c.name))}`;
+const factionPathOf = (f) => is5KFaction(f)
+  ? `/5k/${enc(sanitize(f.label))}`
+  : `/factions/${enc(sanitize(f.label))}`;
 /* 物品统一跳转到物品一览页锚点（物品/事件采用单页长滚动布局），
    锚点由 slugify(item.name) 生成，与 VitePress 渲染的标题 id 一致 */
 const itemPathOf = (it) => `/items/#${slugify(it.name)}`;
@@ -937,13 +948,15 @@ for (const c of chars) {
   let suffix = '';
   while (usedPaths.has(charPathOf(c) + suffix)) suffix = `-${Number(suffix.slice(1) || 0) + 1}`;
   usedPaths.add(charPathOf(c) + suffix);
-  const fp = path.join(OUT.chars, sanitize(c.factionLabel), `${sanitize(c.name)}${suffix}.md`);
+  // 5K模式角色页写入独立板块 /5k/，其余写入 /characters/
+  const fp = path.join(is5KChar(c) ? OUT.fivek : OUT.chars, sanitize(c.factionLabel), `${sanitize(c.name)}${suffix}.md`);
   fs.mkdirSync(path.dirname(fp), { recursive: true });
   fs.writeFileSync(fp, renderChar(c), 'utf8');
   nChars++;
 }
 for (const f of factions) {
-  const fp = path.join(OUT.factions, `${sanitize(f.label)}.md`);
+  // 5K模式阵营页写入独立板块 /5k/，其余写入 /factions/
+  const fp = path.join(is5K(f.group) || is5K(f.label) ? OUT.fivek : OUT.factions, `${sanitize(f.label)}.md`);
   fs.mkdirSync(path.dirname(fp), { recursive: true });
   fs.writeFileSync(fp, renderFaction(f), 'utf8');
   nFactions++;
@@ -1003,8 +1016,13 @@ const GROUP_INTRO = {
 };
 {
   const countOf = (f) => chars.filter((c) => c.factionLabel === f.label).length;
+  const fivekFactions = factions.filter(is5KFaction);
+  const mainFactions = factions.filter((f) => !is5KFaction(f));
+  const fivekChars = chars.filter(is5KChar);
+  const mainChars = chars.filter((c) => !is5KChar(c));
   const byGroup = new Map();
   for (const f of factions) {
+    if (is5KFaction(f)) continue; // 5K模式阵营迁入独立板块，主板块一览页不再列出
     const g = byGroup.get(f.group) ?? [];
     g.push(`- [${f.label}](${factionPathOf(f)})（${countOf(f)} 名角色）`);
     byGroup.set(f.group, g);
@@ -1014,11 +1032,19 @@ const GROUP_INTRO = {
     .join('\n\n');
   fs.writeFileSync(
     path.join(OUT.factions, 'index.md'),
-    `---\ntitle: 阵营总览\n---\n\n# 阵营总览\n\n共 ${factions.length} 个阵营 / ${nChars} 名角色：\n\n${body}\n`
+    `---\ntitle: 阵营总览\n---\n\n# 阵营总览\n\n共 ${mainFactions.length} 个阵营 / ${mainChars.length} 名角色：\n\n${body}\n`
   );
   fs.writeFileSync(
     path.join(OUT.chars, 'index.md'),
-    `---\ntitle: 角色档案\n---\n\n# 角色档案\n\n收录全部 ${nChars} 名角色，按大类组织。点击任一阵营进入阵营总览页，可在页面内查看该阵营全部角色，或通过左侧导航在阵营与角色之间切换。\n\n${body}\n`
+    `---\ntitle: 角色档案\n---\n\n# 角色档案\n\n收录全部 ${mainChars.length} 名角色，按大类组织。点击任一阵营进入阵营总览页，可在页面内查看该阵营全部角色，或通过左侧导航在阵营与角色之间切换。5K模式角色请通过顶部导航「5K」入口访问。\n\n${body}\n`
+  );
+  // 5K模式独立板块落地页（站务指定：入口就叫5K）
+  const fivekBody = fivekFactions
+    .map((f) => `- [${f.label}](${factionPathOf(f)})（${countOf(f)} 名角色）`)
+    .join('\n');
+  fs.writeFileSync(
+    path.join(OUT.fivek, 'index.md'),
+    `---\ntitle: 5K模式\n---\n\n# 5K模式\n\n5K 模式专属的阵营与角色。共 ${fivekFactions.length} 个阵营 / ${fivekChars.length} 名角色：\n\n${fivekBody}\n`
   );
 }
 

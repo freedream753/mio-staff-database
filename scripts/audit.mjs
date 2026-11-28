@@ -58,29 +58,39 @@ function extractSourceChars() {
 
 // ---------------- 1. 角色页校验 ----------------
 
-const charDirs = fs.readdirSync(path.join(DOCS, 'characters')).filter((d) => fs.statSync(path.join(DOCS, 'characters', d)).isDirectory());
+// 5K模式独立板块（站务指定）：角色页位于 docs/5k/<阵营>/，与 docs/characters/ 一并收集
+const charRoots = [
+  { name: 'characters', root: path.join(DOCS, 'characters') },
+  { name: '5k', root: path.join(DOCS, '5k') },
+];
 // 落地页守护：/characters/ 是全站入口，缺失会导致所有「浏览档案」链接 404
 if (!fs.existsSync(path.join(DOCS, 'characters', 'index.md'))) {
   add('characters/index.md', '遗漏', '角色档案落地页缺失（parse-wiki 重建目录时被清除）', '重新运行 parse-wiki.mjs 生成');
 }
+if (!fs.existsSync(path.join(DOCS, '5k', 'index.md'))) {
+  add('5k/index.md', '遗漏', '5K模式落地页缺失', '重新运行 parse-wiki.mjs 生成');
+}
 const genChars = []; // {file, factionDir, fm, body}
-for (const d of charDirs) {
-  for (const f of fs.readdirSync(path.join(DOCS, 'characters', d))) {
-    if (!f.endsWith('.md')) continue;
-    const full = path.join(DOCS, 'characters', d, f);
-    const raw = fs.readFileSync(full, 'utf8');
-    // frontmatter 兼容 CRLF 行尾（避免个别文件行尾差异导致整页漏检）
-    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-    if (!m) { add(`characters/${d}/${f}`, '格式', '缺少 frontmatter', '补齐 --- 块'); continue; }
-    const fm = {};
-    for (const l of m[1].split('\n')) {
-      const kv = l.match(/^(\w+):\s*(.*)$/);
-      if (!kv) continue;
-      let v = kv[2].trim();
-      try { v = JSON.parse(v); } catch { /* 保留原值 */ }
-      fm[kv[1]] = String(v);
+for (const { name: rootName, root } of charRoots) {
+  const subDirs = fs.readdirSync(root).filter((d) => fs.statSync(path.join(root, d)).isDirectory());
+  for (const d of subDirs) {
+    for (const f of fs.readdirSync(path.join(root, d))) {
+      if (!f.endsWith('.md')) continue;
+      const full = path.join(root, d, f);
+      const raw = fs.readFileSync(full, 'utf8');
+      // frontmatter 兼容 CRLF 行尾（避免个别文件行尾差异导致整页漏检）
+      const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+      if (!m) { add(`${rootName}/${d}/${f}`, '格式', '缺少 frontmatter', '补齐 --- 块'); continue; }
+      const fm = {};
+      for (const l of m[1].split('\n')) {
+        const kv = l.match(/^(\w+):\s*(.*)$/);
+        if (!kv) continue;
+        let v = kv[2].trim();
+        try { v = JSON.parse(v); } catch { /* 保留原值 */ }
+        fm[kv[1]] = String(v);
+      }
+      genChars.push({ file: `${rootName}/${d}/${f}`, dir: d, name: f.slice(0, -3), fm, body: m[2], raw });
     }
-    genChars.push({ file: `characters/${d}/${f}`, dir: d, name: f.slice(0, -3), fm, body: m[2], raw });
   }
 }
 
@@ -169,16 +179,29 @@ for (const [n, c] of nameCount) if (c > 1) add('characters/', '重名', `角色�
 
 // ---------------- 3. 阵营页校验 ----------------
 
-const factionFiles = fs.readdirSync(path.join(DOCS, 'factions')).filter((f) => f.endsWith('.md') && f !== 'index.md');
-for (const f of factionFiles) {
-  const raw = fs.readFileSync(path.join(DOCS, 'factions', f), 'utf8');
-  if (/\[\[[^\]\[]*\]\]/.test(raw)) add(`factions/${f}`, '语法残留', '存在未转换的 [[...]]', '检查链接解析');
-  if (/>\s*\[!/.test(raw)) add(`factions/${f}`, '语法残留', '存在未转换 callout', '转 ::: 容器');
-  // 角色列表链接有效性
-  const links = [...raw.matchAll(/\]\(\/characters\/([^/)]+)\/([^/)]+)\)/g)];
-  for (const [, d, n] of links) {
-    const p = path.join(DOCS, 'characters', decodeURIComponent(d), decodeURIComponent(n) + '.md');
-    if (!fs.existsSync(p)) add(`factions/${f}`, '死链', `角色链接无效: /characters/${decodeURIComponent(d)}/${decodeURIComponent(n)}`, '修正目标或补页面');
+// 阵营页两个根目录：主板块 docs/factions/ + 5K模式独立板块 docs/5k/（站务指定：入口「5K」）
+const factionRoots = [
+  { name: 'factions', root: path.join(DOCS, 'factions') },
+  { name: '5k', root: path.join(DOCS, '5k') },
+];
+const factionFiles = [];
+for (const { name: rootName, root } of factionRoots) {
+  for (const f of fs.readdirSync(root)) {
+    // 仅收集顶层 .md 阵营页（5k 根目录下的子目录为角色页目录，不在阵营页之列）
+    if (f.endsWith('.md') && f !== 'index.md' && fs.statSync(path.join(root, f)).isFile()) {
+      factionFiles.push({ rel: `${rootName}/${f}`, rootName, root });
+    }
+  }
+}
+for (const { rel, rootName, root } of factionFiles) {
+  const raw = fs.readFileSync(path.join(root, rel.split('/').pop()), 'utf8');
+  if (/\[\[[^\]\[]*\]\]/.test(raw)) add(rel, '语法残留', '存在未转换的 [[...]]', '检查链接解析');
+  if (/>\s*\[!/.test(raw)) add(rel, '语法残留', '存在未转换 callout', '转 ::: 容器');
+  // 角色列表链接有效性（命名空间感知：/characters/ 与 /5k/ 各自校验）
+  const links = [...raw.matchAll(/\]\(\/(characters|5k)\/([^/)]+)\/([^/)]+)\)/g)];
+  for (const [, ns, d, n] of links) {
+    const p = path.join(DOCS, ns, decodeURIComponent(d), decodeURIComponent(n) + '.md');
+    if (!fs.existsSync(p)) add(rel, '死链', `角色链接无效: /${ns}/${decodeURIComponent(d)}/${decodeURIComponent(n)}`, '修正目标或补页面');
   }
 }
 
@@ -213,9 +236,9 @@ for (const rel of itemFiles) {
   for (const mm of [...raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g), ...raw.matchAll(/src="(\/mio\/[^"]+)"/g)]) {
     if (!fs.existsSync(path.join(PUB, decodeURIComponent(mm[1].slice(1))))) add(rel, '资源缺失', `图片不存在: ${mm[1]}`, '核对素材');
   }
-  const links = [...raw.matchAll(/\]\(\/characters\/([^/)]+)\/([^/)]+)\)/g)];
-  for (const [, d, n] of links) {
-    const p = path.join(DOCS, 'characters', decodeURIComponent(d), decodeURIComponent(n) + '.md');
+  const links = [...raw.matchAll(/\]\(\/(characters|5k)\/([^/)]+)\/([^/)]+)\)/g)];
+  for (const [, ns, d, n] of links) {
+    const p = path.join(DOCS, ns, decodeURIComponent(d), decodeURIComponent(n) + '.md');
     if (!fs.existsSync(p)) add(rel, '死链', `携带角色链接无效: ${decodeURIComponent(n)}`, '修正目标');
   }
 }
@@ -241,7 +264,7 @@ for (const rel of itemFiles) {
       else if (f.name.endsWith('.md')) mdFiles.push(p);
     }
   };
-  for (const d of ['characters', 'items', 'events', 'factions', 'meta', 'guides']) walk(path.join(DOCS, d));
+  for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walk(path.join(DOCS, d));
   for (const f of mdFiles) {
     const raw = fs.readFileSync(f, 'utf8');
     const loc = path.relative(ROOT, f).replaceAll('\\', '/');
@@ -280,7 +303,7 @@ for (const rel of itemFiles) {
       else if (f.name.endsWith('.md')) mdAll.push(p);
     }
   };
-  for (const d of ['characters', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
+  for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
   for (const f of mdAll) {
     const raw = fs.readFileSync(f, 'utf8');
     const loc = path.relative(ROOT, f).replaceAll('\\', '/');
@@ -301,9 +324,16 @@ for (const rel of itemFiles) {
 // 统计数字禁止硬编码过期：页面数字必须与生成产物实测一致
 {
   const home = fs.readFileSync(path.join(DOCS, 'index.md'), 'utf8');
+  // 5K模式独立板块：角色页在 docs/5k/<阵营>/ 子目录，阵营页为 docs/5k/ 顶层 .md（排除落地页）
+  const fivekEntries = fs.readdirSync(path.join(DOCS, '5k'), { withFileTypes: true });
+  const fivekCharCount = fivekEntries
+    .filter((e) => e.isDirectory())
+    .reduce((n, e) => n + fs.readdirSync(path.join(DOCS, '5k', e.name)).filter((f) => f.endsWith('.md')).length, 0);
+  const fivekFactionCount = fivekEntries
+    .filter((e) => e.isFile() && e.name.endsWith('.md') && e.name !== 'index.md').length;
   const actual = {
-    名角色: mdPageCount(path.join(DOCS, 'characters')),
-    个阵营: fs.readdirSync(path.join(DOCS, 'factions')).filter((f) => f.endsWith('.md') && f !== 'index.md').length,
+    名角色: mdPageCount(path.join(DOCS, 'characters')) + fivekCharCount,
+    个阵营: fs.readdirSync(path.join(DOCS, 'factions')).filter((f) => f.endsWith('.md') && f !== 'index.md').length + fivekFactionCount,
     个事件: eventRowsTotal,
     件物品: itemPageCount(path.join(DOCS, 'items')),
     个类别: fs.readdirSync(path.join(DOCS, 'items'), { withFileTypes: true }).filter((d) => d.isDirectory()).length,

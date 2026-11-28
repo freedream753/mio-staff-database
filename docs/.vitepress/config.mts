@@ -3,8 +3,9 @@ import { buildSidebar, buildFactionNav } from '../../scripts/gen-sidebar.mjs';
 
 const REPO = 'freedream753/mio-staff-database';
 
-// 分板块侧边栏：角色 / 事件 / 物品 / 站务各自独立，页面只挂载所属板块的导航
+// 分板块侧边栏：角色 / 5K / 事件 / 物品 / 站务各自独立，页面只挂载所属板块的导航
 const charSidebar = buildSidebar('characters');
+const fivekSidebar = buildSidebar('5k');
 const eventSidebar = buildSidebar('events');
 const itemSidebar = buildSidebar('items');
 const metaSidebar = [
@@ -43,6 +44,7 @@ export default defineConfig({
           ...buildFactionNav(),
         ],
       },
+      { text: '5K', link: '/5k/' },
       { text: '事件', link: '/events/' },
       { text: '物品', link: '/items/' },
       {
@@ -59,6 +61,7 @@ export default defineConfig({
       { text: '旧版站点', link: '/legacy/index.html' },
     ],
     sidebar: {
+      '/5k/': fivekSidebar,
       '/characters/': charSidebar,
       '/factions/': charSidebar,
       '/events/': eventSidebar,

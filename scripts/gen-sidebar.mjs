@@ -2,14 +2,16 @@
  * 扫描 docs/characters 与 factions.json，生成三级侧边栏：
  *   大类(开局阵营/基金会常规支援/…) → 阵营 → [阵营总览 + 角色页]
  * 外加 事件 / 物品 分组。由 docs/.vitepress/config.mts 调用。
- * scope: 'characters' | 'events' | 'items' | undefined(全量)
+ * scope: 'characters' | '5k' | 'events' | 'items' | undefined(全量)
  *   按板块过滤，使各板块页面只挂载自己的导航分组。
+ * 5K模式独立板块（站务指定：入口「5K」）：阵营页与角色页位于 docs/5k/。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CHAR_DIR = path.join(ROOT, 'docs/characters');
+const FIVEK_DIR = path.join(ROOT, 'docs/5k');
 const ITEMS_DIR = path.join(ROOT, 'docs/items');
 const FACTIONS_JSON = path.join(ROOT, 'docs/.vitepress/factions.json');
 
@@ -51,12 +53,16 @@ function parseItemsIndex() {
 }
 
 function factionGroup(entry, subEntries = [], autoExpand = false) {
-  const dir = path.join(CHAR_DIR, entry.dir);
+  // 5K模式板块的角色页与阵营总览均在 /5k/ 命名空间，其余在 /characters/ 与 /factions/
+  const isFiveK = entry.group === '5K模式';
+  const charBase = isFiveK ? '/5k' : '/characters';
+  const facBase = isFiveK ? '/5k' : '/factions';
+  const dir = path.join(isFiveK ? FIVEK_DIR : CHAR_DIR, entry.dir);
   const hasDir = fs.existsSync(dir);
   const files = hasDir ? fs.readdirSync(dir).filter((n) => n.endsWith('.md')) : [];
   const overview = {
     text: '阵营总览',
-    link: `/factions/${enc(entry.dir)}`,
+    link: `${facBase}/${enc(entry.dir)}`,
     rel: 'faction-overview',
   };
   // 层级严格遵循原始元数据结构（站务指定）：
@@ -66,14 +72,14 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
   const items = [];
   if (files.length) items.push(overview, ...files.map((n) => ({
     text: parseName(path.join(dir, n)),
-    link: `/characters/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
+    link: `${charBase}/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
   })));
   // 子阵营行默认展开（站务指定）：父级点击展开后里面的子目录自动处于展开状态
   items.push(...subEntries.map((s) => factionGroup(s, [], true)));
   if (!items.length) return null;
   const row = { text: entry.label, collapsed: !autoExpand, items };
   // 容器行（无角色页）行本身链接到该页，保证事件档案链接可达
-  if (!files.length) row.link = `/factions/${enc(entry.dir)}`;
+  if (!files.length) row.link = `${facBase}/${enc(entry.dir)}`;
   return row;
 }
 
@@ -101,13 +107,14 @@ function itemsGroup(entry, itemsCats) {
   };
 }
 
-/* 顶部导航「角色」下拉：展示角色档案的 6 个大分类，
+/* 顶部导航「角色」下拉：展示角色档案的大分类（5K模式为独立入口「5K」，不在此列），
    点击直达该分类下的第一个阵营总览页 */
 export function buildFactionNav() {
   const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
   const groups = new Map();
   for (const entry of manifest) {
     if (entry.type !== 'faction') continue;
+    if (entry.group === '5K模式') continue; // 5K模式独立板块（站务指定：入口「5K」）
     const dir = path.join(CHAR_DIR, entry.dir);
     if (!fs.existsSync(dir)) continue;
     if (!groups.has(entry.group)) {
@@ -132,8 +139,11 @@ export function buildSidebar(scope) {
   for (const entry of manifest) {
     if (entry.type === 'faction') {
       if (entry.parent) continue; // 子阵营随父阵营行渲染，不在大类下平铺
-      /* 6 个大分类（H1）不折叠：不设 collapsed 字段即渲染为固定展开的非折叠分组 */
-      const g = groups.get(entry.group) ?? { text: entry.group, items: [] };
+      // 5K模式独立板块（站务指定：入口「5K」）：characters 板块排除，仅 5k 板块收录
+      if (scope === 'characters' && entry.group === '5K模式') continue;
+      if (scope === '5k' && entry.group !== '5K模式') continue;
+      /* 大分类（H1）不折叠：不设 collapsed 字段即渲染为固定展开的非折叠分组 */
+      const g = groups.get(entry.group) ?? { text: entry.group === '5K模式' ? '5K' : entry.group, items: [] };
       const row = factionGroup(entry, subsByParent.get(entry.label) ?? []);
       if (row) g.items.push(row);
       groups.set(entry.group, g);
@@ -154,8 +164,11 @@ export function buildSidebar(scope) {
   if (ev) ev.items.unshift({ text: '事件一览', link: '/events/' });
   const it = groups.get('物品');
   if (it) it.items.unshift({ text: '物品图鉴', link: '/items/' });
+  const fk = groups.get('5K模式');
+  if (fk) fk.items.unshift({ text: '5K模式一览', link: '/5k/' });
   const all = [...groups.values()];
   if (scope === 'characters') return all.filter((g) => g.text !== '事件' && g.text !== '物品');
+  if (scope === '5k') return all.filter((g) => g.text === '5K');
   if (scope === 'events') return all.filter((g) => g.text === '事件');
   if (scope === 'items') return all.filter((g) => g.text === '物品');
   return all;
