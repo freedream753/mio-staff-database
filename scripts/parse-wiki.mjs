@@ -359,14 +359,15 @@ function extractChar(c) {
           });
         }
       } else if (t.header[0] === '图例' && t.header.includes('升级项')) {
-        // 升级项表（如 SCP-062-FR）：卡片化渲染为独立「升级项」模块，不落入物品栏
+        // 升级项表（如 SCP-062-FR）：带快捷键/图例的主动升级项并入技能卡片列表尾部，
+        // 仅保留无快捷键的分支升级项（如「不浪费」「感知提升」）为独立「升级项」模块
         const col = (h) => t.header.findIndex((x) => x === h);
         const iName = col('升级项'), iKey = col('快捷键'), iDesc = col('简介');
         const iCost = col('消耗点数'), iHp = col('血量上限'), iCd = col('冷却');
         const pick = (r, idx) => (idx >= 0 && r[idx] && r[idx] !== '-' ? r[idx] : null);
         for (const r of t.rows) {
           const icon = r[0]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
-          out.upgrades.push({
+          const item = {
             icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
             name: pick(r, iName),
             key: pick(r, iKey),
@@ -374,7 +375,9 @@ function extractChar(c) {
             cost: pick(r, iCost),
             hp: pick(r, iHp),
             cd: pick(r, iCd),
-          });
+          };
+          if (item.key || item.icon) out.abilities.push(item);
+          else out.upgrades.push(item);
         }
       } else if (t.header[0] === '属性') {
         for (const r of t.rows) if (r[0] && r[1]) out.stats.push([r[0], convertLinks(r[1])]);
