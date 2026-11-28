@@ -15,7 +15,6 @@ status: "verified"
 ## 描述
 
 你是MEG-律法左手，你的任务是找到老登py交易的证据，然后把他上市（就是搜集证据后呼叫Omega-1小队逮捕老登）
-> 数据引用：[【RX Neo】mio服0.7.5版本律法左手游玩指南_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV13THd6aEGu/)
 
 ## 基础玩法
 
@@ -43,3 +42,7 @@ status: "verified"
 ## 属性
 
 <StatGrid :stats='{"生命":"175","体力":"120","速度":"242","背包":"8","出生地点":"办公区MTF房","常用外号":"律法"}' />
+
+## 引用
+
+1. [【RX Neo】mio服0.7.5版本律法左手游玩指南_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV13THd6aEGu/)

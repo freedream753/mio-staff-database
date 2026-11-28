@@ -347,6 +347,9 @@ function extractChar(c) {
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
     if (/^\*\*基础玩法：?\*\*/.test(line)) { mode = 'gameplay'; continue; }
     if (/^\*\*数据来源/.test(line) || /^>\s*(?:\*\*)?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
+    // 裸引用块（如 MEG律法左手调查员）：「> 数据引用：」形式的独立 blockquote 不在
+    // callout 内也不带前缀标记，直接抽到页尾引用模块，防止落入描述等正文字段
+    if (/^>\s*数据引用[:：]/.test(line)) { out.refs.push(line.replace(/^>\s*数据引用[:：]\s*/, '').trim()); continue; }
     if (/^>\s*\[!/.test(line)) {
       const block = [];
       while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '')) {
@@ -640,7 +643,9 @@ function renderFaction(f) {
   const refs = [];
   let inCharList = false;
   const grabRefs = (lines) => lines.filter((l) => {
-    if (/^数据引用[:：]/.test(l.trim())) { refs.push(l.trim().replace(/^数据引用[:：]\s*/, '')); return false; }
+    // 兼容裸引用块形式：「> 数据引用：」（阵营通用说明后的独立 blockquote）
+    const t = l.trim().replace(/^>\s*/, '');
+    if (/^数据引用[:：]/.test(t)) { refs.push(t.replace(/^数据引用[:：]\s*/, '')); return false; }
     return true;
   });
   const blocks = f.blocks;
