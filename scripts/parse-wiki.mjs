@@ -712,7 +712,7 @@ const stripTableHead = (t) => {
 };
 
 function renderFaction(f) {
-  let intro = [], info = null, relations = null, charList = null, notes = [];
+  let intro = [], info = null, relations = null, charList = null, specialItems = null, notes = [];
   const refs = [];
   const sources = [];
   let inCharList = false;
@@ -736,7 +736,11 @@ function renderFaction(f) {
       const { table: t, next } = collectTable(blocks, i);
       i = next - 1;
       if (!t) continue;
-      if (inCharList || t.header.some((h) => h.includes('名称') || h.includes('编号'))) charList = t;
+      if (inCharList && !charList) charList = t;
+      else if (t.header.some((h) => h.includes('名称') || h.includes('编号'))) charList = t;
+      // 单阵营特例（站务指定，仅深红王之子）：角色列表后的「图例|阵营特殊物品|介绍」表
+      // 被误并入角色列表覆盖了名称表，改为独立捕获，渲染为「特殊阵营物品」章节
+      else if (inCharList && t.header.includes('阵营特殊物品')) specialItems = t;
       else if (t.header[0] === '栏') {
         const keys = t.rows.map((r) => r[0]);
         if (keys.some((k) => /派系/.test(k))) relations = t; else info = t;
@@ -787,7 +791,12 @@ function renderFaction(f) {
   const icon = factionIconOf(sanitize(f.label));
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
   if (icon) L.push(`icon: ${yamlStr(icon)}`);
-  L.push('---', '', `# ${f.label}`, '');
+  // 单阵营特例（站务指定，仅深红王之子）：页内主标题分两行显示（英文名换行中文名），
+  // frontmatter title 保持单行，避免浏览器标签页与侧边栏出现换行符
+  const titleHtml = f.label === 'Children of The Scarlet King 深红王之子'
+    ? 'Children of The Scarlet King<br>深红王之子'
+    : f.label;
+  L.push('---', '', `# ${titleHtml}`, '');
   if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
 
   // 5K 模式：仅保留列表头部，内容以维护提示代替
@@ -799,6 +808,11 @@ function renderFaction(f) {
   if (intro.length) L.push(intro.join('\n'), '');
   if (info) L.push('## 阵营信息', '', tblNoHeaderMd({ header: info.header, rows: info.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
   if (relations) L.push('## 阵营关系', '', tblNoHeaderMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
+  // 单阵营特例（站务指定，仅深红王之子）：特殊阵营物品表置于角色列表之前，
+  // 独立章节标题「特殊阵营物品」，去除表头；首列即图例列，包一层专属标记类
+  // 供主题层跳过出生物品表的分类合并逻辑并定向收窄图例列
+  if (specialItems)
+    L.push('## 特殊阵营物品', '', `<div class="faction-special-items">\n\n${tblNoHeaderMd({ header: specialItems.header, rows: specialItems.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) })}\n\n</div>`, '');
   // 角色列表提前至阵营关系之后，通用说明殿后（站务指定）
   if (charList) L.push('## 角色列表', '', tblMd({ header: charList.header, rows: charList.rows.map((r) => r.map((cell) => convertLinks(cell))) }), '');
   if (notes.length) { L.push('## 通用说明', ''); notes.forEach((co) => L.push(renderCallout({ ...co, title: co.title === '通用说明' ? '' : co.title, content: co.content.map((l) => convertLinks(fixImg(l))) }), '')); }

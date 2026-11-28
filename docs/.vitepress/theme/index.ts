@@ -121,9 +121,9 @@ export default {
           root.querySelectorAll('.vp-doc table').forEach((tbl) => {
             if (tbl.hasAttribute('data-mio-merged')) return;
             tbl.setAttribute('data-mio-merged', '');
-            // 技能模块子功能表（落锤特战A连指挥官）：首列为纯图例无文字，
-            // 不适用出生物品表的分类列合并逻辑
-            if (tbl.closest('.ability-table')) return;
+            // 技能模块子功能表（落锤特战A连指挥官）与阵营特殊物品表（深红王之子）：
+            // 两者首列均为纯图例无文字，不适用出生物品表的分类列合并逻辑
+            if (tbl.closest('.ability-table') || tbl.closest('.faction-special-items')) return;
             // 仅命中出生物品表：无表头 + 含图例图片（阵营信息等无表头信息表不合并）
             if (
               !tbl.querySelector('thead th:empty') ||

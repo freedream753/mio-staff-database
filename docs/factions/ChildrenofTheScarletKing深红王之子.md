@@ -4,7 +4,7 @@ group: "未知支援阵营"
 icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 ---
 
-# Children of The Scarlet King 深红王之子
+# Children of The Scarlet King<br>深红王之子
 
 <img class="faction-logo" src="/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp" alt="Children of The Scarlet King 深红王之子 阵营标识" loading="lazy">
 
@@ -26,12 +26,27 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 | 中立派系 | 无 |
 | 友好派系 | 无 |
 
-## 角色列表
+## 特殊阵营物品
 
-| 图例 | 阵营特殊物品 | 介绍 |
+<div class="faction-special-items">
+
+|  |  |  |
 | --- | --- | --- |
 | <img class="legend" src="/mio/武器/syringe_poison.webp" alt="污秽深红之血" loading="lazy"> | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
 | <img class="legend" src="/mio/武器/syringe_scarlet.webp" alt="纯净深红之血" loading="lazy"> | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |
+
+</div>
+
+## 角色列表
+
+| 名称 | 常用外号 |
+| --- | --- |
+| [#深红王之子助祭](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E5%8A%A9%E7%A5%AD) | - |
+| [#深红王之子教众](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E6%95%99%E4%BC%97) | - |
+| [#深红王之子祭祀](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E7%A5%AD%E7%A5%80) | - |
+| [#深红王之子狂信徒](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E7%8B%82%E4%BF%A1%E5%BE%92) | 狂信 |
+| [#深红王之子献祭者](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E7%8C%AE%E7%A5%AD%E8%80%85) | 献祭 |
+| [#深红王之子深红铁骑](/characters/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90%E6%B7%B1%E7%BA%A2%E9%93%81%E9%AA%91) | 铁骑 |
 
 ## 通用说明
 

@@ -357,6 +357,14 @@ html {
   max-width: none;
 }
 
+/* 阵营特殊物品表（深红王之子「特殊阵营物品」，站务指定）：
+   无表头，首列即图例列，需压过出生物品表「首列分类列 160px」全局规则的优先级，
+   图例保持标准 96×96 规格，收窄规则复用全局图例列样式（126px 封顶） */
+.vp-doc .faction-special-items table:has(thead th:empty):has(img.legend) tbody td:first-child {
+  width: 1px;
+  min-width: max-content;
+}
+
 /* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
 .vp-doc .item-card {
   margin: 36px 0 28px;
