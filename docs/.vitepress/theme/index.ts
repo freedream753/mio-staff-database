@@ -1,6 +1,6 @@
 import DefaultTheme from 'vitepress/theme';
-import { useRouter } from 'vitepress';
-import { h, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vitepress';
+import { h, onMounted, watch } from 'vue';
 import './style-vars.css';
 import './dossier.css';
 import './home.css';
@@ -19,6 +19,19 @@ export default {
     // 下拉展开由悬停完成（VPFlyout 原生行为），不影响阵营选项点击
     setup() {
       const router = useRouter();
+      const route = useRoute();
+      // 物品/事件一览页已将目录子项整合进左侧导航栏：
+      // 根元素挂标记类，隐藏移动端 VPLocalNav 中的「本页目录」下拉
+      watch(
+        () => route.path,
+        (p) => {
+          document.documentElement.classList.toggle(
+            'mio-no-toc',
+            p.startsWith('/items') || p.startsWith('/events')
+          );
+        },
+        { immediate: true }
+      );
       onMounted(() => {
         document.addEventListener(
           'click',

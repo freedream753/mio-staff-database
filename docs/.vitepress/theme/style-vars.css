@@ -132,6 +132,11 @@ body {
   border-radius: 3px;
 }
 
+/* ---------- 物品/事件一览页：目录子项已整合进左侧导航，隐藏移动端「本页目录」下拉 ---------- */
+.mio-no-toc .VPLocalNav .VPLocalNavOutlineDropdown {
+  display: none;
+}
+
 /* ---------- 锚点跳转：目录/侧边栏点击平滑滚动 ---------- */
 html {
   scroll-behavior: smooth;
