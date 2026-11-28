@@ -268,6 +268,11 @@ html {
 .vp-doc h2:not(#描述) {
   clear: both;
 }
+/* 维护提示块之后的剩余内容（数据来源折叠块、上一篇/下一篇页脚）清除立绘浮动：
+   5K 维护页在提示块后无任何清除元素，立绘高于提示块时会向下溢出挤压底部栏（站务指定修复） */
+.vp-doc .dossier:has(+ .custom-block.info) + .custom-block.info ~ * {
+  clear: both;
+}
 @media (max-width: 767px) {
   .vp-doc .dossier:has(+ h2#描述) .dossier-portrait,
   .vp-doc .dossier:has(+ .custom-block.info) .dossier-portrait {
