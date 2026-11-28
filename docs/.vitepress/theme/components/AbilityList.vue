@@ -11,7 +11,7 @@ defineProps({
         <img v-if="ab.icon" :src="ab.icon" :alt="ab.name || '技能图标'" class="ability-icon" loading="lazy">
         <span class="ability-name">{{ ab.name || '未命名技能' }}</span>
         <span class="ability-chips">
-          <span v-if="ab.key" class="chip chip-key">{{ ab.key }}</span>
+          <span v-if="ab.key" class="chip chip-key">快捷键 <b>{{ ab.key }}</b></span>
           <span v-if="ab.cd" class="chip chip-cd">冷却 {{ ab.cd }}</span>
         </span>
       </div>
@@ -79,13 +79,24 @@ defineProps({
   border-color: var(--vp-c-text-2);
   color: var(--vp-c-text-2);
   background: transparent;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.chip-key b {
+  font-weight: 800;
+  min-width: 1.2em;
+  text-align: center;
+  color: var(--vp-c-text-1);
 }
 .chip-cd {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
   background: transparent;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .ability-desc {
   margin-top: 6px;

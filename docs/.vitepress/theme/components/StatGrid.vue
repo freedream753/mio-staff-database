@@ -2,15 +2,11 @@
 defineProps({
   stats: { type: Object, required: true },
 });
-
-// 关键数值红色高亮，与旧站 .stat-hi 一致
-const HI_KEYS = ['生命', '等级', '护甲'];
-const isHi = (k) => HI_KEYS.includes(String(k));
 </script>
 
 <template>
   <div class="stat-grid">
-    <div v-for="(v, k) in stats" :key="k" class="stat" :class="{ 'stat-hi': isHi(k) }">
+    <div v-for="(v, k) in stats" :key="k" class="stat">
       <span class="stat-k">{{ k }}</span>
       <span class="stat-v">{{ v }}</span>
     </div>
@@ -49,6 +45,4 @@ const isHi = (k) => HI_KEYS.includes(String(k));
   color: var(--vp-c-text-1);
   word-break: break-word;
 }
-.stat-hi { border-color: var(--vp-c-brand-1); background: var(--vp-c-bg-soft); }
-.stat-hi .stat-v { color: var(--vp-c-brand-1); font-size: 16px; }
 </style>

@@ -212,11 +212,15 @@ function extractChar(c) {
     const line = lines[i];
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
     if (/^\*\*基础玩法：?\*\*/.test(line)) { mode = 'gameplay'; continue; }
-    if (/^\*\*数据来源/.test(line) || /^>\s*\*\*?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
+    if (/^\*\*数据来源/.test(line) || /^>\s*(?:\*\*)?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
     if (/^>\s*\[!/.test(line)) {
       const block = [];
-      while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '')) { if (lines[i].startsWith('>')) block.push(lines[i]); i++; }
-      i--;
+      while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '')) {
+        if (/^>\s*(?:\*\*)?数据来源/.test(lines[i])) break; // 来源行紧跟 callout 时不能被吞进块内
+        if (lines[i].startsWith('>')) block.push(lines[i]);
+        i++;
+      }
+      if (!/^>/.test(lines[i] ?? '')) i--;
       const co = parseCallout(block);
       if (co) out.callouts.push(co);
       mode = null;
@@ -280,7 +284,6 @@ function renderChar(c) {
   if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
   if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
   if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
-  if (x.source) L.push(`> ${x.source}`, '');
   const renderCalloutLinked = (co) => renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) });
   if (x.callouts.length) {
     L.push('## 注意事项', '');
@@ -292,6 +295,8 @@ function renderChar(c) {
   }
   const stats = Object.fromEntries(x.stats.filter(([k]) => !BADGE_KEYS.includes(k)));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
+  // 数据来源固定页尾，可折叠（不占用编号章节）
+  if (x.source) L.push('::: details 数据来源', x.source, ':::', '');
   return L.join('\n');
 }
 
