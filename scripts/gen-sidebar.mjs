@@ -52,7 +52,7 @@ function parseItemsIndex() {
   return cats;
 }
 
-function factionGroup(entry, subEntries = [], autoExpand = false) {
+function factionGroup(entry, subEntries = []) {
   // 5K模式板块的角色页与阵营总览均在 /5k/ 命名空间，其余在 /characters/ 与 /factions/
   const isFiveK = entry.group === '5K模式';
   const charBase = isFiveK ? '/5k' : '/characters';
@@ -74,24 +74,25 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
     text: parseName(path.join(dir, n)),
     link: `${charBase}/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
   })));
-  // 子阵营行默认展开（站务指定）：父级点击展开后里面的子目录自动处于展开状态
-  items.push(...subEntries.map((s) => factionGroup(s, [], true)));
+  items.push(...subEntries.map((s) => factionGroup(s)));
   if (!items.length) return null;
-  const row = { text: entry.label, collapsed: !autoExpand, items };
+  // 全部侧边栏复刻事件侧边栏形态（站务指定）：不设 collapsed 字段，
+  // 所有分组渲染为固定展开的静态导航，无折叠交互与展开动效
+  const row = { text: entry.label, items };
   // 容器行（无角色页）行本身链接到该页，保证事件档案链接可达
   if (!files.length) row.link = `${facBase}/${enc(entry.dir)}`;
   return row;
 }
 
 function itemsGroup(entry, itemsCats) {
-  // 分类挂载原「本页目录」中的子项（### 条目 / #### 子条目），锚点定位到 /items/ 页对应区块
+  // 分类挂载原「本页目录」中的子项（### 条目 / #### 子条目），锚点定位到 /items/ 页对应区块；
+  // 复刻事件侧边栏形态（站务指定）：所有分组不设 collapsed，固定展开的静态导航
   const cat = itemsCats.find((c) => c.text === entry.label);
   const children = (cat?.children ?? []).map((child) =>
     child.children.length
       ? {
           text: child.text,
           link: `/items/#${slugify(child.text)}`,
-          collapsed: true,
           items: child.children.map((sub) => ({
             text: sub.text,
             link: `/items/#${slugify(sub.text)}`,
@@ -102,7 +103,6 @@ function itemsGroup(entry, itemsCats) {
   return {
     text: entry.label,
     link: `/items/#${slugify(entry.dir)}`,
-    collapsed: false,
     items: children,
   };
 }
