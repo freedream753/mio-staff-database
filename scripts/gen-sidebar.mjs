@@ -176,7 +176,7 @@ export function buildSidebar(scope) {
   const it = groups.get('物品');
   if (it) it.items.unshift({ text: '物品档案库', link: '/items/' });
   const fk = groups.get('5K模式');
-  if (fk) fk.items.unshift({ text: '5K模式一览', link: '/5k/' });
+  if (fk) fk.items.unshift({ text: '5K模式档案', link: '/5k/' });
   const all = [...groups.values()];
   if (scope === 'characters') return all.filter((g) => g.text !== '事件' && g.text !== '物品');
   if (scope === '5k') return all.filter((g) => g.text === '5K');

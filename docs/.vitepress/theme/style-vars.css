@@ -268,9 +268,10 @@ html {
 .vp-doc h2:not(#描述) {
   clear: both;
 }
-/* 维护提示块之后的剩余内容（数据来源折叠块、上一篇/下一篇页脚）清除立绘浮动：
-   5K 维护页在提示块后无任何清除元素，立绘高于提示块时会向下溢出挤压底部栏（站务指定修复） */
-.vp-doc .dossier:has(+ .custom-block.info) + .custom-block.info ~ * {
+/* 5K 维护页布局（站务指定）：立绘右浮贯穿维护块与页脚贡献区（报告错误/GitHub 编辑）
+   形成左列同行布局；页脚不在 .vp-doc 内部（VPDocFooter 是 main.main 的兄弟节点），
+   仅上一篇/下一篇导航清除浮动，整行置于立绘下方 */
+main.main:has(> .vp-doc > .dossier + .custom-block.info) + .VPDocFooter .prev-next {
   clear: both;
 }
 @media (max-width: 767px) {
