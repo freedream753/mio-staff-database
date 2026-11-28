@@ -16,7 +16,9 @@ const FACTIONS_JSON = path.join(ROOT, 'docs/.vitepress/factions.json');
 function parseName(mdPath) {
   const head = fs.readFileSync(mdPath, 'utf8').slice(0, 300);
   const m = head.match(/^name:\s*"(.+?)"\s*$/m);
-  return m ? m[1] : path.basename(mdPath, '.md');
+  if (!m) return path.basename(mdPath, '.md');
+  // 还原 YAML 双引号标量的转义序列（\" → " 等），避免侧边栏显示反斜杠
+  return m[1].replace(/\\(["\\])/g, '$1');
 }
 
 const enc = (s) => encodeURIComponent(s);
