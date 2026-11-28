@@ -64,9 +64,14 @@ export default {
       );
       onMounted(() => {
         // 手风琴：点击使某分组展开时，收起同层其余已展开的分组。
-        // 事件板块的具体阵营行（level-2）互斥范围限定在同一事件内
-        document.addEventListener('click', (e) => {
-          if (!e.isTrusted) return; // 忽略程序派发的点击，避免死循环
+        // 事件板块的具体阵营行（level-2）互斥范围限定在同一事件内。
+        // 监听必须用捕获阶段：冒泡阶段的 document 监听会被侧边栏内部的
+        // stopPropagation 拦截（实测收不到），捕获阶段在事件下沉时最先执行，
+        // 此时 DOM 类名仍是切换前状态，可据此判断本次点击是展开方向；
+        // 键盘 Enter/Space 作用于 div[role=button] 不产生 click 事件，需单独监听。
+        // 程序派发的合成点击无需排除：合成点击只落在「已展开」分组上，
+        // 此处对已展开分组直接返回，天然无递归风险
+        const onAccordionTrigger = (e: Event) => {
           const target = e.target;
           if (!(target instanceof Element)) return;
           // 仅响应分组标题行（collapsible 组的直接 .item 子元素）。
@@ -80,38 +85,46 @@ export default {
           const group = row.parentElement;
           if (!group) return;
           // 带链接的分组只有点击 .caret 箭头才会切换折叠；
-          // 点击标题链接本身是路由跳转，既不切换也不参与互斥。
-          // 旧实现把这类点击按「点击折叠已展开分组」处理，方向判断错误
+          // 点击标题链接本身是路由跳转，既不切换也不参与互斥
           if (group.classList.contains('is-link')) {
             const caret = row.querySelector(':scope > .caret');
             if (!caret || !caret.contains(target)) return;
           }
-          // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它，
+          // 捕获阶段类名仍是切换前的状态：处于折叠态说明本次点击将展开它，
           // 随后等 Vue 渲染完成后收起同层其余分组（折叠方向由 CSS 过渡自动接管）
-          if (group.classList.contains('collapsed')) {
-            nextTick(() => {
-              if (group.classList.contains('level-2')) {
-                const eventGroup =
-                  group.parentElement?.closest('.VPSidebarItem.level-1') ?? group;
-                eventGroup
-                  .querySelectorAll(
-                    ':scope > .items > .VPSidebarItem.level-2.collapsible:not(.collapsed)'
-                  )
-                  .forEach((g) => {
-                    if (g !== group) toggleOne(g);
-                  });
-              } else {
-                document
-                  .querySelectorAll(
-                    '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
-                  )
-                  .forEach((g) => {
-                    if (g !== group) toggleOne(g);
-                  });
-              }
-            });
-          }
-        });
+          if (!group.classList.contains('collapsed')) return;
+          nextTick(() => {
+            if (group.classList.contains('level-2')) {
+              const eventGroup =
+                group.parentElement?.closest('.VPSidebarItem.level-1') ?? group;
+              eventGroup
+                .querySelectorAll(
+                  ':scope > .items > .VPSidebarItem.level-2.collapsible:not(.collapsed)'
+                )
+                .forEach((g) => {
+                  if (g !== group) toggleOne(g);
+                });
+            } else {
+              document
+                .querySelectorAll(
+                  '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed)'
+                )
+                .forEach((g) => {
+                  if (g !== group) toggleOne(g);
+                });
+            }
+          });
+        };
+        document.addEventListener('click', onAccordionTrigger, true);
+        document.addEventListener(
+          'keydown',
+          (e) => {
+            // 与默认主题的键盘行为对齐：仅 Enter 触发切换（Space 会被主题忽略）
+            if (e.key !== 'Enter') return;
+            onAccordionTrigger(e);
+          },
+          true
+        );
         document.addEventListener(
           'click',
           (e) => {
