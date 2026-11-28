@@ -328,9 +328,11 @@ html {
 
 /* 技能模块子功能表（落锤特战A连指挥官「智能操作平台」，站务指定）：
    无表头，图例与技能卡图标同规格（60px / 2px圆角 / 同灰底描边），
-   图例列收窄至刚好容纳图标，其余列（技能名/简介/冷却）分摊剩余空间 */
-.vp-doc .ability-table tbody td:first-child {
-  width: auto;
+   图例列收窄至刚好容纳图标，其余列（技能名/简介/冷却）分摊剩余空间。
+   首列即图例列，需压过出生物品表「首列分类列 160px」全局规则的优先级 */
+.vp-doc .ability-table table:has(thead th:empty):has(img.legend) tbody td:first-child {
+  width: 1px;
+  min-width: max-content;
 }
 .vp-doc .ability-table :is(td, th):has(> img.legend) {
   width: 1px;
