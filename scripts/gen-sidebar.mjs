@@ -148,13 +148,14 @@ export function buildSidebar(scope) {
       if (row) g.items.push(row);
       groups.set(entry.group, g);
     } else if (entry.type === 'events') {
-      const g = groups.get('事件') ?? { text: '事件', collapsed: false, items: [] };
+      // 事件/物品 H1 分组不设 collapsed：固定展开的静态分组，取消折叠（站务指定）
+      const g = groups.get('事件') ?? { text: '事件', items: [] };
       g.items.push({ text: entry.label, link: `/events/#${entry.dir.toLowerCase()}` });
       groups.set('事件', g);
     } else if (entry.type === 'items') {
       const dir = path.join(ITEMS_DIR, entry.dir);
       if (!fs.existsSync(dir)) continue;
-      const g = groups.get('物品') ?? { text: '物品', collapsed: false, items: [] };
+      const g = groups.get('物品') ?? { text: '物品', items: [] };
       g.items.push(itemsGroup(entry, itemsCats));
       groups.set('物品', g);
     }
