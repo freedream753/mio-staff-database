@@ -428,8 +428,9 @@ function extractChar(c) {
           });
           pendingLabel = null;
         }
-      } else if (t.header[0] === '图例' && t.header.includes('技能')) {
-        // 按表头名定位列，兼容有无「快捷键」列的变体
+      } else if ((t.header[0] === '图例' || t.header[0] === '图标') && t.header.includes('技能')) {
+        // 按表头名定位列，兼容有无「快捷键」列的变体；首列名兼容「图例/图标」两种写法
+        // （如 Ruprecht 的技能表首列为「图标」）
         const col = (h) => t.header.findIndex((x) => x === h);
         const iIcon = 0, iName = col('技能'), iKey = col('快捷键'), iDesc = col('简介'), iCd = col('冷却');
         const cards = [];

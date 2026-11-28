@@ -131,8 +131,14 @@ for (const g of genChars) {
   if (g.fm.group === '5K模式') continue;
   const srcSkill = sc.lines.some((l) => {
     const t = l.trim();
-    // 技能表头两种形态：以「图例」开头，或「类型|图例|技能|...」变体（如全球超自然联盟特工的分甲型表）
-    return t.startsWith('|') && t.includes('图例') && t.includes('技能') && !t.includes('升级项');
+    // 技能表头形态：以「图例」或「图标」开头，或「类型|图例|技能|...」变体
+    // （如全球超自然联盟特工的分甲型表、Ruprecht 的图标表）
+    return (
+      t.startsWith('|') &&
+      (t.includes('图例') || t.includes('| 图标 ')) &&
+      t.includes('技能') &&
+      !t.includes('升级项')
+    );
   });
   const genAb = g.raw.includes('<AbilityList');
   if (srcSkill !== genAb) add(g.file, '内容偏差', `技能节不符（源含技能表=${srcSkill}，生成含技能组件=${genAb}）`, '重新解析该节');
