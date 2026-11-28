@@ -27,6 +27,10 @@ SCP-062-FR是一种近战型异常，初始移动速度缓慢，无法使用shif
 
 <AbilityList :abilities='[{"icon":"/mio/技能/SCP/scp062fr/special_invisible.webp","name":"被动","key":null,"desc":"处于静止状态的FR会进入隐形状态","cd":null},{"icon":"/mio/技能/SCP/scp062fr/scp062fr_evolution.webp","name":"升级树","key":"J","desc":"打开SCP-062-FR技能树","cd":null},{"icon":"/mio/技能/SCP/scp062fr/scp_062_fr_cannibal.webp","name":"吃尸体","key":"R","desc":"会吞噬选定的尸体。该过程需要5秒钟，并且可以随时取消","cd":"8s"}]' />
 
+## 升级项
+
+<UpgradeList :upgrades='[{"icon":"/mio/技能/SCP/scp062fr/scp_682_speedup.webp","name":"捕食者的怒火","key":"G","desc":"短时间内加速自身，并对第一个被撞击的敌人造成大量伤害","cost":"3","hp":"1750","cd":"65s"},{"icon":null,"name":"不浪费","key":null,"desc":"吃尸体时获得额外100HP恢复，且有小概率获得额外的升级点（捕食者的怒火分支）","cost":"1","hp":null,"cd":null},{"icon":"/mio/技能/SCP/scp062fr/scp_062_fr_level2.webp","name":"狩猎本能","key":"2","desc":"能够在短时间内透过障碍物看到附近的敌人","cost":"4","hp":"2000","cd":"75s"},{"icon":null,"name":"感知提升","key":null,"desc":"-（狩猎本能分支）","cost":null,"hp":null,"cd":null},{"icon":"/mio/技能/SCP/scp062fr/scp_062_fr_level3.webp","name":"死亡飞扑","key":"3","desc":"进行一次高跳","cost":"5","hp":"2250","cd":"35s"},{"icon":"/mio/技能/SCP/scp062fr/scp_062_fr_level4.webp","name":"尖锐咆哮","key":"4","desc":"发出一声响亮的尖叫，使附近的人类耳聋失明11秒，并使其速度减慢8秒","cost":"13","hp":"2500","cd":"-s"}]' />
+
 ## 注意事项
 
 ::: warning
@@ -35,17 +39,6 @@ SCP-062-FR是一种近战型异常，初始移动速度缓慢，无法使用shif
 3. SCP-062-FR 可以吞噬其他SCP的尸体。
 4. SCP-062-FR 使用技能会导致其他技能进入短时间冷却。
 :::
-
-## 物品栏
-
-|  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- |
-| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_682_speedup.webp" alt="捕食者的怒火" loading="lazy"> | 捕食者的怒火 | G | 短时间内加速自身，并对第一个被撞击的敌人造成大量伤害 | 3 | 1750 | 65s |
-|  | 不浪费 | - | 吃尸体时获得额外100HP恢复，且有小概率获得额外的升级点（捕食者的怒火分支） | 1 | - | - |
-| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_062_fr_level2.webp" alt="狩猎本能" loading="lazy"> | 狩猎本能 | 2 | 能够在短时间内透过障碍物看到附近的敌人 | 4 | 2000 | 75s |
-|  | 感知提升 | - | -（狩猎本能分支） | - | - | - |
-| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_062_fr_level3.webp" alt="死亡飞扑" loading="lazy"> | 死亡飞扑 | 3 | 进行一次高跳 | 5 | 2250 | 35s |
-| <img class="legend" src="/mio/技能/SCP/scp062fr/scp_062_fr_level4.webp" alt="尖锐咆哮" loading="lazy"> | 尖锐咆哮 | 4 | 发出一声响亮的尖叫，使附近的人类耳聋失明11秒，并使其速度减慢8秒 | 13 | 2500 | -s |
 
 ## 属性
 

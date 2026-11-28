@@ -318,7 +318,7 @@ const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
 const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
 function extractChar(c) {
-  const out = { image: null, desc: [], gameplay: [], abilities: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
+  const out = { image: null, desc: [], gameplay: [], abilities: [], upgrades: [], callouts: [], stats: [], extras: [], source: null, refs: [] };
   let mode = null;
   let pendingLabel = null; // 紧邻表格的加粗分组标签（如「换装前装备」），随下一个表格输出
   const lines = c.lines;
@@ -356,6 +356,24 @@ function extractChar(c) {
             key: iKey >= 0 && r[iKey] && r[iKey] !== '-' ? r[iKey] : null,
             desc: r[iDesc] ? convertLinks(r[iDesc]) : null,
             cd: iCd >= 0 && r[iCd] && r[iCd] !== '-' ? r[iCd] : null,
+          });
+        }
+      } else if (t.header[0] === '图例' && t.header.includes('升级项')) {
+        // 升级项表（如 SCP-062-FR）：卡片化渲染为独立「升级项」模块，不落入物品栏
+        const col = (h) => t.header.findIndex((x) => x === h);
+        const iName = col('升级项'), iKey = col('快捷键'), iDesc = col('简介');
+        const iCost = col('消耗点数'), iHp = col('血量上限'), iCd = col('冷却');
+        const pick = (r, idx) => (idx >= 0 && r[idx] && r[idx] !== '-' ? r[idx] : null);
+        for (const r of t.rows) {
+          const icon = r[0]?.match(/\]\(((?:[^()\s]|\([^)]*\))+)\)/)?.[1] ?? null;
+          out.upgrades.push({
+            icon: icon ? (icon.startsWith('mio/') ? '/' + icon : icon) : null,
+            name: pick(r, iName),
+            key: pick(r, iKey),
+            desc: iDesc >= 0 && r[iDesc] ? convertLinks(r[iDesc]) : null,
+            cost: pick(r, iCost),
+            hp: pick(r, iHp),
+            cd: pick(r, iCd),
           });
         }
       } else if (t.header[0] === '属性') {
@@ -436,6 +454,7 @@ function renderChar(c) {
   if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
   if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
   if (x.abilities.length) L.push('## 技能', '', `<AbilityList :abilities='${JSON.stringify(x.abilities).replaceAll("'", '&#39;')}' />`, '');
+  if (x.upgrades.length) L.push('## 升级项', '', `<UpgradeList :upgrades='${JSON.stringify(x.upgrades).replaceAll("'", '&#39;')}' />`, '');
   const renderCalloutLinked = (co) => renderCallout({ ...co, content: co.content.map((l) => convertLinks(fixImg(l))) });
   if (x.callouts.length) {
     L.push('## 注意事项', '');

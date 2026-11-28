@@ -6,6 +6,7 @@ import './dossier.css';
 import './home.css';
 import DossierHeader from './components/DossierHeader.vue';
 import AbilityList from './components/AbilityList.vue';
+import UpgradeList from './components/UpgradeList.vue';
 import StatGrid from './components/StatGrid.vue';
 import ContributeLinks from './components/ContributeLinks.vue';
 import HomeHeroSearch from './components/HomeHeroSearch.vue';
@@ -156,6 +157,7 @@ export default {
   enhanceApp({ app }) {
     app.component('DossierHeader', DossierHeader);
     app.component('AbilityList', AbilityList);
+    app.component('UpgradeList', UpgradeList);
     app.component('StatGrid', StatGrid);
     app.component('HomeHeroSearch', HomeHeroSearch);
   },
