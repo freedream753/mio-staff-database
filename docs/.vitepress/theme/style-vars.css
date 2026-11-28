@@ -237,18 +237,12 @@ html {
   }
 }
 
-/* ---------- 警示框：角色页「注意事项」标题下的 warning 容器均未带自定义标题，
-   默认渲染的「WARNING」标题栏与上方标题重复且为无意义英文，隐藏之；
-   容器样式全部去掉（无底色无边框无内边距），条目按普通列表带序号呈现 ---------- */
-.vp-doc .custom-block.warning .custom-block-title {
-  display: none;
-}
+/* ---------- 警示框：角色页「注意事项」使用与阵营页「通用说明」一致的灰色底块，
+   块头保留默认「WARNING」标题（站务指定），配色统一走 info 变量以适配夜间模式 ---------- */
 .vp-doc .custom-block.warning {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  color: var(--vp-c-text-1);
+  background: var(--vp-custom-block-info-bg);
+  border: 1px solid var(--vp-custom-block-info-border);
+  color: var(--vp-custom-block-info-text);
 }
 
 /* ---------- 角色页「描述」与立绘同行：立绘右浮、描述居左 ----------
