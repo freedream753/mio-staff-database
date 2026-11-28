@@ -140,6 +140,9 @@ export default {
                 const lead = rows[i].cells[0];
                 if (lead) {
                   lead.rowSpan = span;
+                  // 组首单元格挂标记类：分类名保持在组首行的原位（上偏左），
+                  // 不随合并整体垂直居中（站务指定）
+                  lead.classList.add('mio-grp-lead');
                   for (let k = 1; k < span; k++)
                     rows[i + k].cells[0]?.remove();
                 }

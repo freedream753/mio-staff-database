@@ -320,6 +320,11 @@ html {
 .vp-doc table:has(thead th:empty):has(img.legend) tbody td:first-child {
   width: 160px;
 }
+/* 出生物品表：合并组的分类名保持在组首行的原位（上偏左），
+   不随合并整体垂直居中；类名由主题 JS 合并时挂载，单行分类不受影响 */
+.vp-doc table:has(thead th:empty) td.mio-grp-lead {
+  vertical-align: top;
+}
 
 /* ---------- 物品一览卡片：图例居左、名称居右、携带角色整行居底 ---------- */
 .vp-doc .item-card {
