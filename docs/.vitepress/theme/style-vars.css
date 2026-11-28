@@ -234,20 +234,35 @@ html {
 }
 
 /* ---------- 侧边栏分组展开/折叠高度动效 ----------
-   默认主题用 display:none 直接切换无法过渡；这里保持布局，
-   高度动画由主题 JS 通过 Web Animations API 驱动（见 theme/index.ts），
-   CSS 仅负责折叠态兜底与 visibility 延迟切换（折叠动画期间内容保持可见） */
+   默认主题折叠靠 display:none 直接切换，无法过渡；这里改为 .items 常驻布局，
+   用 height 0 ↔ auto 过渡承担全部动效（JS 只负责手风琴互斥，见 theme/index.ts）。
+   height 与 auto 之间默认不可插值，:root 开启 interpolate-size 后 Chromium 129+
+   可平滑双向过渡；不支持的浏览器退化为瞬间切换，即默认主题原生行为，功能无损。
+   相比旧的 max-height 测量方案：无需 JS 读内容高度，图片懒加载、字体加载
+   导致内容变高时由 height:auto 无缝接管；类名翻转（用户点击 / 程序互斥 /
+   主题对 has-active 分组的数据驱动展开）统一走同一条 transition，
+   快速连点时从中途高度自然反向，不会出现卡住、裁切或闪跳 */
+:root {
+  interpolate-size: allow-keywords;
+}
 .VPSidebar .VPSidebarItem.collapsible > .items {
+  /* 压过默认主题折叠态的 display:none（scoped 属性选择器，须用 !important） */
   display: block !important;
   overflow: hidden;
-  max-height: 0;
+  height: 0;
   visibility: hidden;
-  transition: visibility 0s linear 0.24s;
+  transition: height 0.24s ease, visibility 0s linear 0.24s;
 }
 .VPSidebar .VPSidebarItem.collapsible:not(.collapsed) > .items {
-  max-height: none;
+  height: auto;
   visibility: visible;
-  transition: visibility 0s;
+  transition: height 0.24s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .VPSidebar .VPSidebarItem.collapsible > .items,
+  .VPSidebar .VPSidebarItem.collapsible:not(.collapsed) > .items {
+    transition: none;
+  }
 }
 
 /* ---------- 档案页阅读列：正文 1200px 与首页内容列同宽，右栏目录保持 248px ---------- */

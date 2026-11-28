@@ -32,52 +32,27 @@ export default {
       watch(() => route.path, updateTocFlag, { immediate: true });
 
       /* ---------- 侧边栏手风琴：同一时间只展开一个阵营分组，上一个自动折叠 ---------- */
-      /* ---------- 展开/折叠高度动效：用 Web Animations API 直接驱动 max-height 过渡。
-         展开方向测量全高时行内强制 display:block——主题折叠态为 display:none，
-         直接取 scrollHeight 会得到 0 导致动画被跳过（折叠方向元素仍显示故不受影响，
-         这正是此前「折叠有动效、展开没有」的原因）；快速连续切换时从当前动画高度
-         平滑反向 ---------- */
-      const runningAnims = new WeakMap<Element, Animation>();
-      const animateItems = (g: Element, expanding: boolean) => {
-        const items = g.querySelector(':scope > .items') as HTMLElement | null;
-        if (!items) return;
-        const prev = runningAnims.get(g);
-        const from =
-          prev && prev.playState === 'running'
-            ? parseFloat(getComputedStyle(items).maxHeight) || 0
-            : items.getBoundingClientRect().height;
-        prev?.cancel();
-        let to = 0;
-        if (expanding) {
-          // 行内强制显示后测量真实内容高度，测完立即还原
-          const saved = items.getAttribute('style');
-          items.style.setProperty('display', 'block', 'important');
-          to = items.scrollHeight;
-          if (saved !== null) items.setAttribute('style', saved);
-          else items.removeAttribute('style');
-        }
-        if (Math.abs(to - from) < 1) return;
-        const anim = items.animate(
-          [{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }],
-          { duration: 240, easing: 'ease' }
-        );
-        runningAnims.set(g, anim);
-      };
+      /* ---------- 高度动效全部交给 CSS（见 style-vars.css「侧边栏分组展开/折叠高度动效」）：
+         height 0 ↔ auto 借助 interpolate-size 平滑过渡，无需 JS 测量内容高度，
+         图片懒加载、字体加载导致内容变高时由 height:auto 无缝接管，不会裁切或跳变；
+         任何来源的类名翻转（用户点击 / 程序互斥 / 主题对 has-active 分组的数据驱动
+         强制展开）都走同一条 transition，快速连点时从中途高度自然反向，不会卡住。
+         JS 只负责手风琴互斥，通过派发主题原生 toggle 点击触发，动画自然衔接 ---------- */
       // 对阵营分组（level-1 可折叠组）派发一次切换点击：无链接分组靠点击 .item 行切换，
       // 带链接的分组靠点击 .caret 箭头切换
       const toggleOne = (g: Element) => {
-        const expanding = g.classList.contains('collapsed');
         const hit = g.classList.contains('is-link')
           ? g.querySelector(':scope > .item > .caret')
           : g.querySelector(':scope > .item');
         (hit as HTMLElement | null)?.click();
-        animateItems(g, expanding);
       };
       watch(
         () => route.path,
         () => {
           if (typeof document === 'undefined') return;
-          // 跳转到其他阵营的页面后（含自动展开当前阵营），收起未包含当前页的阵营
+          // 用户手动展开的非活动分组不会随路由切换自动收起（默认主题只对
+          // 含当前页的分组强制展开），跳转后统一收起以维持手风琴单开状态；
+          // 延时等待 Vue 完成本次路由的渲染，避免读到尚未更新的旧类名
           setTimeout(() => {
             document
               .querySelectorAll(
@@ -94,13 +69,26 @@ export default {
           if (!e.isTrusted) return; // 忽略程序派发的点击，避免死循环
           const target = e.target;
           if (!(target instanceof Element)) return;
-          const group = target.closest(
-            '.VPSidebar .VPSidebarItem.level-1.collapsible, .VPSidebar .VPSidebarItem.level-2.collapsible'
+          // 仅响应分组标题行（collapsible 组的直接 .item 子元素）。
+          // 旧实现用 closest 直接匹配组元素，点击组内子链接也会命中并误触发
+          // 当前组的折叠动画（随后路由渲染又把它展开，表现为点击后跳动）；
+          // 限定标题行后子链接点击不参与手风琴
+          const row = target.closest(
+            '.VPSidebar .VPSidebarItem.collapsible > .item'
           );
+          if (!row) return;
+          const group = row.parentElement;
           if (!group) return;
-          // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它
+          // 带链接的分组只有点击 .caret 箭头才会切换折叠；
+          // 点击标题链接本身是路由跳转，既不切换也不参与互斥。
+          // 旧实现把这类点击按「点击折叠已展开分组」处理，方向判断错误
+          if (group.classList.contains('is-link')) {
+            const caret = row.querySelector(':scope > .caret');
+            if (!caret || !caret.contains(target)) return;
+          }
+          // 点击瞬间 classList 仍是切换前的状态：处于折叠态说明本次点击将展开它，
+          // 随后延迟到 Vue 渲染完成后收起同层其余分组（折叠方向由 CSS 过渡自动接管）
           if (group.classList.contains('collapsed')) {
-            animateItems(group, true);
             setTimeout(() => {
               if (group.classList.contains('level-2')) {
                 const eventGroup =
@@ -122,9 +110,6 @@ export default {
                   });
               }
             }, 0);
-          } else {
-            // 点击折叠已展开的分组：同样驱动高度过渡
-            animateItems(group, false);
           }
         });
         document.addEventListener(
@@ -146,20 +131,6 @@ export default {
           true
         );
       });
-      // 跳转到其他阵营的页面后（含页尾上一名/下一名角色切换），收起未包含当前页的阵营
-      watch(
-        () => route.path,
-        () => {
-          if (typeof document === 'undefined') return;
-          setTimeout(() => {
-            document
-              .querySelectorAll(
-                '.VPSidebar .VPSidebarItem.level-1.collapsible:not(.collapsed):not(.has-active)'
-              )
-              .forEach((g) => toggleOne(g));
-          }, 0);
-        }
-      );
       return () =>
         h(DefaultTheme.Layout, null, {
           // 页面切换过渡的触发器（隐藏元素）
