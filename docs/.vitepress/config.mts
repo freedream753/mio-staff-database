@@ -36,11 +36,10 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       {
-        // 主选项点击直达角色集成页（跳转逻辑在 theme/index.ts 中拦截实现），
-        // 下拉内点击阵营选项直达对应阵营总览页（/factions/<阵营>）
+        // 主选项点击直达角色集成页（跳转逻辑在 theme/index.ts 中拦截实现）；
+        // 下拉展示 6 个大分类，点击直达该分类下第一个阵营总览页（/factions/<阵营>）
         text: '角色',
         items: [
-          { text: '角色档案总览', link: '/characters/' },
           ...buildFactionNav(),
         ],
       },

@@ -94,28 +94,25 @@ function itemsGroup(entry, itemsCats) {
   return {
     text: entry.label,
     link: `/items/#${slugify(entry.dir)}`,
-    collapsed: true,
+    collapsed: false,
     items: children,
   };
 }
 
-/* 顶部导航「角色」下拉：按分组罗列全部阵营，点击阵营直达阵营总览页 */
+/* 顶部导航「角色」下拉：展示角色档案的 6 个大分类，
+   点击直达该分类下的第一个阵营总览页 */
 export function buildFactionNav() {
   const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
-  const groups = [];
-  const map = new Map();
+  const groups = new Map();
   for (const entry of manifest) {
     if (entry.type !== 'faction') continue;
     const dir = path.join(CHAR_DIR, entry.dir);
     if (!fs.existsSync(dir)) continue;
-    if (!map.has(entry.group)) {
-      const g = { text: entry.group, items: [] };
-      map.set(entry.group, g);
-      groups.push(g);
+    if (!groups.has(entry.group)) {
+      groups.set(entry.group, { text: entry.group, link: `/factions/${enc(entry.dir)}` });
     }
-    map.get(entry.group).items.push({ text: entry.label, link: `/factions/${enc(entry.dir)}` });
   }
-  return groups;
+  return [...groups.values()];
 }
 
 export function buildSidebar(scope) {

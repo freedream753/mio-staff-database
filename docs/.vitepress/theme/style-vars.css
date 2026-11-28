@@ -85,10 +85,25 @@ body {
   font-size: 13px;
 }
 
-/* ---------- 导航栏：桌面端非首页一律不透明，防止滚动内容从导航栏下穿透显示 ---------- */
+/* ---------- 导航栏：桌面端一律不透明（含首页），防止滚动内容从导航栏下穿透显示 ---------- */
 @media (min-width: 960px) {
-  .VPNavBar:not(.home) {
+  .VPNavBar {
     background-color: var(--vp-c-bg) !important;
+  }
+}
+
+/* ---------- 头部栏全局同步：首页（无侧边栏布局）与档案页保持一致 ----------
+   默认主题对无侧边栏页面使用 1200px 居中容器 + 32px 环绕内边距，
+   导致首页的标题/导航/搜索位置与档案页错位，这里统一为通栏布局 */
+@media (min-width: 960px) {
+  .VPNavBar:not(.has-sidebar) .wrapper {
+    padding: 0;
+  }
+  .VPNavBar:not(.has-sidebar) .container {
+    max-width: 100%;
+  }
+  .VPNavBar:not(.has-sidebar) .title {
+    padding-left: 24px;
   }
 }
 

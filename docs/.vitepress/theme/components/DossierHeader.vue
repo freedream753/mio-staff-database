@@ -37,17 +37,12 @@ const badges = [
 </template>
 
 <style scoped>
-/* 阵营标识：替代原「第三方维护」印章，右置显示 */
+/* 阵营标识：替代原「第三方维护」印章，右置显示；纯色扁平无边框，放大至 72px */
 .emblem {
   margin-left: auto;
-  width: 52px;
-  height: 52px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
-  border: 1px solid var(--vp-c-border);
-  border-radius: var(--radius-control);
-  background: var(--vp-c-bg-soft);
-  padding: 4px;
-  box-sizing: border-box;
 }
 
 /* 旧站 .doc-header：2px 实线下边框 */
