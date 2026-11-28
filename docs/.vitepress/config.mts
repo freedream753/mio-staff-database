@@ -28,7 +28,7 @@ export default defineConfig({
   lastUpdated: true,
   cleanUrls: true,
   // 迁移期放宽死链检查：旧版备份路径 + 中文编码链接可能产生误报
-  ignoreDeadLinks: true,
+  // ignoreDeadLinks: true,
 
   head: [['meta', { name: 'theme-color', content: '#202329' }]],
 

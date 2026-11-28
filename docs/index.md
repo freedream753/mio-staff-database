@@ -28,7 +28,7 @@ sidebar: false
     <span class="home-stat-label">名角色</span>
   </div>
   <div class="home-stat">
-    <span class="home-stat-num">47</span>
+    <span class="home-stat-num">39</span>
     <span class="home-stat-label">个事件</span>
   </div>
   <div class="home-stat">
@@ -53,7 +53,7 @@ sidebar: false
           <path d="M16.5 14.2c2.2 0 3.9 1.3 4.4 3.6" />
         </svg>
       </span>
-      <span class="home-card-count">239 名角色 · 48 个阵营</span>
+      <span class="home-card-count">239 名角色 · 50 个阵营</span>
     </span>
     <span class="home-card-title">角色档案</span>
     <span class="home-card-desc">开局阵营、基金会支援、外部势力、事件角色与 5K 模式角色，含技能、快捷键与基础数据</span>
@@ -67,7 +67,7 @@ sidebar: false
           <path d="M12 9.8V12l1.6 1.2" />
         </svg>
       </span>
-      <span class="home-card-count">47 个事件</span>
+      <span class="home-card-count">39 个事件</span>
     </span>
     <span class="home-card-title">事件百科</span>
     <span class="home-card-desc">按 前言 / 常规 / 支援 / 撤离 / 联动 分类整理，说明内含角色与物品跳转</span>
@@ -83,7 +83,7 @@ sidebar: false
       <span class="home-card-count">167 件物品</span>
     </span>
     <span class="home-card-title">物品图鉴</span>
-    <span class="home-card-desc">武器与物品按 14 个类别归档，标注携带角色</span>
+    <span class="home-card-desc">武器与物品按 13 个类别归档，标注携带角色</span>
   </a>
   <a class="home-card" href="/meta/navigation">
     <span class="home-card-top">

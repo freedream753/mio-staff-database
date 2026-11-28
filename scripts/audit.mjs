@@ -55,7 +55,11 @@ function extractSourceChars() {
 
 // ---------------- 1. 角色页校验 ----------------
 
-const charDirs = fs.readdirSync(path.join(DOCS, 'characters'));
+const charDirs = fs.readdirSync(path.join(DOCS, 'characters')).filter((d) => fs.statSync(path.join(DOCS, 'characters', d)).isDirectory());
+// 落地页守护：/characters/ 是全站入口，缺失会导致所有「浏览档案」链接 404
+if (!fs.existsSync(path.join(DOCS, 'characters', 'index.md'))) {
+  add('characters/index.md', '遗漏', '角色档案落地页缺失（parse-wiki 重建目录时被清除）', '重新运行 parse-wiki.mjs 生成');
+}
 const genChars = []; // {file, factionDir, fm, body}
 for (const d of charDirs) {
   for (const f of fs.readdirSync(path.join(DOCS, 'characters', d))) {
@@ -85,10 +89,8 @@ for (const g of genChars) {
     if (!g.fm[k]) add(g.file, 'frontmatter', `缺少必填字段 ${k}`, '重新生成或手动补齐');
   }
   if (!['verified', 'draft', 'outdated'].includes(g.fm.status)) add(g.file, 'frontmatter', `status 非法值: ${g.fm.status}`, '应为 verified/draft/outdated');
-  // Obsidian 语法残留
   // Obsidian 语法残留（[[..]] 双链；[[x](url) 形式的普通 Markdown 链接不算）
   if (/\[\[[^\]\[]*\]\]/.test(g.raw)) add(g.file, '语法残留', '存在未转换的 [[...]] 双链', '检查链接目标是否在索引中');
-  if (g.raw.includes('[!') && / competition/.test('')) { /* noop */ }
   if (/>\s*\[!/.test(g.raw)) add(g.file, '语法残留', '存在未转换的 > [!callout]', '转为 ::: 容器');
   if (g.raw.includes('](mio/')) add(g.file, '路径', '存在未重写的 mio/ 相对路径', '应为 /mio/');
   // ::: 配对

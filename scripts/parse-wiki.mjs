@@ -573,14 +573,15 @@ for (const cat of itemCats) {
 }
 {
   // 事件 / 物品采用单页长滚动布局：所有分类内容聚合进 index，侧边栏锚点定位
-  const evSections = eventCats.map((cat) => {
-    const t = parseTableSafe(cat.rows);
+  const evTables = eventCats.map((cat) => ({ cat, t: parseTableSafe(cat.rows) }));
+  const evTotal = evTables.reduce((n, { t }) => n + (t ? t.rows.length : 0), 0);
+  const evSections = evTables.map(({ cat, t }) => {
     const body = t ? tblMd({ header: t.header, rows: t.rows.map((r) => [`**${convertLinks(r[0] ?? '')}**`, convertLinks(fixImg(r[1] ?? ''))]) }) : '';
     return `## ${cat.name}\n\n${body}`;
   });
   fs.writeFileSync(
     path.join(OUT.events, 'index.md'),
-    `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n共 47 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
+    `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
   );
   const itSections = itemCats.map((cat) => {
     const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
@@ -593,7 +594,17 @@ for (const cat of itemCats) {
   );
 }
 
-// 阵营总览页（按大类分组）
+// 阵营总览页 + 角色档案落地页（均按大类分组）
+// 注意：/characters/index.md 必须由脚本生成。docs/characters 目录会在重建时被整体清空，
+// 手工放置的 index.md 会被误删，导致全站「浏览档案」入口 404。
+const GROUP_INTRO = {
+  '开局阵营': '开局可选的基础阵营：',
+  '基金会常规支援': '基金会方常规呼叫的支援力量：',
+  '未知支援阵营': '立场与来源各异的非常规势力：',
+  '事件支援阵营': '随特定事件登场的临时阵营：',
+  '事件特殊角色': '各事件中登场的特殊角色：',
+  '5K模式': '5K 模式专属的阵营与角色：',
+};
 {
   const countOf = (f) => chars.filter((c) => c.factionLabel === f.label).length;
   const byGroup = new Map();
@@ -602,10 +613,16 @@ for (const cat of itemCats) {
     g.push(`- [${f.label}](${factionPathOf(f)})（${countOf(f)} 名角色）`);
     byGroup.set(f.group, g);
   }
-  const body = [...byGroup.entries()].map(([g, items]) => `## ${g}\n\n${items.join('\n')}`).join('\n\n');
+  const body = [...byGroup.entries()]
+    .map(([g, items]) => `## ${g}\n\n${GROUP_INTRO[g] ?? ''}\n\n${items.join('\n')}`.trimEnd())
+    .join('\n\n');
   fs.writeFileSync(
     path.join(OUT.factions, 'index.md'),
     `---\ntitle: 阵营总览\n---\n\n# 阵营总览\n\n共 ${factions.length} 个阵营 / ${nChars} 名角色：\n\n${body}\n`
+  );
+  fs.writeFileSync(
+    path.join(OUT.chars, 'index.md'),
+    `---\ntitle: 角色档案\n---\n\n# 角色档案\n\n收录全部 ${nChars} 名角色，按大类组织。点击任一阵营进入阵营总览页，可在页面内查看该阵营全部角色，或通过左侧导航在阵营与角色之间切换。\n\n${body}\n`
   );
 }
 
@@ -617,5 +634,5 @@ const manifest = [
 ];
 fs.writeFileSync(path.join(ROOT, 'docs/.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
 
-const evCount = eventCats.reduce((n, c) => n + c.rows.length, 0);
+const evCount = eventCats.reduce((n, c) => n + (parseTableSafe(c.rows)?.rows.length ?? 0), 0);
 console.log(`完成：${nChars} 角色 / ${nFactions} 阵营页 / ${evCount} 事件 / ${nItems} 物品 / ${itemCats.length} 物品分类 / ${eventCats.length} 事件分类`);
