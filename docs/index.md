@@ -3,6 +3,8 @@ layout: page
 sidebar: false
 ---
 
+<div class="home-page">
+
 <!-- ============ Hero ============ -->
 <section class="home-hero">
   <div class="home-hero-inner">
@@ -164,3 +166,5 @@ sidebar: false
     </a>
   </div>
 </section>
+
+</div>

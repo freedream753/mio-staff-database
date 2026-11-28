@@ -4,6 +4,18 @@
    间距采用 8px 体系；所有颜色引用 style-vars.css 变量
    ============================================================ */
 
+/* ---------- 首页内容列：限宽 1200 居中（两侧 24px 留白计入容器） ---------- */
+.home-page {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 640px) {
+  .home-page {
+    padding: 0 16px;
+  }
+}
+
 /* ---------- Hero：暗面板 + 点阵纹理，档案编号收尾 ---------- */
 .home-hero {
   position: relative;

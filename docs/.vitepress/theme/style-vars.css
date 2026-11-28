@@ -19,8 +19,9 @@
   --vp-font-family-base: "微软雅黑", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
   --vp-font-family-mono: "Cascadia Mono", "Consolas", "微软雅黑", monospace;
 
-  /* 布局 */
-  --vp-layout-max-width: 1440px;
+  /* 布局：1264 = 首页内容列 1200 + 两侧 32px 留白，
+     导航 / 页脚容器（max-width - 64px）与内容列精确对齐 */
+  --vp-layout-max-width: 1264px;
   --vp-nav-height: 64px;
 
   /* 圆角体系：卡片 8px / 控件 6px / 标签 4px */
