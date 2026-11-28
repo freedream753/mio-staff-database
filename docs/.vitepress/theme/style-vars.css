@@ -173,11 +173,12 @@ html {
   }
 }
 
-/* ---------- 档案页内容列与首页同宽（1200px），视口不足时自动收缩 ---------- */
+/* ---------- 档案页内容列与首页同宽：正文实际可用 1200px，视口不足时自动收缩 ----------
+   1200px 正文 + .content 左右各 32px 内边距 = 1264px 外框 */
 @media (min-width: 1280px) {
   .VPDoc.has-sidebar .content {
-    flex: 0 1 1200px;
-    max-width: 1200px;
+    flex: 0 1 1264px;
+    max-width: 1264px;
   }
 }
 
@@ -237,10 +238,12 @@ html {
   background: var(--vp-c-border);
 }
 
-/* ---------- 档案页阅读列：1200px 与首页内容列同宽，右栏目录保持 248px ---------- */
+/* ---------- 档案页阅读列：正文 1200px 与首页内容列同宽，右栏目录保持 248px ---------- */
 @media (min-width: 1280px) {
-  .VPDoc.has-aside .content-container {
-    max-width: 1200px;
+  /* 默认主题 .VPDoc.has-aside .content-container 带 scoped 属性选择器（编译后 0,4,0），
+     普通选择器压不过其 688px 上限，必须用 !important */
+  .VPDoc .content-container {
+    max-width: 1200px !important;
   }
   .VPDoc .aside {
     /* 默认主题 aside 带 flex-grow:1 + width:100%，会吸走全部剩余空间把正文挤到最左，
