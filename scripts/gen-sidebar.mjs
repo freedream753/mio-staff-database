@@ -2,6 +2,8 @@
  * 扫描 docs/characters 与 factions.json，生成三级侧边栏：
  *   大类(开局阵营/基金会常规支援/…) → 阵营 → [阵营总览 + 角色页]
  * 外加 事件 / 物品 分组。由 docs/.vitepress/config.mts 调用。
+ * scope: 'characters' | 'events' | 'items' | undefined(全量)
+ *   按板块过滤，使各板块页面只挂载自己的导航分组。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,7 +48,7 @@ function itemsGroup(entry) {
   };
 }
 
-export function buildSidebar() {
+export function buildSidebar(scope) {
   const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
   const groups = new Map();
   for (const entry of manifest) {
@@ -71,5 +73,9 @@ export function buildSidebar() {
   // 事件一览放最前
   const ev = groups.get('事件');
   if (ev) ev.items.unshift({ text: '事件一览', link: '/events/' });
-  return [...groups.values()];
+  const all = [...groups.values()];
+  if (scope === 'characters') return all.filter((g) => g.text !== '事件' && g.text !== '物品');
+  if (scope === 'events') return all.filter((g) => g.text === '事件');
+  if (scope === 'items') return all.filter((g) => g.text === '物品');
+  return all;
 }

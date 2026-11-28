@@ -128,6 +128,17 @@ body {
   background: var(--vp-c-border);
 }
 
+/* ---------- 档案页阅读列：720px 舒适宽度，右栏目录同步收窄以保持整体居中 ---------- */
+@media (min-width: 1280px) {
+  .VPDoc.has-aside .content-container {
+    max-width: 720px;
+  }
+  .VPDoc .aside {
+    padding-left: 24px;
+    max-width: 248px;
+  }
+}
+
 /* ---------- 物品图例：全站统一 96×96（旧站 |100 / |60 尺寸语义的归一化） ---------- */
 .vp-doc img.legend {
   width: 96px;

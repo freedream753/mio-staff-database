@@ -400,6 +400,29 @@ for (const d of Object.values(OUT)) {
   fs.mkdirSync(d, { recursive: true });
 }
 
+// 为没有阵营条目的角色目录合成阵营（如 5K 模式下无 H2/H4 分组的独立角色），
+// 保证侧边栏、阵营总览页与链接索引完整覆盖所有角色
+{
+  const known = new Set(factions.map((f) => sanitize(f.label)));
+  const missing = new Map();
+  for (const c of chars) {
+    const dir = sanitize(c.factionLabel);
+    if (known.has(dir) || missing.has(dir)) continue;
+    const members = chars.filter((m) => sanitize(m.factionLabel) === dir);
+    missing.set(dir, {
+      type: 'faction',
+      group: c.group,
+      label: c.factionLabel,
+      blocks: [
+        `本阵营共 ${members.length} 名角色：`,
+        '',
+        ...members.map((m) => `- [${m.name}](${charPathOf(m)})`),
+      ],
+    });
+  }
+  factions.push(...missing.values());
+}
+
 let nChars = 0, nFactions = 0;
 const usedPaths = new Set();
 for (const c of chars) {

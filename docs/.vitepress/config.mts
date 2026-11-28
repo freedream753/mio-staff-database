@@ -3,6 +3,24 @@ import { buildSidebar } from '../../scripts/gen-sidebar.mjs';
 
 const REPO = 'freedream753/mio-staff-database';
 
+// 分板块侧边栏：角色 / 事件 / 物品 / 站务各自独立，页面只挂载所属板块的导航
+const charSidebar = buildSidebar('characters');
+const eventSidebar = buildSidebar('events');
+const itemSidebar = buildSidebar('items');
+const metaSidebar = [
+  {
+    text: '站务中心',
+    items: [
+      { text: 'Wiki使用条例', link: '/meta/rules' },
+      { text: '内容格式指导', link: '/meta/format' },
+      { text: '未来开发计划', link: '/meta/roadmap' },
+      { text: '站长公告专区', link: '/meta/announcements' },
+      { text: '站点页面导航', link: '/meta/navigation' },
+      { text: '投稿指南', link: '/guides/contribution' },
+    ],
+  },
+];
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'RXSEND MIO服角色档案库',
@@ -17,7 +35,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '角色', link: '/factions/SCP' },
+      { text: '角色', link: '/characters/' },
       { text: '事件', link: '/events/' },
       { text: '物品', link: '/items/' },
       {
@@ -33,7 +51,14 @@ export default defineConfig({
       },
       { text: '旧版站点', link: '/legacy/index.html' },
     ],
-    sidebar: buildSidebar(),
+    sidebar: {
+      '/characters/': charSidebar,
+      '/factions/': charSidebar,
+      '/events/': eventSidebar,
+      '/items/': itemSidebar,
+      '/meta/': metaSidebar,
+      '/guides/': metaSidebar,
+    },
     search: {
       provider: 'local',
       options: {

@@ -14,7 +14,7 @@ sidebar: false
     <p class="home-hero-intro">一个由玩家社区共同维护的开放式资料档案库，致力于整理、记录和保存 MIO 世界中的各类资料。所有数据整理自游戏实测、RXSEND WIKI 及网络公开资料，以服务器内实际更新为准。</p>
     <div class="home-hero-actions">
       <HomeHeroSearch />
-      <a class="home-btn home-btn-primary" href="/factions/SCP">浏览档案</a>
+      <a class="home-btn home-btn-primary" href="/characters/">浏览档案</a>
       <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
     </div>
     <p class="home-hero-file">档案编号 RX-MIO-2026 · CC BY-SA 3.0 协议发布</p>
@@ -43,7 +43,7 @@ sidebar: false
 </div>
 
 <section class="home-grid">
-  <a class="home-card" href="/factions/SCP">
+  <a class="home-card" href="/characters/">
     <span class="home-card-top">
       <span class="home-card-icon">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

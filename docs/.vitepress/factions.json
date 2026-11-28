@@ -288,6 +288,18 @@
     "type": "faction"
   },
   {
+    "group": "5K模式",
+    "label": "5K模式",
+    "dir": "5K模式",
+    "type": "faction"
+  },
+  {
+    "group": "5K模式",
+    "label": "5K模式 · 可控生物武器\"The Flesh\"",
+    "dir": "5K模式·可控生物武器TheFlesh",
+    "type": "faction"
+  },
+  {
     "group": "事件",
     "label": "前言",
     "dir": "前言",

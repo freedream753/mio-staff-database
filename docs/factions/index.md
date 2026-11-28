@@ -4,7 +4,7 @@ title: 阵营总览
 
 # 阵营总览
 
-共 48 个阵营 / 239 名角色：
+共 50 个阵营 / 239 名角色：
 
 ## 开局阵营
 
@@ -71,3 +71,5 @@ title: 阵营总览
 - [GRU-CI "偿还者" 增援部队](/factions/GRU-CI%E5%81%BF%E8%BF%98%E8%80%85%E5%A2%9E%E6%8F%B4%E9%83%A8%E9%98%9F)（5 名角色）
 - [GRU-CI 救援小队](/factions/GRU-CI%E6%95%91%E6%8F%B4%E5%B0%8F%E9%98%9F)（3 名角色）
 - [GRU-CI 突袭部队](/factions/GRU-CI%E7%AA%81%E8%A2%AD%E9%83%A8%E9%98%9F)（7 名角色）
+- [5K模式](/factions/5K%E6%A8%A1%E5%BC%8F)（1 名角色）
+- [5K模式 · 可控生物武器"The Flesh"](/factions/5K%E6%A8%A1%E5%BC%8F%C2%B7%E5%8F%AF%E6%8E%A7%E7%94%9F%E7%89%A9%E6%AD%A6%E5%99%A8TheFlesh)（2 名角色）
