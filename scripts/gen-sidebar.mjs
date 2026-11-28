@@ -125,7 +125,8 @@ export function buildSidebar(scope) {
     if (entry.type === 'faction') {
       const dir = path.join(CHAR_DIR, entry.dir);
       if (!fs.existsSync(dir)) continue;
-      const g = groups.get(entry.group) ?? { text: entry.group, collapsed: false, items: [] };
+      /* 6 个大分类（H1）不折叠：不设 collapsed 字段即渲染为固定展开的非折叠分组 */
+      const g = groups.get(entry.group) ?? { text: entry.group, items: [] };
       g.items.push(factionGroup(entry));
       groups.set(entry.group, g);
     } else if (entry.type === 'events') {
