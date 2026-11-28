@@ -16,10 +16,6 @@ status: "verified"
 
 安德森机器人回收小组的操作员，负责操控AR单位作战，营救AR员工与潜伏机器人，回收公司资产。
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_shttp.webp","name":"安超协议","key":null,"desc":"使周围的所有友方机器人立即获得10秒的4级生命恢复和后坐力减免，以及2级加速和子弹护盾；效果结束后获得20秒的2级脆弱","cd":"60s"}]' />
-
 ## 出生物品
 
 |  |  |  |
@@ -31,6 +27,10 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000突击步枪" loading="lazy"> | [FN2000突击步枪](/items/#fn2000突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_shttp.webp","name":"安超协议","key":null,"desc":"使周围的所有友方机器人立即获得10秒的4级生命恢复和后坐力减免，以及2级加速和子弹护盾；效果结束后获得20秒的2级脆弱","cd":"60s"}]' />
 
 ## 属性
 

@@ -16,16 +16,6 @@ status: "verified"
 
 遏制收容失效，疏散科研。
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_charge.webp","name":"突破","key":null,"desc":"立即清除自身负面BUFF，获得15秒的3级\"子弹护盾\"效果和\"SCP护盾\"效果以及1级速度提升效果","cd":"90s"}]' />
-
-## 注意事项
-
-::: warning
-1. 落锤特战A连 先锋可在移动时使用医疗包。
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -38,6 +28,16 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/evo3.webp" alt="EVO-3冲锋枪" loading="lazy"> | [EVO-3冲锋枪](/items/#evo-3冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_charge.webp","name":"突破","key":null,"desc":"立即清除自身负面BUFF，获得15秒的3级\"子弹护盾\"效果和\"SCP护盾\"效果以及1级速度提升效果","cd":"90s"}]' />
+
+## 注意事项
+
+::: warning
+1. 落锤特战A连 先锋可在移动时使用医疗包。
+:::
 
 ## 属性
 

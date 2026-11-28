@@ -16,12 +16,6 @@ status: "verified"
 
 前往重收容区域搜索并收集尽可能多的『**晶体**』并放入『**黑箱**』之中，并在任务途中招募帝国所需要的人才（必须符合招募标准）
 
-## 注意事项
-
-::: warning
-1. 可以用检测器招募D级人员和科研人员。
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -35,6 +29,12 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
 | 武器 | <img class="legend" src="/mio/武器/hk416.webp" alt="HK416D突击步枪" loading="lazy"> | [HK416D突击步枪](/items/#hk416d突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 注意事项
+
+::: warning
+1. 可以用检测器招募D级人员和科研人员。
+:::
 
 ## 属性
 

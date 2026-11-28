@@ -23,12 +23,6 @@ HEOF侦察小队士兵是GOC-HEOF侦察小队的基础作战单位，配备ARX-1
 ![图片](/mio/人物模型/GOC-HEOF_Recon_Leader.webp)
 HEOF侦察小队队长是GOC-HEOF侦察小队的指挥单位，配备BAL-27突击步枪与沙漠之鹰手枪。
 
-## 注意事项
-
-::: info 通用说明
-1. 详细数据以游戏内实际更新为准，欢迎补充
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -49,6 +43,12 @@ HEOF侦察小队队长是GOC-HEOF侦察小队的指挥单位，配备BAL-27突�
 | 武器 | <img class="legend" src="/mio/武器/bal27.webp" alt="BAL-27突击步枪" loading="lazy"> | [BAL-27突击步枪](/items/#bal-27突击步枪) |
 |  | <img class="legend" src="/mio/武器/deagle.webp" alt="沙漠之鹰手枪" loading="lazy"> | [沙漠之鹰手枪](/items/#沙漠之鹰手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 注意事项
+
+::: info 通用说明
+1. 详细数据以游戏内实际更新为准，欢迎补充
+:::
 
 ## 补充信息
 

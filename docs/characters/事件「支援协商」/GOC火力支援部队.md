@@ -26,12 +26,6 @@ HEOF支援部队指挥官是GOC火力支援部队的指挥单位。（详细资�
 ![图片](/mio/人物模型/GOC-HEOF_Support_Machine-Gunner.webp)
 HEOF支援部队机枪手是火力支援部队中负责火力压制的作战单位。（详细资料待补充）
 
-## 注意事项
-
-::: info 通用说明
-1. 详细数据以游戏内实际更新为准，欢迎补充
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -42,6 +36,12 @@ HEOF支援部队机枪手是火力支援部队中负责火力压制的作战单�
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" loading="lazy"> | [医疗注射器](/items/#医疗注射器) |
 | 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/#xm8突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 注意事项
+
+::: info 通用说明
+1. 详细数据以游戏内实际更新为准，欢迎补充
+:::
 
 ## 补充信息
 

@@ -16,16 +16,6 @@ status: "verified"
 
 帮乐乐九尾扫地，清缴未知阵营，收容SCP
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_gas.webp","name":"毒气手雷","key":null,"desc":"扔出一枚毒气手雷，在其范围内的人类呼吸后持续掉血（防毒面具可防御）","cd":"5s"}]' />
-
-## 注意事项
-
-::: warning
-1. 毒气不分敌我，使用时注意周边队友是否佩戴防毒面具，否则被毒死了就HHH
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -37,6 +27,16 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/typhoon12.webp" alt="Typhoon-12霰弹枪" loading="lazy"> | [Typhoon-12霰弹枪](/items/#typhoon-12霰弹枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤B连/nu7b_gas.webp","name":"毒气手雷","key":null,"desc":"扔出一枚毒气手雷，在其范围内的人类呼吸后持续掉血（防毒面具可防御）","cd":"5s"}]' />
+
+## 注意事项
+
+::: warning
+1. 毒气不分敌我，使用时注意周边队友是否佩戴防毒面具，否则被毒死了就HHH
+:::
 
 ## 属性
 

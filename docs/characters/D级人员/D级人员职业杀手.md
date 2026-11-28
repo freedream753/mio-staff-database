@@ -20,6 +20,12 @@ status: "verified"
 
 1. 职杀非常好玩，你的小刀可以留着刀MTF，找机会窃取基金会皮肤背背刺他们，不用担心被tk，你套完皮后在其他D级和CI及GRU眼中有白色边框（要是当做高价值目标那就没办法了）
 
+## 出生物品
+
+|  |  |  |
+| --- | --- | --- |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" loading="lazy"> | [自制小刀](/items/#自制小刀) |
+
 ## 技能
 
 <AbilityList :abilities='[{"icon":"/mio/技能/ClassD/ability_uniform_steal.webp","name":"伪装","key":null,"desc":"窃取一具尸体的模型","cd":"30s"}]' />
@@ -31,12 +37,6 @@ status: "verified"
 2. 伪装后在其他D级人员视野里显示白边边框
 3. 可被[道德伦理执行官](/characters/科研部门/伦理道德检察官)招募成为[科研人员](/factions/科研部门)，技能会被消除无法使用
 :::
-
-## 出生物品
-
-|  |  |  |
-| --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" loading="lazy"> | [自制小刀](/items/#自制小刀) |
 
 ## 属性
 

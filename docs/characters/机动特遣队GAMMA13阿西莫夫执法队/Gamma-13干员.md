@@ -16,10 +16,6 @@ status: "verified"
 
 你们是安卓执法队，清扫设施内的所有苹果（安德森）机器人
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_zerorule.webp","name":"第零法则","key":null,"desc":"启动技能后所有安德森机器人对你的伤害-80%，持续8s","cd":"55s"}]' />
-
 ## 出生物品
 
 |  |  |  |
@@ -34,6 +30,10 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) |
 |  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/Gamma13/gamma13_zerorule.webp","name":"第零法则","key":null,"desc":"启动技能后所有安德森机器人对你的伤害-80%，持续8s","cd":"55s"}]' />
 
 ## 属性
 

@@ -16,16 +16,6 @@ status: "verified"
 
 你是MEG-九尾狐收容专家，你被指派到该设施内训练武装人员应对SCP的措施并选拔部分人加入到NTF的预备队伍之中，你所持有的"妖狐之舞"是设施独一无二的特殊武器，它能够对SCP造成不小的伤害，但可惜的是你只携带了三个弹匣…
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_ntf.webp","name":"-","key":null,"desc":"向前射出一枚特殊靶向物，被命中的SCP获得2级易伤，部分技能被禁止无法使用的效果","cd":"60s"}]' />
-
-## 注意事项
-
-::: warning
-1. 妖狐之舞仅有三个弹匣
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -39,6 +29,16 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/blackout.webp" alt="Blackout突击步枪" loading="lazy"> | [Blackout突击步枪](/items/#blackout突击步枪) |
 |  | <img class="legend" src="/mio/武器/deagle_ntf.webp" alt="妖狐之舞" loading="lazy"> | [妖狐之舞](/items/#妖狐之舞) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/meg_ntf.webp","name":"-","key":null,"desc":"向前射出一枚特殊靶向物，被命中的SCP获得2级易伤，部分技能被禁止无法使用的效果","cd":"60s"}]' />
+
+## 注意事项
+
+::: warning
+1. 妖狐之舞仅有三个弹匣
+:::
 
 ## 属性
 

@@ -16,17 +16,6 @@ status: "verified"
 
 前往重收容区域搜索并收集尽可能多的『**晶体**』并放入『**黑箱**』之中，并在任务途中招募帝国所需要的人才（必须符合招募标准）
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rage.webp","name":"狂暴","key":null,"desc":"获得二级减速，三级加伤，五级双抗性，持续30秒，结束后将血量变为30，获得20秒三级易损","cd":"150s"}]' />
-
-## 注意事项
-
-::: warning
-1. 可以用检测器招募D级人员和科研人员。
-2. SKP500 Plus给予12级生命回复
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -40,6 +29,17 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
 | 武器 | <img class="legend" src="/mio/武器/mg42.webp" alt="MG42机枪" loading="lazy"> | [MG42机枪](/items/#mg42机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rage.webp","name":"狂暴","key":null,"desc":"获得二级减速，三级加伤，五级双抗性，持续30秒，结束后将血量变为30，获得20秒三级易损","cd":"150s"}]' />
+
+## 注意事项
+
+::: warning
+1. 可以用检测器招募D级人员和科研人员。
+2. SKP500 Plus给予12级生命回复
+:::
 
 ## 属性
 

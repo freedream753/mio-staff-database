@@ -16,13 +16,6 @@ status: "verified"
 
 安德森机器人回收小组的战斗单位，营救AR员工与潜伏机器人，回收公司资产。
 
-## 注意事项
-
-::: warning
-1. 机器人没有体力，可以无限奔跑
-2. 机器人死亡后可以使用工具箱维修复活
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -32,6 +25,13 @@ status: "verified"
 | 物品栏 | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" loading="lazy"> | [M18烟雾弹](/items/#m18烟雾弹) |
 | 武器 | <img class="legend" src="/mio/武器/r301.webp" alt="R-301突击步枪" loading="lazy"> | [R-301突击步枪](/items/#r-301突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 注意事项
+
+::: warning
+1. 机器人没有体力，可以无限奔跑
+2. 机器人死亡后可以使用工具箱维修复活
+:::
 
 ## 属性
 

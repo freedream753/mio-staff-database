@@ -35,18 +35,6 @@ GOC危险环境作战部队指挥官是GOC-HEOF的领导单位，可为附近GOC
 ![图片](/mio/人物模型/GOC-HEOF_Support.webp)
 GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG-A1-GOC轻机枪与AT4火箭筒。
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/GOC-HEOF-主力/goc_detection.webp","name":"异常侦测","key":null,"desc":"使用头顶的特殊目镜可以长时间透视SCP的位置","cd":"80s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_crazy.webp","name":"狂躁压制","key":null,"desc":"在15秒内让一定范围内的SCP失去大部分攻击能力","cd":"120s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_boost.webp","name":"作战增强药剂","key":null,"desc":"使附近的所有GOC单位恢复生命值，获得3级子弹护盾与3级后座力降低，并清除所有610的感染层数","cd":"70s"}]' />
-
-## 注意事项
-
-::: info 通用说明
-1. 本阵营由事件刷新：开局事件"支援协商"出现后，由全球超自然联盟实地评估特工使用面板在条件运行时呼叫
-2. 阵营目标：遏制收容失效
-3. 详细数据以游戏内实际更新为准，欢迎补充
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -103,6 +91,18 @@ GOC危险环境作战部队支援兵是GOC-HEOF的火力支援单位，配备LMG
 | 武器 | <img class="legend" src="/mio/武器/goc_stonerlmg.webp" alt="LMG-A1-GOC轻机枪" loading="lazy"> | [LMG-A1-GOC轻机枪](/items/#lmg-a1-goc轻机枪) |
 |  | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/#at4火箭筒) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/GOC-HEOF-主力/goc_detection.webp","name":"异常侦测","key":null,"desc":"使用头顶的特殊目镜可以长时间透视SCP的位置","cd":"80s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_crazy.webp","name":"狂躁压制","key":null,"desc":"在15秒内让一定范围内的SCP失去大部分攻击能力","cd":"120s"},{"icon":"/mio/技能/GOC-HEOF-主力/goc_boost.webp","name":"作战增强药剂","key":null,"desc":"使附近的所有GOC单位恢复生命值，获得3级子弹护盾与3级后座力降低，并清除所有610的感染层数","cd":"70s"}]' />
+
+## 注意事项
+
+::: info 通用说明
+1. 本阵营由事件刷新：开局事件"支援协商"出现后，由全球超自然联盟实地评估特工使用面板在条件运行时呼叫
+2. 阵营目标：遏制收容失效
+3. 详细数据以游戏内实际更新为准，欢迎补充
+:::
 
 ## 补充信息
 

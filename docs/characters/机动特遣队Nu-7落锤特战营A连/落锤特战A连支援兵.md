@@ -16,16 +16,6 @@ status: "verified"
 
 你是落锤特战A连中的重火力支援。
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_armorbox.webp","name":"防弹插板","key":null,"desc":"（饭来喽！）在地上放置一个装有10个防弹插板的盒子，任何武装单位或穿着MTF衣服的人员都能使用其中的防弹插板（可回收）","cd":"1s"}]' />
-
-## 注意事项
-
-::: warning
-1. 落锤特战A连 支援兵可在移动时使用医疗包。
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -37,6 +27,16 @@ status: "verified"
 | 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/#xm8突击步枪) |
 |  | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/#at4火箭筒) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/落锤A连/nu7_armorbox.webp","name":"防弹插板","key":null,"desc":"（饭来喽！）在地上放置一个装有10个防弹插板的盒子，任何武装单位或穿着MTF衣服的人员都能使用其中的防弹插板（可回收）","cd":"1s"}]' />
+
+## 注意事项
+
+::: warning
+1. 落锤特战A连 支援兵可在移动时使用医疗包。
+:::
 
 ## 属性
 

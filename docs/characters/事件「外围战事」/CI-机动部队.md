@@ -39,13 +39,6 @@ status: "verified"
 ![图片](/mio/人物模型/CI-Motorized_Soldier.webp)
 混沌分裂者机动部队士兵是机动部队的基础作战单位，任务随实际任务而定。（详细资料待补充）
 
-## 注意事项
-
-::: info 通用说明
-1. 存活下来的CI需要进入设施履行基本CI规则
-2. 若队友同意，可提前引爆直升机与敌人同归于尽
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -96,6 +89,13 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/ak74z.webp" alt="AK-74 Zenith步枪" loading="lazy"> | [AK-74 Zenith步枪](/items/#ak-74-zenith步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 注意事项
+
+::: info 通用说明
+1. 存活下来的CI需要进入设施履行基本CI规则
+2. 若队友同意，可提前引爆直升机与敌人同归于尽
+:::
 
 ## 补充信息
 

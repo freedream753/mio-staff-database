@@ -16,16 +16,6 @@ status: "verified"
 
 前往重收容区域搜索并收集尽可能多的『**晶体**』并放入『**黑箱**』之中，并在任务途中招募帝国所需要的人才（必须符合招募标准）
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rem88.webp","name":"治疗装置","key":null,"desc":"部署小型装置，为范围内的友方(包含scp)持续回血，同时伤害进入范围的敌对scp","cd":null},{"icon":"/mio/技能/SKP/skp_com_shield.webp","name":"单兵护盾","key":null,"desc":"开启单兵护盾,在未被击碎情况下可永久存在，再次使用收回护盾","cd":"依据护盾当时血量进入3s-90s的冷却时间"}]' />
-
-## 注意事项
-
-::: warning
-1. 可以用检测器招募D级人员和科研人员。
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -40,6 +30,16 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
 | 武器 | <img class="legend" src="/mio/武器/hk433.webp" alt="HK443突击步枪" loading="lazy"> | [HK443突击步枪](/items/#hk443突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/SKP/skp_rem88.webp","name":"治疗装置","key":null,"desc":"部署小型装置，为范围内的友方(包含scp)持续回血，同时伤害进入范围的敌对scp","cd":null},{"icon":"/mio/技能/SKP/skp_com_shield.webp","name":"单兵护盾","key":null,"desc":"开启单兵护盾,在未被击碎情况下可永久存在，再次使用收回护盾","cd":"依据护盾当时血量进入3s-90s的冷却时间"}]' />
+
+## 注意事项
+
+::: warning
+1. 可以用检测器招募D级人员和科研人员。
+:::
 
 ## 属性
 

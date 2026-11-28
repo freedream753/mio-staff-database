@@ -16,17 +16,6 @@ status: "verified"
 
 你是MEG-打火机，你可以通过你的pg偷窥位于设施内的未知数量，也可以查查爆所有间谍
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/MEG/humans_hoc_list.webp","name":"Beta1安全系统","key":null,"desc":"通过平板直观的得知**处于**设施中的不同阵营的具体数量内（UIU/GRU/CI/GOC/蛇之手/未知/间谍）","cd":null}]' />
-
-## 注意事项
-
-::: warning
-1. 未知刷新时会在你的面板上显示一下然后消失（bug），等未知进入设施后才会再次显示
-2. 你可以查验人员身份，但是无法查出非间谍身份（就是D级套皮你查不出来）
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -40,6 +29,17 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/d4.webp" alt="DOM4步枪" loading="lazy"> | [DOM4步枪](/items/#dom4步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/MEG/humans_hoc_list.webp","name":"Beta1安全系统","key":null,"desc":"通过平板直观的得知**处于**设施中的不同阵营的具体数量内（UIU/GRU/CI/GOC/蛇之手/未知/间谍）","cd":null}]' />
+
+## 注意事项
+
+::: warning
+1. 未知刷新时会在你的面板上显示一下然后消失（bug），等未知进入设施后才会再次显示
+2. 你可以查验人员身份，但是无法查出非间谍身份（就是D级套皮你查不出来）
+:::
 
 ## 属性
 

@@ -33,17 +33,6 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 ![图片](/mio/人物模型/TR-2_Commander.webp)
 战术应对二部的指挥官单位，在设施紧急情况下处理收容失效。
 
-## 技能
-
-<AbilityList :abilities='[{"icon":"/mio/技能/MTF一部/engineer_turret.webp","name":"自动炮台","key":null,"desc":"二部工程师可放置一座自动炮台（可能为无限子弹，会被攻击损坏，损坏后无法回收），炮台会自动攻击SCP和敌对角色（可回收）","cd":"5s"}]' />
-
-## 注意事项
-
-::: info 通用说明
-1. 烂完时刻的基金会救星，让设施内所有未知和SCP飞起来就行了
-2. ~~老被堵二部~~
-:::
-
 ## 出生物品
 
 |  |  |  |
@@ -99,6 +88,17 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 | 武器 | <img class="legend" src="/mio/武器/uar556.webp" alt="UAR556突击步枪" loading="lazy"> | [UAR556突击步枪](/items/#uar556突击步枪) |
 |  | <img class="legend" src="/mio/武器/g19.webp" alt="Glock19手枪" loading="lazy"> | [Glock19手枪](/items/#glock19手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/四级警卫权限卡.webp" alt="四级警卫权限卡" loading="lazy"> | [四级警卫权限卡](/items/#四级警卫权限卡) |
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/MTF一部/engineer_turret.webp","name":"自动炮台","key":null,"desc":"二部工程师可放置一座自动炮台（可能为无限子弹，会被攻击损坏，损坏后无法回收），炮台会自动攻击SCP和敌对角色（可回收）","cd":"5s"}]' />
+
+## 注意事项
+
+::: info 通用说明
+1. 烂完时刻的基金会救星，让设施内所有未知和SCP飞起来就行了
+2. ~~老被堵二部~~
+:::
 
 ## 补充信息
 

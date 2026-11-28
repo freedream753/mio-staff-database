@@ -27,6 +27,14 @@ status: "verified"
 你需要前往办公区域寻找特殊电脑（电脑屏幕上只有你能看见的UIU图标），骇入后一分钟后可得到陆军支援，人数根据开局选择刷新。
 呼叫完陆军后，恭喜你可以回家了，找机会使用你的内部权限卡打开ABCD大门撤离吧
 
+## 出生物品
+
+|  |  |  |
+| --- | --- | --- |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="内部权限卡" loading="lazy"> | [内部权限卡](/items/#内部权限卡) |
+| 物品栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | [科研人员ID卡](/items/#科研人员id卡) |
+| 钥匙卡 | - | 科研权限卡（随刷新角色决定） |
+
 ## 技能
 
 <AbilityList :abilities='[{"icon":"/mio/技能/科研/uiu_spy.webp","name":"\"心上人\"系统","key":null,"desc":"能探测到\"心上人\"（设施主管）距离你的位置","cd":"5s"}]' />
@@ -49,14 +57,6 @@ UIU间谍会伪装为以下人物：
 内部权限卡：可打开ABCD大门，电炮房武器库，广播室
 完成黑入陆军电脑的任务后内部权限卡升级为?权限卡
 :::
-
-## 出生物品
-
-|  |  |  |
-| --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="内部权限卡" loading="lazy"> | [内部权限卡](/items/#内部权限卡) |
-| 物品栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | [科研人员ID卡](/items/#科研人员id卡) |
-| 钥匙卡 | - | 科研权限卡（随刷新角色决定） |
 
 ## 属性
 

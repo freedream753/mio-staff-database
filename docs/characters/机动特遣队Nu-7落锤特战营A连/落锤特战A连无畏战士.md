@@ -16,12 +16,6 @@ status: "verified"
 
 你是落锤特战A连的堡垒，凭借厚重的装甲与强大的火力，敌人的防线将在你的前进下不堪一击。
 
-## 注意事项
-
-::: warning
-1. 出生时需选择M134（转轮机枪）或M240B（通用机枪）作为武器
-:::
-
 ## 出生物品
 
 |  |  |  |  |  |
@@ -36,6 +30,12 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |  |  |
 | 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) | <img class="legend" src="/mio/武器/m_134.webp" alt="M134机枪" loading="lazy"> | [M134（转轮机枪）](/items/#m134机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) | - | - |
+
+## 注意事项
+
+::: warning
+1. 出生时需选择M134（转轮机枪）或M240B（通用机枪）作为武器
+:::
 
 ## 属性
 
