@@ -1,0 +1,121 @@
+/* ---------- 档案卡视觉系统：完全复刻旧版 styles.css 的设计标准 ---------- */
+/* 密档面板色（module-bar / 徽章底色） */
+:root {
+  --mio-panel: #202329;
+  --mio-on-panel: #ffffff;
+  --mio-red: #b3262d;
+  --mio-soft: #f1f2f4;
+  --mio-ink: #202329;
+}
+.dark {
+  --mio-panel: #2b323c;
+  --mio-on-panel: #e7e9ec;
+  --mio-red: #c6454b;
+  --mio-soft: #23272c;
+  --mio-ink: #e7e9ec;
+}
+
+/* ---------- h2 标题 → module-bar 视觉（暗面板 + 红色编号块 + 宽字距） ---------- */
+.vp-doc h2 {
+  counter-increment: mio-mod;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: var(--mio-panel);
+  color: var(--mio-on-panel);
+  border: none !important;
+  border-radius: 2px;
+  padding: 0 !important;
+  margin: 28px 0 0 !important;
+  overflow: hidden;
+  letter-spacing: 0.2em; /* 旧站 .module-title 标准 */
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.vp-doc h2::before {
+  content: counter(mio-mod, decimal-leading-zero);
+  display: flex;
+  align-items: center;
+  background: var(--mio-red);
+  color: #fff;
+  font-family: var(--vp-font-family-mono);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0 11px;
+  margin-right: 12px;
+  letter-spacing: 0.05em;
+}
+.vp-doc h2 .header-anchor {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  opacity: 1;
+  float: none;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+.vp-doc h2 .header-anchor span {
+  color: inherit;
+}
+.vp-doc h2 .header-anchor:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 旧站动效：入场 + 交互过渡 ---------- */
+@keyframes mio-fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mio-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mio-stampIn {
+  from { opacity: 0; transform: rotate(-4deg) scale(1.8); }
+  to { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+
+/* 页面主体内容入场（fadeUp .45s，与旧站 char-slot.cur 一致） */
+.vp-doc .dossier,
+.vp-doc .ability,
+.vp-doc .stat,
+.vp-doc .legend-wrap {
+  animation: mio-fadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.vp-doc .dossier-portrait img {
+  animation: mio-fadeIn 0.6s 0.15s ease both;
+}
+
+/* 卡片统一过渡（主题切换 .35s / hover .2s，同旧站） */
+.vp-doc .ability,
+.vp-doc .stat,
+.vp-doc .chip,
+.vp-doc .badge {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    background-color 0.35s ease, border-color 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc * { animation: none !important; }
+}
+
+/* ---------- 首页卡片 hover：旧站 .home-item 标准（上浮 2px + 阴影 + 红边） ---------- */
+.VPFeature {
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s ease,
+    border-color 0.2s ease, background-color 0.2s ease;
+}
+.VPFeature:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: var(--vp-c-brand-1) !important;
+  background: var(--mio-soft);
+}
+.VPFeature:active {
+  transform: translateY(0);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}

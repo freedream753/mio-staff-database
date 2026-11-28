@@ -10,8 +10,10 @@ defineProps({
       <div class="ability-head">
         <img v-if="ab.icon" :src="ab.icon" :alt="ab.name || '技能图标'" class="ability-icon" loading="lazy">
         <span class="ability-name">{{ ab.name || '未命名技能' }}</span>
-        <span v-if="ab.key" class="chip-key">{{ ab.key }}</span>
-        <span v-if="ab.cd" class="chip-cd">冷却 {{ ab.cd }}</span>
+        <span class="ability-chips">
+          <span v-if="ab.key" class="chip chip-key">{{ ab.key }}</span>
+          <span v-if="ab.cd" class="chip chip-cd">冷却 {{ ab.cd }}</span>
+        </span>
       </div>
       <p v-if="ab.desc" class="ability-desc">{{ ab.desc }}</p>
     </div>
@@ -19,45 +21,77 @@ defineProps({
 </template>
 
 <style scoped>
-.ability-list { display: flex; flex-direction: column; gap: 10px; }
+/* 完全复刻旧站 .ability 卡片标准 */
+.ability-list { display: flex; flex-direction: column; gap: 8px; }
 .ability {
   border: 1px solid var(--vp-c-border);
   border-radius: 2px;
-  padding: 10px 14px;
+  padding: 9px 12px;
+  background: var(--vp-c-bg);
+}
+.ability:hover {
+  border-color: var(--vp-c-text-3);
   background: var(--vp-c-bg-soft);
 }
 .ability-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
+/* 旧站技能图例 60px 标准 */
 .ability-icon {
-  width: 36px;
-  height: 36px;
-  object-fit: cover;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
   border: 1px solid var(--vp-c-border);
   border-radius: 2px;
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg-soft);
+  padding: 4px;
+  box-sizing: border-box;
 }
-.ability-name { font-weight: 700; }
-.chip-key {
+.ability-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+  word-break: break-word;
+}
+.ability-chips {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.chip {
   font-family: var(--vp-font-family-mono);
-  font-size: 11.5px;
-  padding: 2px 7px;
+  font-size: 12px;
+  padding: 3px 10px;
   border-radius: 2px;
-  border: 1px solid var(--vp-c-text-2);
+  letter-spacing: 0.04em;
+  border: 1px solid var(--vp-c-border);
   color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
   white-space: nowrap;
+}
+/* 旧站 .chip-key / .chip-cd 配色 */
+.chip-key {
+  border-color: var(--vp-c-text-2);
+  color: var(--vp-c-text-2);
+  background: transparent;
+  font-weight: 700;
 }
 .chip-cd {
-  font-family: var(--vp-font-family-mono);
-  font-size: 11.5px;
-  padding: 2px 8px;
-  border-radius: 2px;
-  border: 1px solid var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
-  white-space: nowrap;
+  background: transparent;
+  font-weight: 700;
 }
-.ability-desc { margin: 0; font-size: 14px; color: var(--vp-c-text-2); }
+.ability-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  text-align: justify;
+  word-break: break-word;
+}
 </style>

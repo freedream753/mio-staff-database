@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme';
 import { h } from 'vue';
 import './style-vars.css';
+import './dossier.css';
 import DossierHeader from './components/DossierHeader.vue';
 import AbilityList from './components/AbilityList.vue';
 import StatGrid from './components/StatGrid.vue';
