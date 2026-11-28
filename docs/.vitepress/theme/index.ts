@@ -85,18 +85,42 @@ export default {
             if (group === hoverGroup) return;
             const prev = hoverGroup;
             hoverGroup = group;
-            // 划离上一个阵营行：自动折叠
-            if (prev && !prev.classList.contains('collapsed')) toggleOne(prev);
+            // 划离上一个阵营行：自动折叠（当前选中角色所在的阵营除外，保持常展开）
+            if (prev && !prev.classList.contains('collapsed') && !prev.classList.contains('has-active'))
+              toggleOne(prev);
             // 划入新的阵营行：自动展开
             if (group && group.classList.contains('collapsed')) toggleOne(group);
           });
           document.addEventListener('mouseout', (e) => {
-            // relatedTarget 为空说明鼠标已离开窗口，折叠当前悬停的阵营
+            // relatedTarget 为空说明鼠标已离开窗口，折叠当前悬停的阵营（当前选中阵营除外）
             if (e.relatedTarget instanceof Element) return;
-            if (hoverGroup && !hoverGroup.classList.contains('collapsed')) toggleOne(hoverGroup);
+            if (
+              hoverGroup &&
+              !hoverGroup.classList.contains('collapsed') &&
+              !hoverGroup.classList.contains('has-active')
+            )
+              toggleOne(hoverGroup);
             hoverGroup = null;
           });
         }
+        // 当前选中角色所在的阵营始终展开：拦截阵营行点击折叠（行内角色链接不受影响）
+        document.addEventListener(
+          'click',
+          (e) => {
+            if (!e.isTrusted) return;
+            const t = e.target instanceof Element ? e.target : null;
+            if (!t) return;
+            const group = t.closest('.VPSidebar .VPSidebarItem.level-1.collapsible');
+            if (!group || !group.classList.contains('has-active')) return;
+            // 仅拦截阵营行本身（.item）的点击，行内的角色链接照常放行
+            const item = group.querySelector(':scope > .item');
+            if (!item || !item.contains(t)) return;
+            if (!group.classList.contains('collapsed')) {
+              e.stopPropagation(); // 拦在 Vue 切换监听之前，阻止折叠
+            }
+          },
+          true
+        );
         document.addEventListener(
           'click',
           (e) => {
