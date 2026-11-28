@@ -391,4 +391,9 @@ html {
 .vp-doc .item-card > p {
   margin: 12px 0 0;
 }
+/* 卡片化后隐藏卡片前的重复物品标题（如「SW N10手枪」，站务指定）：
+   名称已在卡片内展示，标题仅保留锚点定位能力 */
+.vp-doc :is(h3, h4):has(+ .item-card) {
+  display: none;
+}
 
