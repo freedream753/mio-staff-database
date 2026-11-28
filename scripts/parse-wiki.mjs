@@ -575,11 +575,22 @@ function extractChar(c) {
     seen.add(key);
     return [{ ...co, content: kept }];
   });
-  // 单角色特例（站务指定，仅 落锤特战A连作战专家）：源数据中两条 [!注意] 被基础玩法装备表分隔，
-  // 页面上合并为单个注意事项块，按源数据编号顺序拼接
-  if (c.name === '落锤特战A连作战专家' && out.callouts.length > 1) {
-    out.callouts = [{ type: out.callouts[0].type, title: out.callouts[0].title, content: out.callouts.flatMap((co) => co.content) }];
+  // 注意事项合并（站务指定，全站生效）：源数据中同类型 callout 常被表格分隔成多块
+  // （如两条[!注意]被基础玩法/物品表隔开，聚合事件页则来自不同子角色），页面统一将
+  // 相邻同类型同标题的 callout 合并为单个灰底块，按源顺序拼接并去除完全重复的行；
+  // 非相邻或类型/标题不同的保持分块，维持源数据语义
+  const merged = [];
+  for (const co of out.callouts) {
+    const last = merged[merged.length - 1];
+    if (last && last.type === co.type && (last.title ?? null) === (co.title ?? null)) {
+      // 块间补空行：避免上一块末行与新块首行发生 Markdown 懒延续（段落并入上一列表项）
+      const lineSet = new Set(last.content);
+      last.content = [...last.content, '', ...co.content.filter((l) => !lineSet.has(l) && lineSet.add(l))];
+    } else {
+      merged.push({ ...co, content: [...co.content] });
+    }
   }
+  out.callouts = merged;
   return out;
 }
 
