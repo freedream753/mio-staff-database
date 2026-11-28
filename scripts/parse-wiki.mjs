@@ -197,12 +197,18 @@ parseDoc('RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md', 'main');
 parseDoc('RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md', '5k');
 
 const eventCats = [];
+let eventIntro = []; // 文档级说明（首个 ## 之前的正文行，如来源与分类统计）
 {
   const lines = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md').split(/\r?\n/);
   let cat = null;
   for (const line of lines) {
     const m = line.match(/^## (?!#)(.+)/);
     if (m) { cat = { name: m[1].trim().replace(/（\d+）$/, ''), rows: [] }; eventCats.push(cat); continue; }
+    if (!cat) {
+      // 首个分类之前的说明行（blockquote 与正文）原样保留，标题行与分隔线排除
+      if (line.trim() && !/^---\s*$/.test(line) && !/^#{1,6} /.test(line)) eventIntro.push(line);
+      continue;
+    }
     if (cat && line.trim().startsWith('|') && !/^\s*\|[\s-|]+\|\s*$/.test(line)) cat.rows.push(line);
   }
 }
@@ -870,7 +876,11 @@ function renderFaction(f) {
 function renderEventCat(cat) {
   const t = parseTableSafe(cat.rows);
   const L = ['---', `title: 事件 · ${cat.name}`, `group: 事件`, '---', '', `# ${cat.name}`, ''];
-  if (t) L.push(`共 ${t.rows.length} 个事件：`, '', tblMd({ header: t.header, rows: t.rows.map((r) => [`**${convertLinks(r[0] ?? '')}**`, convertLinks(fixImg(r[1] ?? ''))]) }), '');
+  if (t) L.push(`共 ${t.rows.length} 个事件：`, '', tblMd({
+    header: t.header,
+    // 保留全部列（站务指定：从事件元数据完整重建），首列事件名加粗，其余列原样转换
+    rows: t.rows.map((r) => r.map((cell, i) => (i === 0 ? `**${convertLinks(cell ?? '')}**` : convertLinks(fixImg(cell ?? ''))))),
+  }), '');
   return L.join('\n');
 }
 
@@ -985,12 +995,17 @@ for (const cat of itemCats) {
   const evTables = eventCats.map((cat) => ({ cat, t: parseTableSafe(cat.rows) }));
   const evTotal = evTables.reduce((n, { t }) => n + (t ? t.rows.length : 0), 0);
   const evSections = evTables.map(({ cat, t }) => {
-    const body = t ? tblMd({ header: t.header, rows: t.rows.map((r) => [`**${convertLinks(r[0] ?? '')}**`, convertLinks(fixImg(r[1] ?? ''))]) }) : '';
+    const body = t ? tblMd({
+      header: t.header,
+      // 与分类页同规则：保留全部列（站务指定：从事件元数据完整重建）
+      rows: t.rows.map((r) => r.map((cell, i) => (i === 0 ? `**${convertLinks(cell ?? '')}**` : convertLinks(fixImg(cell ?? ''))))),
+    }) : '';
     return `## ${cat.name}\n\n${body}`;
   });
+  const evIntroBlock = eventIntro.length ? `${convertLinks(eventIntro.join('\n'))}\n\n` : '';
   fs.writeFileSync(
     path.join(OUT.events, 'index.md'),
-    `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
+    `---\ntitle: 事件一览\ngroup: 事件\n---\n\n# 事件一览\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
   );
   const itSections = itemCats.map((cat) => {
     const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
