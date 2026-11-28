@@ -27,6 +27,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/#xm8突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"165","体力":"122","速度":"-","背包":"8","出生地点":"D门避难所地下车站","常用外号":"大头"}' />

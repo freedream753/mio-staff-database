@@ -1,9 +1,12 @@
 ---
 title: "GRU-CI 救援小队"
 group: "5K模式"
+icon: "/mio/阵营图标/GRU-CI%E6%95%91%E6%8F%B4%E5%B0%8F%E9%98%9F.webp"
 ---
 
 # GRU-CI 救援小队
+
+<img class="faction-logo" src="/mio/阵营图标/GRU-CI%E6%95%91%E6%8F%B4%E5%B0%8F%E9%98%9F.webp" alt="GRU-CI 救援小队 阵营标识" loading="lazy">
 
 ::: info 正在维护，即将上线
 

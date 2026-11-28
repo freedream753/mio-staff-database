@@ -31,8 +31,9 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" loading="lazy"> | [苏打水](/items/#苏打水) |
 | 武器 | <img class="legend" src="/mio/武器/evo3.webp" alt="EVO-3冲锋枪" loading="lazy"> | [EVO-3冲锋枪](/items/#evo-3冲锋枪) |
-| | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"150","体力":"100","速度":"-","背包":"8","出生地点":"C门旁QRT出生点","常用外号":"-"}' />

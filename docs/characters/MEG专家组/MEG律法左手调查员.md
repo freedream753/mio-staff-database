@@ -39,6 +39,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/杂项/文件夹.webp" alt="文件夹" loading="lazy"> | [文件夹](/items/#文件夹) |
 | 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000步枪" loading="lazy"> | [FN2000突击步枪](/items/#fn2000突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"175","体力":"120","速度":"242","背包":"8","出生地点":"办公区MTF房","常用外号":"律法"}' />

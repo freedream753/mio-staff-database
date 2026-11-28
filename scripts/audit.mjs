@@ -247,22 +247,19 @@ for (const rel of itemFiles) {
 
 // ---------------- 5.5 物品锚点链接校验 ----------------
 // 所有 /items/ 跳转必须是「物品一览页锚点」格式（/items/#锚点），
-// 锚点必须由某个物品名经 slugify 生成，杜绝手改链接与脚本逻辑漂移
+// 锚点集合直接取自物品一览页渲染的 ### / #### 标题，杜绝手改链接与脚本逻辑漂移
 {
-  // 物品名 → slug 索引 + 重名检测（重名会让第二个标题锚点带上后缀，链接错位）
-  const slugOf = new Map();
-  const dupNames = new Set();
-  for (const cat of fs.readdirSync(path.join(DOCS, 'items'), { withFileTypes: true })) {
-    if (!cat.isDirectory()) continue;
-    for (const f of fs.readdirSync(path.join(DOCS, 'items', cat.name))) {
-      if (!f.endsWith('.md')) continue;
-      const m = fs.readFileSync(path.join(DOCS, 'items', cat.name, f), 'utf8').match(/^title:\s*"(.+?)"\s*$/m);
-      const name = m ? m[1].replace(/\\"/g, '"') : f.slice(0, -3);
-      if (slugOf.has(name)) dupNames.add(name);
-      else slugOf.set(name, slugify(name));
-    }
+  const slugSet = new Set();
+  const seenSlugs = new Map(); // slug → 出现次数（重复标题会让锚点错位）
+  const indexRaw = fs.readFileSync(path.join(DOCS, 'items', 'index.md'), 'utf8');
+  for (const m of indexRaw.matchAll(/^####? (.+)$/gm)) {
+    const slug = slugify(m[1].trim());
+    slugSet.add(slug);
+    seenSlugs.set(slug, (seenSlugs.get(slug) ?? 0) + 1);
   }
-  for (const n of dupNames) add('items/', '重名', `物品名「${n}」重复，锚点会错位`, '人工确认是否刻意同名，必要时合并条目');
+  for (const [slug, n] of seenSlugs) {
+    if (n > 1) add('items/index.md', '重名', `物品标题锚点 #${slug} 出现 ${n} 次，跳转会落在第一个条目`, '人工确认是否刻意同名，必要时合并条目');
+  }
   const mdAll = [];
   const walkMd = (d) => {
     for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -277,9 +274,11 @@ for (const rel of itemFiles) {
     const loc = path.relative(ROOT, f).replaceAll('\\', '/');
     for (const mm of raw.matchAll(/\]\((\/items\/[^)]*)\)/g)) {
       const href = mm[1];
+      // 允许指向一览页本身（/items/）；其余必须带锚点
+      if (href === '/items/') continue;
       if (!href.startsWith('/items/#')) { add(loc, '链接格式', `物品链接应为一览页锚点格式: ${href}`, '重新运行 parse-wiki.mjs 统一为 /items/#锚点'); continue; }
       const anchor = decodeURIComponent(href.slice('/items/#'.length));
-      if (![...slugOf.values()].includes(anchor) && !anchor.startsWith('_')) {
+      if (!slugSet.has(anchor) && !anchor.startsWith('_')) {
         add(loc, '锚点错位', `物品锚点 /items/#${anchor} 无法命中任何物品标题`, '核对物品名或 slugify 结果');
       }
     }

@@ -25,6 +25,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/#蓝色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/aug.webp" alt="AUG突击步枪" loading="lazy"> | [AUG突击步枪](/items/#aug突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"135","体力":"100","速度":"-","背包":"8","出生地点":"支援平台","常用外号":"-"}' />

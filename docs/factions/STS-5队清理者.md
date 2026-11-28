@@ -1,9 +1,12 @@
 ---
 title: "STS-5队 \"清理者\""
 group: "5K模式"
+icon: "/mio/阵营图标/5K/STS-5%E9%98%9F%20%E6%B8%85%E7%90%86%E8%80%85.webp"
 ---
 
 # STS-5队 "清理者"
+
+<img class="faction-logo" src="/mio/阵营图标/5K/STS-5%E9%98%9F%20%E6%B8%85%E7%90%86%E8%80%85.webp" alt="STS-5队 &quot;清理者&quot; 阵营标识" loading="lazy">
 
 ::: info 正在维护，即将上线
 

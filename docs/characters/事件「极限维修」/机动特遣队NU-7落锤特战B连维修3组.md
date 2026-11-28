@@ -50,6 +50,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/evo3.webp" alt="EVO-3冲锋枪" loading="lazy"> | [EVO-3冲锋枪](/items/#evo-3冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -59,6 +60,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" loading="lazy"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -68,6 +70,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 | 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" loading="lazy"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 补充信息
 
 | 栏 | 值 |

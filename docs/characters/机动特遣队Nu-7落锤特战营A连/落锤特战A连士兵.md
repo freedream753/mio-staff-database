@@ -28,6 +28,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/#xm8突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"150","体力":"122","速度":"214","背包":"8","出生地点":"D门避难所地下车站","常用外号":"大头"}' />

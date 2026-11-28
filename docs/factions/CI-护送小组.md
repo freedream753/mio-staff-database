@@ -1,9 +1,12 @@
 ---
 title: "CI-护送小组"
 group: "5K模式"
+icon: "/mio/阵营图标/CI.webp"
 ---
 
 # CI-护送小组
+
+<img class="faction-logo" src="/mio/阵营图标/CI.webp" alt="CI-护送小组 阵营标识" loading="lazy">
 
 ::: info 正在维护，即将上线
 

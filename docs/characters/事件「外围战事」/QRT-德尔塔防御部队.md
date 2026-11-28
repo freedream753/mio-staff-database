@@ -46,6 +46,7 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/blackout.webp" alt="Blackout突击步枪" loading="lazy"> | [Blackout突击步枪](/items/#blackout突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -56,6 +57,7 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 |  | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" loading="lazy"> | [M18烟雾弹](/items/#m18烟雾弹) |
 | 武器 | <img class="legend" src="/mio/武器/famas.webp" alt="Famas步枪" loading="lazy"> | [Famas步枪](/items/#famas步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -63,14 +65,16 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/m40.webp" alt="M40A1狙击步枪" loading="lazy"> | [M40A1狙击步枪](/items/#m40a1狙击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/hk416.webp" alt="HK416C突击步枪" loading="lazy"> | [HK416C突击步枪](/items/#hk416c突击步枪) |
-| | <img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"> | [M32MGL榴弹枪](/items/#m32mgl榴弹枪) |
+|  | <img class="legend" src="/mio/武器/m32mgl.webp" alt="M32MGL榴弹枪" loading="lazy"> | [M32MGL榴弹枪](/items/#m32mgl榴弹枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -80,6 +84,7 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 |  | <img class="legend" src="/mio/物品/医疗物品/止痛药.webp" alt="止痛药" loading="lazy"> | [止痛药](/items/#止痛药) |
 | 武器 | <img class="legend" src="/mio/武器/m249.webp" alt="M249机枪" loading="lazy"> | [M249机枪](/items/#m249机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 |  |  |  |
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
@@ -87,6 +92,7 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 | 武器 | <img class="legend" src="/mio/武器/mk18.webp" alt="MK18突击步枪" loading="lazy"> | [MK18突击步枪](/items/#mk18突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 补充信息
 
 | 栏 | 值 |

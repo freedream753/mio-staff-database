@@ -37,6 +37,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/typhoon12.webp" alt="Typhoon-12霰弹枪" loading="lazy"> | [Typhoon-12霰弹枪](/items/#typhoon-12霰弹枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"165","体力":"122","速度":"-","背包":"8","出生地点":"D门避难所地下车站","常用外号":"毒专"}' />

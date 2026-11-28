@@ -185,7 +185,12 @@ const itemCats = [];
   for (const line of lines) {
     let m;
     if ((m = line.match(/^## (?!#)(.+)/))) { flush(); cat = { name: m[1].trim(), intro: [], items: [] }; itemCats.push(cat); }
-    else if ((m = line.match(/^### (?!#)(.+)/))) { flush(); item = { name: m[1].trim(), lines: [] }; }
+    else if ((m = line.match(/^### (?!#)(.+)/))) { flush(); item = { name: m[1].trim(), subs: [], lines: [] }; }
+    else if ((m = line.match(/^#### (?!#)(.+)/))) {
+      // 四级子条目（权限卡/ID卡细分规格）：既作为锚点索引收录，也保留在正文行中
+      // 继续渲染为物品一览页的四级标题
+      if (item) { item.subs.push(m[1].trim()); item.lines.push(line); }
+    }
     else if (item) item.lines.push(line);
     else if (cat && line.trim() && !/^#{1,3} /.test(line)) cat.intro.push(line);
   }
@@ -205,8 +210,10 @@ const itemPathOf = (it) => `/items/#${slugify(it.name)}`;
 const charIndex = new Map(), factionIndex = new Map(), itemIndex = new Map();
 for (const c of chars) if (!charIndex.has(c.name)) charIndex.set(c.name, charPathOf(c));
 for (const f of factions) if (!factionIndex.has(f.label)) factionIndex.set(f.label, factionPathOf(f));
+/* 物品锚点索引：### 主条目与 #### 子条目（权限卡/ID卡等细分规格）均可作为跳转目标 */
 for (const cat of itemCats) for (const it of cat.items) {
   if (!itemIndex.has(it.name)) itemIndex.set(it.name, slugify(it.name));
+  for (const sub of it.subs) if (!itemIndex.has(sub)) itemIndex.set(sub, slugify(sub));
 }
 /* 宽松回退索引：源数据引用的物品名可能存在空格变体（如「SR-2Veresk冲锋枪」缺空格），
    命中变体时仍按物品真名生成规范锚点，避免漏链 */
@@ -275,10 +282,34 @@ const FACTION_ICONS = {
   '事件「外围战事」': 'CI-机动部队',
   '事件「极限维修」': 'NU-7 落锤特战B连 维修3组',
   '事件「支援协商」': 'GOC-HEOF-支援',
+  // 今日补全的阵营图标（仅限根目录与 5K 子目录内的合规资源）
+  'CI-护送小组': 'CI',
+  'GOC奇术打击2组': '5K/GOC奇术打击2组',
+  'GRU-CI偿还者增援部队': '5K/GRU-CI',
+  'GRU-CI救援小队': 'GRU-CI救援小队',
+  'STS-5队清理者': '5K/STS-5队 清理者',
+  'Site-19战术应对部门': 'MTF',
+  '机动特遣队Alpha-9最后的希望': '5K/Alpha-9 最后的希望',
+  '机动特遣队Nu-22火箭侠': '5K/Nu-22 火箭侠',
+  '蛇之手折跃小队': '5K/蛇之手 折跃小队',
+  '转生战术应对一部': 'MTF',
 };
-const factionIconOf = (dir) => {
-  const name = FACTION_ICONS[dir];
-  return name ? `/mio/阵营图标/${enc(name)}.webp` : null;
+/* 特定角色专属图标特例：factionLabel 相同但各角色图标不同（多为事件阵营成员）。
+   仅收录阵营图标根目录 / 5K 子目录内的合规资源；未命中的角色回退阵营级图标 */
+const CHAR_ICONS = {
+  'QRT-德尔塔防御部队': 'MTF-德尔塔部队',
+  'Site-19战术应对二部': 'MTF',
+  'GOC侦查小队': 'GOC-HEOF-侦查',
+  'GOC危险环境作战部队': 'GOC-HEOF-主力',
+  '精锐-快速反应部队': '快速反应小组',
+  'Alpha-9 SCP-105': '5K/Alpha-9 最后的希望',
+  'UIU联络专员': 'UIU特工小组',
+  '强壮?D级人员': 'D级人员',
+};
+const factionIconOf = (dir, name) => {
+  const key = (name && CHAR_ICONS[name]) || FACTION_ICONS[dir];
+  // 路径按段编码：5K 子目录的「/」必须保留为路径分隔符，不能被整体编码成 %2F
+  return key ? '/mio/阵营图标/' + key.split('/').map(enc).join('/') + '.webp' : null;
 };
 
 // ---------------- 角色渲染 ----------------
@@ -384,7 +415,7 @@ function renderChar(c) {
     group: c.group,
     faction: sanitize(c.factionLabel),
     factionLabel: c.factionLabel,
-    icon: factionIconOf(sanitize(c.factionLabel)),
+    icon: factionIconOf(sanitize(c.factionLabel), c.name),
     image: x.image,
     level: val('等级'),
     roleType: val('角色类型'),
@@ -411,13 +442,15 @@ function renderChar(c) {
     x.callouts.forEach((co) => L.push(renderCalloutLinked(co), ''));
   }
   // 物品栏独立成模块（原混排在补充信息内），表头「栏/图例/物品」不再显示；
-  // 分组标签（换装前/换装后等）严格保留在所属表格之前
+  // 分组标签（换装前/换装后等）严格保留在所属表格之前，装备表与补充信息表均适用
   const equip = [], others = [];
-  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t.md)));
+  x.extras.forEach((t) => (t.md.split('\n')[0].includes('图例') ? equip.push(t) : others.push(t)));
   if (equip.length) {
     L.push('## 物品栏', '', equip.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + stripTableHead(md)).join('\n\n'), '');
   }
-  if (others.length) L.push('## 补充信息', '', others.join('\n\n'), '');
+  if (others.length) {
+    L.push('## 补充信息', '', others.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + md).join('\n\n'), '');
+  }
   const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
   if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
   // 数据来源固定页尾，默认展开的折叠块（与正文拉开间距）

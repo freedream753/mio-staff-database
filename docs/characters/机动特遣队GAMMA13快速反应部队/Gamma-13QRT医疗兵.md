@@ -28,6 +28,7 @@ Gamma-13快速反应部队的医疗兵，与GAMMA-13成员一同消灭AR单位�
 |  | <img class="legend" src="/mio/物品/医疗物品/便携式除颤仪.webp" alt="除颤仪" loading="lazy"> | [除颤仪](/items/#除颤仪) |
 | 武器 | <img class="legend" src="/mio/武器/famas.webp" alt="Famas步枪" loading="lazy"> | [Famas步枪](/items/#famas步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"转生":"1","生命":"165","体力":"100","速度":"-","背包":"8","出生地点":"C门旁QRT出生点","常用外号":"-"}' />

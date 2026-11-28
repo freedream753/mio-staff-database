@@ -32,6 +32,7 @@ status: "verified"
 | 物品栏 | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" loading="lazy"> | [M18烟雾弹](/items/#m18烟雾弹) |
 | 武器 | <img class="legend" src="/mio/武器/r301.webp" alt="R-301突击步枪" loading="lazy"> | [R-301突击步枪](/items/#r-301突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"转生":"1","生命":"180","体力":"无限","速度":"-","背包":"8","出生地点":"A门底部空间","常用外号":"-"}' />

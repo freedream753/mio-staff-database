@@ -33,13 +33,14 @@ status: "verified"
 | --- | --- | --- |
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
-| | <img class="legend" src="/mio/物品/特殊物品/Beta1安全系统.webp" alt="Beta1安全系统" loading="lazy"> | [Beta1安全系统](/items/#beta1安全系统) |
-| | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="Beta1权限卡" loading="lazy"> | [Beta1权限卡](/items/#beta1权限卡) |
+|  | <img class="legend" src="/mio/物品/特殊物品/Beta1安全系统.webp" alt="Beta1安全系统" loading="lazy"> | [Beta1安全系统](/items/#beta1安全系统) |
+|  | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="Beta1权限卡" loading="lazy"> | [Beta1权限卡](/items/#beta1权限卡) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
 | 武器 | <img class="legend" src="/mio/武器/d4.webp" alt="DOM4步枪" loading="lazy"> | [DOM4步枪](/items/#dom4步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"170","体力":"120","速度":"-","背包":"8","出生地点":"办公区MTF房","常用外号":"打火机"}' />

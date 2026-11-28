@@ -1,9 +1,12 @@
 ---
 title: "GOC奇术打击2组"
 group: "5K模式"
+icon: "/mio/阵营图标/5K/GOC%E5%A5%87%E6%9C%AF%E6%89%93%E5%87%BB2%E7%BB%84.webp"
 ---
 
 # GOC奇术打击2组
+
+<img class="faction-logo" src="/mio/阵营图标/5K/GOC%E5%A5%87%E6%9C%AF%E6%89%93%E5%87%BB2%E7%BB%84.webp" alt="GOC奇术打击2组 阵营标识" loading="lazy">
 
 ::: info 正在维护，即将上线
 

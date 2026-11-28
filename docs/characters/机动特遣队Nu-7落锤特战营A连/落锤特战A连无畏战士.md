@@ -35,7 +35,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" loading="lazy"> | [苏打水](/items/#苏打水) |  |  |
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |  |  |
 | 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) | <img class="legend" src="/mio/武器/m_134.webp" alt="M134机枪" loading="lazy"> | [M134（转轮机枪）](/items/#m134机枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | 落锤权限卡 | - | - |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) | - | - |
 
 ## 属性
 

@@ -32,8 +32,9 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" loading="lazy"> | [苏打水](/items/#苏打水) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
 | 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" loading="lazy"> | [M240B机枪](/items/#m240b机枪) |
-| | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
 ## 属性
 
 <StatGrid :stats='{"生命":"180","体力":"100","速度":"-","背包":"8","出生地点":"C门旁QRT出生点","常用外号":"-"}' />
