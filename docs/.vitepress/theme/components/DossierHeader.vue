@@ -37,16 +37,19 @@ const badges = [
 </template>
 
 <style scoped>
-/* 阵营标识：替代原「第三方维护」印章，右置显示；纯色扁平无边框，96px 与阵营页标识同规格 */
+/* 阵营标识：绝对定位盖印在档案头右上角，不占据版式行空间 */
 .emblem {
-  margin-left: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
   width: 96px;
   height: 96px;
   object-fit: contain;
 }
 
-/* 旧站 .doc-header：2px 实线下边框 */
+/* 旧站 .doc-header：2px 实线下边框；relative 用于右上角盖印阵营标识 */
 .dossier-header {
+  position: relative;
   border-bottom: 2px solid var(--vp-c-text-1);
   padding: 10px 0 14px;
   margin-bottom: 16px;
@@ -75,7 +78,9 @@ const badges = [
 }
 /* 旧站 .stamp：旋转印章 + stampIn 入场 */
 .stamp {
-  margin-left: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
   font-weight: 700;
