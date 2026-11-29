@@ -117,6 +117,8 @@
    含链接（span 在 a 内）与纯文本（裸 span）两种形态统一渲染 */
 .vp-doc span.faction-tag {
   display: inline-block;
+  /* 纵向外边距拉开胶囊换行后的上下行间距（站务指定） */
+  margin: 3px 0;
   padding: 0 10px;
   border-radius: 999px;
   background: var(--mio-dark-red);
