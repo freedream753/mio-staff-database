@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
+import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './faction-tags.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -202,6 +203,64 @@ for (const { rel, rootName, root } of factionFiles) {
   for (const [, ns, d, n] of links) {
     const p = path.join(DOCS, ns, decodeURIComponent(d), decodeURIComponent(n) + '.md');
     if (!fs.existsSync(p)) add(rel, '死链', `角色链接无效: /${ns}/${decodeURIComponent(d)}/${decodeURIComponent(n)}`, '修正目标或补页面');
+  }
+}
+
+// ---------------- 3.5 阵营关系 #标签 引用守护 ----------------
+{
+  // ① 扫两个源文档的关系表行收集标签（值记录是否出现于主文档）
+  const srcFiles = [
+    'RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md',
+    'RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md',
+  ];
+  const srcTags = new Map(); // tag → 出现于主文档
+  for (const file of srcFiles) {
+    const isMain = file === srcFiles[0];
+    for (const line of read(file).split(/\r?\n/)) {
+      if (!/^\| (?:敌对派系|中立派系|友好派系) \|/.test(line)) continue;
+      const cell = line.split('|')[2] ?? '';
+      for (const m of cell.matchAll(factionTagPattern())) {
+        srcTags.set(m[0], (srcTags.get(m[0]) ?? false) || isMain);
+      }
+    }
+  }
+  for (const tag of srcTags.keys()) {
+    if (!FACTION_TAG_LINKS[tag] && !FACTION_TAG_NO_LINK.includes(tag)) {
+      add('源文档/阵营关系', '未收录标签', `标签 ${tag} 未配置引用映射`, '补充 faction-tags.mjs 映射');
+    }
+  }
+  // ② 有效阵营 URL 集合（顶层阵营页文件名 = sanitize 后的 label，URL 编码规则与 parse-wiki 一致）
+  const validFactionUrls = new Set(
+    factionFiles.map(({ rootName, rel }) => `/${rootName}/${encodeURIComponent(rel.split('/').pop().slice(0, -3))}`)
+  );
+  // ③④ 生成页「## 阵营关系」小节内的标签链接校验 + 转换遗漏统计
+  const genTagLinks = new Map(); // tag → 生成链接次数
+  for (const { rel, rootName, root } of factionFiles) {
+    const raw = fs.readFileSync(path.join(root, rel.split('/').pop()), 'utf8');
+    // 提取「## 阵营关系」小节正文（至下一个二级标题或文末）
+    const start = raw.indexOf('## 阵营关系');
+    if (start === -1) continue;
+    let end = raw.indexOf('\n## ', start + 5);
+    if (end === -1) end = raw.length;
+    const secBody = raw.slice(start + '## 阵营关系'.length, end);
+    for (const m of secBody.matchAll(/\[(#[^\]]+)\]\(([^)\s]+)\)/g)) {
+      const [, tag, url] = m;
+      if (!FACTION_TAG_LINKS[tag] || FACTION_TAG_NO_LINK.includes(tag)) {
+        add(rel, '非法标签链接', `阵营关系小节出现未授权的标签链接: ${tag}`, '核对 faction-tags.mjs 映射与免链接清单');
+        continue;
+      }
+      if (!validFactionUrls.has(url)) {
+        add(rel, '死链', `阵营关系标签链接无效: ${tag} → ${decodeURIComponent(url)}`, '核对映射目标阵营是否收录');
+        continue;
+      }
+      genTagLinks.set(tag, (genTagLinks.get(tag) || 0) + 1);
+    }
+  }
+  // ④ 主文档出现过的标签必须全部生成过链接（5K 模式阵营页为维护占位、不渲染关系表，故仅按主文档要求）
+  for (const [tag, inMain] of srcTags) {
+    if (inMain && FACTION_TAG_LINKS[tag] && !genTagLinks.has(tag)) {
+      add('factions/', '转换遗漏', `标签 ${tag} 在源数据出现但未生成任何链接（映射目标可能不在 factionIndex 中）`, `核对 FACTION_TAG_LINKS['${tag}'] 的目标阵营 label`);
+    }
   }
 }
 

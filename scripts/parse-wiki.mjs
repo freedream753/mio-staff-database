@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
+import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './faction-tags.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -267,6 +268,17 @@ const itemIndexLoose = new Map();
 for (const [name, slug] of itemIndex) {
   const key = name.replaceAll(' ', '').toLowerCase();
   if (!itemIndexLoose.has(key)) itemIndexLoose.set(key, slug);
+}
+
+/* 阵营关系表 #标签 引用（映射见 faction-tags.mjs）：与角色列表 tag 同款站内链接，
+   保留 # 前缀；未命中映射 / 免链接清单 / 目标阵营缺失时原样保留 */
+const factionTagRe = factionTagPattern();
+function convertFactionTags(text) {
+  return text.replace(factionTagRe, (tag) => {
+    if (FACTION_TAG_NO_LINK.includes(tag)) return tag;
+    const url = factionIndex.get(FACTION_TAG_LINKS[tag]);
+    return url ? `[${tag}](${url})` : tag;
+  });
 }
 
 function convertLinks(text) {
@@ -852,7 +864,7 @@ function renderFaction(f) {
 
   if (intro.length) L.push(intro.join('\n'), '');
   if (info) L.push('## 阵营信息', '', tblNoHeaderMd({ header: info.header, rows: info.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
-  if (relations) L.push('## 阵营关系', '', tblNoHeaderMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
+  if (relations) L.push('## 阵营关系', '', tblNoHeaderMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertFactionTags(convertLinks(c))))) }), '');
   // 单阵营特例（站务指定，仅深红王之子）：特殊阵营物品表置于角色列表之前，
   // 独立章节标题「特殊阵营物品」，去除表头；首列即图例列，包一层专属标记类
   // 供主题层跳过出生物品表的分类合并逻辑并定向收窄图例列

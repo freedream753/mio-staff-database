@@ -22,9 +22,9 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 
 |  |  |
 | --- | --- |
-| 敌对派系 | #特异事故处/陆军 #特异事故处/特工组 #D级人员 #深红王之子 #混沌分裂者 #GRU #GOC/攻击组 #SKP #蛇之手 #AR机器人 |
+| 敌对派系 | [#特异事故处/陆军](/factions/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84) [#特异事故处/特工组](/factions/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84) [#D级人员](/factions/D%E7%BA%A7%E4%BA%BA%E5%91%98) [#深红王之子](/factions/ChildrenofTheScarletKing%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90) [#混沌分裂者](/factions/%E6%B7%B7%E6%B2%8C%E5%88%86%E8%A3%82%E8%80%85) [#GRU](/factions/P%E9%83%A8%E9%97%A8) [#GOC/攻击组](/factions/%E5%85%A8%E7%90%83%E8%B6%85%E8%87%AA%E7%84%B6%E8%81%94%E7%9B%9F) [#SKP](/factions/SKP%E5%BC%82%E7%95%8C%E6%8E%A2%E7%B4%A2C%E7%BB%84) [#蛇之手](/factions/%E8%9B%87%E4%B9%8B%E6%89%8B) [#AR机器人](/factions/AR-%E5%AE%89%E5%BE%B7%E6%A3%AE%E6%9C%BA%E5%99%A8%E4%BA%BA-%E7%8C%8E%E9%B9%B0%E5%B0%8F%E7%BB%84) |
 | 中立派系 | 无 |
-| 友好派系 | #基金会单位 #GOC/HEOF #特异事故处/收容小组 |
+| 友好派系 | #基金会单位 [#GOC/HEOF](/factions/%E5%85%A8%E7%90%83%E8%B6%85%E8%87%AA%E7%84%B6%E8%81%94%E7%9B%9F) [#特异事故处/收容小组](/factions/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84) |
 
 ## 角色列表
 
