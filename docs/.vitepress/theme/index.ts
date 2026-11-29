@@ -3,6 +3,7 @@ import { useRoute, useRouter } from 'vitepress';
 import { h, nextTick, onMounted, watch } from 'vue';
 import './style-vars.css';
 import './dossier.css';
+import './card-list.css';
 import './home.css';
 import DossierHeader from './components/DossierHeader.vue';
 import AbilityList from './components/AbilityList.vue';
@@ -68,6 +69,13 @@ export default {
       // 没有 hash 字段，锚点导航（/items/#xxx）只改 URL hash 不改 path，
       // route 相关 watch 均不会触发，必须监听原生 hashchange 事件
       onMounted(() => {
+        // 防重复注册（D6）：dev 环境编辑本文件触发 HMR 时 Layout 可能重挂载，
+        // 而 onMounted 内注册的全局监听器 / MutationObserver 均随 document 生命周期
+        // 常驻、无法随组件卸载清理，重复注册会导致捕获监听器触发两次
+        // （表现为手风琴互斥跑两遍）。正常整页加载时 document 全新，守卫不生效
+        if (document.documentElement.hasAttribute('data-mio-listeners')) return;
+        document.documentElement.setAttribute('data-mio-listeners', '');
+
         /* ---------- 物品侧边栏锚点选中自动展开 ---------- */
         // 分类行是锚点链接（/items/#xxx）：选中只改 hash 不改 path，默认主题
         // 对「含当前页分组」的强制展开在整页停留期间不会重新触发（isActive
@@ -228,11 +236,24 @@ export default {
             leads.forEach(fitLead);
           });
         };
-        new MutationObserver(() => mergeEquipRows(document.body)).observe(
-          document.body,
-          { childList: true, subtree: true }
-        );
-        mergeEquipRows(document.body);
+        // rAF 合并（C1 性能）：Observer 订阅整个 body，搜索框开合、路由切换、
+        // Vue patch 等任意 childList 变更都会触发回调；同一帧内的多批变更
+        // 合并为一次全文档表格扫描，避免高频重复 querySelectorAll 与强制回流。
+        // data-mio-merged 标记保证扫描本身幂等，合并只会执行一次
+        let mergeQueued = false;
+        const queueMerge = () => {
+          if (mergeQueued) return;
+          mergeQueued = true;
+          requestAnimationFrame(() => {
+            mergeQueued = false;
+            mergeEquipRows(document.body);
+          });
+        };
+        new MutationObserver(queueMerge).observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+        queueMerge();
 
         /* ---------- 出生物品表合并组整组悬停点亮 ---------- */
         // 原生 tr:hover 只点亮单行，rowspan 分组内其余行不响应（站务要求整组点亮）。

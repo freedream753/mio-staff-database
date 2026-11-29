@@ -1,0 +1,115 @@
+/* ============================================================
+   AbilityList / UpgradeList 共享卡片样式
+   两个组件原本各自维护一份几乎完全相同的 scoped 样式（约 80% 重复），
+   统一抽到本文件全局维护；选择器统一加 .vp-doc 前缀以保持与原
+   scoped 属性选择器相当的具体度，避免被 VitePress 基础样式压过。
+   组件各自的差异规则（分组标签等）仍保留在组件 scoped 样式内
+   ============================================================ */
+
+/* 卡片列表容器 */
+.vp-doc .ability-list,
+.vp-doc .upgrade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 卡片盒子：细边框、悬停亮边、无多余装饰（档案风格） */
+.vp-doc .ability,
+.vp-doc .upgrade {
+  border: 1px solid var(--vp-c-border);
+  border-radius: 2px;
+  padding: 9px 12px;
+  background: var(--vp-c-bg);
+}
+.vp-doc .ability:hover,
+.vp-doc .upgrade:hover {
+  border-color: var(--vp-c-text-3);
+  background: var(--vp-c-bg-soft);
+}
+
+/* 卡片头：图标 + 名称 + 右侧标签组 */
+.vp-doc .ability-head,
+.vp-doc .upgrade-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* 技能/升级项图例 60px 标准 */
+.vp-doc .ability-icon,
+.vp-doc .upgrade-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 2px;
+  background: var(--vp-c-bg-soft);
+  padding: 4px;
+  box-sizing: border-box;
+}
+.vp-doc .ability-name,
+.vp-doc .upgrade-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+  word-break: break-word;
+}
+.vp-doc .ability-chips,
+.vp-doc .upgrade-chips {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* 标签族：快捷键 / 冷却配色 */
+.vp-doc .ability-list .chip,
+.vp-doc .upgrade-list .chip {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--vp-c-border);
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  white-space: nowrap;
+}
+.vp-doc .ability-list .chip-key,
+.vp-doc .upgrade-list .chip-key {
+  border-color: var(--vp-c-text-2);
+  color: var(--vp-c-text-2);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.vp-doc .ability-list .chip-key b,
+.vp-doc .upgrade-list .chip-key b {
+  font-weight: 800;
+  min-width: 1.2em;
+  text-align: center;
+  color: var(--vp-c-text-1);
+}
+.vp-doc .ability-list .chip-cd,
+.vp-doc .upgrade-list .chip-cd {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: transparent;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 描述正文 */
+.vp-doc .ability-desc,
+.vp-doc .upgrade-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  text-align: justify;
+  word-break: break-word;
+}
