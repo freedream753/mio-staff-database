@@ -107,6 +107,20 @@ sidebar: false
 
 <section class="home-tl">
   <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-29</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">事件阵营档案升级<span class="home-tl-tag">事件</span></span>
+      <span class="home-tl-text">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span>
+    </span>
+  </div>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-29</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">5K模式独立板块<span class="home-tl-tag">板块</span></span>
+      <span class="home-tl-text">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span>
+    </span>
+  </div>
+  <div class="home-tl-item">
     <span class="home-tl-date">2026-11-28</span>
     <span class="home-tl-body">
       <span class="home-tl-title">站务板块上线<span class="home-tl-tag">站务</span></span>
