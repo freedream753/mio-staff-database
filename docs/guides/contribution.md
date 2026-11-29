@@ -29,6 +29,7 @@ name: "SCP-912"                # 角色名（必填）
 group: "开局阵营"               # 所属大类（必填）
 faction: "SCP"                 # 阵营目录名（必填）
 factionLabel: "SCP"            # 阵营显示名（必填）
+icon: "/mio/阵营图标/SCP.webp"   # 阵营标识
 image: "/mio/人物模型/xxx.webp"  # 立绘（存放于 docs/public/mio/）
 level: "0"                     # 等级
 roleType: "初始角色"            # 角色类型
@@ -42,12 +43,13 @@ status: "draft"                # draft=待补充 / verified=已验证 / outdated
 正文描述…
 
 ## 技能
-<AbilityList :abilities='[{"name":"烟雾弹","key":"F","cd":"55s","desc":"扔出一枚烟雾弹遮挡敌人的视野"}]' />
+<AbilityList :abilities='[{"icon":"/mio/技能/xxx/smoke.webp","name":"烟雾弹","key":"F","cd":"55s","desc":"扔出一枚烟雾弹遮挡敌人的视野"}]' />
 
 ## 属性
 <StatGrid :stats='{"生命":"700","常用外号":"猫娘"}' />
 ```
 
+- 正文模块固定顺序为 描述 → 基础玩法 → 技能 → 出生物品 → 注意事项 → 补充信息 → 属性，无对应内容的模块自动跳过
 - 改数值只需改引号里的文字，别动 `<DossierHeader />` 这类标签
 - 不确定某条数据是否准确时，把 `status` 改成 `draft`，别乱标 `verified`
 
