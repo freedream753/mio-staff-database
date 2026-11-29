@@ -137,6 +137,17 @@
 .vp-doc a:has(> span.faction-tag):hover span.faction-tag {
   background: var(--mio-dark-red-hover);
 }
+/* 白昼模式（站务指定）：浅色圆底、暗红文字，夜间模式保持暗红圆底白字 */
+html:not(.dark) .vp-doc span.faction-tag {
+  background: #f1e1e2;
+  color: var(--mio-dark-red);
+}
+html:not(.dark) .vp-doc a:has(> span.faction-tag):hover {
+  color: var(--mio-dark-red);
+}
+html:not(.dark) .vp-doc a:has(> span.faction-tag):hover span.faction-tag {
+  background: #e7ccce;
+}
 /* 技能模块分支标签（如 SCP-973 的警棍分支/电击棒分支/M1911分支）：墨色加粗小标签 */
 .vp-doc .mio-group-label {
   margin: 18px 0 0;
