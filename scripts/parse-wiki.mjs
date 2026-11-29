@@ -236,6 +236,40 @@ const itemCats = [];
 // 过滤空分类（如「目录」）
 for (let i = itemCats.length - 1; i >= 0; i--) if (!itemCats[i].items.length) itemCats.splice(i, 1);
 
+/* 事件索引：事件名 → { desc, slug }（站务指定：事件阵营页「事件「X」」同步介绍字段、
+   事件档案引用指向事件档案库内该事件锚点）。
+   事件名取表格首列：obsidian 链接取 #锚点（如 [[...#事件「脆弱的防线」|脆弱的防线]]），
+   纯文本取名称本身；说明列取表头「说明」所在列（缺失时回退末列，个别类别为三列/四列表）。
+   链接别名（如「精锐小队」）一并收录，供阵营页按内名反查 */
+const eventRowKey = (cell) => {
+  const s = String(cell ?? '');
+  const h = s.indexOf('#');
+  return s.startsWith('[[') && h !== -1 ? s.slice(h + 1).split(/\\|\|/)[0].trim() : s.trim();
+};
+const eventIndex = new Map();
+for (const cat of eventCats) {
+  const t = parseTableSafe(cat.rows);
+  if (!t) continue;
+  const iDesc = t.header.map((h) => h.trim()).lastIndexOf('说明');
+  for (const r of t.rows) {
+    const cell = r[0] ?? '';
+    const key = eventRowKey(cell);
+    if (!key) continue;
+    const entry = { desc: (r[iDesc >= 0 ? iDesc : r.length - 1] ?? '').trim(), slug: slugify(key) };
+    if (!eventIndex.has(key)) eventIndex.set(key, entry);
+    const aliasM = String(cell).match(/^\[\[[^\][]*?\|\s*([^\][]+?)\s*\]\]$/);
+    if (aliasM && !eventIndex.has(aliasM[1].trim())) eventIndex.set(aliasM[1].trim(), entry);
+  }
+}
+/* 事件阵营页 label 与事件文档键名不一致的特例：事件「战术应对二部」对应
+   事件文档中以阵营锚点（Site-19战术应对二部）收录的行 */
+const EVENT_FACTION_KEY_FALLBACK = { '事件「战术应对二部」': 'Site-19战术应对二部' };
+/* 事件表格首列锚点：与事件索引同键生成 span id（evt-<slug>），供阵营页深链定位 */
+const eventAnchorSpan = (cell) => {
+  const slug = eventIndex.get(eventRowKey(cell))?.slug ?? slugify(eventRowKey(cell));
+  return slug ? `<span id="evt-${slug}"></span>` : '';
+};
+
 // ---------------- 路径索引（供 Obsidian [[#链接]] 解析） ----------------
 
 /* 5K模式独立板块（站务指定）：阵营页与角色页迁移至 /5k/ 命名空间，导航入口「5K」。
@@ -844,6 +878,14 @@ function renderFaction(f) {
     return [{ ...co, content: kept }];
   });
   intro = grabRefs(intro);
+  // 事件阵营页（事件「X」）：「事件档案」引用改指事件档案库内该事件的锚点（站务指定）。
+  // 源数据个别 H2 在「事件」与「」间含空格（如「事件 「战术应对二部」」），匹配前先去除空格
+  const evLabel = f.label.replaceAll(' ', '');
+  const evM = /^事件「(.+)」$/.exec(evLabel);
+  const evEntry = evM
+    ? eventIndex.get(f.label) ?? eventIndex.get(evM[1]) ?? eventIndex.get(EVENT_FACTION_KEY_FALLBACK[f.label] ?? '')
+    : null;
+  if (evEntry) intro = intro.map((l) => l.replaceAll('](/events/)', `](/events/#evt-${evEntry.slug})`));
 
   const icon = factionIconOf(sanitize(f.label));
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
@@ -865,6 +907,8 @@ function renderFaction(f) {
   }
 
   if (intro.length) L.push(intro.join('\n'), '');
+  // 事件阵营页（站务指定）：介绍字段从事件文档说明列同步
+  if (evEntry?.desc) L.push('## 介绍', '', convertLinks(fixImg(evEntry.desc)), '');
   if (info) L.push('## 阵营信息', '', tblNoHeaderMd({ header: info.header, rows: info.rows.map((r) => r.map((c) => fixImg(convertLinks(c)))) }), '');
   if (relations) L.push('## 阵营关系', '', tblNoHeaderMd({ header: relations.header, rows: relations.rows.map((r) => r.map((c) => fixImg(convertFactionTags(convertLinks(c))))) }), '');
   // 单阵营特例（站务指定，仅深红王之子）：特殊阵营物品表置于角色列表之前，
@@ -892,8 +936,8 @@ function renderEventCat(cat) {
   const L = ['---', `title: 事件 · ${cat.name}`, `group: 事件`, '---', '', `# ${cat.name}`, ''];
   if (t) L.push(`共 ${t.rows.length} 个事件：`, '', tblMd({
     header: t.header,
-    // 保留全部列（站务指定：从事件元数据完整重建），首列事件名加粗，其余列原样转换
-    rows: t.rows.map((r) => r.map((cell, i) => (i === 0 ? `**${convertLinks(cell ?? '')}**` : convertLinks(fixImg(cell ?? ''))))),
+    // 保留全部列（站务指定：从事件元数据完整重建），首列事件名加粗并注入锚点 span，其余列原样转换
+    rows: t.rows.map((r) => r.map((cell, i) => (i === 0 ? `**${eventAnchorSpan(cell)}${convertLinks(cell ?? '')}**` : convertLinks(fixImg(cell ?? ''))))),
   }), '');
   return L.join('\n');
 }
@@ -1030,8 +1074,8 @@ for (const cat of itemCats) {
   const evSections = evTables.map(({ cat, t }) => {
     const body = t ? tblMd({
       header: t.header,
-      // 与分类页同规则：保留全部列（站务指定：从事件元数据完整重建）
-      rows: t.rows.map((r) => r.map((cell, i) => (i === 0 ? `**${convertLinks(cell ?? '')}**` : convertLinks(fixImg(cell ?? ''))))),
+      // 与分类页同规则：保留全部列（站务指定：从事件元数据完整重建），首列加粗并注入锚点 span
+      rows: t.rows.map((r) => r.map((cell, i) => (i === 0 ? `**${eventAnchorSpan(cell)}${convertLinks(cell ?? '')}**` : convertLinks(fixImg(cell ?? ''))))),
     }) : '';
     return `## ${cat.name}\n\n${body}`;
   });
