@@ -37,5 +37,4 @@
 
 ## 其他
 
-- [旧版站点](/legacy/index.html) —— 迁移前的旧版存档，仅作参考，不再更新
 - [仓库主页](https://github.com/freedream753/mio-staff-database) —— 源码与工单入口

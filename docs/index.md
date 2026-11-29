@@ -131,7 +131,7 @@ sidebar: false
     <span class="home-tl-date">2026-11-25</span>
     <span class="home-tl-body">
       <span class="home-tl-title">全站数据迁移完成<span class="home-tl-tag">数据</span></span>
-      <span class="home-tl-text">全量数据已从旧版站点迁移，旧版站点保留入口仅作存档，不再更新。</span>
+      <span class="home-tl-text">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span>
     </span>
   </div>
   <div class="home-tl-item">

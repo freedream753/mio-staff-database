@@ -58,7 +58,6 @@ export default defineConfig({
           { text: '投稿指南', link: '/guides/contribution' },
         ],
       },
-      { text: '旧版站点', link: '/legacy/index.html' },
     ],
     sidebar: {
       '/5k/': fivekSidebar,
