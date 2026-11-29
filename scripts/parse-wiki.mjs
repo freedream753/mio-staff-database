@@ -418,11 +418,15 @@ const CHAR_ICONS = {
   'UIU联络专员': 'UIU特工小组',
   '强壮?D级人员': 'D级人员',
 };
+const iconUrl = (key) => '/mio/阵营图标/' + key.split('/').map(enc).join('/') + '.webp';
 const factionIconOf = (dir, name) => {
   const key = (name && CHAR_ICONS[name]) || FACTION_ICONS[dir];
   // 路径按段编码：5K 子目录的「/」必须保留为路径分隔符，不能被整体编码成 %2F
-  return key ? '/mio/阵营图标/' + key.split('/').map(enc).join('/') + '.webp' : null;
+  return key ? iconUrl(key) : null;
 };
+/* 单阵营特例（站务指定，仅事件「外围战事」）：主标识之外并排追加的阵营图标，
+   值为图标键名（不含 .webp）；未命中不追加 */
+const FACTION_EXTRA_ICONS = { '事件「外围战事」': ['MTF-德尔塔部队'] };
 
 // ---------------- 角色渲染 ----------------
 
@@ -892,6 +896,8 @@ function renderFaction(f) {
   if (evEntry) intro = intro.map((l) => l.replaceAll('](/events/)', `](/events/#evt-${evEntry.slug})`));
 
   const icon = factionIconOf(sanitize(f.label));
+  // 单阵营特例（站务指定）：并排追加的阵营标识，与主标识同为右上角浮动、依次向左排列
+  const extraIcons = (FACTION_EXTRA_ICONS[sanitize(f.label)] ?? []).map(iconUrl);
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
   if (icon) L.push(`icon: ${yamlStr(icon)}`);
   // 单阵营特例（站务指定）：页内主标题分两行显示（阵营前缀换行后缀），
@@ -903,6 +909,8 @@ function renderFaction(f) {
   const br = TITLE_BREAKS[f.label];
   L.push('---', '', `# ${br ? br.join('<br>') : f.label}`, '');
   if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
+  // 单阵营特例（站务指定）：追加标识紧随主标识浮动，DOM 顺序在前者位于最右侧
+  for (const ex of extraIcons) L.push(`<img class="faction-logo" src="${ex}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
 
   // 5K 模式：仅保留列表头部，内容以维护提示代替
   if (f.group === '5K模式') {
