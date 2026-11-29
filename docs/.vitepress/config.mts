@@ -34,7 +34,13 @@ export default defineConfig({
   // 迁移期放宽死链检查：旧版备份路径 + 中文编码链接可能产生误报
   // ignoreDeadLinks: true,
 
-  head: [['meta', { name: 'theme-color', content: '#202329' }]],
+  head: [
+    ['meta', { name: 'theme-color', content: '#202329' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
+    ['link', { rel: 'manifest', href: '/site.webmanifest' }],
+  ],
 
   themeConfig: {
     nav: [

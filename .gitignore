@@ -13,3 +13,6 @@ CLAUDE.md
 memory/
 tools/
 local-archive/
+
+# favicon 素材源（部署副本在 docs/public，源文件夹不入库）
+favicon/
