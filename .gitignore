@@ -7,3 +7,9 @@ docs/.vitepress/cache/
 .workbuddy/
 .screenshots/
 .trae-html-share-packages/
+
+# 开发辅助与本地归档（2026-11-29 瘦身：线上仓库只保留站点构建必需数据）
+CLAUDE.md
+memory/
+tools/
+local-archive/

@@ -483,16 +483,9 @@ function itemPageCount(dir) {
   return n;
 }
 
-// ---------------- 6. 与旧版 HTML 覆盖对照 ----------------
-
-const legacy = fs.readFileSync(path.join(PUB, 'legacy/index.html'), 'utf8');
-const legacyChars = [...legacy.matchAll(/class="ol-char"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
-const legacyNames = new Set(legacyChars);
-const missing = legacyChars.filter((n) => !genNames.has(n));
-// 旧版名与源名可能有细微差异（空格等），做一次宽松匹配
-const loose = new Set([...genNames].map((n) => n.replace(/\s+/g, '')));
-const reallyMissing = missing.filter((n) => !loose.has(n.replace(/\s+/g, '')));
-console.log(`旧版 HTML 角色数: ${legacyChars.length}，新站角色数: ${genNames.size}，宽松匹配后仍缺失: ${reallyMissing.length}`);
+// 【2026-11-29 清理】旧版 HTML 覆盖对照（第6节）已移除：迁移早已完成，该检查为纯信息性输出
+// （不计入 issues、不影响退出码），旧版单文件 HTML 已从仓库与部署产物中排除。如需对照，
+// 本地归档的旧版文件与 scripts/archive/diff-legacy.mjs 仍可使用。
 
 // ---------------- 输出 ----------------
 
