@@ -8,7 +8,11 @@ const REPO = 'freedream753/mio-staff-database';
 // 全部走 computed：本组件挂在 Layout 的 doc-footer-before 槽位，实例跨路由复用，
 // setup 只执行一次；一次性读取 page.value 会得到首次挂载页的数据，
 // SPA 跳转后「报告错误 / 补充资料」的工单预填标题与 page 参数将指向过期页面
-const title = computed(() => encodeURIComponent(page.value.title ?? ''));
+const title = computed(() => {
+  // 角色页 frontmatter 只有 name 没有 title，预填标题按 name → title 回退
+  const raw = page.value.frontmatter.name ?? page.value.title ?? '';
+  return encodeURIComponent(String(raw));
+});
 const file = computed(() => encodeURIComponent(page.value.filePath ?? ''));
 const errorUrl = computed(
   () => `https://github.com/${REPO}/issues/new?template=report-error.yml&title=${title.value}：内容有误&page=${file.value}`
