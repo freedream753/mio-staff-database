@@ -40,10 +40,12 @@ export const FACTION_TAG_LINKS = {
    细分单位如 #基金会单位/科研 不受影响——匹配按键长降序优先命中长键） */
 export const FACTION_TAG_NO_LINK = ['#基金会单位'];
 
-/* 构建标签匹配正则：键长降序拼接（保证 #基金会单位/科研 优先于 #基金会单位），
-   后瞻 (?=[\s|]|$) 保证 #The Flesh 这类含空格的长键完整匹配 */
+/* 构建标签匹配正则：映射键与免链接键合并参与匹配，键长降序拼接
+   （保证 #基金会单位/科研 优先于 #基金会单位），后瞻 (?=[\s|]|$)
+   保证 #The Flesh 这类含空格的长键完整匹配 */
 export function factionTagPattern() {
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const keys = [...Object.keys(FACTION_TAG_LINKS)].sort((a, b) => b.length - a.length);
+  const keys = [...new Set([...Object.keys(FACTION_TAG_LINKS), ...FACTION_TAG_NO_LINK])]
+    .sort((a, b) => b.length - a.length);
   return new RegExp(`(?:${keys.map(esc).join('|')})(?=[\\s|]|$)`, 'g');
 }
