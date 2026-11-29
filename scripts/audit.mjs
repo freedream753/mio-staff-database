@@ -267,14 +267,41 @@ for (const { rel, rootName, root } of factionFiles) {
 // ---------------- 4. 事件 / 物品页校验 ----------------
 
 const evSrc = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md');
-const srcEvCats = [...evSrc.matchAll(/^## (?!#)(.+)（(\d+)）/gm)];
-const eventRowsTotal = srcEvCats.reduce((n, [, , cnt]) => n + Number(cnt), 0);
-for (const [, cat, cnt] of srcEvCats) {
+// 源事件提取（B4 加固）：分类名不再要求「（N）」计数注记后缀，未注记的分类同样纳入守护；
+// 各分类行数按 parse-wiki 同规则实测统计，「（N）」注记仅作源数据一致性交叉核对
+const srcEvRows = new Map(); // 分类名 → 源数据实测表格行数（含表头行）
+const srcEvAnno = new Map(); // 分类名 → 标题注记的事件数（有「（N）」后缀时）
+const srcEvOrder = [];       // 分类出现顺序
+{
+  let cur = null;
+  for (const line of evSrc.split(/\r?\n/)) {
+    const m = line.match(/^## (?!#)(.+)/);
+    if (m) {
+      const raw = m[1].trim();
+      cur = raw.replace(/（\d+）$/, '');
+      const anno = raw.match(/（(\d+)）$/);
+      if (anno) srcEvAnno.set(cur, Number(anno[1]));
+      if (!srcEvRows.has(cur)) { srcEvRows.set(cur, 0); srcEvOrder.push(cur); }
+      continue;
+    }
+    if (cur && line.trim().startsWith('|') && !/^\s*\|[\s-|]+\|\s*$/.test(line))
+      srcEvRows.set(cur, srcEvRows.get(cur) + 1);
+  }
+}
+// 源实测数据行数（扣除表头；仅表头时 parse-wiki 不渲染表格，数据行为 0）
+const srcEventData = (cat) => Math.max(0, (srcEvRows.get(cat) ?? 0) - 1);
+// 首页统计守护（5.6）使用的事件总数同样改为实测值，不再依赖注记求和
+const eventRowsTotal = srcEvOrder.reduce((n, c) => n + srcEventData(c), 0);
+for (const cat of srcEvOrder) {
   const gen = path.join(DOCS, 'events', sanitize(cat) + '.md');
   if (!fs.existsSync(gen)) { add(`events/${cat}`, '遗漏', '事件分类页缺失', '重新生成'); continue; }
   const raw = fs.readFileSync(gen, 'utf8');
   const rows = (raw.match(/^\| \*\*/gm) || []).length;
-  if (rows !== Number(cnt)) add(`events/${sanitize(cat)}`, '数量偏差', `源标注 ${cnt} 个事件，页面表格 ${rows} 行`, '核对解析是否丢行');
+  const srcData = srcEventData(cat);
+  if (rows !== srcData) add(`events/${sanitize(cat)}`, '数量偏差', `源数据实测 ${srcData} 个事件，页面表格 ${rows} 行`, '核对解析是否丢行');
+  const anno = srcEvAnno.get(cat);
+  if (anno !== undefined && anno !== srcData)
+    add(`events/${sanitize(cat)}`, '注记偏差', `标题注记 ${anno} 个事件，源数据实测 ${srcData} 行`, '核对源文档计数注记');
   if (/\[\[[^\]\[]*\]\]/.test(raw)) add(`events/${sanitize(cat)}`, '语法残留', '存在未转换双链', '检查链接解析');
 }
 
@@ -283,6 +310,19 @@ const srcItems = [...itSrc.matchAll(/^### (?!#)(.+)/gm)].map((m) => m[1].trim())
 for (const name of srcItems) {
   const d = [...fs.readdirSync(path.join(DOCS, 'items'))].find((x) => fs.existsSync(path.join(DOCS, 'items', x, sanitize(name) + '.md')));
   if (!d) add('items/', '遗漏', `源物品「${name}」没有生成页面`, '检查重名/解析丢失');
+}
+// 宽松索引冲突守护（B3）：parse-wiki 的宽松回退索引以「去空格+小写」为键、first-wins，
+// 与 #### 子条目共用（### 主条目与 #### 子条目均入索引）。两个去空格忽略大小写后
+// 同名的真实物品，后者的宽松跳转会落到前者——当前数据未命中则静默通过
+{
+  const srcItemNames = [...itSrc.matchAll(/^#{3,4} (?!#)(.+)/gm)].map((m) => m[1].trim());
+  const loose = new Map(); // 宽松键 → 首个物品名
+  for (const name of srcItemNames) {
+    const key = name.replaceAll(' ', '').toLowerCase();
+    if (loose.has(key) && loose.get(key) !== name)
+      add('items/', '重名', `物品「${loose.get(key)}」与「${name}」去空格忽略大小写后同名，宽松回退链接将统一指向前者`, '人工确认是否刻意同名');
+    else if (!loose.has(key)) loose.set(key, name);
+  }
 }
 const itemFiles = [];
 for (const d of fs.readdirSync(path.join(DOCS, 'items'))) {
@@ -339,6 +379,17 @@ for (const rel of itemFiles) {
   }
 }
 
+// ---------------- 5.5 / 5.7 共用：全站 Markdown 文件清单 ----------------
+const mdAll = [];
+const walkMd = (d) => {
+  for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, f.name);
+    if (f.isDirectory()) walkMd(p);
+    else if (f.name.endsWith('.md')) mdAll.push(p);
+  }
+};
+for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
+
 // ---------------- 5.5 物品锚点链接校验 ----------------
 // 所有 /items/ 跳转必须是「物品一览页锚点」格式（/items/#锚点），
 // 锚点集合直接取自物品一览页渲染的 ### / #### 标题，杜绝手改链接与脚本逻辑漂移
@@ -354,15 +405,6 @@ for (const rel of itemFiles) {
   for (const [slug, n] of seenSlugs) {
     if (n > 1) add('items/index.md', '重名', `物品标题锚点 #${slug} 出现 ${n} 次，跳转会落在第一个条目`, '人工确认是否刻意同名，必要时合并条目');
   }
-  const mdAll = [];
-  const walkMd = (d) => {
-    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
-      const p = path.join(d, f.name);
-      if (f.isDirectory()) walkMd(p);
-      else if (f.name.endsWith('.md')) mdAll.push(p);
-    }
-  };
-  for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
   for (const f of mdAll) {
     const raw = fs.readFileSync(f, 'utf8');
     const loc = path.relative(ROOT, f).replaceAll('\\', '/');
@@ -375,6 +417,25 @@ for (const rel of itemFiles) {
       if (!slugSet.has(anchor) && !anchor.startsWith('_')) {
         add(loc, '锚点错位', `物品锚点 /items/#${anchor} 无法命中任何物品标题`, '核对物品名或 slugify 结果');
       }
+    }
+  }
+}
+
+// ---------------- 5.7 事件锚点链接校验（D7） ----------------
+// 阵营页「事件档案」引用指向事件档案库内锚点（/events/#evt-<slug>），
+// 锚点全集取自 events/index.md 渲染的 evt- span（与 parse-wiki eventIndex 同源），
+// eventIndex 变动导致的死锚不再漏检；允许指向档案库本身（/events/）
+{
+  const evtSlugs = new Set();
+  const evIndexRaw = fs.readFileSync(path.join(DOCS, 'events', 'index.md'), 'utf8');
+  for (const m of evIndexRaw.matchAll(/<span id="(evt-[^"]+)"><\/span>/g)) evtSlugs.add(m[1]);
+  for (const f of mdAll) {
+    const raw = fs.readFileSync(f, 'utf8');
+    const loc = path.relative(ROOT, f).replaceAll('\\', '/');
+    for (const mm of raw.matchAll(/\]\((\/events\/#[^)]*)\)/g)) {
+      const slug = decodeURIComponent(mm[1].slice('/events/#'.length));
+      if (!evtSlugs.has(slug))
+        add(loc, '锚点错位', `事件锚点 ${mm[1]} 无法命中事件档案库`, '核对事件名或 eventIndex');
     }
   }
 }
@@ -442,3 +503,6 @@ for (const it of issues) byType[it.type] = (byType[it.type] || 0) + 1;
 for (const [t, n] of Object.entries(byType)) console.log(`  [${t}] ${n}`);
 console.log('');
 for (const it of issues) console.log(`▸ ${it.loc}\n  类型: ${it.type}\n  问题: ${it.detail}\n  建议: ${it.fix}\n`);
+
+// CI 守护（A3）：发现问题时以非零退出码结束，GitHub Actions 可据此拦截坏产物
+if (issues.length) process.exitCode = 1;

@@ -1,8 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT = 'e:/wujunze/美化2';
+// ROOT 由脚本自身位置推导（D5）：不再硬编码绝对路径，任意检出位置均可运行
+const ROOT = path.resolve(import.meta.dirname, '..');
 const legacy = fs.readFileSync(path.join(ROOT, 'docs/public/legacy/index.html'), 'utf8');
-const legacyChars = [...legacy.matchAll(/class=.ol-char.[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
+// 提取正则与 audit.mjs 第 6 节保持一致（D8）：class="ol-char" 双引号精确匹配，
+// 两处并存易漂移，修改时需同步
+const legacyChars = [...legacy.matchAll(/class="ol-char"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
 const gen = [];
 for (const d of fs.readdirSync(path.join(ROOT, 'docs/characters'))) {
   for (const f of fs.readdirSync(path.join(ROOT, 'docs/characters', d))) {
