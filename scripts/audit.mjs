@@ -243,7 +243,7 @@ for (const { rel, rootName, root } of factionFiles) {
     let end = raw.indexOf('\n## ', start + 5);
     if (end === -1) end = raw.length;
     const secBody = raw.slice(start + '## 阵营关系'.length, end);
-    for (const m of secBody.matchAll(/\[(#[^\]]+)\]\(([^)\s]+)\)/g)) {
+    for (const m of secBody.matchAll(/\[<span class="faction-tag">(#[^\]]+)<\/span>\]\(([^)\s]+)\)/g)) {
       const [, tag, url] = m;
       if (!FACTION_TAG_LINKS[tag] || FACTION_TAG_NO_LINK.includes(tag)) {
         add(rel, '非法标签链接', `阵营关系小节出现未授权的标签链接: ${tag}`, '核对 faction-tags.mjs 映射与免链接清单');

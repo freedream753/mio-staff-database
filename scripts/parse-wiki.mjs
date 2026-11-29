@@ -271,13 +271,14 @@ for (const [name, slug] of itemIndex) {
 }
 
 /* 阵营关系表 #标签 引用（映射见 faction-tags.mjs）：与角色列表 tag 同款站内链接，
-   保留 # 前缀；未命中映射 / 免链接清单 / 目标阵营缺失时原样保留 */
+   保留 # 前缀；链接文字包一层 .faction-tag 供样式层渲染红底白字胶囊；
+   未命中映射 / 免链接清单 / 目标阵营缺失时原样保留 */
 const factionTagRe = factionTagPattern();
 function convertFactionTags(text) {
   return text.replace(factionTagRe, (tag) => {
     if (FACTION_TAG_NO_LINK.includes(tag)) return tag;
     const url = factionIndex.get(FACTION_TAG_LINKS[tag]);
-    return url ? `[${tag}](${url})` : tag;
+    return url ? `[<span class="faction-tag">${tag}</span>](${url})` : tag;
   });
 }
 

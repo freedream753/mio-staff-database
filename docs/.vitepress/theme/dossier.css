@@ -113,6 +113,28 @@
 .vp-doc table:has(thead th:empty) tbody td:first-child {
   white-space: nowrap;
 }
+/* 阵营关系 #标签 引用（站务指定）：红色圆底胶囊、白字、无底横线，保留 # 前缀 */
+.vp-doc a:has(> span.faction-tag) {
+  text-decoration: none;
+}
+.vp-doc span.faction-tag {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--mio-red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.vp-doc a:has(> span.faction-tag):hover {
+  color: #fff;
+  text-decoration: none;
+}
+.vp-doc a:has(> span.faction-tag):hover span.faction-tag {
+  background: var(--mio-red-hover);
+}
 /* 技能模块分支标签（如 SCP-973 的警棍分支/电击棒分支/M1911分支）：墨色加粗小标签 */
 .vp-doc .mio-group-label {
   margin: 18px 0 0;
