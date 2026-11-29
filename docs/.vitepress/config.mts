@@ -3,6 +3,16 @@ import { buildSidebar, buildFactionNav } from '../../scripts/gen-sidebar.mjs';
 
 const REPO = 'freedream753/mio-staff-database';
 
+// 站务板块条目（nav 下拉与 metaSidebar 共用一份，增删页面只需改此处）
+const META_ITEMS = [
+  { text: 'Wiki使用条例', link: '/meta/rules' },
+  { text: '内容格式指导', link: '/meta/format' },
+  { text: '未来开发计划', link: '/meta/roadmap' },
+  { text: '站长公告专区', link: '/meta/announcements' },
+  { text: '站点页面导航', link: '/meta/navigation' },
+  { text: '投稿指南', link: '/guides/contribution' },
+];
+
 // 分板块侧边栏：角色 / 5K / 事件 / 物品 / 站务各自独立，页面只挂载所属板块的导航
 const charSidebar = buildSidebar('characters');
 const fivekSidebar = buildSidebar('5k');
@@ -11,14 +21,7 @@ const itemSidebar = buildSidebar('items');
 const metaSidebar = [
   {
     text: '站务中心',
-    items: [
-      { text: 'Wiki使用条例', link: '/meta/rules' },
-      { text: '内容格式指导', link: '/meta/format' },
-      { text: '未来开发计划', link: '/meta/roadmap' },
-      { text: '站长公告专区', link: '/meta/announcements' },
-      { text: '站点页面导航', link: '/meta/navigation' },
-      { text: '投稿指南', link: '/guides/contribution' },
-    ],
+    items: META_ITEMS,
   },
 ];
 
@@ -49,14 +52,7 @@ export default defineConfig({
       { text: '物品', link: '/items/' },
       {
         text: '站务',
-        items: [
-          { text: 'Wiki使用条例', link: '/meta/rules' },
-          { text: '内容格式指导', link: '/meta/format' },
-          { text: '未来开发计划', link: '/meta/roadmap' },
-          { text: '站长公告专区', link: '/meta/announcements' },
-          { text: '站点页面导航', link: '/meta/navigation' },
-          { text: '投稿指南', link: '/guides/contribution' },
-        ],
+        items: [...META_ITEMS],
       },
     ],
     sidebar: {
@@ -88,7 +84,7 @@ export default defineConfig({
       message:
         '更新可能存在延迟，以服务器内实际更新为准<br>RXSEND MIO服 档案库 · 开放式玩家社区数字档案馆',
       copyright:
-        '遵循 <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 协议发布 · <a href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="/meta/rules.html">Wiki使用条例</a>',
+        `遵循 <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 协议发布 · <a href="https://github.com/${REPO}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="/meta/rules">Wiki使用条例</a>`,
     },
   },
 });
