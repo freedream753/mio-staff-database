@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "migrate": "node scripts/migrate.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "parse": "node scripts/parse-wiki.mjs",
+    "audit": "node scripts/audit.mjs"
   },
   "devDependencies": {
     "cheerio": "^1.0.0",

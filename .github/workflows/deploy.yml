@@ -25,6 +25,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # 数据守护门禁：源数据交叉校验不通过（非零退出码）则阻断构建与部署
+      - run: node scripts/audit.mjs
       - run: npm run docs:build
       - uses: actions/upload-pages-artifact@v3
         with:

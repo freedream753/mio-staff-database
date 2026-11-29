@@ -1,6 +1,9 @@
 /**
- * 一次性迁移脚本：docs/public/legacy/index.html → docs/characters/**.md
- * 用法: npm run migrate
+ * 【已归档，勿执行】一次性迁移脚本：docs/public/legacy/index.html → docs/characters/**.md
+ * 迁移早已完成，且其产物格式已过期（factions.json 缺 group/type 字段，
+ * 会破坏 gen-sidebar 与 config.mts 构建）——误执行会用旧版 HTML 数据覆盖
+ * parse-wiki 生成的角色页。仅作历史参考保留。
+ * 历史用法: npm run migrate（该 npm 脚本已移除）
  */
 import * as cheerio from 'cheerio';
 import fs from 'node:fs';
