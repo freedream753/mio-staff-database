@@ -2,3 +2,8 @@ node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 *.log
+
+# 代理工作产物（非站点文件，不入库）
+.workbuddy/
+.screenshots/
+.trae-html-share-packages/
