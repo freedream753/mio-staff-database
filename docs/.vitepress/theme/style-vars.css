@@ -15,6 +15,10 @@
   --mio-red: #c94b58;
   --mio-red-hover: #e06470;
 
+  /* 暗红（阵营关系 #标签胶囊底色） */
+  --mio-dark-red: #8b232a;
+  --mio-dark-red-hover: #a53038;
+
   /* 字体：中文系统字体栈 + 等宽标签字体 */
   --vp-font-family-base: "微软雅黑", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
   --vp-font-family-mono: "Cascadia Mono", "Consolas", "微软雅黑", monospace;
