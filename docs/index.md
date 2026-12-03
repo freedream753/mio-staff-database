@@ -4,16 +4,93 @@ sidebar: false
 ---
 
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
 // QQ 群：点击经 mqqapi 深链唤起 QQ 客户端群资料卡，同时复制群号作兜底
 function copyQQ() {
   navigator.clipboard?.writeText('1138298769').catch(() => {})
 }
-// 更新日志条目详情折叠状态：默认全部折叠，点击标题行切换
-const expanded = ref([])
-function toggle(i) {
-  expanded.value[i] = !expanded.value[i]
+
+// 更新日志详情自适应展开：桌面端面板高度由右栏拉伸锁定，展开详情不得改变容器高度
+// 策略：按时间轴可用高度做预算，挂载后自动展开最新的几条（放不下即止）；
+// 用户手动展开超预算时，先按展开顺序回收更早展开的详情，再保留当前条目
+const expanded = ref([false, false, false, false, false])
+const updatesRef = ref(null)
+const tlRef = ref(null)
+const expandOrder = []
+
+// 时间轴可用高度 = 面板内高 - 标题行高度（含下边距）
+function availHeight() {
+  const panel = updatesRef.value
+  if (!panel) return 0
+  const cs = getComputedStyle(panel)
+  const inner = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+  const head = panel.querySelector('.home-panel-head')
+  if (!head) return inner
+  return inner - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom || '0')
 }
+
+// 时间轴实际高度是否仍在预算内
+function fits() {
+  const tl = tlRef.value
+  return !tl || tl.offsetHeight <= availHeight() + 1
+}
+
+// 展开/收起第 i 条详情；展开超出预算时从最早展开的开始回收
+async function toggle(i) {
+  if (expanded.value[i]) {
+    expanded.value[i] = false
+    const idx = expandOrder.indexOf(i)
+    if (idx > -1) expandOrder.splice(idx, 1)
+    return
+  }
+  expanded.value[i] = true
+  expandOrder.push(i)
+  await nextTick()
+  if (fits()) return
+  // 超预算：先收起之前展开的（不含当前条目），收到放得下为止
+  for (const j of [...expandOrder]) {
+    if (j === i) continue
+    expanded.value[j] = false
+    expandOrder.splice(expandOrder.indexOf(j), 1)
+    await nextTick()
+    if (fits()) return
+  }
+  // 全部回收后仍放不下：保留当前条目展开（面板 overflow:hidden 裁切，容器高度不变）
+}
+
+// 挂载/窗口尺寸变化时重算预算：全部收起后自最新条目起依次尝试展开
+async function autoExpand() {
+  if (!updatesRef.value || !tlRef.value) return
+  // 窄屏单列布局下面板高度随内容，不做预算约束
+  if (window.matchMedia('(max-width: 960px)').matches) return
+  expanded.value = expanded.value.map(() => false)
+  expandOrder.length = 0
+  await nextTick()
+  for (let i = 0; i < expanded.value.length; i++) {
+    expanded.value[i] = true
+    await nextTick()
+    if (!fits()) {
+      expanded.value[i] = false
+      await nextTick()
+      break
+    }
+    expandOrder.push(i)
+  }
+}
+
+let resizeTimer = null
+function onResize() {
+  clearTimeout(resizeTimer)
+  resizeTimer = setTimeout(autoExpand, 150)
+}
+onMounted(() => {
+  autoExpand()
+  window.addEventListener('resize', onResize)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize)
+  clearTimeout(resizeTimer)
+})
 </script>
 
 <div class="home-page">
@@ -21,13 +98,13 @@ function toggle(i) {
 <!-- ============ 顶部双栏：更新日志（左） + 站点简介（右） ============ -->
 <div class="home-top">
 
-  <!-- 左栏：更新日志 -->
-  <section class="home-updates">
+  <!-- 左栏：更新日志（面板高度由右栏拉伸锁定，详情展开不改变容器高度） -->
+  <section ref="updatesRef" class="home-updates">
     <div class="home-panel-head">
       <span class="home-panel-title">更新日志</span>
       <a class="home-panel-more" href="/meta/announcements">查看全部公告</a>
     </div>
-    <section class="home-tl">
+    <section ref="tlRef" class="home-tl">
       <div class="home-tl-item">
         <span class="home-tl-date">2026-11-29</span>
         <span class="home-tl-body">
