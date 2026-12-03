@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
-import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './faction-tags.mjs';
+import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './config/faction-tags.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');

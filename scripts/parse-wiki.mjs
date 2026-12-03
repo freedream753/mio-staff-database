@@ -13,7 +13,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
-import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './faction-tags.mjs';
+import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './config/faction-tags.mjs';
+import { FACTION_ICONS, CHAR_ICONS, FACTION_EXTRA_ICONS, TITLE_BREAKS } from './config/icons.mjs';
+import { IMG_FIX, SOURCE_TEXT_FIXES } from './config/source-fixes.mjs';
+import { DOC_ALIASES, EVENT_FACTION_KEY_FALLBACK, PARSER_MARKERS } from './config/doc-aliases.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -35,11 +38,7 @@ const sanitize = (s) => s.replace(/[\\/:*?"<>|\s]+/g, '').replace(/^[.]+/, '');
 const enc = encodeURIComponent;
 // YAML 双引号转义（角色名含 " 时必须转义，否则 frontmatter 解析失败）
 const yamlStr = (v) => `"${String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-// 源数据中个别图片引用与实际文件名不符的修正表（源路径 → 实际路径）
-const IMG_FIX = {
-  '/mio/武器/famas%20(2).webp': '/mio/武器/famas.webp',
-  '/mio/武器/famas%20(2': '/mio/武器/famas.webp',
-};
+// 源数据已知错误修正表见 config/source-fixes.mjs
 
 // /mio/ 资源真实文件名索引：对引用做大小写校正。
 // Windows 文件系统大小写不敏感，源数据的错误大小写在本地难以察觉；
@@ -62,14 +61,12 @@ const correctMioCase = (url) => {
   // 命中实际文件时按真实大小写返回；未命中（资源确实缺失）保持原样，交由 audit 报告
   return fixed ? '/mio/' + fixed.replace(/ /g, '%20') : url;
 };
-const read = (f) =>
-  readRaw(f)
-    .replaceAll('mio/武器/famas%20(2).webp', 'mio/武器/famas.webp') // 源引用错误：URL 缺闭合括号、以 (2 结尾
-    .replaceAll('mio/武器/famas%20(2)', 'mio/武器/famas.webp')
-    // 站务指定：所有展示给用户看的中文弯引号统一替换为英文引号（仅正文展示层，
-    // 标题行无弯引号，不影响页面路径与锚点）
-    .replaceAll('“', '"')
-    .replaceAll('”', '"');
+const read = (f) => {
+  let t = readRaw(f);
+  // 源数据已知错误集中修正（见 config/source-fixes.mjs）
+  for (const [from, to] of SOURCE_TEXT_FIXES) t = t.replaceAll(from, to);
+  return t;
+};
 const fixImg = (t) =>
   t
     .replaceAll('](mio/', '](/mio/')
@@ -158,7 +155,7 @@ function parseDoc(file, mode) {
   // 而非角色（事件板块 10 个子阵营 + UIU特工小组特种干员），转换为阵营页，
   // 其后 #### 标题为具体角色，各自独立成页（与 5K 模式的 H3→阵营 + H4→角色结构同构）
   let h1 = null, h2 = null, h3 = null, h1Intro = null;
-  const SPECIAL_H1 = '事件特殊角色';
+  const SPECIAL_H1 = PARSER_MARKERS.specialH1;
   for (const line of lines) {
     let m;
     if (mode === 'main' && (m = line.match(/^# (?!#)(.+)/))) {
@@ -177,7 +174,7 @@ function parseDoc(file, mode) {
       h3 = m[1].trim();
       if (mode === 'main') target = { type: 'char', group: h1, factionLabel: h2, name: h3, h3ref: h3, lines: [] };
       else target = { type: 'char', group: '5K模式', factionLabel: h2 ? `5K模式 · ${h2}` : '5K模式', name: h3, lines: [], h3ref: h3 };
-    } else if (target && (mode === '5k' || mode === 'main') && target.type === 'char' && /单个角色列表/.test(line)) {
+    } else if (target && (mode === '5k' || mode === 'main') && target.type === 'char' && line.includes(PARSER_MARKERS.singleCharList)) {
       // H3「子阵营」转换：含「单个角色列表」的 H3 节是阵营而非角色，其后 #### 标题为具体角色。
       // main 模式记录所属 H2（parent），供侧边栏还原「事件/父阵营 → 子阵营 → 角色」层级
       target.type = 'faction'; target.label = target.h3ref; target.group = mode === '5k' ? '5K模式' : h1;
@@ -266,9 +263,8 @@ for (const cat of eventCats) {
     if (aliasM && !eventIndex.has(aliasM[1].trim())) eventIndex.set(aliasM[1].trim(), entry);
   }
 }
-/* 事件阵营页 label 与事件文档键名不一致的特例：事件「战术应对二部」对应
-   事件文档中以阵营锚点（Site-19战术应对二部）收录的行 */
-const EVENT_FACTION_KEY_FALLBACK = { '事件「战术应对二部」': 'Site-19战术应对二部' };
+/* 事件阵营页 label 与事件文档键名不一致的回退映射见 config/doc-aliases.mjs
+   （事件「战术应对二部」对应 Site-19战术应对二部） */
 /* 事件表格首列锚点：与事件索引同键生成 span id（evt-<slug>），供阵营页深链定位 */
 const eventAnchorSpan = (cell) => {
   const slug = eventIndex.get(eventRowKey(cell))?.slug ?? slugify(eventRowKey(cell));
@@ -351,91 +347,15 @@ function convertLinks(text) {
   });
 }
 
-const DOC_ALIASES = {
-  'RXSEND MIO服 全角色文档WIKI（MarkDown草版）': 'chars',
-  'RXSEND MIO服 全物品文档WIKI（MarkDown草版）': 'items',
-  'RXSEND MIO服 全事件文档WIKI（MarkDown草版）': 'events',
-};
+// 文档别名映射见 config/doc-aliases.mjs（DOC_ALIASES）
 
-// 阵营标识：仅使用 docs/public/mio/阵营图标/ 根目录下的 5K 规格图标，
-// 禁止使用 icon / 其他 子目录内的资源；未命中的阵营不显示标识
-const FACTION_ICONS = {
-  'SCP': 'SCP',
-  'D级人员': 'D级人员',
-  '转生D级人员': 'D级人员',
-  '安保部门': '安保部门',
-  '转生安保部门': '安保部门',
-  '科研部门': '科研部门',
-  '转生科研部门': '科研部门',
-  '特殊科研人员': '特殊科研人员',
-  'MEG专家组': 'MEG专家组',
-  '快速反应小组': '快速反应小组',
-  '机动特遣队Epsilon-11NineTailedFox九尾狐': 'Epsilon-11Nine Tailed Fox九尾狐',
-  '机动特遣队Nu-7落锤特战营A连': 'Nu-7 落锤 特战营A连',
-  '机动特遣队Nu-7落锤特战营B连': 'Nu-7 落锤 特战营B连',
-  '机动特遣队GAMMA13阿西莫夫执法队': 'GAMMA13阿西莫夫执法队',
-  '机动特遣队GAMMA13快速反应部队': 'GAMMA13快速反应部队',
-  "机动特遣队Omega-1'律法左手'调查小队": 'Omega-1 律法左手',
-  'P部门': 'P部门',
-  'P-035近卫分遣队': 'P部门',
-  'ChildrenofTheScarletKing深红王之子': '深红王之子',
-  '全球超自然联盟': '全球超自然联盟',
-  'FBI特异事故处': 'FBI特异事故处',
-  'UIU特工小组': 'UIU特工小组',
-  '蛇之手': '蛇之手',
-  '混沌分裂者': 'CI',
-  'AR-安德森机器人-回收小组': 'AR',
-  'AR-安德森机器人-猎鹰小组': 'AR',
-  'SKP异界探索C组': 'SKP异常特遣队',
-  '事件「脆弱的防线」': 'CI',
-  '事件「外围战事」': 'CI-机动部队',
-  '事件「极限维修」': 'NU-7 落锤特战B连 维修3组',
-  '事件「支援协商」': 'GOC-HEOF-支援',
-  // 事件板块 H3 子阵营与 UIU特工小组特种干员（站务指定：拆分为独立阵营页，一角色一卡片）；
-  // P-422 传送石分遣队属 P 系列阵营，沿用 P部门 标识（与 P-035 近卫分遣队一致）
-  'CI-突袭部队': 'CI',
-  'CI-机动部队': 'CI-机动部队',
-  'P-422传送石分遣队': 'P部门',
-  'Site-19战术应对二部': 'MTF',
-  'GOC危险环境作战部队': 'GOC-HEOF-主力',
-  'GOC侦查小队': 'GOC-HEOF-侦查',
-  'GOC火力支援部队': 'GOC-HEOF-支援',
-  'QRT-德尔塔防御部队': 'MTF-德尔塔部队',
-  '机动特遣队NU-7落锤特战B连维修3组': 'NU-7 落锤特战B连 维修3组',
-  '精锐-快速反应部队': '快速反应小组',
-  'UIU特工小组特种干员': 'UIU特工小组',
-  // 事件容器页图标（站务指定）：H2 事件着陆页与子阵营页标识保持一致
-  '事件「未完全失败的传送」': 'P部门',
-  '事件「战术应对二部」': 'MTF',
-  '事件「精锐快反」': '快速反应小组',
-  // 今日补全的阵营图标（仅限根目录与 5K 子目录内的合规资源）
-  'CI-护送小组': 'CI',
-  'GOC奇术打击2组': '5K/GOC奇术打击2组',
-  'GRU-CI偿还者增援部队': '5K/GRU-CI',
-  'GRU-CI救援小队': 'GRU-CI救援小队',
-  'STS-5队清理者': '5K/STS-5队 清理者',
-  'Site-19战术应对部门': 'MTF',
-  '机动特遣队Alpha-9最后的希望': '5K/Alpha-9 最后的希望',
-  '机动特遣队Nu-22火箭侠': '5K/Nu-22 火箭侠',
-  '蛇之手折跃小队': '5K/蛇之手 折跃小队',
-  '转生战术应对一部': 'MTF',
-};
-/* 特定角色专属图标特例：factionLabel 相同但各角色图标不同（多为事件阵营成员）。
-   仅收录阵营图标根目录 / 5K 子目录内的合规资源；未命中的角色回退阵营级图标 */
-const CHAR_ICONS = {
-  'Alpha-9 SCP-105': '5K/Alpha-9 最后的希望',
-  'UIU联络专员': 'UIU特工小组',
-  '强壮?D级人员': 'D级人员',
-};
+// 阵营/角色标识映射见 config/icons.mjs（FACTION_ICONS / CHAR_ICONS / FACTION_EXTRA_ICONS）
 const iconUrl = (key) => '/mio/阵营图标/' + key.split('/').map(enc).join('/') + '.webp';
 const factionIconOf = (dir, name) => {
   const key = (name && CHAR_ICONS[name]) || FACTION_ICONS[dir];
   // 路径按段编码：5K 子目录的「/」必须保留为路径分隔符，不能被整体编码成 %2F
   return key ? iconUrl(key) : null;
 };
-/* 单阵营特例（站务指定，仅事件「外围战事」）：主标识之外并排追加的阵营图标，
-   值为图标键名（不含 .webp）；未命中不追加 */
-const FACTION_EXTRA_ICONS = { '事件「外围战事」': ['MTF-德尔塔部队'] };
 
 // ---------------- 角色渲染 ----------------
 
@@ -975,11 +895,7 @@ function renderFaction(f) {
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
   if (icon) L.push(`icon: ${yamlStr(icon)}`);
   // 单阵营特例（站务指定）：页内主标题分两行显示（阵营前缀换行后缀），
-  // frontmatter title 保持单行，避免浏览器标签页与侧边栏出现换行符
-  const TITLE_BREAKS = {
-    'Children of The Scarlet King 深红王之子': ['Children of The Scarlet King', '深红王之子'],
-    '机动特遣队Epsilon-11"Nine Tailed Fox"九尾狐': ['机动特遣队', 'Epsilon-11"Nine Tailed Fox"九尾狐'],
-  };
+  // frontmatter title 保持单行，避免浏览器标签页与侧边栏出现换行符（映射见 config/icons.mjs）
   const br = TITLE_BREAKS[f.label];
   L.push('---', '', `# ${br ? br.join('<br>') : f.label}`, '');
   if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
