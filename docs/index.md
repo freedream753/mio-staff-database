@@ -11,17 +11,23 @@ function copyQQ() {
 }
 
 // 更新日志详情自适应展开：桌面端面板高度由右栏拉伸锁定，展开详情不得改变容器高度
-// 策略：按时间轴可用高度做预算，挂载后自动展开最新的几条（放不下即止）；
-// 用户手动展开超预算时，先按展开顺序回收更早展开的详情，再保留当前条目
+// 策略：挂载时全部收起，测定详情可用总高度（预算）并锁定；自动展开最新的几条；
+// 手动展开超预算时从最早展开的开始回收。展开/收起由 grid 行高过渡平滑呈现
 const expanded = ref([false, false, false, false, false])
 const updatesRef = ref(null)
 const tlRef = ref(null)
+const textEls = [] // 各条目详情内容元素（测量内容高度用）
 const expandOrder = []
-// 展开预算：必须在全部收起时测定并锁定——面板高度会被内容撑大，
-// 若实时读取 clientHeight，预算会随内容膨胀导致永远"放得下"
-let budget = 0
+let budget = 0 // 详情可用总高度（全部收起时测定并锁定）
+let usedExtra = 0 // 当前已展开详情占用的高度
 
-// 时间轴可用高度 = 面板内高 - 标题行高度（含下边距）
+// 单条详情的内容高度（收起时被 0fr 行裁切，scrollHeight 仍为完整内容高度）
+function detailHeight(i) {
+  const el = textEls[i]
+  return el ? el.scrollHeight : 0
+}
+
+// 时间轴可用高度 = 面板内高 - 标题行高度（含下边距）；须在全部收起时测定
 function availHeight() {
   const panel = updatesRef.value
   if (!panel) return 0
@@ -32,54 +38,53 @@ function availHeight() {
   return inner - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom || '0')
 }
 
-// 时间轴实际高度是否仍在锁定预算内
-function fits() {
-  const tl = tlRef.value
-  return !tl || budget <= 0 || tl.offsetHeight <= budget + 1
-}
-
 // 展开/收起第 i 条详情；展开超出预算时从最早展开的开始回收
-async function toggle(i) {
+function toggle(i) {
   if (expanded.value[i]) {
+    // 收起：面板高度由右栏锁定，仅留白不缩容器
     expanded.value[i] = false
+    usedExtra -= detailHeight(i)
     const idx = expandOrder.indexOf(i)
     if (idx > -1) expandOrder.splice(idx, 1)
     return
   }
-  expanded.value[i] = true
-  expandOrder.push(i)
-  await nextTick()
-  if (fits()) return
-  // 超预算：先收起之前展开的（不含当前条目），收到放得下为止
-  for (const j of [...expandOrder]) {
-    if (j === i) continue
-    expanded.value[j] = false
-    expandOrder.splice(expandOrder.indexOf(j), 1)
-    await nextTick()
-    if (fits()) return
+  const need = detailHeight(i)
+  // 预算充足：直接展开
+  if (usedExtra + need <= budget) {
+    expanded.value[i] = true
+    usedExtra += need
+    expandOrder.push(i)
+    return
   }
-  // 全部回收后仍放不下：保留当前条目展开（面板 overflow:hidden 裁切，容器高度不变）
+  // 超预算：先按展开顺序收起更早展开的，直到放得下；
+  // 全部回收仍放不下则保留当前条目展开（超出部分被面板裁切，容器高度不变）
+  while (expandOrder.length && usedExtra + need > budget) {
+    const j = expandOrder.shift()
+    expanded.value[j] = false
+    usedExtra -= detailHeight(j)
+  }
+  expanded.value[i] = true
+  usedExtra += need
+  expandOrder.push(i)
 }
 
-// 挂载/窗口尺寸变化时重算预算：全部收起后测定预算并锁定，再自最新条目起依次尝试展开
+// 挂载/窗口尺寸变化时重算预算：全部收起测定预算，自最新条目起依次展开能放下的
 async function autoExpand() {
   if (!updatesRef.value || !tlRef.value) return
   // 窄屏单列布局下面板高度随内容，不做预算约束
   if (window.matchMedia('(max-width: 960px)').matches) return
   expanded.value = expanded.value.map(() => false)
   expandOrder.length = 0
+  usedExtra = 0
   await nextTick()
-  // 全部收起状态下测定预算（此时面板高度由右栏拉伸决定，未被左栏内容影响）
-  budget = availHeight()
+  // 全部收起时测定：预算 = 时间轴可用高度 - 条目收起态总高度
+  budget = availHeight() - tlRef.value.offsetHeight
   if (budget <= 0) return
   for (let i = 0; i < expanded.value.length; i++) {
+    const need = detailHeight(i)
+    if (usedExtra + need > budget) break
     expanded.value[i] = true
-    await nextTick()
-    if (!fits()) {
-      expanded.value[i] = false
-      await nextTick()
-      break
-    }
+    usedExtra += need
     expandOrder.push(i)
   }
 }
@@ -118,7 +123,7 @@ onBeforeUnmount(() => {
             事件阵营档案升级<span class="home-tl-tag">事件</span>
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[0] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" v-show="expanded[0]">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[0] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[0] = el)">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span></span>
         </span>
       </div>
       <div class="home-tl-item">
@@ -128,7 +133,7 @@ onBeforeUnmount(() => {
             5K模式独立板块<span class="home-tl-tag">板块</span>
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[1] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" v-show="expanded[1]">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[1] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[1] = el)">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span></span>
         </span>
       </div>
       <div class="home-tl-item">
@@ -138,7 +143,7 @@ onBeforeUnmount(() => {
             站务板块上线<span class="home-tl-tag">站务</span>
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[2] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" v-show="expanded[2]">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[2] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[2] = el)">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span></span>
         </span>
       </div>
       <div class="home-tl-item">
@@ -148,7 +153,7 @@ onBeforeUnmount(() => {
             全站数据迁移完成<span class="home-tl-tag">数据</span>
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[3] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" v-show="expanded[3]">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[3] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[3] = el)">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span></span>
         </span>
       </div>
       <div class="home-tl-item">
@@ -158,7 +163,7 @@ onBeforeUnmount(() => {
             站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span>
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[4] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" v-show="expanded[4]">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[4] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[4] = el)">转载或引用站内内容时，请以相同协议署名并附来源链接。</span></span>
         </span>
       </div>
     </section>
