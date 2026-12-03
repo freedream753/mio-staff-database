@@ -15,8 +15,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const GOLDEN_DIR = path.join(ROOT, 'scripts/golden');
 const BASELINE = path.join(GOLDEN_DIR, 'baseline');
 const CURRENT = path.join(GOLDEN_DIR, '.current');
-// 快照覆盖范围：五个生成目录 + factions.json（gen-sidebar 的侧边栏数据源）
-const SCOPE = ['characters', 'factions', 'events', 'items', '5k'];
+/* 比对范围为输出目录全量内容（五个生成目录 + .vitepress/factions.json + 白名单覆盖页拷贝），
+   不按目录名过滤：parse-wiki 输出新增内容时比对自动跟进，不会漏检 */
 
 const runParse = (outDir) => {
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/parse-wiki.mjs'), `--out=${outDir}`], {
