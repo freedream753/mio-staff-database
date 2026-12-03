@@ -1,0 +1,37 @@
+---
+name: "AR操作员"
+group: "未知支援阵营"
+faction: "AR-安德森机器人-回收小组"
+factionLabel: "AR-安德森机器人-回收小组"
+icon: "/mio/阵营图标/AR.webp"
+image: "/mio/人物模型/AR_Operator.webp"
+level: "25"
+roleType: "支援角色"
+status: "verified"
+---
+
+<DossierHeader />
+
+## 描述
+
+安德森机器人回收小组的操作员，负责操控AR单位作战，营救AR员工与潜伏机器人，回收公司资产。
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/AR/ar_shttp.webp","name":"安超协议","key":null,"desc":"使周围的所有友方机器人立即获得10秒的4级生命恢复和后坐力减免，以及2级加速和子弹护盾；效果结束后获得20秒的2级脆弱","uses":null,"cd":"60s"}]' />
+
+## 出生物品
+
+|  |  |  |
+| --- | --- | --- |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" loading="lazy"> | [蓝色夜视仪](/items/#蓝色夜视仪) |
+|  | <img class="legend" src="/mio/武器/m84_nade.webp" alt="M84闪光弹" loading="lazy"> | [M84闪光弹](/items/#m84闪光弹) |
+|  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000突击步枪" loading="lazy"> | [FN2000突击步枪](/items/#fn2000突击步枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 属性
+
+<StatGrid :stats='{"转生":"1","生命":"160","体力":"100","速度":"-","背包":"8","出生地点":"A门底部空间","常用外号":"-"}' />

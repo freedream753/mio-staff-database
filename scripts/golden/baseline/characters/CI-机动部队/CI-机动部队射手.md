@@ -1,0 +1,32 @@
+---
+name: "CI-机动部队射手"
+group: "事件支援阵营"
+faction: "CI-机动部队"
+factionLabel: "CI-机动部队"
+icon: "/mio/阵营图标/CI-%E6%9C%BA%E5%8A%A8%E9%83%A8%E9%98%9F.webp"
+image: "/mio/人物模型/CI-Motorized_Marksman.webp"
+level: "15"
+roleType: "事件角色"
+status: "verified"
+---
+
+<DossierHeader />
+
+## 描述
+
+混沌分裂者机动部队射手是机动部队的射击单位，任务随实际任务而定。（详细资料待补充）
+（物品栏可能缺失）
+
+## 出生物品
+
+|  |  |  |
+| --- | --- | --- |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/svd.webp" alt="SVD射手步枪" loading="lazy"> | [SVD射手步枪](/items/#svd射手步枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+
+## 属性
+
+<StatGrid :stats='{"生命":"150","体力":"105","速度":"-","背包":"8","出生地点":"外围战场","常用外号":"-"}' />
