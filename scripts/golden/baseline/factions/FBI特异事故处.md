@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84.webp"
 
 # FBI特异事故处
 
-<img class="faction-logo" src="/mio/阵营图标/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84.webp" alt="FBI特异事故处 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/FBI%E7%89%B9%E5%BC%82%E4%BA%8B%E6%95%85%E5%A4%84.webp" alt="FBI特异事故处 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 特异事故处是由埃德加胡佛组建的，专门负责处理美国本土异常事件和超自然犯罪的部门，该部门专门研究与利用异常并防止其被亲苏势力抢夺利用。
 

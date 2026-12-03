@@ -20,11 +20,11 @@ QRT-德尔塔营地士兵是德尔塔防御部队营地驻守单位，任务随�
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
-| 武器 | <img class="legend" src="/mio/武器/mk18.webp" alt="MK18突击步枪" loading="lazy"> | [MK18突击步枪](/items/#mk18突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" width="256" height="256" loading="lazy" decoding="async"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+| 武器 | <img class="legend" src="/mio/武器/mk18.webp" alt="MK18突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [MK18突击步枪](/items/#mk18突击步枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性
 

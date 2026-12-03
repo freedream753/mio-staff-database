@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/CI-%E6%9C%BA%E5%8A%A8%E9%83%A8%E9%98%9F.webp"
 
 # CI-机动部队
 
-<img class="faction-logo" src="/mio/阵营图标/CI-%E6%9C%BA%E5%8A%A8%E9%83%A8%E9%98%9F.webp" alt="CI-机动部队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/CI-%E6%9C%BA%E5%8A%A8%E9%83%A8%E9%98%9F.webp" alt="CI-机动部队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 你们觉得今天天气很好，于是悍然发动了对Site-19的外围基地的袭击。大战过后，你们残余的人员和德尔塔展开了最后的厮杀。
 

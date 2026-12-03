@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/GOC-HEOF-%E4%BE%A6%E6%9F%A5.webp"
 
 # GOC侦查小队
 
-<img class="faction-logo" src="/mio/阵营图标/GOC-HEOF-%E4%BE%A6%E6%9F%A5.webp" alt="GOC侦查小队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/GOC-HEOF-%E4%BE%A6%E6%9F%A5.webp" alt="GOC侦查小队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 ## 阵营关系
 

@@ -25,7 +25,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" loading="lazy"> | [自制小刀](/items/#自制小刀) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/自制小刀.webp" alt="自制小刀" width="256" height="256" loading="lazy" decoding="async"> | [自制小刀](/items/#自制小刀) |
 
 ## 注意事项
 

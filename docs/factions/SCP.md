@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/SCP.webp"
 
 # SCP
 
-<img class="faction-logo" src="/mio/阵营图标/SCP.webp" alt="SCP 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/SCP.webp" alt="SCP 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 SCP是基金会能够捕捉、控制并分类的超自然个体。他们对人类构成威胁，因此基金会在全球范围内捕捉他们，并试图让他们处于最合适的收容措施中。然而，由于许多SCP具有攻击性，它们偶尔会突破收容
 

@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/CI.webp"
 
 # CI-护送小组
 
-<img class="faction-logo" src="/mio/阵营图标/CI.webp" alt="CI-护送小组 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/CI.webp" alt="CI-护送小组 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 ::: info 正在维护，即将上线
 

@@ -25,7 +25,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/骇入装置.webp" alt="骇入装置" loading="lazy"> | [骇入装置](/items/#骇入装置) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/骇入装置.webp" alt="骇入装置" width="256" height="256" loading="lazy" decoding="async"> | [骇入装置](/items/#骇入装置) |
 
 ## 注意事项
 

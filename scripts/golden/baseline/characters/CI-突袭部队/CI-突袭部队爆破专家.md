@@ -24,11 +24,11 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-|  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" loading="lazy"> | [F1手榴弹](/items/#f1手榴弹) |
-| 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" loading="lazy"> | [AK-alf步枪](/items/#ak-alf步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" width="256" height="256" loading="lazy" decoding="async"> | [对讲机](/items/#对讲机) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/武器/f1.webp" alt="F1手榴弹" width="256" height="256" loading="lazy" decoding="async"> | [F1手榴弹](/items/#f1手榴弹) |
+| 武器 | <img class="legend" src="/mio/武器/akalf.webp" alt="AK-alf步枪" width="256" height="256" loading="lazy" decoding="async"> | [AK-alf步枪](/items/#ak-alf步枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性
 

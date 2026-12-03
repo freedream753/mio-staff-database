@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/AR.webp"
 
 # AR-安德森机器人-回收小组
 
-<img class="faction-logo" src="/mio/阵营图标/AR.webp" alt="AR-安德森机器人-回收小组 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/AR.webp" alt="AR-安德森机器人-回收小组 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 你们收到了来自公司安插在基金会的潜伏机器人发来的讯息，基金会设施似乎出了大乱子，受困其中的公司职员与潜伏机器人处境十分危急，急需你们的援助。你们的任务是营救受困人员。据消息称，设施内还存放着被基金会偷袭据点后被收缴的猎鹰小组——若情况允许，授权你们回收公司财产！
 

@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5
 
 # 机动特遣队 Nu-7 "落锤" 特战营B连
 
-<img class="faction-logo" src="/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5B%E8%BF%9E.webp" alt="机动特遣队 Nu-7 &quot;落锤&quot; 特战营B连 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/Nu-7%20%E8%90%BD%E9%94%A4%20%E7%89%B9%E6%88%98%E8%90%A5B%E8%BF%9E.webp" alt="机动特遣队 Nu-7 &quot;落锤&quot; 特战营B连 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 机动特遣队NU-7落锤是一只营级规模的特遣队。其中落锤作战B连是一个特殊的存在，与A连相比他们携带有更具杀伤性的武器与各类实验型装备，就目前而言他们的任务主要在于当站点发生大型收容失效且『**九尾狐**』 机动特遣队无法有效解决问题时作为支援力量快速部署并进行防卫与反击。
 
