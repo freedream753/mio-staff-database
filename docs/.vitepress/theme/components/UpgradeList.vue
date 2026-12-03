@@ -1,5 +1,6 @@
 <script setup>
 import { sanitizeDesc } from '../sanitize-desc.js';
+import { imgSize } from '../img-size.js';
 
 defineProps({
   upgrades: { type: Array, required: true },
@@ -10,7 +11,7 @@ defineProps({
   <div class="upgrade-list">
     <div v-for="(up, i) in upgrades" :key="i" class="upgrade">
       <div class="upgrade-head">
-        <img v-if="up.icon" :src="up.icon" :alt="up.name || '升级项图标'" class="upgrade-icon" loading="lazy">
+        <img v-if="up.icon" :src="up.icon" :alt="up.name || '升级项图标'" class="upgrade-icon" v-bind="imgSize(up.icon)" loading="lazy" decoding="async">
         <span class="upgrade-name">{{ up.name || '未命名升级项' }}</span>
         <span class="upgrade-chips">
           <span v-if="up.key" class="chip chip-key">快捷键 <b>{{ up.key }}</b></span>

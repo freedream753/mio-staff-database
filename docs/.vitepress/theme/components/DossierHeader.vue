@@ -1,5 +1,6 @@
 <script setup>
 import { useData } from 'vitepress';
+import { imgSize } from '../img-size.js';
 
 const { page } = useData();
 const fm = page.value.frontmatter;
@@ -18,8 +19,9 @@ const badges = [
     <header class="dossier-header">
       <div class="dossier-top">
         <span v-if="fm.mode" class="chip chip-mode">{{ fm.mode }}</span>
-        <!-- 阵营标识：仅使用阵营图标根目录的 5K 规格图标；无匹配图标时保留维护印章 -->
-        <img v-if="fm.icon" class="emblem" :src="fm.icon" :alt="`${fm.factionLabel} 阵营标识`" loading="lazy">
+        <!-- 阵营标识：仅使用阵营图标根目录的 5K 规格图标；无匹配图标时保留维护印章。
+             首屏大图：eager + fetchpriority=high 提升 LCP，宽高属性消除右上角浮动区抖动 -->
+        <img v-if="fm.icon" class="emblem" :src="fm.icon" :alt="`${fm.factionLabel} 阵营标识`" v-bind="imgSize(fm.icon)" fetchpriority="high" decoding="async">
         <span v-else class="stamp">第三方<br>维护</span>
       </div>
       <h1 class="dossier-name">{{ fm.name }}</h1>
@@ -31,7 +33,7 @@ const badges = [
     </header>
 
     <figure v-if="fm.image" class="dossier-portrait">
-      <img :src="fm.image" :alt="fm.name" loading="lazy">
+      <img :src="fm.image" :alt="fm.name" v-bind="imgSize(fm.image)" fetchpriority="high" decoding="async">
     </figure>
   </div>
 </template>
