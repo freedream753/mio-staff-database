@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'docs', '.vitepress', 'generated', 'changelog.json')
 const SRC_PREFIX = 'src/'
-const MAX_ITEMS = 8 // 首页时间轴最多展示的条目数（最新优先）
+const MAX_ITEMS = 100 // 防御性上限：首页展示最新 5 条，更新日志页展示全部条目
 
 // 标签归类：按提交涉及的源文件路径统计命中数，取最多的（平手时按表内顺序优先）
 const TAG_RULES = [
