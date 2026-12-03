@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/MTF-%E5%BE%B7%E5%B0%94%E5%A1%94%E9%83%A8%E9%98%9F.webp"
 
 # QRT-德尔塔防御部队
 
-<img class="faction-logo" src="/mio/阵营图标/MTF-%E5%BE%B7%E5%B0%94%E5%A1%94%E9%83%A8%E9%98%9F.webp" alt="QRT-德尔塔防御部队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/MTF-%E5%BE%B7%E5%B0%94%E5%A1%94%E9%83%A8%E9%98%9F.webp" alt="QRT-德尔塔防御部队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 你们正在享受今天的天气，突然遭受到了CI机动部队的袭击。大战过后，你们残余的人员和CI展开了最后的厮杀。
 

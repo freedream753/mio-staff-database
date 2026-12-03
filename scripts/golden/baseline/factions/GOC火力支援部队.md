@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/GOC-HEOF-%E6%94%AF%E6%8F%B4.webp"
 
 # GOC火力支援部队
 
-<img class="faction-logo" src="/mio/阵营图标/GOC-HEOF-%E6%94%AF%E6%8F%B4.webp" alt="GOC火力支援部队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/GOC-HEOF-%E6%94%AF%E6%8F%B4.webp" alt="GOC火力支援部队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 ## 阵营关系
 

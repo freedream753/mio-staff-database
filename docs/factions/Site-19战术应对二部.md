@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/MTF.webp"
 
 # Site-19战术应对二部
 
-<img class="faction-logo" src="/mio/阵营图标/MTF.webp" alt="Site-19战术应对二部 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/MTF.webp" alt="Site-19战术应对二部 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负责监督其管理区域内\[数据删除]的安全，他们通常不会主动参与设施事务，仅在某些时刻才会返回到Site-19主要区域帮助其他武装部队完成任务。
 

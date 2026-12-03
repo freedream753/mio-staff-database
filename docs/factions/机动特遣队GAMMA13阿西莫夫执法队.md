@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/GAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6
 
 # 机动特遣队GAMMA13"阿西莫夫执法队"
 
-<img class="faction-logo" src="/mio/阵营图标/GAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F.webp" alt="机动特遣队GAMMA13&quot;阿西莫夫执法队&quot; 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/GAMMA13%E9%98%BF%E8%A5%BF%E8%8E%AB%E5%A4%AB%E6%89%A7%E6%B3%95%E9%98%9F.webp" alt="机动特遣队GAMMA13&quot;阿西莫夫执法队&quot; 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 由O4指令部指派，专业负责处理安德森机器人相关事件，他们的主要任务是阻击安卓机器人逃出设施，即无效化设施内所有安德森机器人公司产品，他们拥有非常优良的装备与高通行权。
 

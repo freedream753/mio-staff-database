@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/MTF.webp"
 
 # Site-19战术应对部门
 
-<img class="faction-logo" src="/mio/阵营图标/MTF.webp" alt="Site-19战术应对部门 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/MTF.webp" alt="Site-19战术应对部门 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 Site-19战术应对部门是Site-19成立的一支多功能武装力量。Site-19战术应对一部长期驻守在Site-19的办公区，负责整个设施的日常护卫工作，以及收容失效时的人员疏散和SCP的重新收容。
 

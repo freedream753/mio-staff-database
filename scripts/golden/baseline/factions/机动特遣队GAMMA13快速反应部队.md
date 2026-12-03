@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/GAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9
 
 # 机动特遣队GAMMA13快速反应部队
 
-<img class="faction-logo" src="/mio/阵营图标/GAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F.webp" alt="机动特遣队GAMMA13快速反应部队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/GAMMA13%E5%BF%AB%E9%80%9F%E5%8F%8D%E5%BA%94%E9%83%A8%E9%98%9F.webp" alt="机动特遣队GAMMA13快速反应部队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 由O4指令部指派给机动特遣队Gamma-13"阿西莫夫执法队"充当掩护角色的快速反应部队队员，他们旨在保护Gamma-13的成员，阻击敌对人员，帮助Gamma-13的成员完成他们的任务，他们拥有较为优良的装备和与Gamma-13同等的行动权限。
 

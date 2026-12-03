@@ -19,6 +19,7 @@ import { IMG_FIX, SOURCE_TEXT_FIXES } from './config/source-fixes.mjs';
 import { DOC_ALIASES, EVENT_FACTION_KEY_FALLBACK, PARSER_MARKERS } from './config/doc-aliases.mjs';
 import { CHAR_LINE_PREPROCESSORS, FACTION_LINE_PREPROCESSORS, CHAR_TABLE_RULES } from './config/char-rules.mjs';
 import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
+import { webpSize } from './webp-dim.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -48,11 +49,18 @@ const yamlStr = (v) => `"${String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"')
 // 错误大小写会导致 dev 下整页 404（import 失败）或生产环境图片 404。
 const MIO_DIR = path.join(ROOT, 'docs/public/mio');
 const mioFileIndex = new Map(); // 小写相对路径 → 实际相对路径
+const mioSizeIndex = new Map(); // 实际相对路径 → [宽, 高]（供 img 注入 width/height 消除布局抖动）
 (function indexMio(dir, rel = '') {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const r = rel ? `${rel}/${f.name}` : f.name;
     if (f.isDirectory()) indexMio(path.join(dir, f.name), r);
-    else mioFileIndex.set(r.toLowerCase().replaceAll('\\', '/'), r.replaceAll('\\', '/'));
+    else {
+      mioFileIndex.set(r.toLowerCase().replaceAll('\\', '/'), r.replaceAll('\\', '/'));
+      if (f.name.toLowerCase().endsWith('.webp')) {
+        const dim = webpSize(fs.readFileSync(path.join(dir, f.name)));
+        if (dim) mioSizeIndex.set(r.replaceAll('\\', '/'), dim);
+      }
+    }
   }
 })(MIO_DIR);
 const correctMioCase = (url) => {
@@ -62,6 +70,13 @@ const correctMioCase = (url) => {
   const fixed = mioFileIndex.get(rel.toLowerCase());
   // 命中实际文件时按真实大小写返回；未命中（资源确实缺失）保持原样，交由 audit 报告
   return fixed ? '/mio/' + fixed.replace(/ /g, '%20') : url;
+};
+// 按 /mio/ URL 注入真实宽高属性（宽度百分比引用等非文件路径返回空串）
+const dimsAttr = (url) => {
+  const m = String(url).match(/^\/mio\/(.+)$/);
+  if (!m) return '';
+  const dim = mioSizeIndex.get(decodeURIComponent(m[1]).replaceAll('\\', '/'));
+  return dim ? ` width="${dim[0]}" height="${dim[1]}"` : '';
 };
 const read = (f) => {
   let t = readRaw(f);
@@ -135,11 +150,12 @@ const escAttr = (s) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-/** 把 Markdown 图例图片统一转为固定尺寸的 <img class="legend">（旧站 |100 / |60 尺寸语义 → 统一 96×96） */
+/** 把 Markdown 图例图片统一转为固定尺寸的 <img class="legend">（旧站 |100 / |60 尺寸语义 → 统一 96×96）
+ *  宽高属性取自真实文件尺寸，浏览器据此预留布局空间，消除懒加载图片撑开表格的抖动 */
 const mdImgToHtml = (t, cls = 'legend') =>
   t.replace(
     /!\[([^|\]]*)(?:\|(\d+))?\]\(((?:[^()\s]|\([^)]*\))+)\)/g,
-    (m, alt, size, src) => `<img class="${cls}" src="${escAttr(src)}" alt="${escAttr((alt || '').trim())}" loading="lazy">`
+    (m, alt, size, src) => `<img class="${cls}" src="${escAttr(src)}" alt="${escAttr((alt || '').trim())}"${dimsAttr(src)} loading="lazy" decoding="async">`
   );
 
 // ---------------- 第一遍：解析结构 ----------------
@@ -699,9 +715,10 @@ function renderFaction(f) {
   // frontmatter title 保持单行，避免浏览器标签页与侧边栏出现换行符（映射见 config/icons.mjs）
   const br = TITLE_BREAKS[f.label];
   L.push('---', '', `# ${br ? br.join('<br>') : f.label}`, '');
-  if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
+  // 页首阵营标识是首屏大图：eager + fetchpriority=high 提升 LCP，宽高属性消除右上角浮动区抖动
+  if (icon) L.push(`<img class="faction-logo" src="${icon}" alt="${escAttr(f.label)} 阵营标识"${dimsAttr(icon)} fetchpriority="high" decoding="async">`, '');
   // 单阵营特例（站务指定）：追加标识紧随主标识浮动，DOM 顺序在前者位于最右侧
-  for (const ex of extraIcons) L.push(`<img class="faction-logo" src="${ex}" alt="${escAttr(f.label)} 阵营标识" loading="lazy">`, '');
+  for (const ex of extraIcons) L.push(`<img class="faction-logo" src="${ex}" alt="${escAttr(f.label)} 阵营标识"${dimsAttr(ex)} fetchpriority="high" decoding="async">`, '');
 
   // 5K 模式：仅保留列表头部，内容以维护提示代替
   if (f.group === '5K模式') {
@@ -957,6 +974,21 @@ const manifest = [
 ];
 fs.mkdirSync(path.join(outRoot, '.vitepress'), { recursive: true });
 fs.writeFileSync(path.join(outRoot, '.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
+
+// 图片尺寸清单（供 DossierHeader / AbilityList / UpgradeList 等 Vue 组件注入宽高属性）。
+// 恒写入真实 docs/.vitepress/generated/（不随 --out 重定向），随 git 提交供 CI 构建直接引用；
+// 仅收录组件会用到的目录，控制打进 JS 包的体积。键为解码后的 /mio/ URL 路径。
+const MANIFEST_DIRS = new Set(['阵营图标', '人物模型', '技能', '5K技能']);
+const imgManifest = {};
+for (const [rel, [w, h]] of mioSizeIndex) {
+  if (MANIFEST_DIRS.has(rel.split('/')[0])) imgManifest[`/mio/${rel}`] = [w, h];
+}
+fs.mkdirSync(path.join(ROOT, 'docs/.vitepress/generated'), { recursive: true });
+fs.writeFileSync(
+  path.join(ROOT, 'docs/.vitepress/generated/image-sizes.json'),
+  JSON.stringify(imgManifest, null, 2),
+  'utf8'
+);
 
 // ---------------- 白名单整页覆盖（逃生舱，注册表见 config/whitelist.mjs） ----------------
 

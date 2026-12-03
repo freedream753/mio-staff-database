@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/GOC-HEOF-%E4%B8%BB%E5%8A%9B.webp"
 
 # GOC危险环境作战部队
 
-<img class="faction-logo" src="/mio/阵营图标/GOC-HEOF-%E4%B8%BB%E5%8A%9B.webp" alt="GOC危险环境作战部队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/GOC-HEOF-%E4%B8%BB%E5%8A%9B.webp" alt="GOC危险环境作战部队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 ## 阵营信息
 

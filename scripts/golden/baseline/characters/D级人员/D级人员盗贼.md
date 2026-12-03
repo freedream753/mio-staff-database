@@ -24,8 +24,8 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 物品栏 | <img class="legend" src="/mio/物品/权限卡/一级权限卡.webp" alt="一级权限卡" loading="lazy"> | [一级权限卡](/items/#一级权限卡) |
-|  | <img class="legend" src="/mio/物品/杂项/螺丝刀.webp" alt="螺丝刀" loading="lazy"> | [螺丝刀](/items/#螺丝刀) |
+| 物品栏 | <img class="legend" src="/mio/物品/权限卡/一级权限卡.webp" alt="一级权限卡" width="256" height="256" loading="lazy" decoding="async"> | [一级权限卡](/items/#一级权限卡) |
+|  | <img class="legend" src="/mio/物品/杂项/螺丝刀.webp" alt="螺丝刀" width="256" height="256" loading="lazy" decoding="async"> | [螺丝刀](/items/#螺丝刀) |
 
 ## 注意事项
 

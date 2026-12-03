@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/NU-7%20%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98B%E8%BF%9E%2
 
 # 机动特遣队 NU-7 落锤特战B连 维修3组
 
-<img class="faction-logo" src="/mio/阵营图标/NU-7%20%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98B%E8%BF%9E%20%E7%BB%B4%E4%BF%AE3%E7%BB%84.webp" alt="机动特遣队 NU-7 落锤特战B连 维修3组 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/NU-7%20%E8%90%BD%E9%94%A4%E7%89%B9%E6%88%98B%E8%BF%9E%20%E7%BB%B4%E4%BF%AE3%E7%BB%84.webp" alt="机动特遣队 NU-7 落锤特战B连 维修3组 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 落锤特战B连维修三组是负责维修设施电力系统的先遣部队。由于老登贪污严重，老旧的电机设备不堪重负严重损坏，因此紧急呼叫了你们给Site-19接电线，但设施现在不是很太平。在危机四伏的设施中找到全部电机并且修复好，恢复设施的电力供应，重启重型稳定锚，恢复设施的太平。
 

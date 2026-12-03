@@ -24,16 +24,16 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/内部名单和情报.webp" alt="人员检测器" loading="lazy"> | [人员检测器](/items/#人员检测器) |
-|  | <img class="legend" src="/mio/物品/特殊物品/晶体探测设备.webp" alt="晶体探测设备" loading="lazy"> | [晶体探测设备](/items/#晶体探测设备) |
-|  | <img class="legend" src="/mio/物品/特殊物品/黑箱转移装置.webp" alt="黑箱转移设备" loading="lazy"> | [黑箱转移设备](/items/#黑箱转移设备) |
-| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" loading="lazy"> | [绿色夜视仪](/items/#绿色夜视仪) |
-|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" loading="lazy"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
-|  | <img class="legend" src="/mio/物品/特殊物品/SKP-500.webp" alt="SKP-500" loading="lazy"> | [SKP-500](/items/#skp-500) |
-|  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
-| 武器 | <img class="legend" src="/mio/武器/hk433.webp" alt="HK443突击步枪" loading="lazy"> | [HK443突击步枪](/items/#hk443突击步枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" loading="lazy"> | [未知权限卡](/items/#未知权限卡) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" width="256" height="256" loading="lazy" decoding="async"> | [对讲机](/items/#对讲机) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/内部名单和情报.webp" alt="人员检测器" width="256" height="256" loading="lazy" decoding="async"> | [人员检测器](/items/#人员检测器) |
+|  | <img class="legend" src="/mio/物品/特殊物品/晶体探测设备.webp" alt="晶体探测设备" width="256" height="256" loading="lazy" decoding="async"> | [晶体探测设备](/items/#晶体探测设备) |
+|  | <img class="legend" src="/mio/物品/特殊物品/黑箱转移装置.webp" alt="黑箱转移设备" width="256" height="256" loading="lazy" decoding="async"> | [黑箱转移设备](/items/#黑箱转移设备) |
+| 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [绿色夜视仪](/items/#绿色夜视仪) |
+|  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
+|  | <img class="legend" src="/mio/物品/特殊物品/SKP-500.webp" alt="SKP-500" width="256" height="256" loading="lazy" decoding="async"> | [SKP-500](/items/#skp-500) |
+|  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" width="256" height="256" loading="lazy" decoding="async"> | [防毒面具](/items/#防毒面具) |
+| 武器 | <img class="legend" src="/mio/武器/hk433.webp" alt="HK443突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [HK443突击步枪](/items/#hk443突击步枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 注意事项
 

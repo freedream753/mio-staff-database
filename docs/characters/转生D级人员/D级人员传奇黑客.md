@@ -21,7 +21,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| <img class="legend" src="/mio/物品/特殊物品/骇入装置.webp" alt="黑客工具" loading="lazy"> | [黑客工具](/items/#黑客工具) | 可以骇入设施内所有的门，相比普通黑客的工具，你所持有的黑客工具骇入所需时间更少，且骇入期间不会发出任何声音 |
+| <img class="legend" src="/mio/物品/特殊物品/骇入装置.webp" alt="黑客工具" width="256" height="256" loading="lazy" decoding="async"> | [黑客工具](/items/#黑客工具) | 可以骇入设施内所有的门，相比普通黑客的工具，你所持有的黑客工具骇入所需时间更少，且骇入期间不会发出任何声音 |
 
 ## 注意事项
 

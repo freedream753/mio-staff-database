@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/AR.webp"
 
 # AR-安德森机器人-猎鹰小组
 
-<img class="faction-logo" src="/mio/阵营图标/AR.webp" alt="AR-安德森机器人-猎鹰小组 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/AR.webp" alt="AR-安德森机器人-猎鹰小组 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 你们是安德森机器人公司宝贵的资产，在多次基金会偷袭公司据点的行动中被缴获，基金会意图重新编程你们，以达到为其效力的目的。现在，你们已被公司员工或潜伏机器人重新激活。基金会似乎出了大乱子——趁着骚乱，保护他们，逃出设施，安全返回公司！
 

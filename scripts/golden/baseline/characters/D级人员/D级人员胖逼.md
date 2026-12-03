@@ -25,7 +25,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/汉堡包.webp" alt="蟹黄堡" loading="lazy"> | [蟹黄堡](/items/#蟹黄堡) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/汉堡包.webp" alt="蟹黄堡" width="256" height="256" loading="lazy" decoding="async"> | [蟹黄堡](/items/#蟹黄堡) |
 
 ## 注意事项
 

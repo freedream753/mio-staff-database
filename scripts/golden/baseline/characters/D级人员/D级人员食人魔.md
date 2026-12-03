@@ -24,7 +24,7 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/吃尸体.webp" alt="吃尸体" loading="lazy"> | [吃尸体](/items/#吃尸体) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/吃尸体.webp" alt="吃尸体" width="256" height="256" loading="lazy" decoding="async"> | [吃尸体](/items/#吃尸体) |
 
 ## 注意事项
 

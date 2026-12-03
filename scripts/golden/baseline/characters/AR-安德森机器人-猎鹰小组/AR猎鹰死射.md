@@ -24,8 +24,8 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
-| 武器 | <img class="legend" src="/mio/武器/g7.webp" alt="G7-scout精确步枪" loading="lazy"> | [G7-scout精确步枪](/items/#g7-scout精确步枪) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [特种夜视仪](/items/#特种夜视仪) |
+| 武器 | <img class="legend" src="/mio/武器/g7.webp" alt="G7-scout精确步枪" width="256" height="256" loading="lazy" decoding="async"> | [G7-scout精确步枪](/items/#g7-scout精确步枪) |
 
 ## 注意事项
 

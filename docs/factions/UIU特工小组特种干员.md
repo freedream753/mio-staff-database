@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp"
 
 # UIU特工小组特种干员
 
-<img class="faction-logo" src="/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp" alt="UIU特工小组特种干员 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/UIU%E7%89%B9%E5%B7%A5%E5%B0%8F%E7%BB%84.webp" alt="UIU特工小组特种干员 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 属于UIU特工小组变种，UIU特工于支援平台换装柜以成为该阵营角色
 

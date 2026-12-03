@@ -24,13 +24,13 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
-| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" loading="lazy"> | [XM8突击步枪](/items/#xm8突击步枪) |
-|  | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" loading="lazy"> | [AT4火箭筒](/items/#at4火箭筒) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" width="256" height="256" loading="lazy" decoding="async"> | [对讲机](/items/#对讲机) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" width="256" height="256" loading="lazy" decoding="async"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
+| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [XM8突击步枪](/items/#xm8突击步枪) |
+|  | <img class="legend" src="/mio/武器/at4.webp" alt="AT4火箭筒" width="256" height="256" loading="lazy" decoding="async"> | [AT4火箭筒](/items/#at4火箭筒) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" width="256" height="256" loading="lazy" decoding="async"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 注意事项
 

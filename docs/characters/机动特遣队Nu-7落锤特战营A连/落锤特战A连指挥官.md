@@ -24,10 +24,10 @@ status: "verified"
 
 |  |  |  |  |
 | --- | --- | --- | --- |
-| <img class="legend" src="/mio/技能/落锤A连/nu7com_1.webp" alt="人员资料库查询" loading="lazy"> | 人员资料库查询 | 可连接基金会数据库，查询目标身份（无法查出UIU间谍） | 10s |
-| <img class="legend" src="/mio/技能/落锤A连/nu7com_2.webp" alt="无线电干扰" loading="lazy"> | 无线电干扰 | 使附近所有敌对单位对讲机发出杂音一段时间 | 30s |
-| <img class="legend" src="/mio/技能/落锤A连/nu7com_3.webp" alt="SCP状态检查" loading="lazy"> | SCP状态检查 | 检查所有SCP单位的大概位置和大致血量 | 45s |
-| <img class="legend" src="/mio/技能/落锤A连/nu7com_4.webp" alt="敌对武装检查" loading="lazy"> | 敌对武装检查 | 持续15s，扫描附近所有持有武器（包括冷兵器）的敌对单位并标记 | 60s |
+| <img class="legend" src="/mio/技能/落锤A连/nu7com_1.webp" alt="人员资料库查询" width="100" height="100" loading="lazy" decoding="async"> | 人员资料库查询 | 可连接基金会数据库，查询目标身份（无法查出UIU间谍） | 10s |
+| <img class="legend" src="/mio/技能/落锤A连/nu7com_2.webp" alt="无线电干扰" width="100" height="100" loading="lazy" decoding="async"> | 无线电干扰 | 使附近所有敌对单位对讲机发出杂音一段时间 | 30s |
+| <img class="legend" src="/mio/技能/落锤A连/nu7com_3.webp" alt="SCP状态检查" width="100" height="100" loading="lazy" decoding="async"> | SCP状态检查 | 检查所有SCP单位的大概位置和大致血量 | 45s |
+| <img class="legend" src="/mio/技能/落锤A连/nu7com_4.webp" alt="敌对武装检查" width="100" height="100" loading="lazy" decoding="async"> | 敌对武装检查 | 持续15s，扫描附近所有持有武器（包括冷兵器）的敌对单位并标记 | 60s |
 
 </div>
 
@@ -35,16 +35,16 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" loading="lazy"> | [对讲机](/items/#对讲机) |
-| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" loading="lazy"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
-|  | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" loading="lazy"> | [特种夜视仪](/items/#特种夜视仪) |
-| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" loading="lazy"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-|  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" loading="lazy"> | [防毒面具](/items/#防毒面具) |
-|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" loading="lazy"> | [超人针](/items/#超人针) |
-|  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" loading="lazy"> | [苏打水](/items/#苏打水) |
-| 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" loading="lazy"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
-|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" loading="lazy"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" loading="lazy"> | [落锤权限卡](/items/#落锤权限卡) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" width="256" height="256" loading="lazy" decoding="async"> | [对讲机](/items/#对讲机) |
+| 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" width="256" height="256" loading="lazy" decoding="async"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
+|  | <img class="legend" src="/mio/物品/夜视仪/特种夜视仪.webp" alt="特种夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [特种夜视仪](/items/#特种夜视仪) |
+| 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
+|  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" width="256" height="256" loading="lazy" decoding="async"> | [防毒面具](/items/#防毒面具) |
+|  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
+|  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" width="256" height="256" loading="lazy" decoding="async"> | [苏打水](/items/#苏打水) |
+| 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" width="256" height="256" loading="lazy" decoding="async"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 注意事项
 

@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/CI.webp"
 
 # CI-突袭部队
 
-<img class="faction-logo" src="/mio/阵营图标/CI.webp" alt="CI-突袭部队 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/CI.webp" alt="CI-突袭部队 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 基金会的外部防线脆弱不堪，在几轮作战之下已然被击溃，混沌分裂者突袭部队便是打开了外围防线缺口后进入设施的先头部队。执行任务，尽可能多的拯救D级人员。
 

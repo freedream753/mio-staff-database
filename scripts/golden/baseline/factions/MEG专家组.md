@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/MEG%E4%B8%93%E5%AE%B6%E7%BB%84.webp"
 
 # MEG专家组
 
-<img class="faction-logo" src="/mio/阵营图标/MEG%E4%B8%93%E5%AE%B6%E7%BB%84.webp" alt="MEG专家组 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/MEG%E4%B8%93%E5%AE%B6%E7%BB%84.webp" alt="MEG专家组 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 MEG专家组是Site19的外聘专家，负责处理设施棘手事务，训练设施人员，在收容失效时帮助设施单位完成人员疏散和SCP的重新收容。
 

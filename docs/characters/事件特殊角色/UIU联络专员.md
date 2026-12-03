@@ -20,10 +20,10 @@ status: "verified"
 
 |  |  |  |
 | --- | --- | --- |
-| 装备栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" loading="lazy"> | [科研人员ID卡](/items/#科研人员id卡) |
-| 武器 | <img class="legend" src="/mio/武器/usp.webp" alt="USP手枪" loading="lazy"> | [USP手枪](/items/#usp手枪) |
-| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" loading="lazy"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
-|  | <img class="legend" src="/mio/物品/权限卡/一级科研权限卡.webp" alt="一级科研权限卡" loading="lazy"> | [一级科研权限卡](/items/#一级科研权限卡) |
+| 装备栏 | <img class="legend" src="/mio/物品/杂项/科研人员ID.webp" alt="科研人员ID卡" width="256" height="256" loading="lazy" decoding="async"> | [科研人员ID卡](/items/#科研人员id卡) |
+| 武器 | <img class="legend" src="/mio/武器/usp.webp" alt="USP手枪" width="256" height="256" loading="lazy" decoding="async"> | [USP手枪](/items/#usp手枪) |
+| 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" width="256" height="256" loading="lazy" decoding="async"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
+|  | <img class="legend" src="/mio/物品/权限卡/一级科研权限卡.webp" alt="一级科研权限卡" width="256" height="256" loading="lazy" decoding="async"> | [一级科研权限卡](/items/#一级科研权限卡) |
 
 ## 属性
 

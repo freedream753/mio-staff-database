@@ -6,7 +6,7 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 
 # Children of The Scarlet King<br>深红王之子
 
-<img class="faction-logo" src="/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp" alt="Children of The Scarlet King 深红王之子 阵营标识" loading="lazy">
+<img class="faction-logo" src="/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp" alt="Children of The Scarlet King 深红王之子 阵营标识" width="192" height="192" fetchpriority="high" decoding="async">
 
 深红王之子是一个小而危险的组织，他们的多数成员由前蛇之手人员构成，极端信奉SCP-001『深红之王』。
 
@@ -32,8 +32,8 @@ icon: "/mio/阵营图标/%E6%B7%B1%E7%BA%A2%E7%8E%8B%E4%B9%8B%E5%AD%90.webp"
 
 |  |  |  |
 | --- | --- | --- |
-| <img class="legend" src="/mio/武器/syringe_poison.webp" alt="污秽深红之血" loading="lazy"> | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
-| <img class="legend" src="/mio/武器/syringe_scarlet.webp" alt="纯净深红之血" loading="lazy"> | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |
+| <img class="legend" src="/mio/武器/syringe_poison.webp" alt="污秽深红之血" width="256" height="256" loading="lazy" decoding="async"> | 污秽深红之血<br> | 可能造成使用者持续流血和虚弱状态 |
+| <img class="legend" src="/mio/武器/syringe_scarlet.webp" alt="纯净深红之血" width="256" height="256" loading="lazy" decoding="async"> | 纯净深红之血 | 短时间内获得子弹抗性和伤害加成 |
 
 </div>
 
