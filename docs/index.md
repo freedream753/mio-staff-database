@@ -85,7 +85,7 @@ function toggle(i) {
   <div class="home-intro-col">
     <section class="home-intro">
       <div class="home-intro-head">
-        <img class="home-logo" src="/apple-touch-icon.png" alt="RXSEND MIO服 档案库徽标" width="72" height="72">
+        <img class="home-logo" src="/apple-touch-icon.png" alt="RXSEND MIO服 档案库徽标" width="56" height="56">
         <div class="home-intro-head-text">
           <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
           <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
