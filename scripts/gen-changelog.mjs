@@ -101,12 +101,12 @@ function readDiffByHash() {
     const hash = seg.slice(0, nl).trim()
     if (!/^[0-9a-f]{40}$/.test(hash)) continue
     const changed = []
+    const summaries = []
     for (const line of seg.slice(nl + 1).split('\n')) {
-      // @@ hunk 头行尾摘要 = 变更点前最近一行内容：纯数值行修复（如「| 等级 | 455 |」）
-      // 的增删行不含实体名，靠摘要行命中所属实体
+      // @@ hunk 头行尾摘要 = 变更点前最近一行内容，单独存放（兜底匹配用，见 entitiesOf）
       if (line.startsWith('@@')) {
         const summary = line.replace(/^@@[^@]*@@/, '').trim()
-        if (summary) changed.push(summary)
+        if (summary) summaries.push(summary)
         continue
       }
       // 排除 diff 头（+++ / ---），保留真实增删行内容
@@ -114,7 +114,7 @@ function readDiffByHash() {
         changed.push(line.slice(1))
       }
     }
-    map.set(hash, changed)
+    map.set(hash, { changed, summaries })
   }
   return map
 }
@@ -184,19 +184,26 @@ function buildEntityIndex() {
   return index.sort((a, b) => b.name.length - a.name.length)
 }
 
-// 从 diff 变更行中匹配实体，得到具体页面链接（按名字长度降序去重，上限 MAX_LINKS）
-function entitiesOf(changedLines, entities) {
-  const text = changedLines.join('\n')
+// 实体匹配：按名字长度降序去重，上限 MAX_LINKS
+function matchEntities(text, entities) {
   const picked = []
   const seen = new Set()
   for (const e of entities) {
-    if (text.includes(e.name) && !seen.has(e.label)) {
-      seen.add(e.label)
+    if (text.includes(e.name) && !seen.has(e.name)) {
+      seen.add(e.name)
       picked.push({ label: e.name, url: e.url })
       if (picked.length >= MAX_LINKS) break
     }
   }
   return picked
+}
+
+// 从 diff 匹配实体：增删行优先（准确代表本次改动）；@@ 摘要行仅兜底
+// （摘要 = 变更点前最近一行，可能混入相邻阵营块文本，误报风险高）
+function entitiesOf(changedLines, summaries, entities) {
+  const picked = matchEntities(changedLines.join('\n'), entities)
+  if (picked.length) return picked
+  return summaries.length ? matchEntities(summaries.join('\n'), entities) : []
 }
 
 function main() {
@@ -222,9 +229,9 @@ function main() {
   for (const m of metas) {
     const files = filesByHash.get(m.hash) || []
     if (!files.length) continue // 理论不可达：-- 路径过滤已限定 src/
-    const changedLines = diffByHash.get(m.hash) || []
+    const diffData = diffByHash.get(m.hash) || { changed: [], summaries: [] }
     // 具体页优先：diff 变更行命中的实体（角色/物品/事件/阵营）；无命中回退板块落地页
-    const entityLinks = entitiesOf(changedLines, entities)
+    const entityLinks = entitiesOf(diffData.changed, diffData.summaries, entities)
     const links = entityLinks.length ? entityLinks : sectionLinksOf(files)
     items.push({
       date: m.date,
