@@ -17,7 +17,7 @@ function copyQQ() {
 // 更新日志详情自适应展开：桌面端面板高度由右栏拉伸锁定，展开详情不得改变容器高度
 // 策略：挂载时全部收起，测定详情可用总高度（预算）并锁定；自动展开最新的几条；
 // 手动展开超预算时从最早展开的开始回收。展开/收起由 grid 行高过渡平滑呈现
-const updates = changelog
+const updates = changelog.slice(0, 5)
 const expanded = ref(updates.map(() => false))
 const updatesRef = ref(null)
 const tlRef = ref(null)
@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
   <section ref="updatesRef" class="home-updates">
     <div class="home-panel-head">
       <span class="home-panel-title">更新日志</span>
-      <a class="home-panel-more" href="/meta/announcements">查看全部公告</a>
+      <a class="home-panel-more" href="/meta/announcements">查看更新日志</a>
     </div>
     <section ref="tlRef" class="home-tl">
       <div v-for="(item, i) in updates" :key="i" class="home-tl-item">
@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
       <span class="home-card-title">站务中心</span>
       <span class="home-card-count">条例 · 格式 · 公告</span>
     </span>
-    <span class="home-card-desc">使用条例、内容格式指导、开发计划、站长公告与全站页面导航汇总</span>
+    <span class="home-card-desc">使用条例、内容格式指导、开发计划、更新日志与全站页面导航汇总</span>
   </a>
 </section>
 

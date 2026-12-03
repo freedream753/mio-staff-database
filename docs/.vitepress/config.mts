@@ -8,7 +8,7 @@ const META_ITEMS = [
   { text: 'Wiki使用条例', link: '/meta/rules' },
   { text: '内容格式指导', link: '/meta/format' },
   { text: '未来开发计划', link: '/meta/roadmap' },
-  { text: '站长公告专区', link: '/meta/announcements' },
+  { text: '更新日志', link: '/meta/announcements' },
   { text: '站点页面导航', link: '/meta/navigation' },
   { text: '投稿指南', link: '/guides/contribution' },
 ];

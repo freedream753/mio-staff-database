@@ -378,6 +378,14 @@
   white-space: pre-line; /* 提交正文可能为多行文本，按原始换行展示 */
 }
 
+/* 更新日志页（/meta/announcements）：静态展示复用时间轴样式，无展开交互 */
+.meta-changelog .home-tl-title {
+  cursor: default;
+}
+.meta-changelog .home-tl-text {
+  margin-top: 4px;
+}
+
 /* ---------- 区块标题：中文标题 + 延伸细线 ---------- */
 .home-sec-head {
   display: flex;
