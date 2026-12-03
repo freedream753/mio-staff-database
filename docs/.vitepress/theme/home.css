@@ -519,10 +519,16 @@
 
 /* ---------- 响应式：1440 笔记本 / 960 平板 / 640 手机 ---------- */
 @media (max-width: 960px) {
-  /* 顶部双栏改为纵向堆叠：简介面板在前、更新日志在后由 DOM 顺序决定（更新日志优先） */
+  /* 顶部双栏改为纵向堆叠；手机端顺序（站务指定）：站点简介（含浏览档案/参与共创）在前、更新日志在后 */
   .home-top {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+  .home-intro-col {
+    order: 1;
+  }
+  .home-updates {
+    order: 2;
   }
   .home-updates,
   .home-intro {
