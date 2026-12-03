@@ -5,6 +5,9 @@ sidebar: false
 
 <script setup>
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
+// 更新日志数据：由 scripts/gen-changelog.mjs 在构建前从 git 提交历史生成
+// （仅保留改动过 src/ 源数据的提交：报告错误、新增角色、数据修正等内容更改）
+import changelog from './.vitepress/generated/changelog.json'
 // QQ 群：链接为 QQ 群官网加群组件生成的官方加群链接（qun.qq.com），
 // 点击时同时复制群号作兜底（PC 端会打开官方加群页，手机端唤起 QQ 加群）
 function copyQQ() {
@@ -14,7 +17,8 @@ function copyQQ() {
 // 更新日志详情自适应展开：桌面端面板高度由右栏拉伸锁定，展开详情不得改变容器高度
 // 策略：挂载时全部收起，测定详情可用总高度（预算）并锁定；自动展开最新的几条；
 // 手动展开超预算时从最早展开的开始回收。展开/收起由 grid 行高过渡平滑呈现
-const expanded = ref([false, false, false, false, false])
+const updates = changelog
+const expanded = ref(updates.map(() => false))
 const updatesRef = ref(null)
 const tlRef = ref(null)
 const textEls = [] // 各条目详情内容元素（测量内容高度用）
@@ -135,54 +139,14 @@ onBeforeUnmount(() => {
       <a class="home-panel-more" href="/meta/announcements">查看全部公告</a>
     </div>
     <section ref="tlRef" class="home-tl">
-      <div class="home-tl-item">
-        <span class="home-tl-date">2026-11-29</span>
+      <div v-for="(item, i) in updates" :key="i" class="home-tl-item">
+        <span class="home-tl-date">{{ item.date }}</span>
         <span class="home-tl-body">
-          <button class="home-tl-title" type="button" @click="toggle(0)" :aria-expanded="!!expanded[0]">
-            事件阵营档案升级<span class="home-tl-tag">事件</span>
-            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[0] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          <button class="home-tl-title" type="button" @click="toggle(i)" :aria-expanded="!!expanded[i]">
+            {{ item.title }}<span class="home-tl-tag">{{ item.tag }}</span>
+            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[i] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" :class="{ 'is-open': expanded[0] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[0] = el)">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span></span>
-        </span>
-      </div>
-      <div class="home-tl-item">
-        <span class="home-tl-date">2026-11-29</span>
-        <span class="home-tl-body">
-          <button class="home-tl-title" type="button" @click="toggle(1)" :aria-expanded="!!expanded[1]">
-            5K模式独立板块<span class="home-tl-tag">板块</span>
-            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[1] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          <span class="home-tl-text" :class="{ 'is-open': expanded[1] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[1] = el)">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span></span>
-        </span>
-      </div>
-      <div class="home-tl-item">
-        <span class="home-tl-date">2026-11-28</span>
-        <span class="home-tl-body">
-          <button class="home-tl-title" type="button" @click="toggle(2)" :aria-expanded="!!expanded[2]">
-            站务板块上线<span class="home-tl-tag">站务</span>
-            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[2] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          <span class="home-tl-text" :class="{ 'is-open': expanded[2] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[2] = el)">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span></span>
-        </span>
-      </div>
-      <div class="home-tl-item">
-        <span class="home-tl-date">2026-11-25</span>
-        <span class="home-tl-body">
-          <button class="home-tl-title" type="button" @click="toggle(3)" :aria-expanded="!!expanded[3]">
-            全站数据迁移完成<span class="home-tl-tag">数据</span>
-            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[3] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          <span class="home-tl-text" :class="{ 'is-open': expanded[3] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[3] = el)">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span></span>
-        </span>
-      </div>
-      <div class="home-tl-item">
-        <span class="home-tl-date">2026-11-20</span>
-        <span class="home-tl-body">
-          <button class="home-tl-title" type="button" @click="toggle(4)" :aria-expanded="!!expanded[4]">
-            站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span>
-            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[4] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          <span class="home-tl-text" :class="{ 'is-open': expanded[4] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[4] = el)">转载或引用站内内容时，请以相同协议署名并附来源链接。</span></span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[i] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[i] = el)">{{ item.detail }}</span></span>
         </span>
       </div>
     </section>

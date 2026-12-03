@@ -375,6 +375,7 @@
   display: block;
   overflow: hidden;
   min-height: 0;
+  white-space: pre-line; /* 提交正文可能为多行文本，按原始换行展示 */
 }
 
 /* ---------- 区块标题：中文标题 + 延伸细线 ---------- */
