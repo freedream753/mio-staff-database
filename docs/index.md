@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
       </div>
       <p class="home-intro-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
       <div class="home-stat-row" aria-label="站点数据统计">
-        <span class="home-stat-item"><span class="home-stat-num-mini">275</span>名角色</span>
+        <span class="home-stat-item"><span class="home-stat-num-mini">276</span>名角色</span>
         <span class="home-stat-item"><span class="home-stat-num-mini">39</span>个事件</span>
         <span class="home-stat-item"><span class="home-stat-num-mini">167</span>件物品</span>
       </div>
@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
         </svg>
       </span>
       <span class="home-card-title">角色档案</span>
-      <span class="home-card-count">275 名角色 · 61 个阵营</span>
+      <span class="home-card-count">276 名角色 · 61 个阵营</span>
     </span>
     <span class="home-card-desc">开局阵营、基金会支援、外部势力与事件角色，含技能、快捷键与基础数据；5K模式角色经顶部导航「5K」入口访问</span>
   </a>

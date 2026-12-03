@@ -3,6 +3,13 @@ docs/.vitepress/dist/
 docs/.vitepress/cache/
 *.log
 
+# Obsidian 编辑器配置（从 MIO服规则解释ai 复制，本地使用，不入库）
+.obsidian/
+src/RXSEND MIO服 WIKI/RXSEND_MIO_WIKI/
+
+# 根目录临时截图（非站点文件）
+/*.png
+
 # 代理工作产物（非站点文件，不入库）
 .workbuddy/
 .screenshots/
