@@ -392,6 +392,8 @@
 .home-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  /* 两行行高均分，保证四张卡片同宽同高 */
+  grid-auto-rows: 1fr;
   gap: 14px;
   margin-top: 20px;
 }
@@ -526,6 +528,8 @@
 @media (max-width: 768px) {
   .home-grid {
     grid-template-columns: 1fr;
+    /* 单列布局取消行均分，各行恢复内容高度 */
+    grid-auto-rows: auto;
   }
   .home-community-links {
     grid-template-columns: 1fr;
