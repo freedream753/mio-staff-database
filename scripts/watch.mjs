@@ -25,6 +25,9 @@ const rebuild = () => {
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/parse-wiki.mjs')], { stdio: 'inherit' });
   console.log(`[${now()}] 重建${r.status === 0 ? '完成' : `失败（exit ${r.status}）`}`);
   running = false;
+  /* dirty 分支当前不可达：spawnSync 同步阻塞事件循环，watcher 回调只能在
+     running 复位后处理（走下方防抖路径，行为等价）。保留此机制：
+     未来 spawnSync 改为异步 spawn 时，重建期间的变更事件将依赖 dirty 合并 */
   if (dirty) {
     dirty = false;
     rebuild();
@@ -32,7 +35,9 @@ const rebuild = () => {
 };
 
 fs.watch(SRC, { recursive: true }, (_event, filename) => {
-  if (filename && !String(filename).endsWith('.md')) return;
+  // filename 为 null 的事件（Windows 下目录级变更偶发）直接忽略：
+  // 真实 .md 变更几乎总会伴随带文件名的事件触发重建，null 事件只带来无谓空转
+  if (!filename || !String(filename).endsWith('.md')) return;
   if (running) {
     dirty = true;
     return;

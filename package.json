@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "predev": "node scripts/parse-wiki.mjs",
+    "predocs:dev": "node scripts/parse-wiki.mjs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "parse": "node scripts/parse-wiki.mjs",

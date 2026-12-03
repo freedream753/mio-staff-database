@@ -965,8 +965,14 @@ fs.writeFileSync(path.join(outRoot, '.vitepress/factions.json'), JSON.stringify(
 {
   const OVERRIDES_DIR = path.join(ROOT, 'src/overrides/pages');
   const norm = (p) => p.replaceAll('\\', '/');
-  // 注册表校验：禁覆盖名单 / sanitize 一致性 / 源文件存在性
+  // 首段必须是已知命名空间：否则页面会落进 audit 全站校验（固定目录清单）之外的盲区
+  const ALLOWED_ROOTS = new Set(['characters', 'factions', 'events', 'items', '5k']);
+  // 注册表校验：命名空间 / 禁覆盖名单 / sanitize 一致性 / 源文件存在性
   for (const rel of WHITELIST_PAGES.map(norm)) {
+    if (!ALLOWED_ROOTS.has(rel.split('/')[0])) {
+      console.error(`白名单配置错误：${rel} 首段命名空间不在 ${[...ALLOWED_ROOTS].join('/')} 之内（避免逃过 audit 全站守护）`);
+      process.exit(1);
+    }
     if (PROTECTED_PAGES.includes(rel)) {
       console.error(`白名单配置错误：${rel} 属于禁覆盖名单（落地页与统计守护依赖脚本生成）`);
       process.exit(1);
