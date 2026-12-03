@@ -26,15 +26,15 @@
 .home-top {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 8px;
   align-items: stretch;
 }
 /* 右栏纵向拆分：上面板（标识+图标）自然高度，下面板（按钮+搜索）弹性撑满剩余空间 */
 .home-intro-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 .home-intro-col .home-intro:last-child {
   flex: 1;
@@ -48,7 +48,7 @@
   border-radius: var(--radius-card);
   background-color: var(--vp-c-bg-elv);
   overflow: hidden;
-  padding: 24px 28px;
+  padding: 16px 22px;
 }
 .home-updates::before,
 .home-intro::before {
@@ -60,11 +60,15 @@
   height: 3px;
   background: var(--mio-red);
 }
+/* 下面板（操作栏）不需要红标 */
+.home-intro-col .home-intro:last-child::before {
+  display: none;
+}
 .home-updates {
   animation: mio-fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   /* 更新日志面板上下收窄 */
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 .home-intro {
   animation: mio-fadeUp 0.5s 0.08s cubic-bezier(0.22, 0.61, 0.36, 1) both;
@@ -75,10 +79,10 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin: 0 0 4px;
+  margin: 0 0 2px;
 }
 .home-panel-title {
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--vp-c-text-1);
   letter-spacing: 0.02em;
@@ -104,13 +108,13 @@
 .home-intro-head {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
 }
 .home-logo {
   flex: none;
   display: block;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
 }
 .home-eyebrow {
   font-family: var(--vp-font-family-mono);
@@ -118,10 +122,10 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--mio-red);
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 .home-hero-title {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -133,9 +137,9 @@
 
 /* ---------- 简介面板：副标题（灰色弱化） + 统计横排 + 行动按钮行 ---------- */
 .home-intro-sub {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--vp-c-text-2);
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 }
 /* 统计横排：红色数字 + 默认色文字 */
 .home-stat-row {
@@ -143,16 +147,16 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 20px;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 .home-stat-item {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--vp-c-text-1);
   white-space: nowrap;
 }
 .home-stat-num-mini {
   font-family: var(--vp-font-family-mono);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--vp-c-brand-1);
   margin-right: 4px;
@@ -161,12 +165,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .home-intro-actions .home-btn {
-  height: 40px;
-  padding: 0 18px;
-  font-size: 14px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13.5px;
 }
 
 /* ---------- 按钮：正常 / 悬停 / 按下状态 ---------- */
@@ -205,12 +209,14 @@
   transform: translateY(1px);
 }
 
-/* ---------- 简介中部：搜索框撑满整行 ---------- */
+/* ---------- 简介中部：搜索框撑满整行（高度同步收紧） ---------- */
 .home-intro-mid {
-  margin-top: 16px;
+  margin-top: 10px;
 }
 .home-intro-mid .home-search {
   width: 100%;
+  height: 38px;
+  min-width: 0;
 }
 
 /* ---------- 社交按钮条：四等分纯图标色块、纯色扁平（悬停显示文字提示，参考外部 wiki 社交按钮排布，去除渐变/立体装饰） ---------- */
@@ -218,13 +224,13 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 .home-social-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
+  height: 42px;
   border: none;
   border-radius: var(--radius-control);
   background: var(--social-bg, var(--vp-c-text-2));
@@ -270,7 +276,7 @@
   display: grid;
   grid-template-columns: 104px 1fr;
   gap: 20px;
-  padding: 7px 0 7px 28px;
+  padding: 4px 0 4px 28px;
 }
 /* 时间轴竖线与节点 */
 .home-tl-item::before {
@@ -283,17 +289,17 @@
   background: var(--vp-c-border);
 }
 .home-tl-item:first-child::before {
-  top: 24px;
+  top: 20px;
 }
 .home-tl-item:last-child::before {
   bottom: auto;
-  height: 24px;
+  height: 20px;
 }
 .home-tl-item::after {
   content: "";
   position: absolute;
   left: 1.5px;
-  top: 24px;
+  top: 20px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -302,7 +308,7 @@
 }
 .home-tl-date {
   font-family: var(--vp-font-family-mono);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--vp-c-text-3);
   padding-top: 2px;
@@ -322,7 +328,7 @@
   border: none;
   padding: 0;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--vp-c-text-1);
   text-align: left;
@@ -366,7 +372,7 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin: 56px 0 24px;
+  margin: 32px 0 16px;
 }
 .home-sec-head::after {
   content: "";
@@ -391,10 +397,10 @@
 .home-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--vp-c-border);
   border-radius: var(--radius-card);
-  padding: 22px 24px;
+  padding: 16px 20px;
   background: var(--vp-c-bg-soft);
   transition: border-color 0.2s ease, background-color 0.2s ease,
     transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -412,15 +418,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 .home-card-icon {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-control);
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
@@ -432,13 +438,13 @@
   color: var(--vp-c-text-3);
 }
 .home-card-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--vp-c-text-1);
 }
 .home-card-desc {
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--vp-c-text-2);
 }
 
@@ -507,10 +513,7 @@
   }
   .home-updates,
   .home-intro {
-    padding: 22px 24px;
-  }
-  .home-stat {
-    padding: 20px 24px;
+    padding: 16px 20px;
   }
   .home-community {
     grid-template-columns: 1fr;
@@ -530,15 +533,15 @@
 @media (max-width: 640px) {
   .home-updates,
   .home-intro {
-    padding: 20px;
+    padding: 14px 18px;
   }
   /* 徽标窄屏缩小，避免挤压标题 */
   .home-intro-head {
-    gap: 14px;
+    gap: 12px;
   }
   .home-logo {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
   }
   .home-hero-title {
     font-size: 22px;
