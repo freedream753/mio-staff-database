@@ -22,13 +22,22 @@
   }
 }
 
-/* ---------- 顶部双栏：左更新日志 1.25fr / 右简介面板 1fr ---------- */
+/* ---------- 顶部双栏：左更新日志 1.25fr / 右简介列（上下两面板） 1fr ---------- */
 .home-top {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 16px;
   margin-top: 16px;
   align-items: stretch;
+}
+/* 右栏纵向拆分：上面板（标识+图标）自然高度，下面板（按钮+搜索）弹性撑满剩余空间 */
+.home-intro-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.home-intro-col .home-intro:last-child {
+  flex: 1;
 }
 
 /* ---------- 面板通用：暗底 + 细边框，左上角红色档案标记 ---------- */
@@ -138,7 +147,7 @@
 }
 .home-stat-item {
   font-size: 14px;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-1);
   white-space: nowrap;
 }
 .home-stat-num-mini {

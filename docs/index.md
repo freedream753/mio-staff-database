@@ -81,54 +81,58 @@ function toggle(i) {
     </section>
   </section>
 
-  <!-- 右栏：站点简介 -->
-  <section class="home-intro">
-    <div class="home-intro-head">
-      <img class="home-logo" src="/apple-touch-icon.png" alt="RXSEND MIO服 档案库徽标" width="72" height="72">
-      <div class="home-intro-head-text">
-        <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
-        <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
+  <!-- 右栏：上=站点标识面板（徽标+标题/副标题/统计/四图标） 下=操作面板（按钮/搜索框） -->
+  <div class="home-intro-col">
+    <section class="home-intro">
+      <div class="home-intro-head">
+        <img class="home-logo" src="/apple-touch-icon.png" alt="RXSEND MIO服 档案库徽标" width="72" height="72">
+        <div class="home-intro-head-text">
+          <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
+          <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
+        </div>
       </div>
-    </div>
-    <p class="home-intro-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
-    <div class="home-stat-row" aria-label="站点数据统计">
-      <span class="home-stat-item"><span class="home-stat-num-mini">275</span>名角色</span>
-      <span class="home-stat-item"><span class="home-stat-num-mini">39</span>个事件</span>
-      <span class="home-stat-item"><span class="home-stat-num-mini">167</span>件物品</span>
-    </div>
-    <div class="home-intro-actions">
-      <a class="home-btn home-btn-primary" href="/characters/">浏览档案</a>
-      <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
-    </div>
-    <div class="home-intro-mid">
-      <HomeHeroSearch />
-    </div>
-    <div class="home-social">
-      <a class="home-social-btn home-social-mail" href="mailto:w304414784@163.com" title="邮件联系 w304414784@163.com" aria-label="邮件联系 w304414784@163.com">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5.5" width="18" height="13" rx="2" />
-          <path d="m4 7 8 6 8-6" />
-        </svg>
-      </a>
-      <a class="home-social-btn home-social-qq" href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=1138298769&card_type=group&source=qrcode" @click="copyQQ" title="QQ群 1138298769（点击跳转并复制群号）" aria-label="QQ群 1138298769，点击跳转并复制群号">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673" />
-        </svg>
-      </a>
-      <a class="home-social-btn home-social-bili" href="https://space.bilibili.com/1775098122" target="_blank" rel="noopener noreferrer" title="哔哩哔哩空间主页" aria-label="哔哩哔哩空间主页">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7.2 3.8 10 7M16.8 3.8 14 7" />
-          <rect x="3" y="7" width="18" height="12.5" rx="2.5" />
-          <path d="M8.3 12.2v2.4M15.7 12.2v2.4" />
-        </svg>
-      </a>
-      <a class="home-social-btn home-social-github" href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer" title="GitHub 仓库 mio-staff-database" aria-label="GitHub 仓库 mio-staff-database">
-        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-        </svg>
-      </a>
-    </div>
-  </section>
+      <p class="home-intro-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
+      <div class="home-stat-row" aria-label="站点数据统计">
+        <span class="home-stat-item"><span class="home-stat-num-mini">275</span>名角色</span>
+        <span class="home-stat-item"><span class="home-stat-num-mini">39</span>个事件</span>
+        <span class="home-stat-item"><span class="home-stat-num-mini">167</span>件物品</span>
+      </div>
+      <div class="home-social">
+        <a class="home-social-btn home-social-mail" href="mailto:w304414784@163.com" title="邮件联系 w304414784@163.com" aria-label="邮件联系 w304414784@163.com">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5.5" width="18" height="13" rx="2" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
+        </a>
+        <a class="home-social-btn home-social-qq" href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=1138298769&card_type=group&source=qrcode" @click="copyQQ" title="QQ群 1138298769（点击跳转并复制群号）" aria-label="QQ群 1138298769，点击跳转并复制群号">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673" />
+          </svg>
+        </a>
+        <a class="home-social-btn home-social-bili" href="https://space.bilibili.com/1775098122" target="_blank" rel="noopener noreferrer" title="哔哩哔哩空间主页" aria-label="哔哩哔哩空间主页">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.2 3.8 10 7M16.8 3.8 14 7" />
+            <rect x="3" y="7" width="18" height="12.5" rx="2.5" />
+            <path d="M8.3 12.2v2.4M15.7 12.2v2.4" />
+          </svg>
+        </a>
+        <a class="home-social-btn home-social-github" href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer" title="GitHub 仓库 mio-staff-database" aria-label="GitHub 仓库 mio-staff-database">
+          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+          </svg>
+        </a>
+      </div>
+    </section>
+    <section class="home-intro">
+      <div class="home-intro-actions">
+        <a class="home-btn home-btn-primary" href="/characters/">浏览档案</a>
+        <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
+      </div>
+      <div class="home-intro-mid">
+        <HomeHeroSearch />
+      </div>
+    </section>
+  </div>
 
 </div>
 
