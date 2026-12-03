@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "predocs:dev": "node scripts/parse-wiki.mjs",
+    "predocs:dev": "node scripts/parse-wiki.mjs && node scripts/gen-changelog.mjs",
     "docs:build": "vitepress build docs",
+    "predocs:build": "node scripts/gen-changelog.mjs",
     "docs:preview": "vitepress preview docs",
     "parse": "node scripts/parse-wiki.mjs",
+    "changelog": "node scripts/gen-changelog.mjs",
     "parse:watch": "node scripts/watch.mjs",
     "audit": "node scripts/audit.mjs",
     "golden": "node scripts/golden-check.mjs",
