@@ -122,12 +122,31 @@
   padding: 0 !important;
 }
 
-/* ---------- 简介面板：副标题 + 行动按钮行 ---------- */
+/* ---------- 简介面板：副标题（灰色弱化） + 统计横排 + 行动按钮行 ---------- */
 .home-intro-sub {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  margin: 12px 0 0;
+}
+/* 统计横排：红色数字 + 默认色文字 */
+.home-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  margin-top: 10px;
+}
+.home-stat-item {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+.home-stat-num-mini {
+  font-family: var(--vp-font-family-mono);
   font-size: 15px;
   font-weight: 700;
-  color: var(--vp-c-text-1);
-  margin: 12px 0 0;
+  color: var(--vp-c-brand-1);
+  margin-right: 4px;
 }
 .home-intro-actions {
   display: flex;
@@ -177,32 +196,12 @@
   transform: translateY(1px);
 }
 
-/* ---------- 简介中部：搜索框 + 迷你统计条同行 ---------- */
+/* ---------- 简介中部：搜索框撑满整行 ---------- */
 .home-intro-mid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  align-items: stretch;
   margin-top: 16px;
 }
-/* 迷你统计：等宽小字三行，与图示「275名角色…」小格对应 */
-.home-stat-mini {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  padding: 8px 14px;
-  border: 1px solid var(--vp-c-border);
-  border-radius: var(--radius-control);
-  background: var(--vp-c-bg-soft);
-}
-.home-stat-line {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  color: var(--vp-c-text-2);
-  white-space: nowrap;
+.home-intro-mid .home-search {
+  width: 100%;
 }
 
 /* ---------- 社交按钮条：四等分纯图标色块、纯色扁平（悬停显示文字提示，参考外部 wiki 社交按钮排布，去除渐变/立体装饰） ---------- */
@@ -250,17 +249,6 @@
 }
 .dark .home-social-github {
   --social-bg: #343b46;
-}
-
-/* ---------- 档案编号：面板收尾行 ---------- */
-.home-intro-file {
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--vp-c-text-3);
-  margin: 14px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--vp-c-border);
 }
 
 /* ---------- 更新日志：档案时间轴（置于左栏面板内） ---------- */
@@ -555,15 +543,6 @@
   }
   .home-btn {
     justify-content: center;
-  }
-  /* 中部行改纵向堆叠：搜索框占满，统计条横排 */
-  .home-intro-mid {
-    grid-template-columns: 1fr;
-  }
-  .home-stat-mini {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px 16px;
   }
   /* 社交按钮 2×2 铺满 */
   .home-social {
