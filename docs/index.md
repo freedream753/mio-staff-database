@@ -3,19 +3,72 @@ layout: page
 sidebar: false
 ---
 
+<script setup>
+import { ref } from 'vue'
+// QQ 群号一键复制：点击后写入剪贴板，短暂显示「已复制」后恢复
+const qqCopied = ref(false)
+function copyQQ() {
+  navigator.clipboard?.writeText('1138298769').then(() => {
+    qqCopied.value = true
+    setTimeout(() => { qqCopied.value = false }, 1500)
+  }).catch(() => {})
+}
+</script>
+
 <div class="home-page">
 
 <!-- ============ Hero ============ -->
 <section class="home-hero">
   <div class="home-hero-inner">
-    <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
-    <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
+    <div class="home-hero-head">
+      <img class="home-logo" src="/apple-touch-icon.png" alt="RXSEND MIO服 档案库徽标" width="88" height="88">
+      <div class="home-hero-head-text">
+        <p class="home-eyebrow">开放式玩家社区数字档案馆</p>
+        <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
+      </div>
+    </div>
     <p class="home-hero-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
     <p class="home-hero-intro">一个由玩家社区共同维护的开放式资料档案库，致力于整理、记录和保存 MIO 世界中的各类资料。所有数据整理自游戏实测、RXSEND WIKI 及网络公开资料，以服务器内实际更新为准。</p>
     <div class="home-hero-actions">
       <HomeHeroSearch />
       <a class="home-btn home-btn-primary" href="/characters/">浏览档案</a>
       <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
+    </div>
+    <div class="home-social">
+      <a class="home-social-btn home-social-mail" href="mailto:w304414784@163.com">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5.5" width="18" height="13" rx="2" />
+          <path d="m4 7 8 6 8-6" />
+        </svg>
+        <span>邮件联系</span>
+        <span class="home-social-val">w304414784@163.com</span>
+      </a>
+      <button class="home-social-btn home-social-qq" type="button" @click="copyQQ" aria-label="点击复制QQ群号">
+        <svg class="home-social-qq-icon" viewBox="0 0 24 24" width="18" height="18">
+          <ellipse cx="12" cy="10.8" rx="6.3" ry="7.3" fill="currentColor" />
+          <ellipse cx="5.9" cy="12.6" rx="1.5" ry="3" fill="currentColor" />
+          <ellipse cx="18.1" cy="12.6" rx="1.5" ry="3" fill="currentColor" />
+          <ellipse cx="12" cy="13.8" rx="4.1" ry="4.6" class="qq-belly" />
+          <ellipse cx="9.3" cy="19.8" rx="2.1" ry="1" fill="currentColor" />
+          <ellipse cx="14.7" cy="19.8" rx="2.1" ry="1" fill="currentColor" />
+        </svg>
+        <span>QQ群</span>
+        <span class="home-social-val">{{ qqCopied ? '已复制' : '1138298769' }}</span>
+      </button>
+      <a class="home-social-btn home-social-bili" href="https://space.bilibili.com/1775098122" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.2 3.8 10 7M16.8 3.8 14 7" />
+          <rect x="3" y="7" width="18" height="12.5" rx="2.5" />
+          <path d="M8.3 12.2v2.4M15.7 12.2v2.4" />
+        </svg>
+        <span>哔哩哔哩主页</span>
+      </a>
+      <a class="home-social-btn home-social-github" href="https://github.com/freedream753/mio-staff-database" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+        </svg>
+        <span>GitHub 仓库</span>
+      </a>
     </div>
     <p class="home-hero-file">档案编号 RX-MIO-2026 · CC BY-SA 3.0 协议发布</p>
   </div>
@@ -36,6 +89,51 @@ sidebar: false
     <span class="home-stat-label">件物品</span>
   </div>
 </section>
+
+<!-- ============ 最近更新 ============ -->
+<div class="home-sec-head">
+  <span class="home-sec-zh">最近更新</span>
+</div>
+
+<section class="home-tl">
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-29</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">事件阵营档案升级<span class="home-tl-tag">事件</span></span>
+      <span class="home-tl-text">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span>
+    </span>
+  </div>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-29</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">5K模式独立板块<span class="home-tl-tag">板块</span></span>
+      <span class="home-tl-text">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span>
+    </span>
+  </div>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-28</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">站务板块上线<span class="home-tl-tag">站务</span></span>
+      <span class="home-tl-text">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
+    </span>
+  </div>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-25</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">全站数据迁移完成<span class="home-tl-tag">数据</span></span>
+      <span class="home-tl-text">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span>
+    </span>
+  </div>
+  <div class="home-tl-item">
+    <span class="home-tl-date">2026-11-20</span>
+    <span class="home-tl-body">
+      <span class="home-tl-title">站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span></span>
+      <span class="home-tl-text">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
+    </span>
+  </div>
+</section>
+
+<p class="home-more"><a href="/meta/announcements">查看全部公告</a></p>
 
 <!-- ============ 核心功能导航 ============ -->
 <div class="home-sec-head">
@@ -99,51 +197,6 @@ sidebar: false
     <span class="home-card-desc">使用条例、内容格式指导、开发计划、站长公告与全站页面导航汇总</span>
   </a>
 </section>
-
-<!-- ============ 最近更新 ============ -->
-<div class="home-sec-head">
-  <span class="home-sec-zh">最近更新</span>
-</div>
-
-<section class="home-tl">
-  <div class="home-tl-item">
-    <span class="home-tl-date">2026-11-29</span>
-    <span class="home-tl-body">
-      <span class="home-tl-title">事件阵营档案升级<span class="home-tl-tag">事件</span></span>
-      <span class="home-tl-text">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span>
-    </span>
-  </div>
-  <div class="home-tl-item">
-    <span class="home-tl-date">2026-11-29</span>
-    <span class="home-tl-body">
-      <span class="home-tl-title">5K模式独立板块<span class="home-tl-tag">板块</span></span>
-      <span class="home-tl-text">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span>
-    </span>
-  </div>
-  <div class="home-tl-item">
-    <span class="home-tl-date">2026-11-28</span>
-    <span class="home-tl-body">
-      <span class="home-tl-title">站务板块上线<span class="home-tl-tag">站务</span></span>
-      <span class="home-tl-text">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
-    </span>
-  </div>
-  <div class="home-tl-item">
-    <span class="home-tl-date">2026-11-25</span>
-    <span class="home-tl-body">
-      <span class="home-tl-title">全站数据迁移完成<span class="home-tl-tag">数据</span></span>
-      <span class="home-tl-text">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span>
-    </span>
-  </div>
-  <div class="home-tl-item">
-    <span class="home-tl-date">2026-11-20</span>
-    <span class="home-tl-body">
-      <span class="home-tl-title">站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span></span>
-      <span class="home-tl-text">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
-    </span>
-  </div>
-</section>
-
-<p class="home-more"><a href="/meta/announcements">查看全部公告</a></p>
 
 <!-- ============ 社区共创 ============ -->
 <div class="home-sec-head">
