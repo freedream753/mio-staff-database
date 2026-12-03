@@ -91,17 +91,17 @@ function toggle(i) {
       </div>
     </div>
     <p class="home-intro-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
+    <div class="home-stat-row" aria-label="站点数据统计">
+      <span class="home-stat-item"><span class="home-stat-num-mini">275</span>名角色</span>
+      <span class="home-stat-item"><span class="home-stat-num-mini">39</span>个事件</span>
+      <span class="home-stat-item"><span class="home-stat-num-mini">167</span>件物品</span>
+    </div>
     <div class="home-intro-actions">
       <a class="home-btn home-btn-primary" href="/characters/">浏览档案</a>
       <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
     </div>
     <div class="home-intro-mid">
       <HomeHeroSearch />
-      <div class="home-stat-mini" aria-label="站点数据统计">
-        <span class="home-stat-line">275 名角色</span>
-        <span class="home-stat-line">39 个事件</span>
-        <span class="home-stat-line">167 件物品</span>
-      </div>
     </div>
     <div class="home-social">
       <a class="home-social-btn home-social-mail" href="mailto:w304414784@163.com" title="邮件联系 w304414784@163.com" aria-label="邮件联系 w304414784@163.com">
@@ -128,7 +128,6 @@ function toggle(i) {
         </svg>
       </a>
     </div>
-    <p class="home-intro-file">档案编号 RX-MIO-2026 · CC BY-SA 3.0 协议发布</p>
   </section>
 
 </div>
