@@ -388,11 +388,12 @@
   letter-spacing: 0.02em;
 }
 
-/* ---------- 档案导航：2×2 卡片网格，图标 + 数量 + 说明 ---------- */
+/* ---------- 档案导航：2×2 卡片网格（图标+标题同行、数量靠右、说明在下） ---------- */
 .home-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 12px;
+  margin-top: 28px;
 }
 .home-card {
   display: flex;
@@ -416,9 +417,7 @@
 .home-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 2px;
 }
 .home-card-icon {
   flex: none;
@@ -436,6 +435,7 @@
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--vp-c-text-3);
+  margin-left: auto;
 }
 .home-card-title {
   font-size: 16px;

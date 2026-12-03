@@ -137,10 +137,6 @@ function toggle(i) {
 </div>
 
 <!-- ============ 档案导航 ============ -->
-<div class="home-sec-head">
-  <span class="home-sec-zh">档案导航</span>
-</div>
-
 <section class="home-grid">
   <a class="home-card" href="/characters/">
     <span class="home-card-top">
@@ -152,9 +148,9 @@ function toggle(i) {
           <path d="M16.5 14.2c2.2 0 3.9 1.3 4.4 3.6" />
         </svg>
       </span>
+      <span class="home-card-title">角色档案</span>
       <span class="home-card-count">275 名角色 · 61 个阵营</span>
     </span>
-    <span class="home-card-title">角色档案</span>
     <span class="home-card-desc">开局阵营、基金会支援、外部势力与事件角色，含技能、快捷键与基础数据；5K模式角色经顶部导航「5K」入口访问</span>
   </a>
   <a class="home-card" href="/events/">
@@ -166,9 +162,9 @@ function toggle(i) {
           <path d="M12 9.8V12l1.6 1.2" />
         </svg>
       </span>
+      <span class="home-card-title">事件百科</span>
       <span class="home-card-count">39 个事件</span>
     </span>
-    <span class="home-card-title">事件百科</span>
     <span class="home-card-desc">按 前言 / 常规 / 支援 / 撤离 / 联动 分类整理，说明内含角色与物品跳转</span>
   </a>
   <a class="home-card" href="/items/">
@@ -179,9 +175,9 @@ function toggle(i) {
           <path d="M4.5 7 12 11l7.5-4M12 11v10" />
         </svg>
       </span>
+      <span class="home-card-title">物品档案库</span>
       <span class="home-card-count">167 件物品</span>
     </span>
-    <span class="home-card-title">物品档案库</span>
     <span class="home-card-desc">武器与物品按 13 个类别归档，标注携带角色</span>
   </a>
   <a class="home-card" href="/meta/navigation">
@@ -192,9 +188,9 @@ function toggle(i) {
           <path d="m9.2 11.8 2 2 3.6-4" />
         </svg>
       </span>
+      <span class="home-card-title">站务中心</span>
       <span class="home-card-count">条例 · 格式 · 公告</span>
     </span>
-    <span class="home-card-title">站务中心</span>
     <span class="home-card-desc">使用条例、内容格式指导、开发计划、站长公告与全站页面导航汇总</span>
   </a>
 </section>
