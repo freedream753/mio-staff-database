@@ -85,6 +85,25 @@ function tagOf(files) {
   return best || '更新'
 }
 
+// 涉及页面映射：提交改动的源文件 → 站内板块落地页链接（按表内顺序去重）。
+// 仅映射指向明确的资源目录；SKP 等指向不明的资源不给链接，避免误导跳转
+const SECTION_LINKS = [
+  ['5K模式档案', '/5k/', /5K模式|mio\/5K技能/],
+  ['角色档案', '/characters/', /全角色文档|mio\/人物模型|mio\/技能|mio\/BUFF|mio\/等级/],
+  ['事件档案', '/events/', /全事件文档/],
+  ['物品档案库', '/items/', /全物品文档|mio\/武器|mio\/物品/],
+  ['阵营档案', '/factions/', /mio\/阵营图标/],
+]
+
+function linksOf(files) {
+  const joined = files.join('\n')
+  const links = []
+  for (const [label, url, re] of SECTION_LINKS) {
+    if (re.test(joined)) links.push({ label, url })
+  }
+  return links
+}
+
 function main() {
   let metas
   let filesByHash
@@ -109,6 +128,7 @@ function main() {
       title: m.subject,
       tag: tagOf(files),
       detail: m.body || `本次更新涉及 ${files.length} 个源数据文件。`,
+      links: linksOf(files),
     })
     if (items.length >= MAX_ITEMS) break
   }
