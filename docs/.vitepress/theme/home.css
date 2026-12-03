@@ -53,6 +53,9 @@
 }
 .home-updates {
   animation: mio-fadeUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  /* 更新日志面板上下收窄 */
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 .home-intro {
   animation: mio-fadeUp 0.5s 0.08s cubic-bezier(0.22, 0.61, 0.36, 1) both;
@@ -63,7 +66,7 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin: 0 0 10px;
+  margin: 0 0 4px;
 }
 .home-panel-title {
   font-size: 19px;
@@ -119,12 +122,18 @@
   padding: 0 !important;
 }
 
-/* ---------- 简介面板：行动按钮行 ---------- */
+/* ---------- 简介面板：副标题 + 行动按钮行 ---------- */
+.home-intro-sub {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin: 12px 0 0;
+}
 .home-intro-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 .home-intro-actions .home-btn {
   height: 40px;
@@ -264,7 +273,7 @@
   display: grid;
   grid-template-columns: 104px 1fr;
   gap: 20px;
-  padding: 14px 0 14px 28px;
+  padding: 7px 0 7px 28px;
 }
 /* 时间轴竖线与节点 */
 .home-tl-item::before {
@@ -306,13 +315,34 @@
   flex-direction: column;
   gap: 4px;
 }
+/* 条目标题为可点击折叠按钮 */
 .home-tl-title {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 700;
   color: var(--vp-c-text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.home-tl-title:hover {
+  color: var(--vp-c-brand-1);
+}
+.home-tl-chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--vp-c-text-3);
+  transition: transform 0.2s ease;
+}
+.home-tl-chevron.is-open {
+  transform: rotate(180deg);
 }
 .home-tl-tag {
   flex: none;
@@ -330,6 +360,8 @@
   font-size: 13.5px;
   line-height: 1.7;
   color: var(--vp-c-text-2);
+  padding-top: 4px;
+  animation: mio-fadeUp 0.25s ease both;
 }
 
 /* ---------- 区块标题：中文标题 + 延伸细线 ---------- */

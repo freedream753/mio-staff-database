@@ -4,9 +4,15 @@ sidebar: false
 ---
 
 <script setup>
+import { ref } from 'vue'
 // QQ 群：点击经 mqqapi 深链唤起 QQ 客户端群资料卡，同时复制群号作兜底
 function copyQQ() {
   navigator.clipboard?.writeText('1138298769').catch(() => {})
+}
+// 更新日志条目详情折叠状态：默认全部折叠，点击标题行切换
+const expanded = ref([])
+function toggle(i) {
+  expanded.value[i] = !expanded.value[i]
 }
 </script>
 
@@ -25,36 +31,51 @@ function copyQQ() {
       <div class="home-tl-item">
         <span class="home-tl-date">2026-11-29</span>
         <span class="home-tl-body">
-          <span class="home-tl-title">事件阵营档案升级<span class="home-tl-tag">事件</span></span>
-          <span class="home-tl-text">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span>
+          <button class="home-tl-title" type="button" @click="toggle(0)" :aria-expanded="!!expanded[0]">
+            事件阵营档案升级<span class="home-tl-tag">事件</span>
+            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[0] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <span class="home-tl-text" v-show="expanded[0]">事件子阵营拆分为独立档案页，一角色一卡片；事件阵营页新增介绍字段，阵营关系标签支持站内跳转。</span>
         </span>
       </div>
       <div class="home-tl-item">
         <span class="home-tl-date">2026-11-29</span>
         <span class="home-tl-body">
-          <span class="home-tl-title">5K模式独立板块<span class="home-tl-tag">板块</span></span>
-          <span class="home-tl-text">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span>
+          <button class="home-tl-title" type="button" @click="toggle(1)" :aria-expanded="!!expanded[1]">
+            5K模式独立板块<span class="home-tl-tag">板块</span>
+            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[1] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <span class="home-tl-text" v-show="expanded[1]">顶部导航新增「5K」入口，5K模式阵营与角色档案从主站板块中独立成区。</span>
         </span>
       </div>
       <div class="home-tl-item">
         <span class="home-tl-date">2026-11-28</span>
         <span class="home-tl-body">
-          <span class="home-tl-title">站务板块上线<span class="home-tl-tag">站务</span></span>
-          <span class="home-tl-text">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
+          <button class="home-tl-title" type="button" @click="toggle(2)" :aria-expanded="!!expanded[2]">
+            站务板块上线<span class="home-tl-tag">站务</span>
+            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[2] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <span class="home-tl-text" v-show="expanded[2]">新增五个站务板块：Wiki使用条例、内容格式指导、未来开发计划、站长公告专区与站点页面导航。</span>
         </span>
       </div>
       <div class="home-tl-item">
         <span class="home-tl-date">2026-11-25</span>
         <span class="home-tl-body">
-          <span class="home-tl-title">全站数据迁移完成<span class="home-tl-tag">数据</span></span>
-          <span class="home-tl-text">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span>
+          <button class="home-tl-title" type="button" @click="toggle(3)" :aria-expanded="!!expanded[3]">
+            全站数据迁移完成<span class="home-tl-tag">数据</span>
+            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[3] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <span class="home-tl-text" v-show="expanded[3]">全量数据已从旧版站点迁移完成，档案库进入持续更新阶段。</span>
         </span>
       </div>
       <div class="home-tl-item">
         <span class="home-tl-date">2026-11-20</span>
         <span class="home-tl-body">
-          <span class="home-tl-title">站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span></span>
-          <span class="home-tl-text">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
+          <button class="home-tl-title" type="button" @click="toggle(4)" :aria-expanded="!!expanded[4]">
+            站点启用 CC BY-SA 3.0 协议<span class="home-tl-tag">协议</span>
+            <svg class="home-tl-chevron" :class="{ 'is-open': expanded[4] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <span class="home-tl-text" v-show="expanded[4]">转载或引用站内内容时，请以相同协议署名并附来源链接。</span>
         </span>
       </div>
     </section>
@@ -69,6 +90,7 @@ function copyQQ() {
         <h1 class="home-hero-title">RXSEND MIO服 档案库</h1>
       </div>
     </div>
+    <p class="home-intro-sub">记录角色、事件与物品，构建属于玩家社区的共同记忆。</p>
     <div class="home-intro-actions">
       <a class="home-btn home-btn-primary" href="/characters/">浏览档案</a>
       <a class="home-btn home-btn-ghost" href="/guides/contribution">参与共创</a>
