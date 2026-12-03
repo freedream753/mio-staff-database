@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
 import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './config/faction-tags.mjs';
+import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -72,6 +73,7 @@ if (!fs.existsSync(path.join(DOCS, '5k', 'index.md'))) {
   add('5k/index.md', '遗漏', '5K模式落地页缺失', '重新运行 parse-wiki.mjs 生成');
 }
 const genChars = []; // {file, factionDir, fm, body}
+const whitelistSet = new Set(WHITELIST_PAGES);
 for (const { name: rootName, root } of charRoots) {
   const subDirs = fs.readdirSync(root).filter((d) => fs.statSync(path.join(root, d)).isDirectory());
   for (const d of subDirs) {
@@ -137,7 +139,9 @@ for (const g of genChars) {
       }
     } catch { /* 已在上面报 */ }
   }
-  // 与源数据核对
+  // 与源数据核对（白名单覆盖页为整页手工语义，跳过源数据交叉比对；
+  // 上方结构性守护——frontmatter/语法残留/图片存在性——照常生效）
+  if (whitelistSet.has(g.file)) continue;
   const sc = srcByName.get(g.fm.name);
   if (!sc) { add(g.file, '对照失败', '源数据中找不到同名角色节', '检查是否重名/被 5K 单角色列表吞并'); continue; }
   // 5K 模式页面按显示规则隐藏正文内容（保留档案头 + 维护提示），跳过内容核对
@@ -177,6 +181,40 @@ for (const sc of srcChars) {
 const nameCount = new Map();
 for (const sc of srcChars) nameCount.set(sc.name, (nameCount.get(sc.name) || 0) + 1);
 for (const [n, c] of nameCount) if (c > 1) add('characters/', '重名', `角色名「${n}」在源数据出现 ${c} 次`, '生成时已加 -1 后缀，需人工确认');
+
+// ---------------- 2.5 白名单整页覆盖校验 ----------------
+// 覆盖页注册表（config/whitelist.mjs）与 src/overrides/pages/ 实际文件互为印证：
+// 登记必须有源文件、源文件必须登记、产出必须存在，禁止暗改产物
+{
+  for (const rel of WHITELIST_PAGES) {
+    const loc = `覆盖页/${rel}`;
+    if (PROTECTED_PAGES.includes(rel)) add(loc, '白名单', '登记了禁覆盖名单内的页面（落地页与统计守护依赖脚本生成）', '从 whitelist.mjs 移除该条目');
+    if (!fs.existsSync(path.join(ROOT, 'src/overrides/pages', rel)))
+      add(loc, '白名单', '已登记但 src/overrides/pages/ 下缺少源文件', '补齐源文件或移除登记');
+    const genF = path.join(DOCS, rel);
+    if (!fs.existsSync(genF)) {
+      add(loc, '遗漏', '白名单页未出现在生成产物中（路径不一致或 parse-wiki 未拷贝）', '核对路径后重新运行 parse-wiki.mjs');
+      continue;
+    }
+    // 覆盖角色页必须有 name frontmatter（gen-sidebar 依赖其纳入侧边栏）
+    if ((rel.startsWith('characters/') || rel.startsWith('5k/')) && !rel.endsWith('index.md')) {
+      const raw = fs.readFileSync(genF, 'utf8');
+      const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!m || !/^name:/m.test(m[1])) add(loc, 'frontmatter', '覆盖角色页缺少 name 字段（gen-sidebar 需要其进侧边栏）', '补齐 frontmatter');
+    }
+  }
+  // src/overrides/pages/ 下存在但未登记的文件：parse-wiki 会照常拷贝并提醒，audit 直接拦截
+  const walkOv = (dir, rel = '') => {
+    if (!fs.existsSync(dir)) return;
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${f.name}` : f.name;
+      if (f.isDirectory()) walkOv(path.join(dir, f.name), r);
+      else if (f.name.endsWith('.md') && !WHITELIST_PAGES.includes(r.replaceAll('\\', '/')))
+        add(`覆盖页/${r.replaceAll('\\', '/')}`, '白名单', '手工覆盖页未在 whitelist.mjs 登记（特例必须显式注册）', '在 config/whitelist.mjs 登记或移除该文件');
+    }
+  };
+  walkOv(path.join(ROOT, 'src/overrides/pages'));
+}
 
 // ---------------- 3. 阵营页校验 ----------------
 
