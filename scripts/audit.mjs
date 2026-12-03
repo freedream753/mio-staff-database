@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
+import { webpSize } from './webp-dim.mjs';
 import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './config/faction-tags.mjs';
 import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
 import { HINTS } from './config/audit-hints.mjs';
@@ -428,6 +429,44 @@ const walkMd = (d) => {
   }
 };
 for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
+
+// ---------------- 5.4 img 宽高属性与尺寸清单守护 ----------------
+// 生成页的 <img> 必须携带真实 width/height 属性（浏览器据此预留布局空间，消除懒加载抖动）；
+// Vue 组件引用的尺寸清单 image-sizes.json 必须与 docs/public/mio 实际文件逐项一致。
+{
+  const genDirs = new Set(['characters', '5k', 'items', 'events', 'factions']);
+  const whitelistRel = new Set(WHITELIST_PAGES); // docs 相对路径，整页手工语义不强制宽高
+  for (const f of mdAll) {
+    const rel = path.relative(DOCS, f).replaceAll('\\', '/');
+    if (!genDirs.has(rel.split('/')[0]) || whitelistRel.has(rel)) continue;
+    const raw = fs.readFileSync(f, 'utf8');
+    for (const m of raw.matchAll(/<img\b[^>]*>/g)) {
+      if (!/\swidth="/.test(m[0]) || !/\sheight="/.test(m[0])) {
+        add(rel, '宽高缺失', `img 标签缺少 width/height 属性（防布局抖动）: ${m[0].slice(0, 100)}`, '重新运行 parse-wiki.mjs（尺寸由脚本注入）');
+        break;
+      }
+    }
+  }
+  // 尺寸清单一致性：与实际文件重新比对（键集合 + 每项宽高）
+  const MANIFEST_DIRS = new Set(['阵营图标', '人物模型', '技能', '5K技能']);
+  const expected = {};
+  (function walkMio(dir, rel = '') {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${f.name}` : f.name;
+      const p = path.join(dir, f.name);
+      if (f.isDirectory()) walkMio(p, r);
+      else if (f.name.toLowerCase().endsWith('.webp') && MANIFEST_DIRS.has(r.split('/')[0])) {
+        const dim = webpSize(fs.readFileSync(p));
+        if (dim) expected[`/mio/${r}`] = dim;
+      }
+    }
+  })(path.join(PUB, 'mio'));
+  const manifestPath = path.join(DOCS, '.vitepress/generated/image-sizes.json');
+  const actual = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const drift = Object.keys(expected).length !== Object.keys(actual).length
+    || Object.keys(expected).some((k) => JSON.stringify(expected[k]) !== JSON.stringify(actual[k]));
+  if (drift) add('docs/.vitepress/generated/image-sizes.json', '清单漂移', '图片尺寸清单与实际文件不一致（缺失/多余/尺寸变化）', '重新运行 parse-wiki.mjs 重新生成清单');
+}
 
 // ---------------- 5.5 物品锚点链接校验 ----------------
 // 所有 /items/ 跳转必须是「物品一览页锚点」格式（/items/#锚点），
