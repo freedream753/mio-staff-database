@@ -1,0 +1,37 @@
+---
+name: "Lomao"
+group: "开局阵营"
+faction: "特殊科研人员"
+factionLabel: "特殊科研人员"
+icon: "/mio/阵营图标/%E7%89%B9%E6%AE%8A%E7%A7%91%E7%A0%94%E4%BA%BA%E5%91%98.webp"
+image: "/mio/人物模型/Lomao.webp"
+level: "30"
+roleType: "初始角色"
+status: "verified"
+---
+
+<DossierHeader />
+
+## 描述
+
+你是加速特科，你的加速能力令人羡慕，在危险的时候使用它脱离险境，你拥有自己的专属技能，作为基金会的高学历，你可不能死在这了，依靠你的技能逃出去吧！
+
+## 基础玩法
+
+1. 你的技能能够使你和周围的人获得3级加速，在恰当的时候使用技能获得最大优势
+2. 跟随速通队伍走O5通道或者地表断手
+3. 滞留轻收容直到MTF来接人，跟随MTF撤回办公
+
+## 技能
+
+<AbilityList :abilities='[{"icon":"/mio/技能/特科/special_sprint.webp","name":"加速","key":null,"desc":"使附近的人类单位在一段时间内获得3级加速提升","uses":null,"cd":"45s"}]' />
+
+## 出生物品
+
+|  |  |  |
+| --- | --- | --- |
+| 权限卡 | <img class="legend" src="/mio/物品/权限卡/三级科研权限卡.webp" alt="三级科研权限卡" loading="lazy"> | [三级科研权限卡](/items/#三级科研权限卡) |
+
+## 属性
+
+<StatGrid :stats='{"生命":"170","体力":"130","速度":"-","背包":"8","出生地点":"轻收容区随机刷新","常用外号":"加速特科"}' />

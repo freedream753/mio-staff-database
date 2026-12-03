@@ -1,13 +1,14 @@
 /**
  * 从 src/RXSEND MIO服 WIKI 的 Markdown 数据源重建站点内容。
- * 用法: node scripts/parse-wiki.mjs
+ * 用法: node scripts/parse-wiki.mjs [--out=<目录>]
+ *   --out  输出根目录（默认 docs，golden 快照测试重定向到 scripts/golden/.current 等目录）
  *
  * 输入:
  *   RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md        H1大类 → H2阵营 → H3角色
  *   RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md   H3分组/独立角色 → H4角色
  *   RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md         H2分类 → 事件表格
  *   RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md         H2类别 → H3物品
- * 输出: docs/characters、factions、events、items 下的 Markdown + docs/.vitepress/factions.json
+ * 输出: <输出根目录>/characters、factions、events、items、5k 下的 Markdown + <输出根目录>/.vitepress/factions.json
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,12 +17,16 @@ import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './fac
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
+// --out=<dir>：输出根目录重定向（供 golden 快照测试使用），默认 docs。
+// 注意：/mio/ 资源大小写索引（MIO_DIR）始终指向真实 docs/public/mio，不随输出目录变化
+const outArg = process.argv.slice(2).find((a) => a.startsWith('--out='));
+const outRoot = outArg ? path.resolve(ROOT, outArg.slice('--out='.length)) : path.join(ROOT, 'docs');
 const OUT = {
-  chars: path.join(ROOT, 'docs/characters'),
-  factions: path.join(ROOT, 'docs/factions'),
-  events: path.join(ROOT, 'docs/events'),
-  items: path.join(ROOT, 'docs/items'),
-  fivek: path.join(ROOT, 'docs/5k'),
+  chars: path.join(outRoot, 'characters'),
+  factions: path.join(outRoot, 'factions'),
+  events: path.join(outRoot, 'events'),
+  items: path.join(outRoot, 'items'),
+  fivek: path.join(outRoot, '5k'),
 };
 for (const d of Object.values(OUT)) fs.mkdirSync(d, { recursive: true });
 
@@ -1233,7 +1238,8 @@ const manifest = [
   ...eventCats.map((c) => ({ group: '事件', label: c.name, dir: sanitize(c.name), type: 'events' })),
   ...itemCats.map((c) => ({ group: '物品', label: c.name, dir: sanitize(c.name), type: 'items' })),
 ];
-fs.writeFileSync(path.join(ROOT, 'docs/.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
+fs.mkdirSync(path.join(outRoot, '.vitepress'), { recursive: true });
+fs.writeFileSync(path.join(outRoot, '.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
 
 const evCount = eventCats.reduce((n, c) => n + (parseTableSafe(c.rows)?.rows.length ?? 0), 0);
 console.log(`完成：${nChars} 角色 / ${nFactions} 阵营页 / ${evCount} 事件 / ${nItems} 物品 / ${itemCats.length} 物品分类 / ${eventCats.length} 事件分类`);

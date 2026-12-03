@@ -16,3 +16,6 @@ local-archive/
 
 # favicon 素材源（部署副本在 docs/public，源文件夹不入库）
 favicon/
+
+# golden 快照测试临时产物（基线 baseline/ git 跟踪，临时比对目录不入库）
+scripts/golden/.current/

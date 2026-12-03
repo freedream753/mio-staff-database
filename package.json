@@ -8,7 +8,9 @@
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "parse": "node scripts/parse-wiki.mjs",
-    "audit": "node scripts/audit.mjs"
+    "audit": "node scripts/audit.mjs",
+    "golden": "node scripts/golden-check.mjs",
+    "golden:update": "node scripts/golden-check.mjs --update"
   },
   "devDependencies": {
     "cheerio": "^1.0.0",
