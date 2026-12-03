@@ -7,6 +7,7 @@ import path from 'node:path';
 import { slugify } from './slugify.mjs';
 import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './config/faction-tags.mjs';
 import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
+import { HINTS } from './config/audit-hints.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -534,6 +535,11 @@ for (const it of issues) byType[it.type] = (byType[it.type] || 0) + 1;
 for (const [t, n] of Object.entries(byType)) console.log(`  [${t}] ${n}`);
 console.log('');
 for (const it of issues) console.log(`▸ ${it.loc}\n  类型: ${it.type}\n  问题: ${it.detail}\n  建议: ${it.fix}\n`);
+// 类型级修复指引（与逐条 fix 互补）：仅打印实际出现的问题类型
+if (issues.length) {
+  console.log('修复指引（按问题类型）：');
+  for (const [t, hint] of Object.entries(HINTS)) if (byType[t]) console.log(`  [${t}] ${hint}\n`);
+}
 
 // CI 守护（A3）：发现问题时以非零退出码结束，GitHub Actions 可据此拦截坏产物
 if (issues.length) process.exitCode = 1;
