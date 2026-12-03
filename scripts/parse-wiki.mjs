@@ -18,6 +18,7 @@ import { FACTION_ICONS, CHAR_ICONS, FACTION_EXTRA_ICONS, TITLE_BREAKS } from './
 import { IMG_FIX, SOURCE_TEXT_FIXES } from './config/source-fixes.mjs';
 import { DOC_ALIASES, EVENT_FACTION_KEY_FALLBACK, PARSER_MARKERS } from './config/doc-aliases.mjs';
 import { CHAR_LINE_PREPROCESSORS, FACTION_LINE_PREPROCESSORS, CHAR_TABLE_RULES } from './config/char-rules.mjs';
+import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -956,6 +957,49 @@ const manifest = [
 ];
 fs.mkdirSync(path.join(outRoot, '.vitepress'), { recursive: true });
 fs.writeFileSync(path.join(outRoot, '.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
+
+// ---------------- 白名单整页覆盖（逃生舱，注册表见 config/whitelist.mjs） ----------------
+
+// 写盘顺序保证覆盖页不被清掉：整目录清空 → 常规生成（上方） → 此处原样拷贝覆盖。
+// 手工页放 src/overrides/pages/，路径镜像 docs 相对路径（如 characters/科研部门/X.md）
+{
+  const OVERRIDES_DIR = path.join(ROOT, 'src/overrides/pages');
+  const norm = (p) => p.replaceAll('\\', '/');
+  // 注册表校验：禁覆盖名单 / sanitize 一致性 / 源文件存在性
+  for (const rel of WHITELIST_PAGES.map(norm)) {
+    if (PROTECTED_PAGES.includes(rel)) {
+      console.error(`白名单配置错误：${rel} 属于禁覆盖名单（落地页与统计守护依赖脚本生成）`);
+      process.exit(1);
+    }
+    const bad = rel
+      .split('/')
+      .slice(1)
+      .find((s) => s !== 'index.md' && sanitize(s.replace(/\.md$/, '')) !== s.replace(/\.md$/, ''));
+    if (bad) {
+      console.error(`白名单配置错误：${rel} 段名「${bad}」与 sanitize 产物不一致（镜像路径必须逐字等于生成路径）`);
+      process.exit(1);
+    }
+    if (!fs.existsSync(path.join(OVERRIDES_DIR, rel))) {
+      console.error(`白名单配置错误：${rel} 已登记但 src/overrides/pages/ 下缺少源文件`);
+      process.exit(1);
+    }
+  }
+  // 拷贝覆盖：目录下所有 .md 按相对路径写入输出根目录；未登记的文件给出提醒
+  const registered = new Set(WHITELIST_PAGES.map(norm));
+  const copyOverrides = (dir, rel = '') => {
+    if (!fs.existsSync(dir)) return;
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${f.name}` : f.name;
+      if (f.isDirectory()) copyOverrides(path.join(dir, f.name), r);
+      else if (f.name.endsWith('.md')) {
+        if (!registered.has(norm(r))) console.warn(`提醒：src/overrides/pages/${norm(r)} 未在 whitelist.mjs 登记，不会被视为合法覆盖页`);
+        fs.mkdirSync(path.dirname(path.join(outRoot, r)), { recursive: true });
+        fs.copyFileSync(path.join(dir, f.name), path.join(outRoot, r));
+      }
+    }
+  };
+  copyOverrides(OVERRIDES_DIR);
+}
 
 const evCount = eventCats.reduce((n, c) => n + (parseTableSafe(c.rows)?.rows.length ?? 0), 0);
 console.log(`完成：${nChars} 角色 / ${nFactions} 阵营页 / ${evCount} 事件 / ${nItems} 物品 / ${itemCats.length} 物品分类 / ${eventCats.length} 事件分类`);
