@@ -377,6 +377,23 @@
   min-height: 0;
   white-space: pre-line; /* 提交正文可能为多行文本，按原始换行展示 */
 }
+/* 详情下方「涉及页面」跳转链接 */
+.home-tl-links {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--vp-c-text-3);
+}
+.home-tl-links a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+.home-tl-links a + a {
+  margin-left: 12px;
+}
+.home-tl-links a:hover {
+  text-decoration: underline;
+}
 
 /* 更新日志页（/meta/announcements）：静态展示复用时间轴样式，无展开交互 */
 .meta-changelog .home-tl-title {

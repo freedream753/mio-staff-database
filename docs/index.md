@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
             {{ item.title }}<span class="home-tl-tag">{{ item.tag }}</span>
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[i] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
-          <span class="home-tl-text" :class="{ 'is-open': expanded[i] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[i] = el)">{{ item.detail }}</span></span>
+          <span class="home-tl-text" :class="{ 'is-open': expanded[i] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[i] = el)">{{ item.detail }}<span v-if="item.links.length" class="home-tl-links">涉及页面：<a v-for="l in item.links" :key="l.url" :href="l.url">{{ l.label }}</a></span></span></span>
         </span>
       </div>
     </section>
