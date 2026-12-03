@@ -38,14 +38,20 @@ function availHeight() {
   return inner - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom || '0')
 }
 
-// 展开/收起第 i 条详情；展开超出预算时从最早展开的开始回收
+// 展开/收起第 i 条详情；桌面端展开超出预算时从最早展开的开始回收
 function toggle(i) {
   if (expanded.value[i]) {
-    // 收起：面板高度由右栏锁定，仅留白不缩容器
+    // 收起：桌面端面板高度由右栏锁定，仅留白不缩容器
     expanded.value[i] = false
     usedExtra -= detailHeight(i)
     const idx = expandOrder.indexOf(i)
     if (idx > -1) expandOrder.splice(idx, 1)
+    return
+  }
+  // 窄屏单列布局下面板高度随内容，无容器约束，展开不回收其他条目
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    expanded.value[i] = true
+    expandOrder.push(i)
     return
   }
   const need = detailHeight(i)
@@ -92,7 +98,19 @@ async function autoExpand() {
 let resizeTimer = null
 function onResize() {
   clearTimeout(resizeTimer)
-  resizeTimer = setTimeout(autoExpand, 150)
+  resizeTimer = setTimeout(() => {
+    if (!updatesRef.value || !tlRef.value) return
+    // 窄屏不做预算约束
+    if (window.matchMedia('(max-width: 960px)').matches) return
+    // 非破坏性重测：收起态高度可由当前时间轴高度减去已展开量推得，无需整体收起重放
+    budget = availHeight() - (tlRef.value.offsetHeight - usedExtra)
+    // 新预算下若已展开内容放不下，从最早展开的开始回收
+    while (expandOrder.length && usedExtra > budget) {
+      const j = expandOrder.shift()
+      expanded.value[j] = false
+      usedExtra -= detailHeight(j)
+    }
+  }, 150)
 }
 onMounted(() => {
   autoExpand()
