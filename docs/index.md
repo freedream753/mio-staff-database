@@ -17,6 +17,9 @@ const expanded = ref([false, false, false, false, false])
 const updatesRef = ref(null)
 const tlRef = ref(null)
 const expandOrder = []
+// 展开预算：必须在全部收起时测定并锁定——面板高度会被内容撑大，
+// 若实时读取 clientHeight，预算会随内容膨胀导致永远"放得下"
+let budget = 0
 
 // 时间轴可用高度 = 面板内高 - 标题行高度（含下边距）
 function availHeight() {
@@ -29,10 +32,10 @@ function availHeight() {
   return inner - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom || '0')
 }
 
-// 时间轴实际高度是否仍在预算内
+// 时间轴实际高度是否仍在锁定预算内
 function fits() {
   const tl = tlRef.value
-  return !tl || tl.offsetHeight <= availHeight() + 1
+  return !tl || budget <= 0 || tl.offsetHeight <= budget + 1
 }
 
 // 展开/收起第 i 条详情；展开超出预算时从最早展开的开始回收
@@ -58,7 +61,7 @@ async function toggle(i) {
   // 全部回收后仍放不下：保留当前条目展开（面板 overflow:hidden 裁切，容器高度不变）
 }
 
-// 挂载/窗口尺寸变化时重算预算：全部收起后自最新条目起依次尝试展开
+// 挂载/窗口尺寸变化时重算预算：全部收起后测定预算并锁定，再自最新条目起依次尝试展开
 async function autoExpand() {
   if (!updatesRef.value || !tlRef.value) return
   // 窄屏单列布局下面板高度随内容，不做预算约束
@@ -66,6 +69,9 @@ async function autoExpand() {
   expanded.value = expanded.value.map(() => false)
   expandOrder.length = 0
   await nextTick()
+  // 全部收起状态下测定预算（此时面板高度由右栏拉伸决定，未被左栏内容影响）
+  budget = availHeight()
+  if (budget <= 0) return
   for (let i = 0; i < expanded.value.length; i++) {
     expanded.value[i] = true
     await nextTick()
