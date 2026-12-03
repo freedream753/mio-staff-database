@@ -14,6 +14,9 @@ memory/
 tools/
 local-archive/
 
+# 宣传视频工程目录（含百MB级mp4产物，非站点文件，不入库）
+video-shotcraft/
+
 # favicon 素材源（部署副本在 docs/public，源文件夹不入库）
 favicon/
 
