@@ -5,7 +5,7 @@ sidebar: false
 
 <script setup>
 import { ref } from 'vue'
-// QQ 群号一键复制：点击后写入剪贴板，短暂显示「已复制」后恢复
+// QQ 群：点击经 mqqapi 深链唤起 QQ 客户端群资料卡，同时复制群号作兜底
 const qqCopied = ref(false)
 function copyQQ() {
   navigator.clipboard?.writeText('1138298769').then(() => {
@@ -43,18 +43,13 @@ function copyQQ() {
         <span>邮件联系</span>
         <span class="home-social-val">w304414784@163.com</span>
       </a>
-      <button class="home-social-btn home-social-qq" type="button" @click="copyQQ" aria-label="点击复制QQ群号">
-        <svg class="home-social-qq-icon" viewBox="0 0 24 24" width="18" height="18">
-          <ellipse cx="12" cy="10.8" rx="6.3" ry="7.3" fill="currentColor" />
-          <ellipse cx="5.9" cy="12.6" rx="1.5" ry="3" fill="currentColor" />
-          <ellipse cx="18.1" cy="12.6" rx="1.5" ry="3" fill="currentColor" />
-          <ellipse cx="12" cy="13.8" rx="4.1" ry="4.6" class="qq-belly" />
-          <ellipse cx="9.3" cy="19.8" rx="2.1" ry="1" fill="currentColor" />
-          <ellipse cx="14.7" cy="19.8" rx="2.1" ry="1" fill="currentColor" />
+      <a class="home-social-btn home-social-qq" href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=1138298769&card_type=group&source=qrcode" @click="copyQQ" aria-label="点击跳转QQ群并复制群号">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673" />
         </svg>
         <span>QQ群</span>
         <span class="home-social-val">{{ qqCopied ? '已复制' : '1138298769' }}</span>
-      </button>
+      </a>
       <a class="home-social-btn home-social-bili" href="https://space.bilibili.com/1775098122" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7.2 3.8 10 7M16.8 3.8 14 7" />
@@ -71,22 +66,6 @@ function copyQQ() {
       </a>
     </div>
     <p class="home-hero-file">档案编号 RX-MIO-2026 · CC BY-SA 3.0 协议发布</p>
-  </div>
-</section>
-
-<!-- ============ 数据统计 ============ -->
-<section class="home-stats" aria-label="站点数据统计">
-  <div class="home-stat">
-    <span class="home-stat-num">275</span>
-    <span class="home-stat-label">名角色</span>
-  </div>
-  <div class="home-stat">
-    <span class="home-stat-num">39</span>
-    <span class="home-stat-label">个事件</span>
-  </div>
-  <div class="home-stat">
-    <span class="home-stat-num">167</span>
-    <span class="home-stat-label">件物品</span>
   </div>
 </section>
 
@@ -134,6 +113,22 @@ function copyQQ() {
 </section>
 
 <p class="home-more"><a href="/meta/announcements">查看全部公告</a></p>
+
+<!-- ============ 数据统计 ============ -->
+<section class="home-stats" aria-label="站点数据统计">
+  <div class="home-stat">
+    <span class="home-stat-num">275</span>
+    <span class="home-stat-label">名角色</span>
+  </div>
+  <div class="home-stat">
+    <span class="home-stat-num">39</span>
+    <span class="home-stat-label">个事件</span>
+  </div>
+  <div class="home-stat">
+    <span class="home-stat-num">167</span>
+    <span class="home-stat-label">件物品</span>
+  </div>
+</section>
 
 <!-- ============ 核心功能导航 ============ -->
 <div class="home-sec-head">
