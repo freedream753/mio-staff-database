@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { sanitizeDesc } from '../sanitize-desc.js';
+import { imgSize } from '../img-size.js';
 
 const props = defineProps({
   // 平铺卡片列表（常规角色）
@@ -22,7 +23,7 @@ const sections = computed(() =>
       <p v-if="g.desc" class="ability-group-desc">{{ g.desc }}</p>
       <div v-for="(ab, i) in g.items" :key="gi + '-' + i" class="ability">
         <div class="ability-head">
-          <img v-if="ab.icon" :src="ab.icon" :alt="ab.name || '技能图标'" class="ability-icon" loading="lazy">
+          <img v-if="ab.icon" :src="ab.icon" :alt="ab.name || '技能图标'" class="ability-icon" v-bind="imgSize(ab.icon)" loading="lazy" decoding="async">
           <span class="ability-name">{{ ab.name || '未命名技能' }}</span>
           <span class="ability-chips">
             <span v-if="ab.key" class="chip chip-key">快捷键 <b>{{ ab.key }}</b></span>
