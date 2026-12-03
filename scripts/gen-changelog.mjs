@@ -102,6 +102,13 @@ function readDiffByHash() {
     if (!/^[0-9a-f]{40}$/.test(hash)) continue
     const changed = []
     for (const line of seg.slice(nl + 1).split('\n')) {
+      // @@ hunk 头行尾摘要 = 变更点前最近一行内容：纯数值行修复（如「| 等级 | 455 |」）
+      // 的增删行不含实体名，靠摘要行命中所属实体
+      if (line.startsWith('@@')) {
+        const summary = line.replace(/^@@[^@]*@@/, '').trim()
+        if (summary) changed.push(summary)
+        continue
+      }
       // 排除 diff 头（+++ / ---），保留真实增删行内容
       if ((line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---')) {
         changed.push(line.slice(1))
