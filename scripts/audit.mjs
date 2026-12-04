@@ -9,6 +9,7 @@ import { webpSize } from './webp-dim.mjs';
 import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './config/faction-tags.mjs';
 import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
 import { HINTS } from './config/audit-hints.mjs';
+import { FACTION_EXTRA_ICONS } from './config/icons.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
@@ -405,6 +406,22 @@ for (const { rel, rootName, root } of factionFiles) {
     if (!fs.existsSync(genPath)) { add(rel, '遗漏', '事件特殊角色没有生成对应页面', '检查 parse-wiki 输出'); continue; }
     const fmIcon = fs.readFileSync(genPath, 'utf8').match(/^icon:\s*"([^"]+)"\s*$/m)?.[1];
     if (fmIcon !== url) add(rel, '图标偏差', `frontmatter icon 与角色自有 logo 不符（页面 ${fmIcon ?? '无'} / 声明 ${url}）`, '重新运行 parse-wiki.mjs');
+  }
+  // ③.5 并排追加标识守护（站务指定，如事件「外围战事」双 logo）：
+  // FACTION_EXTRA_ICONS 声明的追加标识必须随主标识出现在生成阵营页中
+  for (const [label, extraKeys] of Object.entries(FACTION_EXTRA_ICONS)) {
+    for (const mode of ['main', '5k']) {
+      const rel = `${mode === '5k' ? '5k' : 'factions'}/${sanitize(label)}.md`;
+      const genPath = path.join(DOCS, rel);
+      if (!fs.existsSync(genPath)) continue;
+      const raw = fs.readFileSync(genPath, 'utf8');
+      for (const key of extraKeys) {
+        const url = `/mio/阵营图标/${key.split('/').map(encodeURIComponent).join('/')}.webp`;
+        if (!raw.includes(`<img class="faction-logo" src="${url}"`)) {
+          add(rel, '图标偏差', `并排追加标识缺失: ${key}`, '核对 FACTION_EXTRA_ICONS 映射后重新运行 parse-wiki.mjs');
+        }
+      }
+    }
   }
   // ④ 阵营下角色自动选用阵营 logo：生成角色页 icon 与所属阵营声明一致
   // （阵营未声明 logo 的角色不强制，回退 config 图标映射）
