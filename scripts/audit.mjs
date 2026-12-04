@@ -304,6 +304,119 @@ for (const { rel, rootName, root } of factionFiles) {
   }
 }
 
+// ---------------- 3.8 源数据阵营标识（logo）守护 ----------------
+// 站务指定：logo 声明下沉到母数据——阵营节以「![[src/RXSEND MIO服 WIKI/mio/阵营图标/xxx.webp]]」
+// 声明自有标识（该阵营下角色自动选用）；「事件特殊角色」H2 节在描述前声明角色自有 logo。
+// 守护项：声明存在且唯一、图标文件真实存在（仅限根目录与 5K 子目录，硬约束）、
+// 生成页 frontmatter icon 与 faction-logo 图片引用同声明逐一一致。
+{
+  const LOGO_RE = /^!\[\[src\/RXSEND MIO服 WIKI\/mio\/阵营图标\/([^\]]+?)\.webp\]\]\s*$/;
+  const enc = encodeURIComponent;
+  // 真实图标索引（以 docs/public 镜像为准，大小写敏感比对）：仅根目录 + 5K 子目录合规
+  const logoReal = new Map(); // 小写键名 → 实际键名（含 5K/ 前缀）
+  const logoDirPub = path.join(PUB, 'mio/阵营图标');
+  for (const f of fs.readdirSync(logoDirPub, { withFileTypes: true })) {
+    if (f.isFile() && f.name.toLowerCase().endsWith('.webp')) logoReal.set(f.name.toLowerCase(), f.name);
+    else if (f.isDirectory() && f.name === '5K') {
+      for (const g of fs.readdirSync(path.join(logoDirPub, f.name))) {
+        if (g.toLowerCase().endsWith('.webp')) logoReal.set(`5k/${g.toLowerCase()}`, `5K/${g}`);
+      }
+    }
+  }
+  const expectedUrl = (key) => '/mio/阵营图标/' + key.split('/').map(enc).join('/') + '.webp';
+
+  // 源数据节提取（与 parse-wiki parseDoc 同构）：main H2 阵营 + H3 子阵营（含「单个角色列表」）、
+  // 5K H3 阵营、「事件特殊角色」H2 特殊角色
+  const facSecs = [];  // {label, mode, headIdx, logoKeys, logoIdx}
+  const spcSecs = [];  // {name, headIdx, logoKeys, logoIdx, descIdx}
+  {
+    const isHeading = (l) => /^#{2,4} (?!#)/.test(l);
+    for (const [file, mode] of [
+      ['RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md', 'main'],
+      ['RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md', '5k'],
+    ]) {
+      const lines = read(file).split(/\r?\n/);
+      let h1 = null;
+      for (let i = 0; i < lines.length; i++) {
+        let m;
+        if (mode === 'main' && (m = lines[i].match(/^# (?!#)(.+)/))) { h1 = m[1].trim(); continue; }
+        if ((m = lines[i].match(/^## (?!#)(.+)/))) {
+          if (mode === 'main' && h1 === '事件特殊角色') spcSecs.push({ name: m[1].trim(), headIdx: i, logoKeys: [], logoIdx: -1, descIdx: -1 });
+          else if (mode === 'main') facSecs.push({ label: m[1].trim(), mode, headIdx: i, logoKeys: [], logoIdx: -1 });
+          continue;
+        }
+        if ((m = lines[i].match(/^### (?!#)(.+)/))) {
+          let j = i + 1, has = false;
+          while (j < lines.length && !isHeading(lines[j])) { if (lines[j].includes('单个角色列表')) has = true; j++; }
+          if (has) facSecs.push({ label: m[1].trim(), mode, headIdx: i, logoKeys: [], logoIdx: -1 });
+          continue;
+        }
+      }
+      // 二次扫描：逐节收集 logo 声明行与描述行位置
+      const secs = mode === 'main' ? [...facSecs.filter((s) => s.mode === mode), ...spcSecs] : facSecs.filter((s) => s.mode === mode);
+      for (const sec of secs) {
+        for (let j = sec.headIdx + 1; j < lines.length && !isHeading(lines[j]); j++) {
+          const lm = lines[j].match(LOGO_RE);
+          if (lm) { sec.logoKeys.push(lm[1]); if (sec.logoIdx === -1) sec.logoIdx = j; }
+          if (sec.descIdx !== undefined && sec.descIdx === -1 && /^\*\*描述/.test(lines[j].trim())) sec.descIdx = j;
+        }
+      }
+    }
+  }
+
+  // ① 图标键合规性：文件真实存在 + 目录约束（仅根目录或 5K 子目录）+ 大小写
+  // （LOGO_RE 捕获组不含 .webp 后缀，索引键含后缀，比对前统一补齐）
+  const checkKey = (loc, key) => {
+    if (key.includes('/') && !key.toLowerCase().startsWith('5k/')) {
+      add(loc, '图标越权', `logo ${key} 不在阵营图标根目录或 5K 子目录（硬约束）`, '改用根目录 / 5K 子目录内的图标');
+      return null;
+    }
+    const actual = logoReal.get((key + '.webp').toLowerCase());
+    if (!actual) { add(loc, '资源缺失', `logo 文件不存在: ${key}`, '核对 mio/阵营图标 实际文件名'); return null; }
+    if (actual !== key + '.webp') { add(loc, '大小写错误', `logo ${key} 实际文件为 ${actual.replace(/\.webp$/i, '')}`, '按实际文件名修正声明'); return null; }
+    return expectedUrl(actual.replace(/\.webp$/i, ''));
+  };
+  // ② 阵营节声明守护 + 生成阵营页一致性
+  for (const sec of facSecs) {
+    const srcLoc = `${sec.mode === '5k' ? '5K' : '主'}源文档/阵营「${sec.label}」`;
+    if (sec.logoKeys.length === 0) { add(srcLoc, '遗漏', '阵营节缺少 logo 声明行', '在阵营标签行后补 ![[src/RXSEND MIO服 WIKI/mio/阵营图标/xxx.webp]]'); continue; }
+    if (sec.logoKeys.length > 1) { add(srcLoc, '重复', `阵营节声明了 ${sec.logoKeys.length} 个 logo（仅允许一枚）`, '保留一枚，删除多余声明行'); }
+    const url = checkKey(srcLoc, sec.logoKeys[0]);
+    if (!url) continue;
+    // 生成阵营页（5K 阵营页位于 docs/5k/ 顶层）：frontmatter icon + faction-logo 图片一致
+    const rel = `${sec.mode === '5k' ? '5k' : 'factions'}/${sanitize(sec.label)}.md`;
+    const genPath = path.join(DOCS, rel);
+    if (!fs.existsSync(genPath)) { add(rel, '遗漏', '源数据阵营节没有生成对应阵营页', '检查 parse-wiki 输出'); continue; }
+    const raw = fs.readFileSync(genPath, 'utf8');
+    const fmIcon = raw.match(/^icon:\s*"([^"]+)"\s*$/m)?.[1];
+    if (fmIcon !== url) add(rel, '图标偏差', `frontmatter icon 与源数据声明不符（页面 ${fmIcon ?? '无'} / 声明 ${url}）`, '重新运行 parse-wiki.mjs');
+    if (!raw.includes(`<img class="faction-logo" src="${url}"`)) add(rel, '图标偏差', '页首 faction-logo 图片与源数据声明不符', '重新运行 parse-wiki.mjs');
+  }
+  // ③ 事件特殊角色：描述前须声明自有 logo，且生成页 frontmatter icon 一致
+  for (const sec of spcSecs) {
+    const srcLoc = `源文档/事件特殊角色「${sec.name}」`;
+    if (sec.logoKeys.length === 0) { add(srcLoc, '遗漏', '事件特殊角色缺少自有 logo 声明', '在描述前补 ![[src/RXSEND MIO服 WIKI/mio/阵营图标/xxx.webp]]'); continue; }
+    if (sec.logoKeys.length > 1) add(srcLoc, '重复', `声明了 ${sec.logoKeys.length} 个 logo（仅允许一枚）`, '保留一枚，删除多余声明行');
+    if (sec.descIdx !== -1 && sec.logoIdx > sec.descIdx) add(srcLoc, '格式', 'logo 声明须在描述之前', '上移 logo 声明行至 **描述：** 之前');
+    const url = checkKey(srcLoc, sec.logoKeys[0]);
+    if (!url) continue;
+    const rel = `characters/${sanitize('事件特殊角色')}/${sanitize(sec.name)}.md`;
+    const genPath = path.join(DOCS, rel);
+    if (!fs.existsSync(genPath)) { add(rel, '遗漏', '事件特殊角色没有生成对应页面', '检查 parse-wiki 输出'); continue; }
+    const fmIcon = fs.readFileSync(genPath, 'utf8').match(/^icon:\s*"([^"]+)"\s*$/m)?.[1];
+    if (fmIcon !== url) add(rel, '图标偏差', `frontmatter icon 与角色自有 logo 不符（页面 ${fmIcon ?? '无'} / 声明 ${url}）`, '重新运行 parse-wiki.mjs');
+  }
+  // ④ 阵营下角色自动选用阵营 logo：生成角色页 icon 与所属阵营声明一致
+  // （阵营未声明 logo 的角色不强制，回退 config 图标映射）
+  const facLogoUrl = new Map(facSecs.filter((s) => s.logoKeys.length === 1).map((s) => [s.label, checkKey(s.mode === '5k' ? '5K源文档' : '主源文档', s.logoKeys[0])]));
+  for (const g of genChars) {
+    if (whitelistSet.has(g.file)) continue;
+    const expected = facLogoUrl.get(g.fm.factionLabel);
+    if (!expected) continue;
+    if (g.fm.icon !== expected) add(g.file, '图标偏差', `角色未自动选用所属阵营 logo（页面 ${g.fm.icon ?? '无'} / 阵营声明 ${expected}）`, '重新运行 parse-wiki.mjs');
+  }
+}
+
 // ---------------- 4. 事件 / 物品页校验 ----------------
 
 const evSrc = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md');
