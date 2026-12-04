@@ -375,6 +375,20 @@ const factionIconOf = (dir, name) => {
   return key ? iconUrl(key) : null;
 };
 
+// 源数据标识行（站务指定：logo 声明下沉到母数据）：
+//   ![[src/RXSEND MIO服 WIKI/mio/阵营图标/xxx.webp]]
+// 阵营节（H2 阵营 / H3 子阵营 / 5K H3 阵营）声明阵营 logo，该阵营下角色自动选用；
+// 「事件特殊角色」H2 角色节在描述前声明自有 logo。行被解析器消费，不进入正文。
+const SRC_LOGO_RE = /^!\[\[src\/RXSEND MIO服 WIKI\/(mio\/阵营图标\/[^\]]+?\.webp)\]\]\s*$/;
+const srcLogoUrl = (rel) => {
+  // 与 correctMioCase 同规则：按真实文件名校正大小写（Windows 大小写不敏感易掩盖错误）
+  const relIdx = rel.replace(/^mio\//, '');
+  const fixed = mioFileIndex.get(relIdx.toLowerCase()) ?? relIdx;
+  // 与 iconUrl 同编码规则：「阵营图标」目录段保持字面量，仅文件段按段编码（5K 的「/」保留为分隔符）
+  const segs = fixed.split('/');
+  return '/mio/阵营图标/' + segs.slice(1).map(enc).join('/');
+};
+
 // ---------------- 角色渲染 ----------------
 
 const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
@@ -398,6 +412,9 @@ function extractChar(c) {
   if (facPre) lines = facPre(lines);
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    // 源数据标识行（事件特殊角色等）：消费为角色自有 logo，不进入正文
+    const lm = line.match(SRC_LOGO_RE);
+    if (lm) { out.srcIcon = srcLogoUrl(lm[1]); continue; }
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
     if (/^\*\*基础玩法：?\*\*/.test(line)) { mode = 'gameplay'; continue; }
     if (/^\*\*数据来源/.test(line) || /^>\s*(?:\*\*)?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
@@ -510,12 +527,15 @@ function extractChar(c) {
 function renderChar(c) {
   const x = extractChar(c);
   const val = (k) => x.stats.find(([key]) => key === k)?.[1]?.replace(/^#/, '') ?? undefined;
+  // 图标优先级（站务指定）：角色节自有 logo（事件特殊角色）→ 所属阵营源数据 logo →
+  // config 图标映射兜底（FACTION_ICONS / CHAR_ICONS）
+  const icon = x.srcIcon ?? factionSrcIcons.get(c.factionLabel) ?? factionIconOf(sanitize(c.factionLabel), c.name);
   const fm = {
     name: c.name,
     group: c.group,
     faction: sanitize(c.factionLabel),
     factionLabel: c.factionLabel,
-    icon: factionIconOf(sanitize(c.factionLabel), c.name),
+    icon,
     image: x.image,
     level: val('等级'),
     roleType: val('角色类型'),
@@ -681,6 +701,8 @@ function renderFaction(f) {
       continue;
     }
     if (/^---\s*$/.test(line) || !line.trim() || /^#\S/.test(line.trim()) || /^阵营关系\s*$/.test(line.trim())) continue;
+    // 源数据标识行：已在预提取阶段消费为阵营 logo，不进入正文简介
+    if (SRC_LOGO_RE.test(line)) continue;
     // 单阵营特例（站务指定，仅蛇之手）：角色列表后的技能表引导文字，作独立章节标题
     if (inCharList && f.label === '蛇之手' && /^阵营开局可选择技能[:：]?$/.test(line.trim())) { skillsLead = line.trim().replace(/[:：]$/, ''); continue; }
     if (!inCharList) intro.push(convertLinks(fixImg(line)));
@@ -706,7 +728,8 @@ function renderFaction(f) {
     : null;
   if (evEntry) intro = intro.map((l) => l.replaceAll('](/events/)', `](/events/#evt-${evEntry.slug})`));
 
-  const icon = factionIconOf(sanitize(f.label));
+  // 阵营 logo 优先取源数据标识行（站务指定：logo 声明下沉到母数据），未声明时回退 config 映射
+  const icon = f.srcIcon ?? factionIconOf(sanitize(f.label));
   // 单阵营特例（站务指定）：并排追加的阵营标识，与主标识同为右上角浮动、依次向左排列
   const extraIcons = (FACTION_EXTRA_ICONS[sanitize(f.label)] ?? []).map(iconUrl);
   const L = ['---', `title: ${yamlStr(f.label)}`, `group: ${yamlStr(f.group)}`];
@@ -847,6 +870,17 @@ for (const d of Object.values(OUT)) {
     });
   }
   factions.push(...missing.values());
+}
+
+// 阵营 logo 预提取（站务指定：logo 声明下沉到母数据，阵营下角色自动选用阵营 logo）。
+// 须在角色渲染前完成：角色 frontmatter icon 经 factionSrcIcons 按阵营 label 反查
+const factionSrcIcons = new Map(); // 阵营 label → 源数据声明的 logo URL
+for (const f of factions) {
+  const lm = f.blocks?.find((l) => SRC_LOGO_RE.test(l));
+  if (lm) {
+    f.srcIcon = srcLogoUrl(SRC_LOGO_RE.exec(lm)[1]);
+    if (!factionSrcIcons.has(f.label)) factionSrcIcons.set(f.label, f.srcIcon);
+  }
 }
 
 let nChars = 0, nFactions = 0;
