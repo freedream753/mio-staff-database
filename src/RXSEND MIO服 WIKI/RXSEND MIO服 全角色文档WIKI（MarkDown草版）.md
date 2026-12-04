@@ -7705,7 +7705,7 @@ GRU-"P"的"传送石"分遣队指挥官是分遣队的指挥单位。
 | 物品栏 | ![绿色夜视仪\|60](mio/物品/夜视仪/绿色夜视仪.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#绿色夜视仪\|绿色夜视仪]] |
 |  | ![特殊护理医疗包\|60](mio/物品/医疗物品/特殊护理医疗包.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#特殊护理医疗包\|特殊护理医疗包]] |
 |  | ![超人针\|60](mio/物品/医疗物品/超人针.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#超人针\|超人针]] |
-| 武器 | ![Groza步枪步枪\|60](mio/武器/Groza.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#Groza步枪\|Groza步枪]] |
+| 武器 | ![Groza步枪步枪\|60](mio/武器/groza.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#Groza步枪\|Groza步枪]] |
 | 钥匙卡 | ![未知权限卡\|60](mio/物品/权限卡/未知权限卡.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#未知权限卡\|未知权限卡]] |
 
 | 属性 | 数值 |
@@ -7873,7 +7873,7 @@ Site-19战术应对二部是驻守在Site-19重收区域的未开放区域，负
 | 特殊物品栏 | ![手铐（缴械装置）\|60](mio/物品/特殊物品/手铐.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#手铐（缴械装置）\|手铐（缴械装置）]] |
 | 物品栏 | ![肾上腺素注射器\|60](mio/物品/医疗物品/肾上腺素.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#肾上腺素注射器\|肾上腺素注射器]] |
 |  | ![防毒面具\|60](mio/物品/衣物/防毒面具.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#防毒面具\|防毒面具]] |
-| 武器 | ![M40A1狙击步枪\|60](mio/武器/USR.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#USR狙击步枪\|USR狙击步枪]] |
+| 武器 | ![M40A1狙击步枪\|60](mio/武器/usr.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#USR狙击步枪\|USR狙击步枪]] |
 | 钥匙卡 | ![三级警卫权限卡\|60](mio/物品/权限卡/三级警卫权限卡.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#三级警卫权限卡\|三级警卫权限卡]] |
 
 | 属性 | 数值 |

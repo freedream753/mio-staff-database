@@ -352,8 +352,12 @@ function convertLinks(text) {
     const anchor = rawAnchor.trim();
     const label = alias || anchor;
     if (!docType || docType === 'chars') {
+      // 无文档前缀的双链（如物品文档目录节 [[#物品名]]）：按 角色 → 阵营 → 物品 顺序解析，
+      // 物品命中统一跳转物品一览页锚点（站务指定：文档内跳转统一转物品锚点格式）
       if (charIndex.has(anchor)) return `[${label}](${charIndex.get(anchor)})`;
       if (factionIndex.has(anchor)) return `[${label}](${factionIndex.get(anchor)})`;
+      const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
+      if (slug) return `[${label}](/items/#${slug})`;
     } else if (docType === 'items') {
       const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
       if (slug) return `[${label}](/items/#${slug})`;
