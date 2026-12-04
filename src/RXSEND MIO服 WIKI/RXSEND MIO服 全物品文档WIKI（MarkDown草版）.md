@@ -769,7 +769,7 @@
 
 | 图例 | 名称 |
 | ---- | ---- |
-| ![USR狙击步枪\|100](mio/武器/USR.webp) | USR狙击步枪 |
+| ![USR狙击步枪\|100](mio/武器/usr.webp) | USR狙击步枪 |
 
 **携带角色：** [[RXSEND MIO服 全角色文档WIKI（MarkDown草版）#战术应对二部工程师|战术应对二部工程师]]、[[RXSEND MIO服 全角色文档WIKI（MarkDown草版）#精锐快反工程师|精锐快反工程师]]
 
