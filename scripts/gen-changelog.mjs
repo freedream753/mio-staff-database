@@ -2,14 +2,23 @@
 // 仅保留改动过 src/ 源数据目录的提交（报告错误、新增角色、数据修正等），
 // 纯流水线/样式/配置类提交自动排除。输出 docs/.vitepress/generated/changelog.json，
 // 供 docs/index.md 首页与 docs/meta/announcements.md 更新日志页渲染。
-// 「涉及页面」链接：优先从提交 diff 变更行中匹配具体实体（角色/物品/事件/阵营），
-// 指向对应档案页；无实体命中（如纯图片资源提交）时回退到板块落地页链接。
+// 「涉及页面」链接：三级优先——①提交标题/正文实体匹配（站务标题约定含「实体名」，
+// 信号最准）→ ②diff 变更行匹配 → ③板块落地页兜底。标签同理：标题尾部括注
+// 「（事件特殊角色）」等阵营级分类直接采信，否则按文件路径命中数归类。
 // CI（fetch-depth: 0）与本地构建均可运行。
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { slugify } from './slugify.mjs'
+import { SOURCE_TEXT_FIXES } from './config/source-fixes.mjs'
+
+// 与 parse-wiki 的 read 同规则：git diff/提交原文含弯引号等已知错误形式，
+// 实体索引来自生成产物（已修正），匹配前必须先归一，否则全名漏配
+const normalize = (t) => {
+  for (const [from, to] of SOURCE_TEXT_FIXES) t = t.replaceAll(from, to)
+  return t
+}
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'docs', '.vitepress', 'generated', 'changelog.json')
@@ -121,7 +130,11 @@ function readDiffByHash() {
   return map
 }
 
-function tagOf(files) {
+function tagOf(files, subject, factionLabels) {
+  // 标题尾部括注优先（站务标题约定：新增XX「实体名」（分类））：
+  // 括注内容命中已知阵营级分类时直接采信（如「事件特殊角色」）
+  const paren = normalize(subject).match(/（([^（）]{1,20})）\s*$/)
+  if (paren && factionLabels.has(paren[1].trim())) return paren[1].trim()
   const joined = files.join('\n')
   let best = null
   let bestCount = 0
@@ -146,8 +159,16 @@ function sectionLinksOf(files) {
 
 // 实体索引：从已生成的 docs 产物构建「实体名 → 站内链接」，与站内路由格式逐字节一致
 // （角色 /characters/<enc阵营>/<enc名>、阵营 /factions/<enc名>、物品 /items/#slug、事件 /events/#evt-slug）
+// 匹配名取 frontmatter 原始 label（title/name，如 Epsilon-11"Nine Tailed Fox"九尾狐），
+// 文件名是 sanitize 产物（引号空格已剥），直接拿来对源文本匹配会漏配
 function buildEntityIndex() {
   const enc = encodeURIComponent
+  const fmLabel = (p) => {
+    const head = readFileSync(p, 'utf8').slice(0, 600)
+    const m = head.match(/^(?:title|name):\s*"((?:[^"\\]|\\.)*)"/m)
+    if (!m) return null
+    try { return JSON.parse(`"${m[1]}"`) } catch { return null }
+  }
   const index = []
   const walkChars = (rootDir, base) => {
     if (!existsSync(rootDir)) return
@@ -155,7 +176,9 @@ function buildEntityIndex() {
       if (!d.isDirectory()) continue
       for (const f of readdirSync(join(rootDir, d.name), { withFileTypes: true })) {
         if (f.isFile() && f.name.endsWith('.md') && f.name !== 'index.md') {
-          index.push({ name: f.name.slice(0, -3), url: `${base}/${enc(d.name)}/${enc(f.name.slice(0, -3))}` })
+          const file = join(rootDir, d.name, f.name)
+          const name = fmLabel(file) ?? f.name.slice(0, -3)
+          index.push({ name, url: `${base}/${enc(d.name)}/${enc(f.name.slice(0, -3))}` })
         }
       }
     }
@@ -166,7 +189,16 @@ function buildEntityIndex() {
   if (existsSync(factionsDir)) {
     for (const f of readdirSync(factionsDir)) {
       if (f.endsWith('.md') && f !== 'index.md') {
-        index.push({ name: f.slice(0, -3), url: `/factions/${enc(f.slice(0, -3))}` })
+        index.push({ name: fmLabel(join(factionsDir, f)) ?? f.slice(0, -3), url: `/factions/${enc(f.slice(0, -3))}`, isFaction: true })
+      }
+    }
+  }
+  // 5K 阵营页：docs/5k 顶层（角色页在子目录中，由 walkChars 收录）
+  const fiveKDir = join(ROOT, 'docs', '5k')
+  if (existsSync(fiveKDir)) {
+    for (const f of readdirSync(fiveKDir, { withFileTypes: true })) {
+      if (f.isFile() && f.name.endsWith('.md') && f.name !== 'index.md') {
+        index.push({ name: fmLabel(join(fiveKDir, f.name)) ?? f.name.slice(0, -3), url: `/5k/${enc(f.name.slice(0, -3))}`, isFaction: true })
       }
     }
   }
@@ -182,8 +214,10 @@ function buildEntityIndex() {
     const name = m[2].trim()
     if (name) index.push({ name, url: `/events/#evt-${m[1]}` })
   }
+  // 阵营级分类集：供标题尾部括注判定标签用（「（事件特殊角色）」等）
+  const factionLabels = new Set(index.filter((e) => e.isFaction).map((e) => e.name))
   // 名字长度降序：长名优先命中（如「P99手枪」先于「手枪」类子串），展示更具体的实体
-  return index.sort((a, b) => b.name.length - a.name.length)
+  return { list: index.sort((a, b) => b.name.length - a.name.length), factionLabels }
 }
 
 // 实体匹配：按名字长度降序去重，上限 MAX_LINKS
@@ -200,12 +234,14 @@ function matchEntities(text, entities) {
   return picked
 }
 
-// 从 diff 匹配实体：增删行优先（准确代表本次改动）；@@ 摘要行仅兜底
-// （摘要 = 变更点前最近一行，可能混入相邻阵营块文本，误报风险高）
-function entitiesOf(changedLines, summaries, entities) {
-  const picked = matchEntities(changedLines.join('\n'), entities)
+// 三级优先：①提交标题/正文实体匹配（站务标题约定信号最准）→
+// ②diff 变更行（准确代表改动）→ ③@@ 摘要行兜底（混入相邻文本，误报风险高）
+function entitiesOf(meta, diffData, entities) {
+  const byTitle = matchEntities(normalize(`${meta.subject}\n${meta.body}`), entities)
+  if (byTitle.length) return byTitle
+  const picked = matchEntities(normalize(diffData.changed.join('\n')), entities)
   if (picked.length) return picked
-  return summaries.length ? matchEntities(summaries.join('\n'), entities) : []
+  return diffData.summaries.length ? matchEntities(normalize(diffData.summaries.join('\n')), entities) : []
 }
 
 function main() {
@@ -232,13 +268,13 @@ function main() {
     const files = filesByHash.get(m.hash) || []
     if (!files.length) continue // 理论不可达：-- 路径过滤已限定 src/
     const diffData = diffByHash.get(m.hash) || { changed: [], summaries: [] }
-    // 具体页优先：diff 变更行命中的实体（角色/物品/事件/阵营）；无命中回退板块落地页
-    const entityLinks = entitiesOf(diffData.changed, diffData.summaries, entities)
+    // 三级优先：标题/正文实体 → diff 变更行 → 板块落地页兜底
+    const entityLinks = entitiesOf(m, diffData, entities.list)
     const links = entityLinks.length ? entityLinks : sectionLinksOf(files)
     items.push({
       date: m.date,
       title: m.subject,
-      tag: tagOf(files),
+      tag: tagOf(files, m.subject, entities.factionLabels),
       detail: m.body || `本次更新涉及 ${files.length} 个源数据文件。`,
       links,
     })
