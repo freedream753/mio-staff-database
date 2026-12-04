@@ -8362,7 +8362,7 @@ HEOF支援部队机枪手是火力支援部队中负责火力压制的作战单�
 | 常用外号 | - |
 
 ## 事件「外围战事」
-![[src/RXSEND MIO服 WIKI/mio/阵营图标/CI-机动部队.webp]]
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/CI-机动部队.webp]]![[src/RXSEND MIO服 WIKI/mio/阵营图标/MTF-德尔塔部队.webp]]
 
 > 事件档案：[[RXSEND MIO服 全事件文档WIKI（MarkDown草版）|全事件文档WIKI]]
 

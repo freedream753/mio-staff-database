@@ -311,7 +311,8 @@ for (const { rel, rootName, root } of factionFiles) {
 // 守护项：声明存在且唯一、图标文件真实存在（仅限根目录与 5K 子目录，硬约束）、
 // 生成页 frontmatter icon 与 faction-logo 图片引用同声明逐一一致。
 {
-  const LOGO_RE = /^!\[\[src\/RXSEND MIO服 WIKI\/mio\/阵营图标\/([^\]]+?)\.webp\]\]\s*$/;
+  // 非锚定全局匹配：同一行可连续声明多枚（如事件「外围战事」双 logo），分行声明同样支持
+  const LOGO_RE = /!\[\[src\/RXSEND MIO服 WIKI\/mio\/阵营图标\/([^\]]+?)\.webp\]\]/g;
   const enc = encodeURIComponent;
   // 真实图标索引（以 docs/public 镜像为准，大小写敏感比对）：仅根目录 + 5K 子目录合规
   const logoReal = new Map(); // 小写键名 → 实际键名（含 5K/ 前缀）
@@ -357,8 +358,10 @@ for (const { rel, rootName, root } of factionFiles) {
       const secs = mode === 'main' ? [...facSecs.filter((s) => s.mode === mode), ...spcSecs] : facSecs.filter((s) => s.mode === mode);
       for (const sec of secs) {
         for (let j = sec.headIdx + 1; j < lines.length && !isHeading(lines[j]); j++) {
-          const lm = lines[j].match(LOGO_RE);
-          if (lm) { sec.logoKeys.push(lm[1]); if (sec.logoIdx === -1) sec.logoIdx = j; }
+          for (const lm of lines[j].matchAll(LOGO_RE)) {
+            sec.logoKeys.push(lm[1]);
+            if (sec.logoIdx === -1) sec.logoIdx = j;
+          }
           if (sec.descIdx !== undefined && sec.descIdx === -1 && /^\*\*描述/.test(lines[j].trim())) sec.descIdx = j;
         }
       }
@@ -378,11 +381,12 @@ for (const { rel, rootName, root } of factionFiles) {
     return expectedUrl(actual.replace(/\.webp$/i, ''));
   };
   // ② 阵营节声明守护 + 生成阵营页一致性
+  // 可声明多枚：首枚为主标识（frontmatter icon + 页首 faction-logo），其余为并排追加标识（须随页渲染）
   for (const sec of facSecs) {
     const srcLoc = `${sec.mode === '5k' ? '5K' : '主'}源文档/阵营「${sec.label}」`;
     if (sec.logoKeys.length === 0) { add(srcLoc, '遗漏', '阵营节缺少 logo 声明行', '在阵营标签行后补 ![[src/RXSEND MIO服 WIKI/mio/阵营图标/xxx.webp]]'); continue; }
-    if (sec.logoKeys.length > 1) { add(srcLoc, '重复', `阵营节声明了 ${sec.logoKeys.length} 个 logo（仅允许一枚）`, '保留一枚，删除多余声明行'); }
-    const url = checkKey(srcLoc, sec.logoKeys[0]);
+    const urls = sec.logoKeys.map((k) => checkKey(srcLoc, k));
+    const url = urls[0];
     if (!url) continue;
     // 生成阵营页（5K 阵营页位于 docs/5k/ 顶层）：frontmatter icon + faction-logo 图片一致
     const rel = `${sec.mode === '5k' ? '5k' : 'factions'}/${sanitize(sec.label)}.md`;
@@ -391,7 +395,12 @@ for (const { rel, rootName, root } of factionFiles) {
     const raw = fs.readFileSync(genPath, 'utf8');
     const fmIcon = raw.match(/^icon:\s*"([^"]+)"\s*$/m)?.[1];
     if (fmIcon !== url) add(rel, '图标偏差', `frontmatter icon 与源数据声明不符（页面 ${fmIcon ?? '无'} / 声明 ${url}）`, '重新运行 parse-wiki.mjs');
-    if (!raw.includes(`<img class="faction-logo" src="${url}"`)) add(rel, '图标偏差', '页首 faction-logo 图片与源数据声明不符', '重新运行 parse-wiki.mjs');
+    for (let k = 0; k < urls.length; k++) {
+      if (!urls[k]) continue;
+      if (!raw.includes(`<img class="faction-logo" src="${urls[k]}"`)) {
+        add(rel, '图标偏差', k === 0 ? '页首 faction-logo 图片与源数据声明不符' : `并排追加标识未渲染: ${sec.logoKeys[k]}`, '重新运行 parse-wiki.mjs');
+      }
+    }
   }
   // ③ 事件特殊角色：描述前须声明自有 logo，且生成页 frontmatter icon 一致
   for (const sec of spcSecs) {
