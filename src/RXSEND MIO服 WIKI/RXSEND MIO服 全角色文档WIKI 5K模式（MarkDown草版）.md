@@ -20,6 +20,7 @@
 
 ## 基金会阵营
 ### 机动特遣队 Alpha-9 "最后的希望"
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/Alpha-9 最后的希望.webp]]
 
 阵营关系
 
@@ -105,6 +106,7 @@
 | 常用外号 |  |
 
 ### 机动特遣队 Nu-22 "火箭侠"
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/Nu-22 火箭侠.webp]]
 
 阵营关系
 
@@ -212,6 +214,7 @@
 | 常用外号 |  |
 
 ### STS-5队 "清理者"
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/STS-5队 清理者.webp]]
 
 阵营关系
 
@@ -342,6 +345,7 @@ STS-5队"清理者"的压制者，负责清理受感染区域。（详细资料�
 
 ## 反基金会阵营
 ### FBI特异事故处 NGSW班组
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/FBI特异事故处.webp]]
 
 阵营关系
 
@@ -471,6 +475,7 @@ FBI特异事故处NGSW班组特化干员"犀牛"，任务：潜入设施，调�
 | 常用外号 |  |
 
 ### 蛇之手 折跃小队
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/蛇之手 折跃小队.webp]]
 
 阵营关系
 
@@ -600,6 +605,7 @@ FBI特异事故处NGSW班组特化干员"犀牛"，任务：潜入设施，调�
 | 常用外号 |  |
 
 ### GOC奇术打击2组
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/GOC奇术打击2组.webp]]
 
 阵营关系
 
@@ -707,6 +713,7 @@ GOC奇术打击二组的学者，可使用奇术能力作战。（详细资料�
 | 常用外号 |  |
 
 ### 反叛之狐小队
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/Epsilon-11Nine Tailed Fox九尾狐.webp]]
 
 阵营关系
 
@@ -814,6 +821,7 @@ GOC奇术打击二组的学者，可使用奇术能力作战。（详细资料�
 | 常用外号 |  |
 
 ### CI-护送小组
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/CI.webp]]
 
 阵营关系
 
@@ -877,6 +885,7 @@ GOC奇术打击二组的学者，可使用奇术能力作战。（详细资料�
 | 常用外号 |  |
 
 ### GRU-CI "偿还者" 增援部队
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/GRU-CI.webp]]
 
 阵营关系
 
@@ -1001,6 +1010,7 @@ GRU-CI"偿还者"增援部队的重装单位单位。（详细资料待补充）
 | 常用外号 |  |
 
 ### GRU-CI 救援小队
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/GRU-CI救援小队.webp]]
 
 阵营关系
 
@@ -1083,6 +1093,7 @@ GRU-CI救援小队的精确射手单位。（详细资料待补充）
 | 常用外号 |  |
 
 ### GRU-CI 突袭部队
+![[src/RXSEND MIO服 WIKI/mio/阵营图标/5K/GRU-CI.webp]]
 
 阵营关系
 
