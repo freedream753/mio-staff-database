@@ -407,7 +407,7 @@ const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-�
    未命中规则的表格走下方 extractChar 的通用装备/信息表兜底 */
 
 function extractChar(c) {
-  const out = { image: null, desc: [], gameplay: [], abilities: [], abilityTable: null, abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], seq: [], source: null, refs: [] };
+  const out = { image: null, desc: [], refresh: [], gameplay: [], abilities: [], abilityTable: null, abilityGroups: [], upgrades: [], callouts: [], stats: [], extras: [], seq: [], source: null, refs: [] };
   // 解析中间态收敛到 ctx（D1 重构）：特例表处理器与主流程共享读写；
   // helpers 注入解析工具（规则模块零 import，见 config/char-rules.mjs）
   const ctx = { out, pendingLabel: null, grpBuf: [], helpers: { convertLinks, fixImg, tblMd, tblNoHeaderMd } };
@@ -425,6 +425,8 @@ function extractChar(c) {
       continue;
     }
     if (/^\*\*描述：?\*\*/.test(line)) { mode = 'desc'; continue; }
+    // 刷新条件栏（站务指定，现仅事件特殊角色使用）：独立模块，渲染在描述之后
+    if (/^\*\*刷新条件：?\*\*/.test(line)) { mode = 'refresh'; continue; }
     if (/^\*\*基础玩法：?\*\*/.test(line)) { mode = 'gameplay'; continue; }
     if (/^\*\*数据来源/.test(line) || /^>\s*(?:\*\*)?数据来源/.test(line)) { out.source = line.replaceAll('**', '').replace(/^>\s*/, '').trim(); mode = null; continue; }
     // 裸引用块：「> 数据引用：/引用数据：」形式的独立 blockquote（含多行链接续行）
@@ -494,6 +496,7 @@ function extractChar(c) {
       // 全球超自然联盟特工：装备表后的「（通用装备：...）」行按源顺序进补充信息模块
       if (c.name === '全球超自然联盟特工' && /^（通用装备/.test(text)) { out.seq.push({ type: 'text', title: '补充信息', text }); continue; }
       if (mode === 'gameplay') out.gameplay.push(text);
+      else if (mode === 'refresh') out.refresh.push(text);
       else out.desc.push(text);
     }
   }
@@ -564,10 +567,13 @@ function renderChar(c) {
 
   const isGocSeq = c.name === '全球超自然联盟特工' && x.seq.length;
   if (x.desc.length && !isGocSeq) L.push('## 描述', '', x.desc.join('\n'), '');
+  // 刷新条件栏：紧随描述之后，有数据才渲染（现仅事件特殊角色使用）
+  if (x.refresh.length && !isGocSeq) L.push('## 刷新条件', '', x.refresh.join('\n'), '');
   if (x.gameplay.length && !isGocSeq) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
   if (isGocSeq) {
-    // 单角色特例：模块严格按源数据顺序（描述 → 基础玩法 → 注意事项 → 补充信息 → 技能）
+    // 单角色特例：模块严格按源数据顺序（描述 → 刷新条件 → 基础玩法 → 注意事项 → 补充信息 → 技能）
     if (x.desc.length) L.push('## 描述', '', x.desc.join('\n'), '');
+    if (x.refresh.length) L.push('## 刷新条件', '', x.refresh.join('\n'), '');
     if (x.gameplay.length) L.push('## 基础玩法', '', x.gameplay.join('\n'), '');
     let lastTitle = null;
     for (const b of x.seq) {
