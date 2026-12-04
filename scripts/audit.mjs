@@ -10,13 +10,21 @@ import { FACTION_TAG_LINKS, FACTION_TAG_NO_LINK, factionTagPattern } from './con
 import { WHITELIST_PAGES, PROTECTED_PAGES } from './config/whitelist.mjs';
 import { HINTS } from './config/audit-hints.mjs';
 import { FACTION_EXTRA_ICONS } from './config/icons.mjs';
+import { SOURCE_TEXT_FIXES, IMG_FIX } from './config/source-fixes.mjs';
+import { DOC_ALIASES } from './config/doc-aliases.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/RXSEND MIO服 WIKI');
 const DOCS = path.join(ROOT, 'docs');
 const PUB = path.join(DOCS, 'public');
 
-const read = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
+// 与 parse-wiki 同规则读取源数据：先应用已知错误集中修正表，
+// 保证 audit 看到的源文本与解析器一致（否则 famas 等已知错误引用会被误报）
+const read = (f) => {
+  let t = fs.readFileSync(path.join(SRC, f), 'utf8');
+  for (const [from, to] of SOURCE_TEXT_FIXES) t = t.replaceAll(from, to);
+  return t;
+};
 const sanitize = (s) => s.replace(/[\\/:*?"<>|\s]+/g, '').replace(/^[.]+/, '');
 
 const issues = [];
@@ -443,6 +451,108 @@ for (const { rel, rootName, root } of factionFiles) {
   }
 }
 
+// ---------------- 3.9 源数据 Obsidian 语法全面校验 ----------------
+// 源数据是 OB（Obsidian）语法书写的元数据，此节全面校验四类 OB 语法，杜绝
+// 「parse-wiki 静默降级」造成的死链 / 纯文本残留：图片引用、嵌入、callout、双链。
+{
+  const srcFiles = [
+    'RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md',
+    'RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md',
+    'RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md',
+    'RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md',
+  ];
+  // src/mio 真实文件索引（大小写敏感比对，含 %20 解码）
+  const mioIndex = new Map(); // 小写相对路径 → 实际相对路径
+  (function walkMio(dir, rel = '') {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${f.name}` : f.name;
+      if (f.isDirectory()) walkMio(path.join(dir, f.name), r);
+      else mioIndex.set(r.toLowerCase().replaceAll('\\', '/'), r.replaceAll('\\', '/'));
+    }
+  })(path.join(SRC, 'mio'));
+  const checkMioRel = (loc, rel) => {
+    const decoded = decodeURIComponent(rel).replaceAll('\\', '/');
+    const actual = mioIndex.get(decoded.toLowerCase());
+    if (!actual) { add(loc, '资源缺失', `图片不存在: mio/${rel}`, '核对素材文件名或放入 src mio 对应子目录'); return; }
+    if (actual !== decoded) add(loc, '大小写错误', `图片引用 mio/${rel} 实际文件为 mio/${actual}`, '按实际文件名修正源数据引用');
+  };
+
+  // 双链解析索引（与 parse-wiki charIndex/factionIndex/itemIndex 同构，键为原始名称）
+  const charNames = new Set(), facLabels = new Set();
+  const isHeading = (l) => /^#{2,4} (?!#)/.test(l);
+  for (const [file, mode] of [
+    ['RXSEND MIO服 全角色文档WIKI（MarkDown草版）.md', 'main'],
+    ['RXSEND MIO服 全角色文档WIKI 5K模式（MarkDown草版）.md', '5k'],
+  ]) {
+    const lines = read(file).split(/\r?\n/);
+    let h1 = null;
+    for (let i = 0; i < lines.length; i++) {
+      let m;
+      if (mode === 'main' && (m = lines[i].match(/^# (?!#)(.+)/))) { h1 = m[1].trim(); continue; }
+      if ((m = lines[i].match(/^## (?!#)(.+)/))) {
+        if (mode === 'main' && h1 === '事件特殊角色') charNames.add(m[1].trim());
+        else if (mode === 'main') facLabels.add(m[1].trim());
+        continue;
+      }
+      if ((m = lines[i].match(/^### (?!#)(.+)/))) {
+        let j = i + 1, has = false;
+        while (j < lines.length && !isHeading(lines[j])) { if (lines[j].includes('单个角色列表')) has = true; j++; }
+        if (has) facLabels.add(m[1].trim()); else charNames.add(m[1].trim());
+        continue;
+      }
+      if ((m = lines[i].match(/^#### (?!#)(.+)/))) charNames.add(m[1].trim());
+    }
+  }
+  const itemNames = new Set(
+    [...read('RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md').matchAll(/^#{3,4} (?!#)(.+)/gm)].map((m) => m[1].trim())
+  );
+  const itemLoose = new Set([...itemNames].map((n) => n.replaceAll(' ', '').toLowerCase()));
+
+  // ① Markdown 图片引用 ![alt|尺寸](mio/...)：路径容忍一层成对括号（如 g36 (2).webp），
+  //    补齐 /mio/ 前缀后按 IMG_FIX 映射再校验（与 parse-wiki fixImg 同规则）
+  for (const file of srcFiles) {
+    const t = read(file);
+    for (const m of t.matchAll(/!\[[^\]]*\]\((mio\/(?:[^()\s]|\([^)]*\))+)\)/g)) {
+      const mapped = IMG_FIX['/' + m[1]] ?? '/' + m[1];
+      checkMioRel(`源文档/${file.slice(6, 20)}`, mapped.slice('/mio/'.length));
+    }
+    // ② 嵌入 ![[src/RXSEND MIO服 WIKI/mio/...]]：必须指向 mio 资源且文件存在；
+    //    阵营图标嵌入由 3.8 节专项校验（含目录硬约束），此处跳过防重复
+    for (const m of t.matchAll(/!\[\[([^\]]+?)\]\]/g)) {
+      const target = m[1].trim();
+      const pm = target.match(/^src\/RXSEND MIO服 WIKI\/mio\/(.+)$/);
+      if (!pm) { add(`源文档/${file.slice(6, 20)}`, '嵌入路径', `嵌入 ${target} 不在 src/RXSEND MIO服 WIKI/mio/ 下`, '嵌入仅支持 mio 资源'); continue; }
+      if (pm[1].startsWith('阵营图标/')) continue;
+      checkMioRel(`源文档/${file.slice(6, 20)}`, pm[1]);
+    }
+    // ③ callout 类型白名单（CALLOUT_MAP 语义类型 + 通用说明 + info）
+    for (const m of t.matchAll(/^>\s*\[!(.+?)\]/gm)) {
+      const type = m[1].trim();
+      if (!['通用说明', '注意', '警告', '危险', '提示', '技巧', 'info'].includes(type))
+        add(`源文档/${file.slice(6, 20)}`, '未知提示块', `callout 类型 [!${type}] 不在已知集合`, '改用 通用说明/注意/警告/危险/提示/技巧');
+    }
+    // ④ 双链解析守护：每个 [[目标]] 必须能被 convertLinks 解析为站内链接；
+    //    允许两类既定纯文本：事件文档整文档引用（→ /events/）、角色文档整文档引用（无落地锚点）
+    for (const m of t.matchAll(/(?<!!)\[\[([^\[\]]+?)\]\]/g)) {
+      const parts = m[1].split('|');
+      const rawTarget = parts[0].trim().replace(/\\$/, '');
+      const [rawDoc, rawAnchor] = rawTarget.includes('#') ? rawTarget.split('#') : [null, rawTarget];
+      const anchor = rawAnchor.trim();
+      const docType = rawDoc ? (DOC_ALIASES[rawDoc.trim()] ?? null) : (DOC_ALIASES[rawAnchor.trim()] ?? null);
+      if (docType === 'events') continue;
+      if (docType === 'chars' && !rawTarget.includes('#')) continue; // 整文档引用，既定纯文本
+      let ok = false;
+      if (!docType || docType === 'chars') {
+        ok = charNames.has(anchor) || facLabels.has(anchor)
+          || itemNames.has(anchor) || itemLoose.has(anchor.replaceAll(' ', '').toLowerCase());
+      } else if (docType === 'items') {
+        ok = itemNames.has(anchor) || itemLoose.has(anchor.replaceAll(' ', '').toLowerCase());
+      }
+      if (!ok) add(`源文档/${file.slice(6, 20)}`, '未命中双链', `[[${m[1]}]] 无法解析为站内目标`, '核对角色/阵营/物品名，或补文档前缀');
+    }
+  }
+}
+
 // ---------------- 4. 事件 / 物品页校验 ----------------
 
 const evSrc = read('RXSEND MIO服 全事件文档WIKI（MarkDown草版）.md');
@@ -511,6 +621,9 @@ for (const d of fs.readdirSync(path.join(DOCS, 'items'))) {
 }
 for (const rel of itemFiles) {
   const raw = fs.readFileSync(path.join(DOCS, rel), 'utf8');
+  // 语法残留（与事件页同规则）：物品文档目录节的双链必须被 convertLinks 转换
+  if (/\[\[[^\]\[]*\]\]/.test(raw)) add(rel, '语法残留', '存在未转换双链', '检查链接解析');
+  if (/>\s*\[!/.test(raw)) add(rel, '语法残留', '存在未转换 callout', '转 ::: 容器');
   for (const mm of [...raw.matchAll(/\]\((\/mio\/(?:[^()\s]|\([^)]*\))+)\)/g), ...raw.matchAll(/src="(\/mio\/[^"]+)"/g)]) {
     if (!fs.existsSync(path.join(PUB, decodeURIComponent(mm[1].slice(1))))) add(rel, '资源缺失', `图片不存在: ${mm[1]}`, '核对素材');
   }
