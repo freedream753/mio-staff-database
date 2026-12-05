@@ -65,45 +65,97 @@ function availHeight() {
   return inner - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom || '0')
 }
 
-// 高度预算重排：pinned 为用户刚操作的条目（回收与隐藏都跳过它），
-// 窗口尺寸重算时传 -1 表示无保护条目。回收与隐藏均从最下面（更新日期最早）开始：
-// ① 收起最早日期展开条目的详情；② 仍超出则把最下面的条目整条暂时隐藏
-// （刚操作的条目不隐藏，且至少保留顶部一条可见）；
-// ③ 未超出且有被隐藏条目时按序放回。判定基于不变式：extrasTotal ≤ budget + hiddenFreed
+// 动画时长与缓动（与详情 grid 过渡保持一致的节奏）
+const FIT_DURATION = 250
+
+// 偏好减少动态效果时跳过过渡动画，直接切换终态
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+// WAAPI 驱动的高度过渡：显式给定两端高度（可选透明度淡入淡出），
+// 期间锁定 overflow hidden，结束后还原。避免 height:auto 无法过渡的突变
+function animateBox(el, from, to, fade) {
+  if (!el || reducedMotion() || from === to) return Promise.resolve()
+  const cs = getComputedStyle(el)
+  const frames = [{ height: from + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom }]
+  const last = { height: to + 'px', paddingTop: to === 0 ? '0px' : cs.paddingTop, paddingBottom: to === 0 ? '0px' : cs.paddingBottom }
+  if (fade) {
+    frames[0].opacity = fade === 'out' ? 1 : 0
+    last.opacity = fade === 'out' ? 0 : 1
+  }
+  el.style.overflow = 'hidden'
+  const anim = el.animate(frames.concat([last]), { duration: FIT_DURATION, easing: 'ease' })
+  return anim.finished
+    .catch(() => {})
+    .then(() => {
+      el.style.overflow = ''
+    })
+}
+
+// 重排串行化：连续点击时排队依次执行，每次重排都从当前模型状态重新收敛，
+// 避免两次重排的动画互相打断造成抽搐
+let fitChain = Promise.resolve()
 function fitToBudget(pinned = -1) {
+  fitChain = fitChain.then(() => fitNow(pinned)).catch(() => {})
+  return fitChain
+}
+
+// 高度预算重排（异步动画版）：pinned 为用户刚操作的条目（回收与隐藏都跳过它），
+// 窗口尺寸重算时传 -1 表示无保护条目。回收与隐藏均从最下面（更新日期最早）开始：
+// ① 收起最早日期展开条目的详情（标题完整→截断的高度突变与详情收起并行过渡）；
+// ② 仍超出则把最下面的条目整条暂时隐藏（高度收拢+淡出后再真正隐藏）；
+// ③ 未超出且有被隐藏条目时按序放回（先显示再从 0 高度展开淡入）。
+// 判定基于不变式：extrasTotal ≤ budget + hiddenFreed
+async function fitNow(pinned) {
   for (let i = updates.length - 1; i >= 0; i--) {
     if (extrasTotal() <= budget + hiddenFreed()) break
-    if (i !== pinned && expanded.value[i]) {
-      expanded.value[i] = false
-      titleExtraH[i] = 0
-    }
+    if (i === pinned || !expanded.value[i]) continue
+    const btn = titleEls[i]
+    const h1 = btn?.offsetHeight || 0
+    expanded.value[i] = false
+    titleExtraH[i] = 0
+    await nextTick()
+    const h2 = btn?.offsetHeight || 0
+    if (h1 > h2) animateBox(btn, h1, h2) // 不等待：与该条详情的 grid 收起并行
   }
   const maxHidden = updates.length - 1 - Math.max(pinned, 0)
   while (extrasTotal() > budget + hiddenFreed() && hiddenCount.value < maxHidden) {
+    const el = itemEls[updates.length - hiddenCount.value - 1]
+    const h = el?.offsetHeight || 0
+    await animateBox(el, h, 0, 'out')
     hiddenCount.value++
   }
   while (
     hiddenCount.value > 0 &&
     extrasTotal() <= budget + hiddenFreed() - (collapsedItemH[updates.length - hiddenCount.value] || 0)
   ) {
+    const el = itemEls[updates.length - hiddenCount.value]
     hiddenCount.value--
+    await nextTick()
+    const h = el?.offsetHeight || 0
+    await animateBox(el, 0, h, 'in')
   }
 }
 
 // 展开/收起第 i 条：展开态标题放全为完整标题，收起态恢复截断标题；
-// 桌面端展开后按预算回收更早条目的详情或整条隐藏最早条目
+// 标题高度突变与详情 grid 过渡并行做高度动画；桌面端随后按预算重排
 async function toggle(i) {
   // 窄屏单列布局下面板高度随内容，无容器约束，不做回收/隐藏
   if (window.matchMedia('(max-width: 960px)').matches) {
     expanded.value[i] = !expanded.value[i]
     return
   }
+  const btn = titleEls[i]
+  const h1 = btn?.offsetHeight || 0
   expanded.value[i] = !expanded.value[i]
   await nextTick()
   // 展开态标题增量 = 当前按钮高度 - 收起态按钮高度（收起时恢复截断标题，增量归零）
   titleExtraH[i] = expanded.value[i]
-    ? Math.max(0, (titleEls[i]?.offsetHeight || 0) - (collapsedTitleH[i] || 0))
+    ? Math.max(0, (btn?.offsetHeight || 0) - (collapsedTitleH[i] || 0))
     : 0
+  const h2 = btn?.offsetHeight || 0
+  if (h1 !== h2) animateBox(btn, h1, h2) // 不等待：与详情 grid 过渡并行
   fitToBudget(i)
 }
 
