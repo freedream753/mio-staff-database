@@ -274,9 +274,20 @@
 .home-tl-item {
   position: relative;
   display: grid;
-  grid-template-columns: 104px 1fr;
-  gap: 20px;
+  grid-template-columns: max-content 1fr;
+  gap: 16px;
   padding: 6px 0 6px 28px;
+}
+/* 预算不足时被暂时整条隐藏的条目（收起后放回） */
+.home-tl-item.is-hidden {
+  display: none;
+}
+/* 日期 + 标签同行（标签位于日期右侧）；行内两元素各自定宽对齐 */
+.home-tl-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: start;
 }
 /* 时间轴竖线与节点 */
 .home-tl-item::before {
