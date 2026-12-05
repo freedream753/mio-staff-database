@@ -25,6 +25,24 @@ const OUT = join(ROOT, 'docs', '.vitepress', 'generated', 'changelog.json')
 const SRC_PREFIX = 'src/'
 const MAX_ITEMS = 100 // 防御性上限：首页展示最新 5 条，更新日志页展示全部条目
 const MAX_LINKS = 4 // 每条记录最多展示的「涉及页面」链接数
+const MAX_TITLE = 40 // 展示标题长度上限（全角字符），超出截断加省略号
+
+// 展示标题清洗：提交标题「；」之后的流水线后缀（golden基线重建、部署说明等）
+// 不进 title，剥离后作为 detail 兜底展示；超长截断加省略号。
+// 实体匹配与标签括注判定仍用原始 subject（在 main/entitiesOf/tagOf 内），不受清洗影响
+function displayTitle(subject) {
+  let t = normalize(subject)
+  let suffix = ''
+  const semi = t.indexOf('；')
+  if (semi > 0) {
+    suffix = t.slice(semi + 1).trim()
+    t = t.slice(0, semi).trim()
+  }
+  if (t.length > MAX_TITLE) {
+    t = t.slice(0, MAX_TITLE).replace(/[，、,;\s]+$/, '') + '…'
+  }
+  return { title: t, suffix }
+}
 
 // 标签归类：专用标签（5K/角色/事件/物品）按提交涉及文件命中数取最多；
 // 全部未命中才兜底归「资料」（mio/ 图片、等级、BUFF 等资源类改动）。
@@ -271,11 +289,12 @@ function main() {
     // 三级优先：标题/正文实体 → diff 变更行 → 板块落地页兜底
     const entityLinks = entitiesOf(m, diffData, entities.list)
     const links = entityLinks.length ? entityLinks : sectionLinksOf(files)
+    const { title, suffix } = displayTitle(m.subject)
     items.push({
       date: m.date,
-      title: m.subject,
+      title,
       tag: tagOf(files, m.subject, entities.factionLabels),
-      detail: m.body || `本次更新涉及 ${files.length} 个源数据文件。`,
+      detail: m.body || suffix || `本次更新涉及 ${files.length} 个源数据文件。`,
       links,
     })
     if (items.length >= MAX_ITEMS) break
