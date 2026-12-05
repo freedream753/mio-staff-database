@@ -10,9 +10,12 @@ import changelog from '../.vitepress/generated/changelog.json'
 
 <div class="home-tl meta-changelog">
   <div v-for="(item, i) in changelog" :key="i" class="home-tl-item">
-    <span class="home-tl-date">{{ item.date }}</span>
+    <span class="home-tl-meta">
+      <span class="home-tl-date">{{ item.date }}</span>
+      <span class="home-tl-tag">{{ item.tag }}</span>
+    </span>
     <span class="home-tl-body">
-      <span class="home-tl-title">{{ item.title }}<span class="home-tl-tag">{{ item.tag }}</span></span>
+      <span class="home-tl-title">{{ item.fullTitle || item.title }}</span>
       <span class="home-tl-text is-open"><span class="home-tl-text-inner">{{ item.detail }}<span v-if="item.links.length" class="home-tl-links">涉及页面：<a v-for="l in item.links" :key="l.url" :href="l.url">{{ l.label }}</a></span></span></span>
     </span>
   </div>

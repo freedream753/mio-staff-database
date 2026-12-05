@@ -16,20 +16,41 @@ function copyQQ() {
 
 // 更新日志详情自适应展开：桌面端面板高度由右栏拉伸锁定，展开详情不得改变容器高度
 // 策略：挂载时全部收起，测定详情可用总高度（预算）并锁定；自动展开最新的几条；
-// 手动展开超预算时从最早展开的开始回收。展开/收起由 grid 行高过渡平滑呈现
+// 手动展开超预算时先从最早展开的详情开始回收，仍放不下则把最早的条目整条暂时隐藏
+// （重排日志），收起后再按序放回。展开态标题显示完整标题（收起态为截断标题）
 const updates = changelog.slice(0, 5)
 const expanded = ref(updates.map(() => false))
+const hiddenCount = ref(0) // 预算不足时从最早条目起暂时整条隐藏的数量（折叠后放回）
 const updatesRef = ref(null)
 const tlRef = ref(null)
+const itemEls = [] // 各条目根元素（测收起态整条高度，隐藏/放回判定用）
 const textEls = [] // 各条目详情内容元素（测量内容高度用）
-const expandOrder = []
+const titleEls = [] // 各条目标题按钮元素（测展开态标题高度用）
+const collapsedItemH = [] // 各条收起态整条高度（挂载时测定）
+const collapsedTitleH = [] // 各条收起态标题高度（挂载时测定，截断标题）
+const titleExtraH = [] // 各条展开态标题较收起态的高度增量
 let budget = 0 // 详情可用总高度（全部收起时测定并锁定）
-let usedExtra = 0 // 当前已展开详情占用的高度
 
 // 单条详情的内容高度（收起时被 0fr 行裁切，scrollHeight 仍为完整内容高度）
 function detailHeight(i) {
   const el = textEls[i]
   return el ? el.scrollHeight : 0
+}
+
+// 当前已展开条目的额外高度总和（详情 + 完整标题增量）
+function extrasTotal() {
+  let s = 0
+  for (let i = 0; i < updates.length; i++) {
+    if (expanded.value[i]) s += detailHeight(i) + (titleExtraH[i] || 0)
+  }
+  return s
+}
+
+// 已隐藏条目释放出的收起态高度总和
+function hiddenFreed() {
+  let s = 0
+  for (let i = 0; i < hiddenCount.value; i++) s += collapsedItemH[i] || 0
+  return s
 }
 
 // 时间轴可用高度 = 面板内高 - 标题行高度（含下边距）；须在全部收起时测定
@@ -43,60 +64,69 @@ function availHeight() {
   return inner - head.offsetHeight - parseFloat(getComputedStyle(head).marginBottom || '0')
 }
 
-// 展开/收起第 i 条详情；桌面端展开超出预算时从最早展开的开始回收
-function toggle(i) {
-  if (expanded.value[i]) {
-    // 收起：桌面端面板高度由右栏锁定，仅留白不缩容器
-    expanded.value[i] = false
-    usedExtra -= detailHeight(i)
-    const idx = expandOrder.indexOf(i)
-    if (idx > -1) expandOrder.splice(idx, 1)
-    return
+// 高度预算重排：pinned 为用户刚操作的条目（回收与隐藏都跳过它），
+// 窗口尺寸重算时传 -1 表示无保护条目。步骤：
+// ① 收起最早展开条目的详情；② 仍超出则把最早的条目整条暂时隐藏（至少保留一条可见）；
+// ③ 未超出且有被隐藏条目时按序放回。判定基于不变式：extrasTotal ≤ budget + hiddenFreed
+function fitToBudget(pinned = -1) {
+  for (let i = 0; i < updates.length; i++) {
+    if (extrasTotal() <= budget + hiddenFreed()) break
+    if (i !== pinned && expanded.value[i]) {
+      expanded.value[i] = false
+      titleExtraH[i] = 0
+    }
   }
-  // 窄屏单列布局下面板高度随内容，无容器约束，展开不回收其他条目
-  if (window.matchMedia('(max-width: 960px)').matches) {
-    expanded.value[i] = true
-    expandOrder.push(i)
-    return
+  const hideLimit = pinned >= 0 ? Math.min(pinned, updates.length - 1) : updates.length - 1
+  while (extrasTotal() > budget + hiddenFreed() && hiddenCount.value < hideLimit) {
+    hiddenCount.value++
   }
-  const need = detailHeight(i)
-  // 预算充足：直接展开
-  if (usedExtra + need <= budget) {
-    expanded.value[i] = true
-    usedExtra += need
-    expandOrder.push(i)
-    return
+  while (
+    hiddenCount.value > 0 &&
+    extrasTotal() <= budget + hiddenFreed() - (collapsedItemH[hiddenCount.value - 1] || 0)
+  ) {
+    hiddenCount.value--
   }
-  // 超预算：先按展开顺序收起更早展开的，直到放得下；
-  // 全部回收仍放不下则保留当前条目展开（超出部分被面板裁切，容器高度不变）
-  while (expandOrder.length && usedExtra + need > budget) {
-    const j = expandOrder.shift()
-    expanded.value[j] = false
-    usedExtra -= detailHeight(j)
-  }
-  expanded.value[i] = true
-  usedExtra += need
-  expandOrder.push(i)
 }
 
-// 挂载/窗口尺寸变化时重算预算：全部收起测定预算，自最新条目起依次展开能放下的
+// 展开/收起第 i 条：展开态标题放全为完整标题，收起态恢复截断标题；
+// 桌面端展开后按预算回收更早条目的详情或整条隐藏最早条目
+async function toggle(i) {
+  // 窄屏单列布局下面板高度随内容，无容器约束，不做回收/隐藏
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    expanded.value[i] = !expanded.value[i]
+    return
+  }
+  expanded.value[i] = !expanded.value[i]
+  await nextTick()
+  // 展开态标题增量 = 当前按钮高度 - 收起态按钮高度（收起时恢复截断标题，增量归零）
+  titleExtraH[i] = expanded.value[i]
+    ? Math.max(0, (titleEls[i]?.offsetHeight || 0) - (collapsedTitleH[i] || 0))
+    : 0
+  fitToBudget(i)
+}
+
+// 挂载/窗口尺寸变化时重算预算：全部收起测定预算与各条收起态高度，
+// 自最新条目起依次展开能放下的详情
 async function autoExpand() {
   if (!updatesRef.value || !tlRef.value) return
   // 窄屏单列布局下面板高度随内容，不做预算约束
   if (window.matchMedia('(max-width: 960px)').matches) return
   expanded.value = expanded.value.map(() => false)
-  expandOrder.length = 0
-  usedExtra = 0
+  hiddenCount.value = 0
   await nextTick()
+  // 测定各条收起态高度（截断标题态），作为整条隐藏/放回的判定依据
+  for (let i = 0; i < updates.length; i++) {
+    collapsedTitleH[i] = titleEls[i]?.offsetHeight || 0
+    collapsedItemH[i] = itemEls[i]?.offsetHeight || 0
+    titleExtraH[i] = 0
+  }
   // 全部收起时测定：预算 = 时间轴可用高度 - 条目收起态总高度
   budget = availHeight() - tlRef.value.offsetHeight
   if (budget <= 0) return
   for (let i = 0; i < expanded.value.length; i++) {
     const need = detailHeight(i)
-    if (usedExtra + need > budget) break
+    if (extrasTotal() + need > budget) break
     expanded.value[i] = true
-    usedExtra += need
-    expandOrder.push(i)
   }
 }
 
@@ -107,14 +137,9 @@ function onResize() {
     if (!updatesRef.value || !tlRef.value) return
     // 窄屏不做预算约束
     if (window.matchMedia('(max-width: 960px)').matches) return
-    // 非破坏性重测：收起态高度可由当前时间轴高度减去已展开量推得，无需整体收起重放
-    budget = availHeight() - (tlRef.value.offsetHeight - usedExtra)
-    // 新预算下若已展开内容放不下，从最早展开的开始回收
-    while (expandOrder.length && usedExtra > budget) {
-      const j = expandOrder.shift()
-      expanded.value[j] = false
-      usedExtra -= detailHeight(j)
-    }
+    // 非破坏性重测：收起态总高度可由当前时间轴高度反推（减去已展开增量、加回隐藏释放量）
+    budget = availHeight() - (tlRef.value.offsetHeight - extrasTotal() + hiddenFreed())
+    fitToBudget()
   }, 150)
 }
 onMounted(() => {
@@ -139,11 +164,14 @@ onBeforeUnmount(() => {
       <a class="home-panel-more" href="/meta/announcements">查看更新日志</a>
     </div>
     <section ref="tlRef" class="home-tl">
-      <div v-for="(item, i) in updates" :key="i" class="home-tl-item">
-        <span class="home-tl-date">{{ item.date }}</span>
+      <div v-for="(item, i) in updates" :key="i" class="home-tl-item" :class="{ 'is-hidden': i < hiddenCount }" :ref="(el) => (itemEls[i] = el)">
+        <span class="home-tl-meta">
+          <span class="home-tl-date">{{ item.date }}</span>
+          <span class="home-tl-tag">{{ item.tag }}</span>
+        </span>
         <span class="home-tl-body">
-          <button class="home-tl-title" type="button" @click="toggle(i)" :aria-expanded="!!expanded[i]">
-            {{ item.title }}<span class="home-tl-tag">{{ item.tag }}</span>
+          <button class="home-tl-title" type="button" @click="toggle(i)" :aria-expanded="!!expanded[i]" :ref="(el) => (titleEls[i] = el)">
+            {{ expanded[i] && item.fullTitle ? item.fullTitle : item.title }}
             <svg class="home-tl-chevron" :class="{ 'is-open': expanded[i] }" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
           <span class="home-tl-text" :class="{ 'is-open': expanded[i] }"><span class="home-tl-text-inner" :ref="(el) => (textEls[i] = el)">{{ item.detail }}<span v-if="item.links.length" class="home-tl-links">涉及页面：<a v-for="l in item.links" :key="l.url" :href="l.url">{{ l.label }}</a></span></span></span>
