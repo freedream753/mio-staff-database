@@ -123,10 +123,17 @@ async function autoExpand() {
   // 全部收起时测定：预算 = 时间轴可用高度 - 条目收起态总高度
   budget = availHeight() - tlRef.value.offsetHeight
   if (budget <= 0) return
+  // 逐条试探展开：展开态标题为完整标题，可能折行产生增量，
+  // 必须实测标题增量计入预算后再判定是否保留（否则预算模型失准）
   for (let i = 0; i < expanded.value.length; i++) {
-    const need = detailHeight(i)
-    if (extrasTotal() + need > budget) break
     expanded.value[i] = true
+    await nextTick()
+    titleExtraH[i] = Math.max(0, (titleEls[i]?.offsetHeight || 0) - (collapsedTitleH[i] || 0))
+    if (extrasTotal() > budget) {
+      expanded.value[i] = false
+      titleExtraH[i] = 0
+      break
+    }
   }
 }
 
