@@ -16,11 +16,12 @@ function copyQQ() {
 
 // 更新日志详情自适应展开：桌面端面板高度由右栏拉伸锁定，展开详情不得改变容器高度
 // 策略：挂载时全部收起，测定详情可用总高度（预算）并锁定；自动展开最新的几条；
-// 手动展开超预算时先从最早展开的详情开始回收，仍放不下则把最早的条目整条暂时隐藏
-// （重排日志），收起后再按序放回。展开态标题显示完整标题（收起态为截断标题）
+// 手动展开超预算时从最下面（更新日期最早）的条目开始回收详情，仍放不下则把
+// 最下面的条目整条暂时隐藏（重排日志），收起后再按序放回。
+// 展开态标题显示完整标题（收起态为截断标题）
 const updates = changelog.slice(0, 5)
 const expanded = ref(updates.map(() => false))
-const hiddenCount = ref(0) // 预算不足时从最早条目起暂时整条隐藏的数量（折叠后放回）
+const hiddenCount = ref(0) // 预算不足时从最下面（日期最早）起暂时整条隐藏的数量（折叠后放回）
 const updatesRef = ref(null)
 const tlRef = ref(null)
 const itemEls = [] // 各条目根元素（测收起态整条高度，隐藏/放回判定用）
@@ -46,10 +47,10 @@ function extrasTotal() {
   return s
 }
 
-// 已隐藏条目释放出的收起态高度总和
+// 已隐藏条目（列表末尾连续区间）释放出的收起态高度总和
 function hiddenFreed() {
   let s = 0
-  for (let i = 0; i < hiddenCount.value; i++) s += collapsedItemH[i] || 0
+  for (let i = updates.length - hiddenCount.value; i < updates.length; i++) s += collapsedItemH[i] || 0
   return s
 }
 
@@ -65,24 +66,25 @@ function availHeight() {
 }
 
 // 高度预算重排：pinned 为用户刚操作的条目（回收与隐藏都跳过它），
-// 窗口尺寸重算时传 -1 表示无保护条目。步骤：
-// ① 收起最早展开条目的详情；② 仍超出则把最早的条目整条暂时隐藏（至少保留一条可见）；
+// 窗口尺寸重算时传 -1 表示无保护条目。回收与隐藏均从最下面（更新日期最早）开始：
+// ① 收起最早日期展开条目的详情；② 仍超出则把最下面的条目整条暂时隐藏
+// （刚操作的条目不隐藏，且至少保留顶部一条可见）；
 // ③ 未超出且有被隐藏条目时按序放回。判定基于不变式：extrasTotal ≤ budget + hiddenFreed
 function fitToBudget(pinned = -1) {
-  for (let i = 0; i < updates.length; i++) {
+  for (let i = updates.length - 1; i >= 0; i--) {
     if (extrasTotal() <= budget + hiddenFreed()) break
     if (i !== pinned && expanded.value[i]) {
       expanded.value[i] = false
       titleExtraH[i] = 0
     }
   }
-  const hideLimit = pinned >= 0 ? Math.min(pinned, updates.length - 1) : updates.length - 1
-  while (extrasTotal() > budget + hiddenFreed() && hiddenCount.value < hideLimit) {
+  const maxHidden = updates.length - 1 - Math.max(pinned, 0)
+  while (extrasTotal() > budget + hiddenFreed() && hiddenCount.value < maxHidden) {
     hiddenCount.value++
   }
   while (
     hiddenCount.value > 0 &&
-    extrasTotal() <= budget + hiddenFreed() - (collapsedItemH[hiddenCount.value - 1] || 0)
+    extrasTotal() <= budget + hiddenFreed() - (collapsedItemH[updates.length - hiddenCount.value] || 0)
   ) {
     hiddenCount.value--
   }
@@ -171,7 +173,7 @@ onBeforeUnmount(() => {
       <a class="home-panel-more" href="/meta/announcements">查看更新日志</a>
     </div>
     <section ref="tlRef" class="home-tl">
-      <div v-for="(item, i) in updates" :key="i" class="home-tl-item" :class="{ 'is-hidden': i < hiddenCount }" :ref="(el) => (itemEls[i] = el)">
+      <div v-for="(item, i) in updates" :key="i" class="home-tl-item" :class="{ 'is-hidden': i >= updates.length - hiddenCount }" :ref="(el) => (itemEls[i] = el)">
         <span class="home-tl-meta">
           <span class="home-tl-date">{{ item.date }}</span>
           <span class="home-tl-tag">{{ item.tag }}</span>
