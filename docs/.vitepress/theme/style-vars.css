@@ -100,6 +100,17 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* ---------- 事件一览表：事件名称列尽可能不换行（以 evt- 锚点span识别名称列，仅命中事件表） ---------- */
+.vp-doc td:has(> strong > span[id^="evt-"]) {
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  /* 窄屏放开换行，避免表格横向溢出 */
+  .vp-doc td:has(> strong > span[id^="evt-"]) {
+    white-space: normal;
+  }
+}
+
 /* ---------- 全站图片点击放大查看：纯色扁平遮罩 + 原图居中，无圆角投影 ---------- */
 #mio-img-viewer {
   position: fixed;
