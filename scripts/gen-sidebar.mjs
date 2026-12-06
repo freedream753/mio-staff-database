@@ -63,6 +63,25 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
   const dir = path.join(isFiveK ? FIVEK_DIR : CHAR_DIR, entry.dir);
   const hasDir = fs.existsSync(dir);
   const files = hasDir ? fs.readdirSync(dir).filter((n) => n.endsWith('.md')) : [];
+  // 角色行顺序严格遵循阵营总览页角色表的行序（站务指定）：
+  // 解析总览页中指向本阵营角色页的链接顺序作为排序依据，
+  // 未在总览页出现的角色文件保持文件名字典序追加在后（稳定排序）
+  const facDir = path.join(isFiveK ? FIVEK_DIR : path.join(ROOT, 'docs/factions'));
+  const orderIdx = new Map();
+  try {
+    const ovRaw = fs.readFileSync(path.join(facDir, `${entry.dir}.md`), 'utf8');
+    const linkRe = new RegExp(`\\((${isFiveK ? '/5k' : '/characters'}/${enc(entry.dir)}/[^/)]+)\\)`, 'g');
+    let i = 0;
+    for (const m of ovRaw.matchAll(linkRe)) {
+      const name = decodeURIComponent(m[1].slice(m[1].lastIndexOf('/') + 1));
+      if (!orderIdx.has(name)) orderIdx.set(name, i++);
+    }
+  } catch { /* 总览页缺失时保持字典序 */ }
+  const ordered = files.slice().sort((a, b) => {
+    const ia = orderIdx.get(a.slice(0, -3)) ?? Number.MAX_SAFE_INTEGER;
+    const ib = orderIdx.get(b.slice(0, -3)) ?? Number.MAX_SAFE_INTEGER;
+    return ia - ib;
+  });
   const overview = {
     text: '阵营总览',
     link: `${facBase}/${enc(entry.dir)}`,
@@ -73,7 +92,7 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
   //   有直属角色页的阵营行 = 阵营总览 + 角色页（+ 子阵营行）；
   //   无直属角色页的容器行（事件页，仅事件档案链接）= 行本身链接事件页 + 子阵营行
   const items = [];
-  if (files.length) items.push(overview, ...files.map((n) => ({
+  if (files.length) items.push(overview, ...ordered.map((n) => ({
     text: parseName(path.join(dir, n)),
     link: `${charBase}/${enc(entry.dir)}/${enc(n.slice(0, -3))}`,
   })));
