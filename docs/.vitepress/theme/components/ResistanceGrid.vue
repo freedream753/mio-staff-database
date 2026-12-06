@@ -82,6 +82,8 @@ const entries = computed(() => Object.entries(props.parts).map(([k, v]) => ({ k,
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* 行内出现复合值子行时格子会被撑高，其余单值格子内容垂直居中（站务指定） */
+  justify-content: center;
   gap: 2px;
   padding: 8px 6px 10px;
   min-width: 0;
