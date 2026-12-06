@@ -41,6 +41,10 @@ const pct = (v) => {
   /* 上方 StatGrid 为 HTML 块元素无外边距，用 8px 与属性卡片行距对齐 */
   margin-top: 8px;
 }
+.res-block:hover {
+  /* 与属性卡片一致：悬停时边框提亮（过渡由 dossier.css 统一提供） */
+  border-color: var(--vp-c-text-3);
+}
 .res-label {
   font-size: 12px;
   color: var(--vp-c-text-3);

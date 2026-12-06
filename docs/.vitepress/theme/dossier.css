@@ -244,6 +244,7 @@ html:not(.dark) .vp-doc a:has(> span.faction-tag):hover span.faction-tag {
 .vp-doc .dossier,
 .vp-doc .ability,
 .vp-doc .stat,
+.vp-doc .res-block,
 .vp-doc .legend-wrap {
   animation: mio-fadeUp 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
@@ -254,6 +255,7 @@ html:not(.dark) .vp-doc a:has(> span.faction-tag):hover span.faction-tag {
 /* 卡片统一过渡（主题切换 .35s / hover .2s，同旧站） */
 .vp-doc .ability,
 .vp-doc .stat,
+.vp-doc .res-block,
 .vp-doc .chip,
 .vp-doc .badge {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease,
