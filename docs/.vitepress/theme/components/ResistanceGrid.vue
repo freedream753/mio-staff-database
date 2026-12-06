@@ -35,7 +35,11 @@ const pct = (v) => {
   border-radius: 2px;
   background: var(--vp-c-bg);
   overflow: hidden;
-  max-width: 560px;
+  /* 与上方属性卡片保持同宽（站务指定）：撑满文档内容宽度，不再限宽 */
+  width: 100%;
+  box-sizing: border-box;
+  /* 上方 StatGrid 为 HTML 块元素无外边距，用 8px 与属性卡片行距对齐 */
+  margin-top: 8px;
 }
 .res-label {
   font-size: 12px;
