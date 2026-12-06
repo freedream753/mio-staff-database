@@ -400,6 +400,40 @@ const srcLogoUrl = (key) => {
 const BADGE_KEYS = ['阵营', '等级', '角色类型', '项目等级'];
 const HIDDEN_KEYS = [...BADGE_KEYS, '抗性-头部', '抗性-躯干', '抗性-手臂', '抗性-腿部'];
 
+// 抗性显示白名单（站务指定）：仅 外部数据/wiki数据20261206.md 中收录了子弹抗性数据的角色
+// 在网页端显示抗性模块；其余角色（SCP 等）源数据中虽存在抗性行但不在文档内，继续隐藏
+const RESISTANCE_DOC = path.join(ROOT, '外部数据/wiki数据20261206.md');
+const RESISTANCE_WHITELIST = (() => {
+  const set = new Set();
+  try {
+    let cur = null;
+    for (const l of fs.readFileSync(RESISTANCE_DOC, 'utf8').split(/\r?\n/)) {
+      const h = l.match(/^##\s+(.+?)\s*$/);
+      if (h) { cur = h[1].trim(); continue; }
+      if (cur && /^\|\s*子弹抗性[·\s]/.test(l)) set.add(cur);
+    }
+  } catch { /* 文档缺失时不显示任何抗性 */ }
+  return set;
+})();
+
+// 抗性行分组渲染：普通抗性 / 换装前抗性 / 换装后抗性，键名压缩为 头部/躯干/手臂/腿部
+const RES_ORDER = ['头部', '躯干', '手臂', '腿部'];
+function renderResistance(rows) {
+  const groups = new Map([['抗性', []], ['换装前抗性', []], ['换装后抗性', []]]);
+  for (const [k, v] of rows) {
+    const m = k.match(/^(换装前|换装后)?抗性-(头部|躯干|手臂|腿部)$/);
+    if (m) groups.get(`${m[1] ?? ''}抗性`).push([m[2], v]);
+  }
+  const L = [];
+  for (const [label, arr] of groups) {
+    if (!arr.length) continue;
+    arr.sort((a, b) => RES_ORDER.indexOf(a[0]) - RES_ORDER.indexOf(b[0]));
+    // 分组名走 StatGrid 的 label 属性，不输出独立粗体行（避开审计装备分组标签守护）
+    L.push(`<StatGrid label='${label}' :stats='${JSON.stringify(Object.fromEntries(arr)).replaceAll("'", '&#39;')}' />`, '');
+  }
+  return L;
+}
+
 /* 角色特例规则表（行预处理器 + 表格处理器）已迁入 config/char-rules.mjs，
    handle 所需解析工具由 extractChar 构造 ctx 时注入（ctx.helpers） */
 
@@ -621,7 +655,13 @@ function renderChar(c) {
     L.push('## 补充信息', '', others.map(({ label, md }) => (label ? `**${label}**\n\n` : '') + md).join('\n\n'), '');
   }
   const stats = Object.fromEntries(x.stats.filter(([k]) => !HIDDEN_KEYS.includes(k) && !k.includes('抗性-')));
-  if (Object.keys(stats).length) L.push('## 属性', '', `<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
+  // 抗性模块：仅白名单角色渲染（普通抗性与换装前/后抗性分组）
+  const resLines = RESISTANCE_WHITELIST.has(c.name) ? renderResistance(x.stats) : [];
+  if (Object.keys(stats).length || resLines.length) {
+    L.push('## 属性', '');
+    if (Object.keys(stats).length) L.push(`<StatGrid :stats='${JSON.stringify(stats).replaceAll("'", '&#39;')}' />`, '');
+    L.push(...resLines);
+  }
   // 数据来源 / 数据引用统一收纳进页尾折叠块（站务指定：全体更换为该组件），默认展开
   const srcLines = [...(x.source ? [x.source] : []), ...x.refs.map((r, i) => `${i + 1}. ${r}`)];
   if (srcLines.length)
