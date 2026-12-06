@@ -43,7 +43,7 @@ status: "verified"
 
 <StatGrid :stats='{"生命":"175","体力":"120","速度":"242","背包":"8","出生地点":"办公区MTF房","常用外号":"律法"}' />
 
-<StatGrid label='抗性' :stats='{"头部":"60%","躯干":"30%","手臂":"10%","腿部":"0%"}' />
+<ResistanceGrid label='抗性' :parts='{"头部":"60%","躯干":"30%","手臂":"10%","腿部":"0%"}' />
 
 <details class="source-details" open>
 <summary>数据来源</summary>

@@ -9,6 +9,7 @@ import DossierHeader from './components/DossierHeader.vue';
 import AbilityList from './components/AbilityList.vue';
 import UpgradeList from './components/UpgradeList.vue';
 import StatGrid from './components/StatGrid.vue';
+import ResistanceGrid from './components/ResistanceGrid.vue';
 import ContributeLinks from './components/ContributeLinks.vue';
 import HomeHeroSearch from './components/HomeHeroSearch.vue';
 import PageFade from './components/PageFade.vue';
@@ -395,6 +396,7 @@ export default {
     app.component('AbilityList', AbilityList);
     app.component('UpgradeList', UpgradeList);
     app.component('StatGrid', StatGrid);
+    app.component('ResistanceGrid', ResistanceGrid);
     app.component('HomeHeroSearch', HomeHeroSearch);
   },
 };

@@ -428,8 +428,8 @@ function renderResistance(rows) {
   for (const [label, arr] of groups) {
     if (!arr.length) continue;
     arr.sort((a, b) => RES_ORDER.indexOf(a[0]) - RES_ORDER.indexOf(b[0]));
-    // 分组名走 StatGrid 的 label 属性，不输出独立粗体行（避开审计装备分组标签守护）
-    L.push(`<StatGrid label='${label}' :stats='${JSON.stringify(Object.fromEntries(arr)).replaceAll("'", '&#39;')}' />`, '');
+    // 抗性专用组件（站务指定）：单容器四格分区，扁平样式；分组名走 label 属性
+    L.push(`<ResistanceGrid label='${label}' :parts='${JSON.stringify(Object.fromEntries(arr)).replaceAll("'", '&#39;')}' />`, '');
   }
   return L;
 }
