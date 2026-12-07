@@ -219,6 +219,7 @@ const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const norm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+function mat4Identity() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; }
 
 // ---------- 相机状态 ----------
 const cam = { az: Math.PI * 0.5, el: Math.PI * 0.28, dist: 100, target: [0, 0, 0], dist0: 100, target0: [0, 0, 0] };
@@ -540,7 +541,7 @@ function renderStats(key) {
   ].map(v => v.toFixed(2) + ' 米').join(' × ') : '-';
   document.getElementById('stats').innerHTML =
     '<b>' + esc(w ? w.title : curId) + '</b><br>'
-    + (s ? '顶点 ' + s.verts + ' ｜ 三角形 ' + s.tris + ' ｜ 材质组 ' + s.meshes + '<br>' : '')
+    + (s ? '顶点 ' + s.verts + ' ｜ 三角形 ' + s.tris + ' ｜ 材质 ' + s.meshes + '<br>' : '')
     + '外形尺寸 ' + sz;
 }
 

@@ -123,6 +123,49 @@ def export_glb(key):
     return {"verts": verts, "tris": tris, "meshes": meshes, "glb": glb_path, "size": os.path.getsize(glb_path)}
 
 
+def sanitize_smd(src):
+    """清洗 Crowbar 反编译产物中的异常值：
+    1. UV 中的 '∞'/'-∞' → 0（旧式编译器输出未定义 UV）
+    2. nodes 段空骨骼名（155 "" -1）补生成的唯一名（BST 解析要求非空名）"""
+    import re
+    raw = open(src, "rb").read()
+    try:
+        text = raw.decode("utf8")  # BST 以 UTF-8 读取 SMD
+        enc = "utf8"
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # 兼容旧式 ANSI 产物
+        enc = "cp1252"
+    if "∞" not in text and '""' not in text:
+        return src
+    had_inf = "∞" in text
+    text = text.replace("-∞", "0").replace("∞", "0")
+    lines = text.split("\n")
+    out = []
+    in_nodes = False
+    changed = False
+    empty_id = 0
+    for line in lines:
+        t = line.strip()
+        if t == "nodes":
+            in_nodes = True
+        elif t == "end":
+            in_nodes = False
+        if in_nodes and t and t != "nodes":
+            m = re.match(r'^(\s*\d+\s+)""(\s+[-\d]+)\s*$', line)
+            if m:
+                empty_id += 1
+                line = m.group(1) + '"unnamed_%d"' % empty_id + m.group(2)
+                changed = True
+        out.append(line)
+    if not changed and not had_inf:
+        return src
+    dst = src[:-4] + ".fixed.smd"
+    # newline="" 禁止换行翻译，避免 Windows 下 \n 被写成 \r\n 叠加为 \r\r\n
+    with open(dst, "w", encoding=enc, newline="") as f:
+        f.write("\n".join(out))
+    return dst
+
+
 stats = {}
 failures = []
 for i, key in enumerate(keys):
@@ -130,7 +173,7 @@ for i, key in enumerate(keys):
     try:
         reset_scene()
         for smd in info["smds"]:
-            bpy.ops.import_scene.smd(filepath=smd)
+            bpy.ops.import_scene.smd(filepath=sanitize_smd(smd))
         n_mat = assign_materials(key)
         st = export_glb(key)
         st["materials_textured"] = n_mat
