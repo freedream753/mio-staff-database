@@ -155,14 +155,14 @@ void main() {
     vec4 t = texture2D(uTex, vUV);
     base = t.rgb;
     // 轻微伽马提升：暗部纹理更通透，高光不溢出
-    base = pow(base, vec3(0.82));
+    base = pow(base, vec3(0.72));
   }
   if (uUnlit > 0.5) { gl_FragColor = vec4(base, 1.0); return; }
   // 半兰伯特光照（Source 引擎同款：背光面保留 50% 底光，整体亮度提升）
   vec3 n = normalize(vNormal);
   float diff = max(dot(n, normalize(vec3(0.35, -0.5, 0.8))), 0.0);
   diff = diff * 0.5 + 0.5;
-  float shade = 0.74 + 0.26 * diff;
+  float shade = 0.84 + 0.16 * diff;
   gl_FragColor = vec4(base * shade, 1.0);
 }`;
 function compile(type, src) {
