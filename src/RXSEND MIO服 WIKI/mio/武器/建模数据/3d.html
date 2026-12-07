@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RXSEND MIO 武器 3D 模型查看器</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: "Microsoft YaHei", 微软雅黑, sans-serif; background: #ffffff; color: #1a1a1a; display: flex; }
+
+  /* ---------- 左侧列表 ---------- */
+  #side { width: 300px; min-width: 300px; border-right: 1px solid #ddd; display: flex; flex-direction: column; height: 100%; }
+  #side h1 { font-size: 16px; padding: 14px 14px 6px; }
+  #side .sub { font-size: 12px; color: #777; padding: 0 14px 10px; line-height: 1.6; }
+  #search { margin: 0 14px 10px; padding: 7px 10px; border: 1px solid #bbb; font-family: inherit; font-size: 13px; width: calc(100% - 28px); outline: none; }
+  #search:focus { border-color: #1a1a1a; }
+  #kinds { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  #kinds button { font-family: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; color: #444; }
+  #kinds button.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  #list { flex: 1; overflow-y: auto; border-top: 1px solid #eee; }
+  #list .item { display: flex; align-items: center; gap: 10px; padding: 8px 14px; cursor: pointer; border-bottom: 1px solid #f2f2f2; }
+  #list .item:hover { background: #f5f5f5; }
+  #list .item.on { background: #e8e8e8; }
+  #list img { width: 56px; height: 40px; object-fit: contain; flex: none; }
+  #list .t { font-size: 13px; }
+  #list .k { font-size: 11px; color: #888; }
+  #list .k .no3d { color: #b00; }
+  #failNote { font-size: 11px; color: #999; padding: 8px 14px; border-top: 1px solid #eee; line-height: 1.6; }
+
+  /* ---------- 右侧查看区 ---------- */
+  #main { flex: 1; position: relative; height: 100%; }
+  #canvas { width: 100%; height: 100%; display: block; cursor: grab; background: #fafafa; }
+  #canvas.dragging { cursor: grabbing; }
+  #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 12px 16px; pointer-events: none; }
+  #topbar > * { pointer-events: auto; }
+  #wtitle { font-size: 18px; font-weight: bold; }
+  #slotBtns button { font-family: inherit; font-size: 13px; padding: 4px 14px; border: 1px solid #999; background: #fff; cursor: pointer; }
+  #slotBtns button.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  #hint { position: absolute; right: 16px; bottom: 12px; font-size: 12px; color: #999; }
+  #legend { position: absolute; left: 16px; bottom: 12px; max-width: 46%; font-size: 12px; line-height: 1.9; }
+  #legend .chip { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; color: #555; }
+  #legend .sw { width: 12px; height: 12px; display: inline-block; border: 1px solid rgba(0,0,0,0.15); }
+  #stats { position: absolute; right: 16px; top: 52px; background: rgba(255,255,255,0.94); border: 1px solid #ddd; padding: 10px 14px; font-size: 12px; line-height: 1.8; color: #444; }
+  #stats b { color: #1a1a1a; }
+  #loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 14px; color: #666; display: none; }
+  #placeholder { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; color: #999; font-size: 14px; line-height: 2; }
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>武器 3D 模型查看器</h1>
+  <div class="sub">从创意工坊 GMA 提取的真实三角网格。左侧选择武器，拖拽旋转、滚轮缩放、双击复位。</div>
+  <input id="search" type="text" placeholder="搜索武器名称或 ID">
+  <div id="kinds"></div>
+  <div id="list"></div>
+  <div id="failNote"></div>
+</div>
+<div id="main">
+  <canvas id="canvas"></canvas>
+  <div id="topbar">
+    <span id="wtitle"></span>
+    <span id="slotBtns"></span>
+  </div>
+  <div id="stats"></div>
+  <div id="legend"></div>
+  <div id="hint">拖拽旋转 · 滚轮缩放 · 双击复位</div>
+  <div id="loading">几何数据加载中…</div>
+  <div id="placeholder">请在左侧选择一款武器<br>已收录 3D 几何的武器可直接查看</div>
+</div>
+<script src="models/manifest.js"></script>
+<script>
+// ================= 数据 =================
+// 模型脚本按 WEAPON_GEO[键] = {...} 形式赋值，必须先声明全局对象
+var WEAPON_GEO = {};
+const MAN = (typeof WEAPON_MANIFEST !== 'undefined') ? WEAPON_MANIFEST : { list: [], failures: [] };
+const FAIL = {};
+MAN.failures.forEach(f => { (FAIL[f.id] = FAIL[f.id] || []).push(f); });
+function geoOf(key) { return window.WEAPON_GEO[key]; }
+
+// ================= 列表 =================
+let curKind = '全部', curSearch = '';
+let curId = '', curSlot = 'view';
+
+function kindList() { return ['全部', ...new Set(MAN.list.map(w => w.kind))]; }
+function visibleList() {
+  const q = curSearch.trim().toLowerCase();
+  return MAN.list.filter(w =>
+    (curKind === '全部' || w.kind === curKind) &&
+    (!q || w.title.toLowerCase().includes(q) || w.id.toLowerCase().includes(q)));
+}
+function renderKinds() {
+  document.getElementById('kinds').innerHTML = kindList().map(k =>
+    '<button data-k="' + esc(k) + '" class="' + (k === curKind ? 'on' : '') + '">' + esc(k) + '</button>').join('');
+}
+function renderList() {
+  const rows = visibleList().map(w => {
+    const ok = w.slots && Object.keys(w.slots).length;
+    const failCnt = FAIL[w.id] ? FAIL[w.id].length : 0;
+    return '<div class="item' + (w.id === curId ? ' on' : '') + '" data-id="' + esc(w.id) + '">'
+      + '<img src="' + esc(w.cover) + '" alt="">'
+      + '<div><div class="t">' + esc(w.title) + '</div><div class="k">' + esc(w.kind)
+      + (ok ? '' : ' · <span class="no3d">无几何数据</span>')
+      + (failCnt && ok ? ' · 部分槽位缺失' : '') + '</div></div></div>';
+  }).join('');
+  document.getElementById('list').innerHTML = rows || '<div class="item">无匹配武器</div>';
+}
+function renderFailNote() {
+  document.getElementById('failNote').textContent =
+    '已收录 ' + MAN.list.length + ' 款武器几何，另有 ' + MAN.failures.length +
+    ' 个槽位因多级细节模型（LOD）编译变体暂未提取。';
+}
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+// ================= 调色板（材质名哈希 → 纯色） =================
+function hashColor(name) {
+  let h = 2166136261;
+  for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h = (h >>> 0) / 4294967295;
+  const hue = (h * 360 + 26) % 360;
+  return hsv(hue, 0.38 + 0.2 * ((h * 7919) % 1), 0.78);
+}
+function hsv(h, s, v) {
+  const f = (n) => { const k = (n + h / 60) % 6; return v - v * s * Math.max(Math.min(k, 4 - k, 1), 0); };
+  return [f(5), f(3), f(1)];
+}
+
+// ================= WebGL =================
+const canvas = document.getElementById('canvas');
+const gl = canvas.getContext('webgl', { antialias: true });
+if (!gl) { document.getElementById('placeholder').textContent = '当前浏览器不支持 WebGL'; }
+const extDeriv = gl && gl.getExtension('OES_standard_derivatives');
+
+const VS = `
+attribute vec3 aPos;
+attribute vec3 aColor;
+uniform mat4 uMVP;
+uniform mat4 uModel;
+varying vec3 vColor;
+varying vec3 vWorld;
+void main() {
+  vColor = aColor;
+  vec4 w = uModel * vec4(aPos, 1.0);
+  vWorld = w.xyz;
+  gl_Position = uMVP * vec4(aPos, 1.0);
+}`;
+const FS = `
+#extension GL_OES_standard_derivatives : enable
+precision mediump float;
+varying vec3 vColor;
+varying vec3 vWorld;
+uniform float uUnlit;
+void main() {
+  if (uUnlit > 0.5) { gl_FragColor = vec4(vColor, 1.0); return; }
+  // 屏幕空间导数求平面法线（无需预存顶点法线）；线框/退化三角形直接用原色
+  vec3 fn = cross(dFdx(vWorld), dFdy(vWorld));
+  float ln = length(fn);
+  if (ln < 1e-6) { gl_FragColor = vec4(vColor, 1.0); return; }
+  vec3 n = fn / ln;
+  float diff = max(dot(n, normalize(vec3(0.35, -0.5, 0.8))), 0.0);
+  float shade = 0.55 + 0.45 * diff;
+  gl_FragColor = vec4(vColor * shade, 1.0);
+}`;
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+let prog = null, loc = {};
+function initGL() {
+  prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  loc = {
+    aPos: gl.getAttribLocation(prog, 'aPos'),
+    aColor: gl.getAttribLocation(prog, 'aColor'),
+    uMVP: gl.getUniformLocation(prog, 'uMVP'),
+    uModel: gl.getUniformLocation(prog, 'uModel'),
+    uUnlit: gl.getUniformLocation(prog, 'uUnlit'),
+  };
+  gl.enable(gl.DEPTH_TEST);
+}
+if (gl) initGL();
+
+// ---------- 矩阵（Z 轴向上的轨道相机） ----------
+function mat4Mul(a, b) { // a*b（列主序）
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  }
+  return o;
+}
+function mat4Perspective(fov, aspect, near, far) {
+  const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+}
+function mat4LookAt(eye, target, up) {
+  const z = norm3(sub3(eye, target));
+  const x = norm3(cross3(up, z));
+  const y = cross3(z, x);
+  return new Float32Array([
+    x[0], y[0], z[0], 0,
+    x[1], y[1], z[1], 0,
+    x[2], y[2], z[2], 0,
+    -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1,
+  ]);
+}
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+function mat4Identity() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; }
+function mat4Scale(sx, sy, sz) {
+  return new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, sz, 0, 0, 0, 0, 1]);
+}
+
+// ---------- 相机状态 ----------
+const cam = { az: Math.PI * 0.5, el: Math.PI * 0.28, dist: 100, target: [0, 0, 0], dist0: 100, target0: [0, 0, 0] };
+
+// ---------- 模型网格（GPU 缓存） ----------
+let gpuMeshes = []; // { vbo, ibo, count, color }
+let gridVbo = null, gridCount = 0;
+let curBounds = null;
+const UNIT_TO_M = 0.0254;
+
+function destroyGPU() {
+  for (const m of gpuMeshes) { gl.deleteBuffer(m.vbo); gl.deleteBuffer(m.ibo); }
+  gpuMeshes = [];
+  if (gridVbo) { gl.deleteBuffer(gridVbo); gridVbo = null; }
+}
+
+// 组装 VBO：交错 [x,y,z,r,g,b]
+function uploadGeometry(geo) {
+  destroyGPU();
+  curBounds = geo.bounds;
+  for (const mesh of geo.meshes) {
+    const n = mesh.p.length / 3;
+    const color = hashColor(mesh.m || 'submesh');
+    const data = new Float32Array(n * 6);
+    for (let i = 0; i < n; i++) {
+      data[i * 6] = mesh.p[i * 3]; data[i * 6 + 1] = mesh.p[i * 3 + 1]; data[i * 6 + 2] = mesh.p[i * 3 + 2];
+      data[i * 6 + 3] = color[0]; data[i * 6 + 4] = color[1]; data[i * 6 + 5] = color[2];
+    }
+    const idx = new Uint16Array(mesh.i);
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    const ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    gpuMeshes.push({ vbo, ibo, count: idx.length });
+  }
+  buildGrid();
+  fitCamera(geo);
+}
+
+// 地面参考网格（模型最低点下方，交错 [x,y,z,r,g,b] 与模型顶点格式一致）
+function buildGrid() {
+  if (!curBounds) return;
+  const min = curBounds.min, max = curBounds.max;
+  const size = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) || 100;
+  const step = Math.pow(10, Math.floor(Math.log10(size / 2)));
+  const z = min[2] - size * 0.08;
+  const ext = Math.max(max[0] - min[0], max[1] - min[1]) * 1.6 + step * 4;
+  const cx = (min[0] + max[0]) / 2, cy = (min[1] + max[1]) / 2;
+  const g = [0.72, 0.72, 0.72];
+  const verts = [];
+  for (let d = -ext; d <= ext + 0.001; d += step) {
+    verts.push(cx + d, cy - ext, z, ...g, cx + d, cy + ext, z, ...g);
+    verts.push(cx - ext, cy + d, z, ...g, cx + ext, cy + d, z, ...g);
+  }
+  gridCount = verts.length / 6;
+  gridVbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, gridVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+}
+
+function fitCamera(geo) {
+  const b = geo.bounds;
+  const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2, cz = (b.min[2] + b.max[2]) / 2;
+  const size = Math.max(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) || 10;
+  cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
+  cam.dist = size * 2.1; cam.dist0 = cam.dist;
+  cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
+  render();
+}
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  }
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+
+function render() {
+  if (!gl) return;
+  resize();
+  gl.clearColor(0.98, 0.98, 0.98, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (!gpuMeshes.length && !gridVbo) return;
+  const eye = [
+    cam.target[0] + cam.dist * Math.cos(cam.el) * Math.cos(cam.az),
+    cam.target[1] + cam.dist * Math.cos(cam.el) * Math.sin(cam.az),
+    cam.target[2] + cam.dist * Math.sin(cam.el),
+  ];
+  const aspect = canvas.width / canvas.height;
+  const proj = mat4Perspective(Math.PI / 5, aspect, cam.dist * 0.01, cam.dist * 20);
+  const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
+  const mvp = mat4Mul(proj, view);
+  gl.uniformMatrix4fv(loc.uMVP, false, mvp);
+  gl.uniformMatrix4fv(loc.uModel, false, mat4Identity());
+
+  gl.uniform1f(loc.uUnlit, 1);
+  if (gridVbo) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gridVbo);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(loc.aColor, 3, gl.FLOAT, false, 24, 12);
+    gl.enableVertexAttribArray(loc.aPos); gl.enableVertexAttribArray(loc.aColor);
+    gl.drawArrays(gl.LINES, 0, gridCount);
+  }
+  gl.uniform1f(loc.uUnlit, 0);
+  for (const m of gpuMeshes) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(loc.aColor, 3, gl.FLOAT, false, 24, 12);
+    gl.enableVertexAttribArray(loc.aPos); gl.enableVertexAttribArray(loc.aColor);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  }
+}
+
+// ================= 按需加载 JSONP =================
+function loadWeapon(id, slot) {
+  const key = id + (slot === 'world' ? '_world' : '');
+  const loading = document.getElementById('loading');
+  const placeholder = document.getElementById('placeholder');
+  placeholder.style.display = 'none';
+  if (geoOf(key)) { onGeoReady(key); return; }
+  loading.style.display = 'block';
+  const s = document.createElement('script');
+  s.src = 'models/' + encodeURIComponent(key) + '.js';
+  s.onload = () => { loading.style.display = 'none'; onGeoReady(key); };
+  s.onerror = () => {
+    loading.style.display = 'none';
+    placeholder.style.display = 'block';
+    placeholder.innerHTML = '该武器的几何数据文件缺失<br><span style="font-size:12px">models/' + esc(key) + '.js</span>';
+    destroyGPU(); gpuMeshes = []; render();
+    document.getElementById('stats').innerHTML = '';
+    document.getElementById('legend').innerHTML = '';
+  };
+  document.body.appendChild(s);
+}
+function onGeoReady(key) {
+  const geo = geoOf(key);
+  if (!geo) { loadError(key); return; }
+  uploadGeometry(geo);
+  renderLegend(geo);
+  renderStats(key, geo);
+}
+function loadError(key) {
+  const placeholder = document.getElementById('placeholder');
+  placeholder.style.display = 'block';
+  placeholder.innerHTML = '数据格式异常：' + esc(key);
+}
+
+// ================= 面板 =================
+function renderLegend(geo) {
+  const chips = geo.meshes.map(m => {
+    const c = hashColor(m.m || 'submesh');
+    const rgb = c.map(v => Math.round(v * 255));
+    return '<span class="chip"><span class="sw" style="background:rgb(' + rgb.join(',') + ')"></span>' + esc(m.m || '未命名') + '</span>';
+  }).join('');
+  document.getElementById('legend').innerHTML = chips ? '<div>' + chips + '</div>' : '';
+}
+function renderStats(key, geo) {
+  const s = geo.stats;
+  const sz = (s.size || []).map(v => (v * UNIT_TO_M).toFixed(2) + ' 米').join(' × ');
+  document.getElementById('stats').innerHTML =
+    '<b>' + esc((MAN.list.find(w => w.id === curId) || {}).title || curId) + '</b><br>'
+    + '顶点 ' + s.verts + ' ｜ 三角形 ' + s.tris + ' ｜ 材质组 ' + s.meshCount + '<br>'
+    + '外形尺寸 ' + (sz || '-') + '<br>'
+    + '坐标范围 ' + fmtBounds(geo.bounds);
+}
+function fmtBounds(b) {
+  const f = (v) => Math.round(v);
+  return f(b.min[0]) + ',' + f(b.min[1]) + ',' + f(b.min[2]) + ' ~ ' + f(b.max[0]) + ',' + f(b.max[1]) + ',' + f(b.max[2]);
+}
+
+// ================= 交互 =================
+let dragging = false, lastX = 0, lastY = 0;
+let pinchDist = 0;
+canvas.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.classList.add('dragging'); });
+window.addEventListener('mouseup', () => { dragging = false; canvas.classList.remove('dragging'); });
+window.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  cam.az -= (e.clientX - lastX) * 0.008;
+  cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (e.clientY - lastY) * 0.008));
+  lastX = e.clientX; lastY = e.clientY;
+  render();
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * Math.exp(e.deltaY * 0.0012)));
+  render();
+}, { passive: false });
+canvas.addEventListener('dblclick', () => {
+  cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
+  cam.dist = cam.dist0; cam.target = cam.target0.slice();
+  render();
+});
+// 触屏：单指旋转，双指缩放
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) { lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
+  else if (e.touches.length === 2) {
+    pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  }
+}, { passive: true });
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1) {
+    const t = e.touches[0];
+    cam.az -= (t.clientX - lastX) * 0.008;
+    cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (t.clientY - lastY) * 0.008));
+    lastX = t.clientX; lastY = t.clientY;
+    render();
+  } else if (e.touches.length === 2 && pinchDist > 0) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * pinchDist / d));
+    pinchDist = d;
+    render();
+  }
+}, { passive: false });
+
+// ================= 槽位与路由 =================
+function renderSlotBtns(w) {
+  const el = document.getElementById('slotBtns');
+  const slots = w && w.slots ? Object.keys(w.slots) : [];
+  if (slots.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = slots.map(s =>
+    '<button data-slot="' + s + '" class="' + (s === curSlot ? 'on' : '') + '">' + (s === 'view' ? '视角模型' : '世界模型') + '</button>').join('');
+}
+function selectWeapon(id, slot) {
+  const w = MAN.list.find(x => x.id === id);
+  curId = id;
+  const slots = w && w.slots ? Object.keys(w.slots) : [];
+  if (!slots.includes(slot)) slot = slots[0] || 'view';
+  curSlot = slot;
+  document.getElementById('wtitle').textContent = w ? w.title : id;
+  renderList();
+  renderSlotBtns(w);
+  document.getElementById('stats').innerHTML = '';
+  document.getElementById('legend').innerHTML = '';
+  if (!w || !slots.length) {
+    const failInfo = FAIL[id] ? FAIL[id].map(f => f.slot + ': ' + f.reason).join('<br>') : '无几何数据';
+    destroyGPU(); gpuMeshes = []; render();
+    const ph = document.getElementById('placeholder');
+    ph.style.display = 'block';
+    ph.innerHTML = '该武器暂无 3D 几何数据<br><span style="font-size:12px">' + esc(failInfo) + '</span>';
+    return;
+  }
+  loadWeapon(id, slot);
+}
+window.addEventListener('hashchange', route);
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const id = decodeURIComponent(h || '');
+  const [wid, slot] = id.split('/');
+  if (wid && MAN.list.some(w => w.id === wid)) {
+    selectWeapon(wid, slot === 'world' ? 'world' : 'view');
+  } else {
+    curId = '';
+    renderList();
+    destroyGPU(); gpuMeshes = []; render();
+    document.getElementById('wtitle').textContent = '';
+    document.getElementById('slotBtns').innerHTML = '';
+    document.getElementById('stats').innerHTML = '';
+    document.getElementById('legend').innerHTML = '';
+    document.getElementById('placeholder').style.display = 'block';
+    document.getElementById('placeholder').innerHTML = '请在左侧选择一款武器<br>已收录 3D 几何的武器可直接查看';
+  }
+}
+
+// ================= 事件绑定 =================
+document.getElementById('side').addEventListener('click', (e) => {
+  const kindBtn = e.target.closest('#kinds button');
+  if (kindBtn) { curKind = kindBtn.dataset.k; renderKinds(); renderList(); return; }
+  const item = e.target.closest('#list .item[data-id]');
+  if (item) { location.hash = '#/' + item.dataset.id; return; }
+});
+document.getElementById('slotBtns').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-slot]');
+  if (b && curId) location.hash = '#/' + curId + '/' + b.dataset.slot;
+});
+document.getElementById('search').addEventListener('input', (e) => {
+  curSearch = e.target.value; renderList();
+});
+window.addEventListener('resize', render);
+
+// ================= 启动 =================
+if (gl) { renderKinds(); renderList(); renderFailNote(); route(); }
+</script>
+</body>
+</html>
