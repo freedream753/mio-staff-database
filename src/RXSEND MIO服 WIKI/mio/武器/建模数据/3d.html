@@ -338,8 +338,8 @@ function uploadGLB(glb) {
         for (let d = 0; d < 3; d++) {
           v[d] = matrix[d] * p[0] + matrix[4 + d] * p[1] + matrix[8 + d] * p[2] + matrix[12 + d];
         }
-        // 统一绕 Y 轴旋转 90°（枪身长度轴 Z → 水平 X）
-        const r = [v[2], v[1], -v[0]];
+        // 统一姿态变换（横摆且正立）：长度轴→水平 X，上方向→竖直 Z，厚度→水平 Y
+        const r = [v[2], v[0], v[1]];
         for (let d = 0; d < 3; d++) {
           if (r[d] < bmin[d]) bmin[d] = r[d];
           if (r[d] > bmax[d]) bmax[d] = r[d];
@@ -349,9 +349,9 @@ function uploadGLB(glb) {
     for (let i = 0; i < n; i++) {
       const px = pos.arr[i * 3], py = pos.arr[i * 3 + 1], pz = pos.arr[i * 3 + 2];
       const nx = nor ? nor[i * 3] : 0, ny = nor ? nor[i * 3 + 1] : 1, nz = nor ? nor[i * 3 + 2] : 0;
-      // 统一绕 Y 轴旋转 90°：x' = z, z' = -x（枪身横摆；法线同步旋转保持光照正确）
-      data[i * 8] = pz; data[i * 8 + 1] = py; data[i * 8 + 2] = -px;
-      data[i * 8 + 3] = nz; data[i * 8 + 4] = ny; data[i * 8 + 5] = -nx;
+      // 统一姿态变换：x' = z（长度→水平），y' = x（厚度→水平），z' = y（上方向→竖直）；法线同步变换
+      data[i * 8] = pz; data[i * 8 + 1] = px; data[i * 8 + 2] = py;
+      data[i * 8 + 3] = nz; data[i * 8 + 4] = nx; data[i * 8 + 5] = ny;
       data[i * 8 + 6] = uv ? uv[i * 2] : 0; data[i * 8 + 7] = uv ? uv[i * 2 + 1] : 0;
     }
     const vbo = gl.createBuffer();
