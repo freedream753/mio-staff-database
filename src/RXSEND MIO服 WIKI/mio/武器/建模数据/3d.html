@@ -330,24 +330,30 @@ function uploadGLB(glb) {
     const idxAcc = glb.accessor(prim.indices);
     const n = pos.arr.length / 3;
     const data = new Float32Array(n * 8);
-    // 计算全局 bounds（用 accessor 的 min/max，需经节点矩阵变换后取角点）
+    // 计算全局 bounds（用 accessor 的 min/max，经节点矩阵变换后再统一横摆旋转，取角点）
     if (pos.min && pos.max) {
       for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
         const p = [cx ? pos.max[0] : pos.min[0], cy ? pos.max[1] : pos.min[1], cz ? pos.max[2] : pos.min[2]];
+        const v = [0, 0, 0];
         for (let d = 0; d < 3; d++) {
-          const v = matrix[d] * p[0] + matrix[4 + d] * p[1] + matrix[8 + d] * p[2] + matrix[12 + d];
-          if (v < bmin[d]) bmin[d] = v;
-          if (v > bmax[d]) bmax[d] = v;
+          v[d] = matrix[d] * p[0] + matrix[4 + d] * p[1] + matrix[8 + d] * p[2] + matrix[12 + d];
+        }
+        // 统一绕 Y 轴旋转 90°（枪身长度轴 Z → 水平 X）
+        const r = [v[2], v[1], -v[0]];
+        for (let d = 0; d < 3; d++) {
+          if (r[d] < bmin[d]) bmin[d] = r[d];
+          if (r[d] > bmax[d]) bmax[d] = r[d];
         }
       }
     }
     for (let i = 0; i < n; i++) {
       const px = pos.arr[i * 3], py = pos.arr[i * 3 + 1], pz = pos.arr[i * 3 + 2];
-      data[i * 8] = px; data[i * 8 + 1] = py; data[i * 8 + 2] = pz;
-      data[i * 8 + 3] = nor ? nor[i * 3] : 0; data[i * 8 + 4] = nor ? nor[i * 3 + 1] : 1; data[i * 8 + 5] = nor ? nor[i * 3 + 2] : 0;
+      const nx = nor ? nor[i * 3] : 0, ny = nor ? nor[i * 3 + 1] : 1, nz = nor ? nor[i * 3 + 2] : 0;
+      // 统一绕 Y 轴旋转 90°：x' = z, z' = -x（枪身横摆；法线同步旋转保持光照正确）
+      data[i * 8] = pz; data[i * 8 + 1] = py; data[i * 8 + 2] = -px;
+      data[i * 8 + 3] = nz; data[i * 8 + 4] = ny; data[i * 8 + 5] = -nx;
       data[i * 8 + 6] = uv ? uv[i * 2] : 0; data[i * 8 + 7] = uv ? uv[i * 2 + 1] : 0;
     }
-    // 节点矩阵非单位阵时需变换位置与法线；本项目导出均为单位阵，直接使用原始数据
     const vbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
