@@ -25,10 +25,10 @@
         "aliased": true
       },
       "source": {
-        "addon": "[RXSEND Content] Breach Weapons",
-        "addonId": "3432043114",
+        "addon": "[RXSEND Content] Breach Characters",
+        "addonId": "3432036871",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 49
+        "gmaVersion": 48
       },
       "model": {
         "viewmodel": {
@@ -85,12 +85,12 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/w_38rev.mdl",
-          "addon": "[RXSEND Content] Breach Weapons",
-          "addonId": "3432043114",
-          "engineFormat": "Source MDL v49",
-          "checksum": "0x94b68ed9",
-          "sizeKB": 2.4,
+          "file": "models/cultist/humans/fbi/weapons/revolver/w_38rev.mdl",
+          "addon": "[RXSEND Content] Breach Characters",
+          "addonId": "3432036871",
+          "engineFormat": "Source MDL v48",
+          "checksum": "0x10d11adc",
+          "sizeKB": 2.8,
           "bounds": {
             "min": [
               -5.9,
@@ -120,16 +120,18 @@
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
             "attachments": 1
           },
           "layout": "offset-names",
           "textures": [
-            "revolver_w_dm"
+            "pt25_DIFF",
+            "ns",
+            "hyper_rb"
           ],
           "textureDirs": [
-            "models\\weapons\\revolver\\"
+            "models\\all_scp_models\\fbi\\weapons\\"
           ],
           "eyeposition": [
             0,
@@ -138,6 +140,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/cultist/humans/fbi/weapons/revolver/v_38rev.mdl",
+          "addonId": "3432036871",
+          "label": "v_38rev"
+        },
+        {
+          "file": "models/weapons/w_38rev.mdl",
+          "addonId": "3432043114",
+          "label": "w_38rev"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -317,7 +331,7 @@
         "addon": "[RXSEND Content]Weapon Content",
         "addonId": "3392469139",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 49
+        "gmaVersion": 48
       },
       "model": {
         "viewmodel": {
@@ -375,12 +389,12 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/aa12/w_aa12.mdl",
+          "file": "models/weapons/aa12/w_aa12_chen.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
-          "engineFormat": "Source MDL v49",
-          "checksum": "0x1e238cc1",
-          "sizeKB": 4.6,
+          "engineFormat": "Source MDL v48",
+          "checksum": "0xa881a4f6",
+          "sizeKB": 5.6,
           "bounds": {
             "min": [
               -15,
@@ -404,19 +418,20 @@
             ]
           },
           "counts": {
-            "bones": 7,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 2,
             "skinFamilies": 1,
             "attachments": 5
           },
           "layout": "offset-names",
           "textures": [
-            "shg21_tp_diff"
+            "shg21_b_diff_chen",
+            "shg21_a_diff_chen"
           ],
           "textureDirs": [
             "models\\weapons\\v_models\\aa12\\"
@@ -428,6 +443,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/aa12/v_aa12_chen.mdl",
+          "addonId": "3392469139",
+          "label": "v_aa12_chen"
+        },
+        {
+          "file": "models/weapons/aa12/w_aa12.mdl",
+          "addonId": "3392469139",
+          "label": "w_aa12"
+        }
+      ],
       "tracks": [
         {
           "title": "v_aa12_chen",
@@ -517,51 +544,51 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/acr/upgrades/w_flipup2.mdl",
+          "file": "models/weapons/cw_cultist/acr/w_acr.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x20f4ad5c",
-          "sizeKB": 2.7,
+          "checksum": "0xc71ec5d4",
+          "sizeKB": 5.5,
           "bounds": {
             "min": [
-              31.8,
-              -0.9,
-              25.1
+              -14.1,
+              -4.5,
+              -7.7
             ],
             "max": [
-              34.8,
-              1.2,
-              27.2
+              20.7,
+              4.3,
+              8.5
             ],
             "size": [
-              3,
-              2.1,
-              2
+              34.8,
+              8.8,
+              16.2
             ],
             "sizeMeters": [
-              0.08,
-              0.05,
-              0.05
+              0.88,
+              0.22,
+              0.41
             ]
           },
           "counts": {
-            "bones": 3,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 2,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "ar11_is_d_d"
+            "smg25_sp_d_DIFF",
+            "smg25_DIFF"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\",
             "models\\Weapons\\v_models\\smg25\\"
           ],
           "eyeposition": [
@@ -571,6 +598,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/acr/upgrades/w_flipup2.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_acr",
@@ -711,6 +745,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_aek971",
@@ -799,48 +834,55 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/ak117/upgrades/w_foregrip_wood_2.mdl",
+          "file": "models/weapons/cw_cultist/ak117/w_ak117.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x7e1b85f8",
-          "sizeKB": 1.8,
+          "checksum": "0x8a45bef0",
+          "sizeKB": 7.3,
           "bounds": {
             "min": [
-              -3.4,
-              -0.8,
-              -5.2
+              -15.7,
+              -5,
+              -7.7
             ],
             "max": [
-              3.7,
-              0.8,
-              0.8
+              28.5,
+              5,
+              7.2
             ],
             "size": [
-              7.2,
-              1.5,
-              6
+              44.2,
+              10,
+              14.9
             ],
             "sizeMeters": [
-              0.18,
-              0.04,
-              0.15
+              1.12,
+              0.25,
+              0.38
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 8,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "att_grip_d"
+            "ak117_buttstock_d",
+            "ak117_fore_d",
+            "ak117_body_d",
+            "ak117_flash_d",
+            "ak117_clip_d",
+            "ak117_ironSight_d",
+            "ak117_handle_d",
+            "ak117_ironSightLight_d"
           ],
           "textureDirs": [
             "models\\weapons\\ak117\\",
@@ -853,6 +895,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/ak117/upgrades/w_foregrip_wood_2.mdl",
+          "addonId": "3432043114",
+          "label": "w_foregrip_wood_2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_ak117",
@@ -934,36 +983,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/ak12/upgrades/w_foregrip_wood_2.mdl",
+          "file": "models/weapons/cw_cultist/ak12/w_ak12.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xdac8a9a2",
-          "sizeKB": 2.3,
+          "checksum": "0x31fd653e",
+          "sizeKB": 5.9,
           "bounds": {
             "min": [
-              -3.4,
-              -0.8,
-              -5.2
+              -15.7,
+              -5,
+              -7.7
             ],
             "max": [
-              3.7,
-              0.8,
-              0.8
+              28.5,
+              5,
+              7.2
             ],
             "size": [
-              7.2,
-              1.5,
-              6
+              44.2,
+              10,
+              14.9
             ],
             "sizeMeters": [
-              0.18,
-              0.04,
-              0.15
+              1.12,
+              0.25,
+              0.38
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -971,11 +1020,11 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "weapon_foregrip_folding_d"
+            "ak12_base_d"
           ],
           "textureDirs": [
             "models\\Weapons\\v_models\\ak12_aw\\"
@@ -987,6 +1036,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/ak12/upgrades/w_foregrip_wood_2.mdl",
+          "addonId": "3432043114",
+          "label": "w_foregrip_wood_2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_ak12",
@@ -1122,6 +1178,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -1360,36 +1417,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_standard_ak74.mdl",
+          "file": "models/weapons/w_ak74.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x6bbe7b60",
-          "sizeKB": 1.8,
+          "checksum": "0x8d4d1e92",
+          "sizeKB": 5.6,
           "bounds": {
             "min": [
-              -3.4,
-              -0.8,
-              -1.3
+              -15.7,
+              -5,
+              -7.7
             ],
             "max": [
-              3.7,
-              0.8,
-              0.8
+              28.5,
+              5,
+              7.2
             ],
             "size": [
-              7.1,
-              1.6,
-              2.1
+              44.2,
+              10,
+              14.9
             ],
             "sizeMeters": [
-              0.18,
-              0.04,
-              0.05
+              1.12,
+              0.25,
+              0.38
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -1397,7 +1454,7 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
@@ -1413,6 +1470,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_standard_ak74.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_ak74"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -1592,7 +1656,7 @@
         "addon": "[RXSEND Content]Weapon Content",
         "addonId": "3392469139",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 49
+        "gmaVersion": 48
       },
       "model": {
         "viewmodel": {
@@ -1659,48 +1723,58 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/ethereal/ak74z_upgrades/w_foregrip_wood_2.mdl",
+          "file": "models/weapons/ethereal/w_ak74z.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
-          "engineFormat": "Source MDL v49",
-          "checksum": "0xbcf7eeb6",
-          "sizeKB": 1.8,
+          "engineFormat": "Source MDL v48",
+          "checksum": "0xbd39e646",
+          "sizeKB": 7.6,
           "bounds": {
             "min": [
-              -3.4,
-              -0.8,
-              -5.2
+              -15.7,
+              -5,
+              -7.7
             ],
             "max": [
-              3.7,
-              0.8,
-              0.8
+              28.5,
+              5,
+              7.2
             ],
             "size": [
-              7.2,
-              1.5,
-              6
+              44.2,
+              10,
+              14.9
             ],
             "sizeMeters": [
-              0.18,
-              0.04,
-              0.15
+              1.12,
+              0.25,
+              0.38
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 11,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "BCM"
+            "smdimportmtl",
+            "wpn_ak_11",
+            "wpn_ak_2",
+            "wpn_ak_3",
+            "wpn_ak_4",
+            "wpn_ak_5",
+            "wpn_ak_1",
+            "AKGRIP",
+            "AKMAG",
+            "Bullet",
+            "ZENITH_STOCK"
           ],
           "textureDirs": [
             "models\\weapons\\AK74MARMY\\"
@@ -1712,6 +1786,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/ethereal/ak74z_upgrades/w_modkit_6.mdl",
+          "addonId": "3392469139",
+          "label": "w_modkit_6"
+        },
+        {
+          "file": "models/weapons/ethereal/ak74z_upgrades/w_foregrip_wood_2.mdl",
+          "addonId": "3392469139",
+          "label": "w_foregrip_wood_2"
+        }
+      ],
       "tracks": [
         {
           "title": "v_abakan",
@@ -1950,36 +2036,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_standard_ak74.mdl",
+          "file": "models/weapons/w_ak74.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x6bbe7b60",
-          "sizeKB": 1.8,
+          "checksum": "0x8d4d1e92",
+          "sizeKB": 5.6,
           "bounds": {
             "min": [
-              -3.4,
-              -0.8,
-              -1.3
+              -15.7,
+              -5,
+              -7.7
             ],
             "max": [
-              3.7,
-              0.8,
-              0.8
+              28.5,
+              5,
+              7.2
             ],
             "size": [
-              7.1,
-              1.6,
-              2.1
+              44.2,
+              10,
+              14.9
             ],
             "sizeMeters": [
-              0.18,
-              0.04,
-              0.05
+              1.12,
+              0.25,
+              0.38
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -1987,7 +2073,7 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
@@ -2003,6 +2089,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_standard_ak74.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_ak74"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -2293,6 +2386,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_ak5d",
@@ -2582,6 +2676,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -2820,51 +2915,53 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/arx/upgrades/w_flipup2.mdl",
+          "file": "models/weapons/cw_cultist/arx/w_arx.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x8d896578",
-          "sizeKB": 2.3,
+          "checksum": "0xc869c94c",
+          "sizeKB": 5.7,
           "bounds": {
             "min": [
-              31.8,
-              -0.9,
-              25.1
+              -14.1,
+              -4.5,
+              -7.7
             ],
             "max": [
-              34.8,
-              1.2,
-              27.2
+              20.7,
+              4.3,
+              8.5
             ],
             "size": [
-              3,
-              2.1,
-              2
+              34.8,
+              8.8,
+              16.2
             ],
             "sizeMeters": [
-              0.08,
-              0.05,
-              0.05
+              0.88,
+              0.22,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "sight"
+            "weapon",
+            "cup",
+            "laser"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\arx\\"
           ],
           "eyeposition": [
             0,
@@ -2873,6 +2970,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/arx/upgrades/w_flipup2.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_arx",
@@ -2955,51 +3059,53 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/arx/upgrades/w_flipup2.mdl",
+          "file": "models/weapons/cw_cultist/arx/w_arx.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x8d896578",
-          "sizeKB": 2.3,
+          "checksum": "0xc869c94c",
+          "sizeKB": 5.7,
           "bounds": {
             "min": [
-              31.8,
-              -0.9,
-              25.1
+              -14.1,
+              -4.5,
+              -7.7
             ],
             "max": [
-              34.8,
-              1.2,
-              27.2
+              20.7,
+              4.3,
+              8.5
             ],
             "size": [
-              3,
-              2.1,
-              2
+              34.8,
+              8.8,
+              16.2
             ],
             "sizeMeters": [
-              0.08,
-              0.05,
-              0.05
+              0.88,
+              0.22,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "sight"
+            "weapon",
+            "cup",
+            "laser"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\arx\\"
           ],
           "eyeposition": [
             0,
@@ -3008,6 +3114,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/arx/upgrades/w_flipup2.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_arx",
@@ -3092,48 +3205,52 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_flipup2_ash12.mdl",
+          "file": "models/weapons/w_ash12.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x967120b5",
-          "sizeKB": 2.3,
+          "checksum": "0x87495ae5",
+          "sizeKB": 6.1,
           "bounds": {
             "min": [
-              31.8,
-              -0.9,
-              25.1
+              -14.1,
+              -4.5,
+              -7.7
             ],
             "max": [
-              34.8,
-              1.2,
-              27.2
+              20.7,
+              4.3,
+              8.5
             ],
             "size": [
-              3,
-              2.1,
-              2
+              34.8,
+              8.8,
+              16.2
             ],
             "sizeMeters": [
-              0.08,
-              0.05,
-              0.05
+              0.88,
+              0.22,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 5,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "shak12_carryhandle"
+            "shak12_lower",
+            "shak12_mag",
+            "shak12_bullets",
+            "shak12_handguard",
+            "shak12_upper"
           ],
           "textureDirs": [
             "models\\weapons\\shak12\\"
@@ -3145,6 +3262,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_flipup2_ash12.mdl",
+          "addonId": "3392469139",
+          "label": "w_flipup2_ash12"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -3441,6 +3565,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "worldmodel",
@@ -3576,6 +3701,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_asval",
@@ -3709,6 +3835,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/w_at4_projectile.mdl",
+          "addonId": "3432043114",
+          "label": "w_at4_projectile"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -4000,6 +4133,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/aug/w_augscope.mdl",
+          "addonId": "3432043114",
+          "label": "w_augscope"
+        },
+        {
+          "file": "models/weapons/aug/w_augrail.mdl",
+          "addonId": "3432043114",
+          "label": "w_augrail"
+        }
+      ],
       "tracks": [
         {
           "title": "a_aug_heavybarrel",
@@ -4173,6 +4318,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "worldmodel",
@@ -4310,6 +4456,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_barrett",
@@ -4391,48 +4538,49 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/blackout/upgrades/w_flipup3.mdl",
+          "file": "models/weapons/cw_cultist/blackout/w_blackout.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xef92ca46",
-          "sizeKB": 2.3,
+          "checksum": "0xd2e5f3f1",
+          "sizeKB": 6,
           "bounds": {
             "min": [
-              47.8,
-              -1,
-              25.1
+              -15,
+              -4.4,
+              -7.7
             ],
             "max": [
-              56.1,
-              1.4,
-              27.4
+              25,
+              4.7,
+              8.6
             ],
             "size": [
-              8.3,
-              2.4,
-              2.2
+              40,
+              9.1,
+              16.3
             ],
             "sizeMeters": [
-              0.21,
-              0.06,
-              0.06
+              1.02,
+              0.23,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 2,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 9
           },
           "layout": "offset-names",
           "textures": [
-            "ar28_is_DIFF"
+            "ar28_DIFF",
+            "ar28_sp_DIFF"
           ],
           "textureDirs": [
             "models\\weapons\\v_models\\sai_gry_ar15\\"
@@ -4444,6 +4592,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/blackout/upgrades/w_flipup3.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup3"
+        }
+      ],
       "tracks": [
         {
           "title": "w_blackout",
@@ -4524,36 +4679,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_flipup_br99.mdl",
+          "file": "models/weapons/w_br99.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xf027bf0b",
-          "sizeKB": 2.3,
+          "checksum": "0x147fbe5f",
+          "sizeKB": 6.2,
           "bounds": {
             "min": [
-              1.9,
-              -0.1,
-              3
+              -16,
+              -4.9,
+              -7.7
             ],
             "max": [
-              18.7,
-              1.5,
-              4.9
+              31.7,
+              5.5,
+              9
             ],
             "size": [
-              16.8,
-              1.6,
-              1.8
+              47.8,
+              10.4,
+              16.6
             ],
             "sizeMeters": [
-              0.43,
-              0.04,
-              0.05
+              1.21,
+              0.26,
+              0.42
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 10,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -4561,14 +4716,14 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 10
           },
           "layout": "offset-names",
           "textures": [
-            "w_modkit_m40_dm"
+            "weapon_w_br99_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\br99\\"
           ],
           "eyeposition": [
             0,
@@ -4577,6 +4732,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_flipup_br99.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup_br99"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -4813,36 +4975,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_flipup_br99.mdl",
+          "file": "models/weapons/w_br99.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xf027bf0b",
-          "sizeKB": 2.3,
+          "checksum": "0x147fbe5f",
+          "sizeKB": 6.2,
           "bounds": {
             "min": [
-              1.9,
-              -0.1,
-              3
+              -16,
+              -4.9,
+              -7.7
             ],
             "max": [
-              18.7,
-              1.5,
-              4.9
+              31.7,
+              5.5,
+              9
             ],
             "size": [
-              16.8,
-              1.6,
-              1.8
+              47.8,
+              10.4,
+              16.6
             ],
             "sizeMeters": [
-              0.43,
-              0.04,
-              0.05
+              1.21,
+              0.26,
+              0.42
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 10,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -4850,14 +5012,14 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 10
           },
           "layout": "offset-names",
           "textures": [
-            "w_modkit_m40_dm"
+            "weapon_w_br99_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\br99\\"
           ],
           "eyeposition": [
             0,
@@ -4866,6 +5028,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_flipup_br99.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup_br99"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -5162,6 +5331,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_c4",
@@ -5303,6 +5473,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -5542,51 +5713,54 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_magazine_colt_15.mdl",
+          "file": "models/weapons/w_cw_kk_ins2_cstm_colt.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x265cb48a",
-          "sizeKB": 1.8,
+          "checksum": "0xb1975d53",
+          "sizeKB": 5.3,
           "bounds": {
             "min": [
-              3.8,
-              -0.5,
-              -2.1
+              -14.5,
+              -2.1,
+              -5.4
             ],
             "max": [
-              6.1,
-              0.4,
-              3
+              30.8,
+              1.6,
+              4.3
             ],
             "size": [
-              2.3,
-              0.9,
-              5.1
+              45.3,
+              3.7,
+              9.7
             ],
             "sizeMeters": [
-              0.06,
-              0.02,
-              0.13
+              1.15,
+              0.09,
+              0.25
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 7,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 4,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "mag_short"
+            "m4_stock",
+            "a2_receiver",
+            "m4_Tigg",
+            "m4_sight"
           ],
           "textureDirs": [
-            "models\\weapons\\Commando\\"
+            "models\\weapons\\commando\\"
           ],
           "eyeposition": [
             0,
@@ -5595,6 +5769,23 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_modkit_colt.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_colt"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_colt_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_colt_15"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_colt_30.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_colt_30"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -5884,6 +6075,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -6173,6 +6365,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -6416,53 +6609,55 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/d4/upgrades/w_flipup3.mdl",
+          "file": "models/weapons/cw_cultist/d4/w_d4.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x45f913f2",
-          "sizeKB": 2,
+          "checksum": "0x20fb78f2",
+          "sizeKB": 6.4,
           "bounds": {
             "min": [
-              49.6,
-              -0.7,
-              24.5
+              -14.9,
+              -4.4,
+              -7.7
             ],
             "max": [
-              67.4,
-              0.6,
-              26.5
+              25,
+              4.7,
+              8.6
             ],
             "size": [
-              17.8,
-              1.3,
-              2
+              40,
+              9.1,
+              16.2
             ],
             "sizeMeters": [
-              0.45,
-              0.03,
-              0.05
+              1.02,
+              0.23,
+              0.41
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
+            "bodyParts": 2,
             "animations": 1,
             "sequences": 1,
-            "textures": 2,
+            "textures": 5,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 9
           },
           "layout": "offset-names",
           "textures": [
-            "night_sights",
-            "Mbus"
+            "muzzle",
+            "mag",
+            "bolt_release",
+            "frame",
+            "mag_release"
           ],
           "textureDirs": [
-            "models\\weapons\\d4\\",
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\d4\\"
           ],
           "eyeposition": [
             0,
@@ -6471,6 +6666,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/d4/upgrades/w_flipup3.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup3"
+        }
+      ],
       "tracks": [
         {
           "title": "w_d4",
@@ -6604,6 +6806,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/ddm4v5/w_gl_m320.mdl",
+          "addonId": "3422245477",
+          "label": "w_gl_m320"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -6895,6 +7104,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_deagle",
@@ -7030,6 +7240,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_deagle",
@@ -7172,6 +7383,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_dmr25",
@@ -7254,51 +7466,53 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_15.mdl",
+          "file": "models/weapons/cw_cultist/dragunov/w_dragunov.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xd9d3399e",
-          "sizeKB": 1.7,
+          "checksum": "0x5a169032",
+          "sizeKB": 5.7,
           "bounds": {
             "min": [
-              3.6,
-              -1.2,
-              -2.2
+              -16.1,
+              -2.7,
+              -6.3
             ],
             "max": [
-              6.2,
-              1.1,
-              3.2
+              28.6,
+              2.6,
+              6.8
             ],
             "size": [
-              2.6,
-              2.3,
-              5.4
+              44.7,
+              5.3,
+              13.1
             ],
             "sizeMeters": [
-              0.07,
-              0.06,
-              0.14
+              1.14,
+              0.13,
+              0.33
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "weapon_w_m1a1_dm"
+            "FAMAS_DIFF",
+            "irons_new",
+            "SVU"
           ],
           "textureDirs": [
-            "models\\weapons\\m1a1\\"
+            "models\\weapons\\svu\\"
           ],
           "eyeposition": [
             0,
@@ -7307,6 +7521,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_modkit_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_30.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_30"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_standard_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_15"
+        }
+      ],
       "tracks": [
         {
           "title": "w_dragunov",
@@ -7459,6 +7695,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_dvl10",
@@ -7595,6 +7832,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/edge/v_edge_ss.mdl",
+          "addonId": "3392469139",
+          "label": "v_edge_ss"
+        },
+        {
+          "file": "models/weapons/edge/w_edge_ss.mdl",
+          "addonId": "3392469139",
+          "label": "w_edge_ss"
+        }
+      ],
       "tracks": [
         {
           "title": "v_edge_ss",
@@ -7738,6 +7987,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_sword",
@@ -7871,6 +8121,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -8160,6 +8411,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -8449,6 +8701,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -8751,6 +9004,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -9044,6 +9298,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_fate",
@@ -9130,48 +9385,50 @@
           ]
         },
         "worldmodel": {
-          "file": "models/cultist/humans/fbi/weapons/knife/w_knife_fbi.mdl",
+          "file": "models/cultist/humans/fbi/weapons/revolver/w_38rev.mdl",
           "addon": "[RXSEND Content] Breach Characters",
           "addonId": "3432036871",
           "engineFormat": "Source MDL v48",
-          "checksum": "0x3ec7b6a1",
-          "sizeKB": 1.8,
+          "checksum": "0x10d11adc",
+          "sizeKB": 2.8,
           "bounds": {
             "min": [
-              -4.6,
-              -6.8,
-              -13.8
+              -5.9,
+              -2.3,
+              -3.2
             ],
             "max": [
-              10.9,
-              7.7,
-              9
+              9,
+              1.8,
+              3.9
             ],
             "size": [
-              15.5,
-              14.4,
-              22.8
+              14.9,
+              4.1,
+              7.1
             ],
             "sizeMeters": [
-              0.39,
-              0.37,
-              0.58
+              0.38,
+              0.1,
+              0.18
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 2,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 1
           },
           "layout": "offset-names",
           "textures": [
-            "karam"
+            "pt25_DIFF",
+            "ns",
+            "hyper_rb"
           ],
           "textureDirs": [
             "models\\all_scp_models\\fbi\\weapons\\"
@@ -9183,6 +9440,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/cultist/humans/fbi/hands/c_arms_fbi_agent.mdl",
+          "addonId": "3432036871",
+          "label": "c_arms_fbi_agent"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/knife/v_knife_fbi.mdl",
+          "addonId": "3432036871",
+          "label": "v_knife_fbi"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/revolver/v_38rev.mdl",
+          "addonId": "3432036871",
+          "label": "v_38rev"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/knife/w_knife_fbi.mdl",
+          "addonId": "3432036871",
+          "label": "w_knife_fbi"
+        }
+      ],
       "tracks": [
         {
           "title": "c_arms_fbi_agent",
@@ -9269,48 +9548,50 @@
           ]
         },
         "worldmodel": {
-          "file": "models/cultist/humans/fbi/weapons/knife/w_knife_fbi.mdl",
+          "file": "models/cultist/humans/fbi/weapons/revolver/w_38rev.mdl",
           "addon": "[RXSEND Content] Breach Characters",
           "addonId": "3432036871",
           "engineFormat": "Source MDL v48",
-          "checksum": "0x3ec7b6a1",
-          "sizeKB": 1.8,
+          "checksum": "0x10d11adc",
+          "sizeKB": 2.8,
           "bounds": {
             "min": [
-              -4.6,
-              -6.8,
-              -13.8
+              -5.9,
+              -2.3,
+              -3.2
             ],
             "max": [
-              10.9,
-              7.7,
-              9
+              9,
+              1.8,
+              3.9
             ],
             "size": [
-              15.5,
-              14.4,
-              22.8
+              14.9,
+              4.1,
+              7.1
             ],
             "sizeMeters": [
-              0.39,
-              0.37,
-              0.58
+              0.38,
+              0.1,
+              0.18
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 2,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 1
           },
           "layout": "offset-names",
           "textures": [
-            "karam"
+            "pt25_DIFF",
+            "ns",
+            "hyper_rb"
           ],
           "textureDirs": [
             "models\\all_scp_models\\fbi\\weapons\\"
@@ -9322,6 +9603,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/cultist/humans/fbi/hands/c_arms_fbi_agent.mdl",
+          "addonId": "3432036871",
+          "label": "c_arms_fbi_agent"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/knife/v_knife_fbi.mdl",
+          "addonId": "3432036871",
+          "label": "v_knife_fbi"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/revolver/v_38rev.mdl",
+          "addonId": "3432036871",
+          "label": "v_38rev"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/knife/w_knife_fbi.mdl",
+          "addonId": "3432036871",
+          "label": "w_knife_fbi"
+        }
+      ],
       "tracks": [
         {
           "title": "c_arms_fbi_agent",
@@ -9408,48 +9711,50 @@
           ]
         },
         "worldmodel": {
-          "file": "models/cultist/humans/fbi/weapons/knife/w_knife_fbi.mdl",
+          "file": "models/cultist/humans/fbi/weapons/revolver/w_38rev.mdl",
           "addon": "[RXSEND Content] Breach Characters",
           "addonId": "3432036871",
           "engineFormat": "Source MDL v48",
-          "checksum": "0x3ec7b6a1",
-          "sizeKB": 1.8,
+          "checksum": "0x10d11adc",
+          "sizeKB": 2.8,
           "bounds": {
             "min": [
-              -4.6,
-              -6.8,
-              -13.8
+              -5.9,
+              -2.3,
+              -3.2
             ],
             "max": [
-              10.9,
-              7.7,
-              9
+              9,
+              1.8,
+              3.9
             ],
             "size": [
-              15.5,
-              14.4,
-              22.8
+              14.9,
+              4.1,
+              7.1
             ],
             "sizeMeters": [
-              0.39,
-              0.37,
-              0.58
+              0.38,
+              0.1,
+              0.18
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 2,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 1
           },
           "layout": "offset-names",
           "textures": [
-            "karam"
+            "pt25_DIFF",
+            "ns",
+            "hyper_rb"
           ],
           "textureDirs": [
             "models\\all_scp_models\\fbi\\weapons\\"
@@ -9461,6 +9766,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/cultist/humans/fbi/hands/c_arms_fbi_agent.mdl",
+          "addonId": "3432036871",
+          "label": "c_arms_fbi_agent"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/knife/v_knife_fbi.mdl",
+          "addonId": "3432036871",
+          "label": "v_knife_fbi"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/revolver/v_38rev.mdl",
+          "addonId": "3432036871",
+          "label": "v_38rev"
+        },
+        {
+          "file": "models/cultist/humans/fbi/weapons/knife/w_knife_fbi.mdl",
+          "addonId": "3432036871",
+          "label": "w_knife_fbi"
+        }
+      ],
       "tracks": [
         {
           "title": "c_arms_fbi_agent",
@@ -9596,6 +9923,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_flashgun_anims",
@@ -9743,6 +10071,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -10036,6 +10365,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -10332,6 +10662,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_freedom",
@@ -10467,6 +10798,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -10757,6 +11089,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -11056,6 +11389,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -11232,10 +11566,10 @@
         "aliased": false
       },
       "source": {
-        "addon": "[RXSEND Content]Weapon Content",
-        "addonId": "3392469139",
+        "addon": "[RXSEND Content] Breach Weapons",
+        "addonId": "3432043114",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 49
+        "gmaVersion": 48
       },
       "model": {
         "viewmodel": {
@@ -11294,51 +11628,52 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/customupgrades/w_bipod_galil.mdl",
-          "addon": "[RXSEND Content]Weapon Content",
-          "addonId": "3392469139",
-          "engineFormat": "Source MDL v49",
-          "checksum": "0x5f87dddd",
-          "sizeKB": 4.8,
+          "file": "models/weapons/w_cw_kk_ins2_galil_ace.mdl",
+          "addon": "[RXSEND Content] Breach Weapons",
+          "addonId": "3432043114",
+          "engineFormat": "Source MDL v48",
+          "checksum": "0xb9b4b819",
+          "sizeKB": 6,
           "bounds": {
             "min": [
-              7.8,
-              -1,
-              0.6
+              -17.3,
+              -5.5,
+              -7.5
             ],
             "max": [
-              21.7,
-              1,
-              2.8
+              30.8,
+              5.3,
+              8.1
             ],
             "size": [
-              13.9,
-              1.9,
-              2.3
+              48.1,
+              10.7,
+              15.6
             ],
             "sizeMeters": [
-              0.35,
-              0.05,
-              0.06
+              1.22,
+              0.27,
+              0.4
             ]
           },
           "counts": {
-            "bones": 7,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
+            "bodyParts": 2,
+            "animations": 1,
+            "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "bp03_diff"
+            "rif_galilar"
           ],
           "textureDirs": [
-            "models\\weapons\\v_models\\ar05\\"
+            "models\\weapons\\galilsar\\",
+            "models\\weapons\\w_models\\w_rif_galilar\\"
           ],
           "eyeposition": [
             0,
@@ -11347,6 +11682,63 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_galil.mdl",
+          "addonId": "3432043114",
+          "label": "v_galil"
+        },
+        {
+          "file": "models/weapons/v_galil_sar.mdl",
+          "addonId": "3432043114",
+          "label": "v_galil_sar"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_magazine_galil_75.mdl",
+          "addonId": "3392469139",
+          "label": "w_magazine_galil_75"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_magazine_galil_35.mdl",
+          "addonId": "3392469139",
+          "label": "w_magazine_galil_35"
+        },
+        {
+          "file": "models/weapons/w_galil.mdl",
+          "addonId": "3432043114",
+          "label": "w_galil"
+        },
+        {
+          "file": "models/weapons/w_galil_sar.mdl",
+          "addonId": "3432043114",
+          "label": "w_galil_sar"
+        },
+        {
+          "file": "models/weapons/upgrades/w_mount_galil.mdl",
+          "addonId": "3432043114",
+          "label": "w_mount_galil"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_bipod_galil.mdl",
+          "addonId": "3392469139",
+          "label": "w_bipod_galil"
+        },
+        {
+          "file": "models/weapons/upgrades/w_bipod_galil.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_galil"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_galil_75.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_galil_75"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_galil_35.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_galil_35"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -11523,10 +11915,10 @@
         "aliased": true
       },
       "source": {
-        "addon": "[RXSEND Content]Weapon Content",
-        "addonId": "3392469139",
+        "addon": "[RXSEND Content] Breach Weapons",
+        "addonId": "3432043114",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 49
+        "gmaVersion": 48
       },
       "model": {
         "viewmodel": {
@@ -11585,51 +11977,52 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/customupgrades/w_bipod_galil.mdl",
-          "addon": "[RXSEND Content]Weapon Content",
-          "addonId": "3392469139",
-          "engineFormat": "Source MDL v49",
-          "checksum": "0x5f87dddd",
-          "sizeKB": 4.8,
+          "file": "models/weapons/w_cw_kk_ins2_galil_ace.mdl",
+          "addon": "[RXSEND Content] Breach Weapons",
+          "addonId": "3432043114",
+          "engineFormat": "Source MDL v48",
+          "checksum": "0xb9b4b819",
+          "sizeKB": 6,
           "bounds": {
             "min": [
-              7.8,
-              -1,
-              0.6
+              -17.3,
+              -5.5,
+              -7.5
             ],
             "max": [
-              21.7,
-              1,
-              2.8
+              30.8,
+              5.3,
+              8.1
             ],
             "size": [
-              13.9,
-              1.9,
-              2.3
+              48.1,
+              10.7,
+              15.6
             ],
             "sizeMeters": [
-              0.35,
-              0.05,
-              0.06
+              1.22,
+              0.27,
+              0.4
             ]
           },
           "counts": {
-            "bones": 7,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
+            "bodyParts": 2,
+            "animations": 1,
+            "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "bp03_diff"
+            "rif_galilar"
           ],
           "textureDirs": [
-            "models\\weapons\\v_models\\ar05\\"
+            "models\\weapons\\galilsar\\",
+            "models\\weapons\\w_models\\w_rif_galilar\\"
           ],
           "eyeposition": [
             0,
@@ -11638,6 +12031,63 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_galil.mdl",
+          "addonId": "3432043114",
+          "label": "v_galil"
+        },
+        {
+          "file": "models/weapons/v_galil_sar.mdl",
+          "addonId": "3432043114",
+          "label": "v_galil_sar"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_magazine_galil_75.mdl",
+          "addonId": "3392469139",
+          "label": "w_magazine_galil_75"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_magazine_galil_35.mdl",
+          "addonId": "3392469139",
+          "label": "w_magazine_galil_35"
+        },
+        {
+          "file": "models/weapons/w_galil.mdl",
+          "addonId": "3432043114",
+          "label": "w_galil"
+        },
+        {
+          "file": "models/weapons/w_galil_sar.mdl",
+          "addonId": "3432043114",
+          "label": "w_galil_sar"
+        },
+        {
+          "file": "models/weapons/upgrades/w_mount_galil.mdl",
+          "addonId": "3432043114",
+          "label": "w_mount_galil"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_bipod_galil.mdl",
+          "addonId": "3392469139",
+          "label": "w_bipod_galil"
+        },
+        {
+          "file": "models/weapons/upgrades/w_bipod_galil.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_galil"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_galil_75.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_galil_75"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_galil_35.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_galil_35"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -11927,6 +12377,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "a_magazine_glock_extended",
@@ -12084,6 +12535,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "a_magazine_glock_extended",
@@ -12243,6 +12695,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -12483,6 +12936,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -12562,6 +13016,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -12641,6 +13096,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -12717,48 +13173,49 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/groza/upgrades/w_foregrip_aks74u.mdl",
+          "file": "models/weapons/cw_cultist/groza/w_groza.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xdfacf992",
-          "sizeKB": 1.8,
+          "checksum": "0x75869da9",
+          "sizeKB": 5,
           "bounds": {
             "min": [
-              8.8,
-              -1,
-              -3.2
+              -18.9,
+              -3.7,
+              -9.9
             ],
             "max": [
-              15,
-              1,
-              3.2
+              15.3,
+              4.2,
+              8.2
             ],
             "size": [
-              6.3,
-              1.9,
-              6.3
+              34.2,
+              7.8,
+              18.1
             ],
             "sizeMeters": [
-              0.16,
-              0.05,
-              0.16
+              0.87,
+              0.2,
+              0.46
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 7,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 2,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "barrel"
+            "body",
+            "magazine"
           ],
           "textureDirs": [
             "models\\weapons\\groza\\"
@@ -12770,6 +13227,23 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/groza/upgrades/w_foregrip_aks74u.mdl",
+          "addonId": "3432043114",
+          "label": "w_foregrip_aks74u"
+        },
+        {
+          "file": "models/weapons/cw_cultist/groza/upgrades/w_standard_aks74u.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_aks74u"
+        },
+        {
+          "file": "models/weapons/cw_cultist/groza/upgrades/w_modkit_7.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_7"
+        }
+      ],
       "tracks": [
         {
           "title": "w_groza",
@@ -12853,36 +13327,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/hk416c/upgrades/w_flipup2.mdl",
+          "file": "models/weapons/cw_cultist/hk416c/w_hk416c.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x1ab389a5",
-          "sizeKB": 2.9,
+          "checksum": "0x1ed2f453",
+          "sizeKB": 5.5,
           "bounds": {
             "min": [
-              32.5,
-              -0.8,
-              25.1
+              -14.1,
+              -4.5,
+              -7.7
             ],
             "max": [
-              51.8,
-              0.6,
-              27.1
+              20.7,
+              4.3,
+              8.5
             ],
             "size": [
-              19.3,
-              1.4,
-              2
+              34.8,
+              8.8,
+              16.2
             ],
             "sizeMeters": [
-              0.49,
-              0.04,
-              0.05
+              0.88,
+              0.22,
+              0.41
             ]
           },
           "counts": {
-            "bones": 3,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -12890,12 +13364,12 @@
             "sequences": 1,
             "textures": 2,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "416C_Diopters",
-            "416C_Tritium"
+            "416C_Magazine",
+            "416C"
           ],
           "textureDirs": [
             "models\\weapons\\416c\\"
@@ -12907,6 +13381,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/hk416c/upgrades/w_flipup2.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_hk416c",
@@ -13056,6 +13537,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -13361,6 +13843,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -13657,6 +14140,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -13902,32 +14386,32 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/hk433/w_flipup2.mdl",
+          "file": "models/weapons/upgrades/hk433/w_sil_sec2.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x57d995f3",
+          "checksum": "0xf424526d",
           "sizeKB": 1.8,
           "bounds": {
             "min": [
               -4.9,
-              -2.5,
-              -1.9
+              -3.1,
+              -2.2
             ],
             "max": [
-              15.7,
-              1.9,
-              8.3
+              20,
+              2,
+              6.2
             ],
             "size": [
-              20.6,
-              4.4,
-              10.2
+              24.9,
+              5.1,
+              8.4
             ],
             "sizeMeters": [
-              0.52,
-              0.11,
-              0.26
+              0.63,
+              0.13,
+              0.21
             ]
           },
           "counts": {
@@ -13943,7 +14427,7 @@
           },
           "layout": "offset-names",
           "textures": [
-            "433_sights"
+            "433_supfor"
           ],
           "textureDirs": [
             "models\\weapons\\ins2_mw19\\hk433\\",
@@ -13957,6 +14441,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/hk433/w_flipup2.mdl",
+          "addonId": "3392469139",
+          "label": "w_flipup2"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -14197,51 +14688,54 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/imbel/upgrades/w_flipup2.mdl",
+          "file": "models/weapons/cw_cultist/imbel/w_imbel.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x2c45758d",
-          "sizeKB": 2.2,
+          "checksum": "0x363d3267",
+          "sizeKB": 5.5,
           "bounds": {
             "min": [
-              31.8,
-              -0.9,
-              25.1
+              -14.1,
+              -4.5,
+              -7.7
             ],
             "max": [
-              34.8,
-              1.2,
-              27.2
+              20.7,
+              4.3,
+              8.5
             ],
             "size": [
-              3,
-              2.1,
-              2
+              34.8,
+              8.8,
+              16.2
             ],
             "sizeMeters": [
-              0.08,
-              0.05,
-              0.05
+              0.88,
+              0.22,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 2,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "weapon_w_iron_dm"
+            "weapon_fal_dm",
+            "fia2"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\iak18\\",
+            "models\\weapons\\mk18\\",
+            "models\\weapons\\m16a4\\"
           ],
           "eyeposition": [
             0,
@@ -14250,6 +14744,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/imbel/upgrades/w_flipup2.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup2"
+        }
+      ],
       "tracks": [
         {
           "title": "w_imbel",
@@ -14270,8 +14771,8 @@
         "aliased": false
       },
       "source": {
-        "addon": "[RXSEND Content] Breach Items",
-        "addonId": "3406224698",
+        "addon": "xx8",
+        "addonId": "3763143616",
         "workshopCollection": "RXSEND Content",
         "gmaVersion": 49
       },
@@ -14333,51 +14834,55 @@
           ]
         },
         "worldmodel": {
-          "file": "models/cultist/items/flashlight/w_item_maglite.mdl",
-          "addon": "[RXSEND Content] Breach Items",
-          "addonId": "3406224698",
+          "file": "models/rx_ba/lapupu/item_youxiji/w_youxiji.mdl",
+          "addon": "xx8",
+          "addonId": "3763143616",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xdba32bd1",
-          "sizeKB": 2.4,
+          "checksum": "0x5ef7cc75",
+          "sizeKB": 3.5,
           "bounds": {
             "min": [
-              -7.1,
-              -2.1,
-              -1.7
+              -1,
+              -3.4,
+              -3.4
             ],
             "max": [
-              6.6,
-              1.7,
-              1.7
+              2.1,
+              1.8,
+              8.3
             ],
             "size": [
-              13.7,
-              3.8,
-              3.4
+              3.1,
+              5.1,
+              11.8
             ],
             "sizeMeters": [
-              0.35,
-              0.1,
-              0.09
+              0.08,
+              0.13,
+              0.3
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 3,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 5,
             "skinFamilies": 1,
-            "attachments": 1
+            "attachments": 0
           },
           "layout": "offset-names",
           "textures": [
-            "w_item_maglite_d"
+            "T_gameBoy_guts_D",
+            "T_gameBoy_back_D",
+            "T_gameBoy_cartridge_AO",
+            "T_gameBoy_details_D",
+            "T_gameBoy_front_D"
           ],
           "textureDirs": [
-            "models\\breach_items\\flashlight\\"
+            "tex\\youxiji\\"
           ],
           "eyeposition": [
             0,
@@ -14386,6 +14891,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/rx_ba/lapupu/item_youxiji/c_youxiji.mdl",
+          "addonId": "3763143616",
+          "label": "c_youxiji"
+        },
+        {
+          "file": "models/cultist/items/flashlight/w_item_maglite.mdl",
+          "addonId": "3406224698",
+          "label": "w_item_maglite"
+        }
+      ],
       "tracks": [
         {
           "title": "bonemerge",
@@ -14527,6 +15044,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_ithaca37",
@@ -14668,6 +15186,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_jrd90",
@@ -14808,6 +15327,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_karma",
@@ -14890,51 +15410,52 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_kar98k_bayonet.mdl",
+          "file": "models/weapons/w_kar98k.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x9334e2c5",
-          "sizeKB": 1.8,
+          "checksum": "0xd003bb3e",
+          "sizeKB": 4.7,
           "bounds": {
             "min": [
-              19.4,
-              0.1,
-              0.5
+              -24.3,
+              -1.5,
+              -4.9
             ],
             "max": [
-              36.1,
-              1.2,
-              2.3
+              25.6,
+              1.9,
+              4.4
             ],
             "size": [
-              16.7,
-              1.1,
-              1.8
+              49.9,
+              3.4,
+              9.3
             ],
             "sizeMeters": [
-              0.42,
-              0.03,
-              0.05
+              1.27,
+              0.09,
+              0.24
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 7,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
-            "skinFamilies": 1,
-            "attachments": 0
+            "textures": 2,
+            "skinFamilies": 2,
+            "attachments": 5
           },
           "layout": "offset-names",
           "textures": [
-            "w_kar98k_bayonet_dm"
+            "weapon_w_kar98k_dm",
+            "weapon_w_kar98k_worn_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\kar98k\\"
           ],
           "eyeposition": [
             0,
@@ -14943,6 +15464,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_kar98k_bayonet.mdl",
+          "addonId": "3432043114",
+          "label": "w_kar98k_bayonet"
+        }
+      ],
       "tracks": [
         {
           "title": "v_g43",
@@ -15096,6 +15624,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_keltec",
@@ -15176,6 +15705,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -15306,6 +15836,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -15597,6 +16128,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -15886,6 +16418,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -16176,6 +16709,33 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/l85/w_l85forend.mdl",
+          "addonId": "3432043114",
+          "label": "w_l85forend"
+        },
+        {
+          "file": "models/weapons/l85/w_l85sight.mdl",
+          "addonId": "3432043114",
+          "label": "w_l85sight"
+        },
+        {
+          "file": "models/weapons/l85/w_l85longbarrel.mdl",
+          "addonId": "3432043114",
+          "label": "w_l85longbarrel"
+        },
+        {
+          "file": "models/weapons/l85/w_l85mag.mdl",
+          "addonId": "3432043114",
+          "label": "w_l85mag"
+        },
+        {
+          "file": "models/weapons/l85/w_l85barrel.mdl",
+          "addonId": "3432043114",
+          "label": "w_l85barrel"
+        }
+      ],
       "tracks": [
         {
           "title": "a_emag",
@@ -16367,6 +16927,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "a_magazine_m1014_extended",
@@ -16466,52 +17027,53 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/ethereal/upgrades/w_m14_scope.mdl",
+          "file": "models/weapons/ethereal/w_m14_wood.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
           "engineFormat": "Source MDL v48",
-          "checksum": "0xd697452f",
-          "sizeKB": 2.3,
+          "checksum": "0x52a7ba16",
+          "sizeKB": 5.6,
           "bounds": {
             "min": [
-              -1.9,
-              -18.2,
-              -2.8
+              -14.5,
+              -2.2,
+              -5.1
             ],
             "max": [
-              -0.2,
-              -8.3,
-              -0.9
+              29.3,
+              2.5,
+              6.7
             ],
             "size": [
-              1.7,
-              9.9,
-              1.9
+              43.8,
+              4.8,
+              11.8
             ],
             "sizeMeters": [
-              0.04,
-              0.25,
-              0.05
+              1.11,
+              0.12,
+              0.3
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "m14metal"
+            "w_m14_metal",
+            "bullet",
+            "w_m14_wood"
           ],
           "textureDirs": [
-            "models\\weapons\\nam\\m14\\",
-            "models\\weapons\\nam\\optics\\"
+            "models\\weapons\\nam\\m14\\"
           ],
           "eyeposition": [
             0,
@@ -16520,6 +17082,38 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_cw_kk_ins2_cstm_m14.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_m14"
+        },
+        {
+          "file": "models/weapons/v_m14.mdl",
+          "addonId": "3432043114",
+          "label": "v_m14"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_m14.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_m14"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m14_2.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m14_2"
+        },
+        {
+          "file": "models/weapons/w_m14.mdl",
+          "addonId": "3432043114",
+          "label": "w_m14"
+        },
+        {
+          "file": "models/weapons/ethereal/upgrades/w_m14_scope.mdl",
+          "addonId": "3392469139",
+          "label": "w_m14_scope"
+        }
+      ],
       "tracks": [
         {
           "title": "v_abakan",
@@ -16756,6 +17350,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -16889,6 +17484,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -17125,6 +17721,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -17253,6 +17850,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m18.mdl",
+          "addonId": "3432043114",
+          "label": "v_m18"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -17542,6 +18146,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m18.mdl",
+          "addonId": "3432043114",
+          "label": "v_m18"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -17778,36 +18389,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_15.mdl",
+          "file": "models/weapons/w_m1a1.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xd9d3399e",
-          "sizeKB": 1.7,
+          "checksum": "0x36b1ab7c",
+          "sizeKB": 5.2,
           "bounds": {
             "min": [
-              3.6,
-              -1.2,
-              -2.2
+              -16.1,
+              -2.7,
+              -6.3
             ],
             "max": [
-              6.2,
-              1.1,
-              3.2
+              28.6,
+              2.6,
+              6.8
             ],
             "size": [
-              2.6,
-              2.3,
-              5.4
+              44.7,
+              5.3,
+              13.1
             ],
             "sizeMeters": [
-              0.07,
-              0.06,
-              0.14
+              1.14,
+              0.13,
+              0.33
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 8,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -17815,7 +18426,7 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
@@ -17831,6 +18442,58 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_m1a1"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_modkit_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_30.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_30"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m1a1_30.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_30"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_standard_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_m1a1"
+        },
+        {
+          "file": "models/weapons/upgrades/w_standard_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_m1a1"
+        },
+        {
+          "file": "models/weapons/upgrades/w_modkit_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_15"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m1a1_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_15"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -18186,6 +18849,133 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/ethereal/v_m14_wood.mdl",
+          "addonId": "3392469139",
+          "label": "v_m14_wood"
+        },
+        {
+          "file": "models/weapons/m1014/v_m1014.mdl",
+          "addonId": "3432043114",
+          "label": "v_m1014"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_doi_m1912.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_doi_m1912"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_cstm_m14.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_m14"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m1.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m1"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m14ebr.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m14ebr"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m18.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m18"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m1911"
+        },
+        {
+          "file": "models/weapons/v_m14.mdl",
+          "addonId": "3432043114",
+          "label": "v_m14"
+        },
+        {
+          "file": "models/weapons/v_m16a3.mdl",
+          "addonId": "3432043114",
+          "label": "v_m16a3"
+        },
+        {
+          "file": "models/weapons/v_m18.mdl",
+          "addonId": "3432043114",
+          "label": "v_m18"
+        },
+        {
+          "file": "models/weapons/v_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "v_m1911"
+        },
+        {
+          "file": "models/weapons/ethereal/w_m14_wood.mdl",
+          "addonId": "3392469139",
+          "label": "w_m14_wood"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_m14.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_m14"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m14ebr.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m14ebr"
+        },
+        {
+          "file": "models/weapons/m1014/w_m1014.mdl",
+          "addonId": "3432043114",
+          "label": "w_m1014"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_doi_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_doi_m1911"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m14_2.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m14_2"
+        },
+        {
+          "file": "models/weapons/w_m14.mdl",
+          "addonId": "3432043114",
+          "label": "w_m14"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_doi_m1.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_doi_m1"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_doi_m1912.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_doi_m1912"
+        },
+        {
+          "file": "models/weapons/w_m18.mdl",
+          "addonId": "3432043114",
+          "label": "w_m18"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m1911"
+        },
+        {
+          "file": "models/weapons/w_m16.mdl",
+          "addonId": "3432043114",
+          "label": "w_m16"
+        },
+        {
+          "file": "models/weapons/ethereal/upgrades/w_m14_scope.mdl",
+          "addonId": "3392469139",
+          "label": "w_m14_scope"
+        }
+      ],
       "tracks": [
         {
           "title": "w_trg_m10",
@@ -18327,6 +19117,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_m23",
@@ -18462,6 +19253,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_m249",
@@ -18597,6 +19389,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m249.mdl",
+          "addonId": "3432043114",
+          "label": "v_m249"
+        },
+        {
+          "file": "models/weapons/w_m249.mdl",
+          "addonId": "3432043114",
+          "label": "w_m249"
+        }
+      ],
       "tracks": [
         {
           "title": "w_m249",
@@ -18750,6 +19554,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/w_m250.mdl",
+          "addonId": "3392469139",
+          "label": "w_m250"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -19053,6 +19864,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/ddm4v5/w_gl_m320.mdl",
+          "addonId": "3422245477",
+          "label": "w_gl_m320"
+        }
+      ],
       "tracks": []
     },
     {
@@ -19128,48 +19946,48 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/w_cw_kk_ins2_cstm_nade_m39.mdl",
+          "file": "models/weapons/w_m39.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xa81f0613",
-          "sizeKB": 2.1,
+          "checksum": "0x59dce9ca",
+          "sizeKB": 5.8,
           "bounds": {
             "min": [
-              -4.9,
-              -2.2,
-              -3.1
+              -15,
+              -4.7,
+              -5
             ],
             "max": [
-              2.4,
-              3.5,
-              4.2
+              32.4,
+              5.3,
+              8
             ],
             "size": [
-              7.3,
-              5.8,
-              7.2
+              47.4,
+              10,
+              13
             ],
             "sizeMeters": [
-              0.19,
-              0.15,
-              0.18
+              1.2,
+              0.25,
+              0.33
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 2,
+            "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "doipon_w_m39_dm"
+            "weapon_w_m39_dm"
           ],
           "textureDirs": [
             "models\\weapons\\m39\\"
@@ -19181,6 +19999,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m39.mdl",
+          "addonId": "3432043114",
+          "label": "v_m39"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_nade_m39.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_nade_m39"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -19417,48 +20247,48 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/w_cw_kk_ins2_cstm_nade_m39.mdl",
+          "file": "models/weapons/w_m39.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xa81f0613",
-          "sizeKB": 2.1,
+          "checksum": "0x59dce9ca",
+          "sizeKB": 5.8,
           "bounds": {
             "min": [
-              -4.9,
-              -2.2,
-              -3.1
+              -15,
+              -4.7,
+              -5
             ],
             "max": [
-              2.4,
-              3.5,
-              4.2
+              32.4,
+              5.3,
+              8
             ],
             "size": [
-              7.3,
-              5.8,
-              7.2
+              47.4,
+              10,
+              13
             ],
             "sizeMeters": [
-              0.19,
-              0.15,
-              0.18
+              1.2,
+              0.25,
+              0.33
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 2,
+            "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
-            "doipon_w_m39_dm"
+            "weapon_w_m39_dm"
           ],
           "textureDirs": [
             "models\\weapons\\m39\\"
@@ -19470,6 +20300,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m39.mdl",
+          "addonId": "3432043114",
+          "label": "v_m39"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_nade_m39.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_nade_m39"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -19653,31 +20495,31 @@
       },
       "model": {
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/m200/upgrades/w_bipod_m40.mdl",
+          "file": "models/weapons/cw_cultist/m200/upgrades/w_scope_m40.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xfd8012b1",
+          "checksum": "0xf8cda707",
           "sizeKB": 2.2,
           "bounds": {
             "min": [
-              18.8,
-              -1.9,
-              -0.1
+              -0.6,
+              -0.9,
+              3
             ],
             "max": [
-              27.3,
+              12.4,
               1.8,
-              2.5
+              5.7
             ],
             "size": [
-              8.4,
-              3.6,
-              2.6
+              13,
+              2.7,
+              2.7
             ],
             "sizeMeters": [
-              0.21,
-              0.09,
+              0.33,
+              0.07,
               0.07
             ]
           },
@@ -19686,15 +20528,17 @@
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
-            "textures": 1,
+            "animations": 1,
+            "sequences": 1,
+            "textures": 3,
             "skinFamilies": 1,
             "attachments": 0
           },
           "layout": "offset-names",
           "textures": [
-            "m200_bipod_d"
+            "m200_lens_d",
+            "m200_scopelid_d",
+            "m200_scope_d"
           ],
           "textureDirs": [
             "models\\weapons\\m40a1\\",
@@ -19708,6 +20552,43 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/msr/upgrades/w_scope_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_m40"
+        },
+        {
+          "file": "models/weapons/cw_cultist/msr/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m200/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        },
+        {
+          "file": "models/weapons/upgrades/w_scope_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_m40"
+        },
+        {
+          "file": "models/weapons/upgrades/w_flipup_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup_m40"
+        },
+        {
+          "file": "models/weapons/w_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_m40"
+        },
+        {
+          "file": "models/weapons/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        }
+      ],
       "tracks": []
     },
     {
@@ -19783,36 +20664,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_magazine_m45_15.mdl",
+          "file": "models/weapons/w_m45.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x2a2996ae",
-          "sizeKB": 1.7,
+          "checksum": "0xec22e80a",
+          "sizeKB": 4.2,
           "bounds": {
             "min": [
-              -4.1,
-              -0.4,
-              -6.3
+              -5.9,
+              -2.2,
+              -4.3
             ],
             "max": [
-              -0.2,
-              0.4,
-              1.8
+              6.6,
+              1.6,
+              3.4
             ],
             "size": [
-              3.9,
-              0.7,
-              8
+              12.5,
+              3.8,
+              7.7
             ],
             "sizeMeters": [
+              0.32,
               0.1,
-              0.02,
               0.2
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 6,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -19820,7 +20701,7 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 4
           },
           "layout": "offset-names",
           "textures": [
@@ -19836,6 +20717,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_magazine_m45_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m45_15"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m45_8.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m45_8"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -20135,6 +21028,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m4a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_m4a1"
+        }
+      ],
       "tracks": []
     },
     {
@@ -20265,6 +21165,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -20554,6 +21455,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -20853,6 +21755,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_m60",
@@ -20986,6 +21889,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m67.mdl",
+          "addonId": "3432043114",
+          "label": "v_m67"
+        },
+        {
+          "file": "models/weapons/w_m67.mdl",
+          "addonId": "3432043114",
+          "label": "w_m67"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -21275,6 +22190,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_m67.mdl",
+          "addonId": "3432043114",
+          "label": "v_m67"
+        },
+        {
+          "file": "models/weapons/w_m67.mdl",
+          "addonId": "3432043114",
+          "label": "w_m67"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -21564,6 +22491,23 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/m72/v_m72.mdl",
+          "addonId": "3432043114",
+          "label": "v_m72"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m72/w_m72.mdl",
+          "addonId": "3432043114",
+          "label": "w_m72"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m72/w_m72_projectile.mdl",
+          "addonId": "3432043114",
+          "label": "w_m72_projectile"
+        }
+      ],
       "tracks": [
         {
           "title": "v_flashgun",
@@ -21712,6 +22656,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/m72/w_m72_projectile.mdl",
+          "addonId": "3432043114",
+          "label": "w_m72_projectile"
+        }
+      ],
       "tracks": [
         {
           "title": "w_m72",
@@ -21849,6 +22800,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_flashgun",
@@ -21994,6 +22946,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -22285,6 +23238,38 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/m98/v_m98b_cartel.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b_cartel"
+        },
+        {
+          "file": "models/weapons/m98/v_m98b_pink.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b_pink"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b_cartel.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b_cartel"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b_pink.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b_pink"
+        },
+        {
+          "file": "models/weapons/w_m9.mdl",
+          "addonId": "3432043114",
+          "label": "w_m9"
+        }
+      ],
       "tracks": [
         {
           "title": "v_m98b_cartel",
@@ -22436,6 +23421,33 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/m98/v_m98b_cartel.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b_cartel"
+        },
+        {
+          "file": "models/weapons/m98/v_m98b_pink.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b_pink"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b_cartel.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b_cartel"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b_pink.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b_pink"
+        }
+      ],
       "tracks": [
         {
           "title": "v_m98b_cartel",
@@ -22534,36 +23546,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_magazine_makarov_15.mdl",
+          "file": "models/weapons/w_makarov.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xcee5004e",
-          "sizeKB": 1.7,
+          "checksum": "0x43b0fee0",
+          "sizeKB": 4.2,
           "bounds": {
             "min": [
-              -2.7,
-              -0.4,
-              -6
+              -5.9,
+              -2,
+              -4.3
             ],
             "max": [
-              -0.1,
-              0.4,
-              1.4
+              6.6,
+              1.5,
+              3.4
             ],
             "size": [
-              2.6,
-              0.8,
-              7.5
+              12.5,
+              3.6,
+              7.7
             ],
             "sizeMeters": [
-              0.07,
-              0.02,
-              0.19
+              0.32,
+              0.09,
+              0.2
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 6,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -22571,11 +23583,11 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 4
           },
           "layout": "offset-names",
           "textures": [
-            "weapon_makarov_dm"
+            "weapon_w_makarov_dm"
           ],
           "textureDirs": [
             "models\\weapons\\makarov\\"
@@ -22587,6 +23599,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_magazine_makarov_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_makarov_15"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_makarov_8.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_makarov_8"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -22886,6 +23910,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_mg36",
@@ -23019,6 +24044,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -23323,6 +24349,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_minimi",
@@ -23456,6 +24483,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -23759,6 +24787,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_mk14",
@@ -23894,6 +24923,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -24188,6 +25218,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -24488,6 +25519,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "scope",
@@ -24575,51 +25607,51 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_bipod_mosin.mdl",
+          "file": "models/weapons/w_cw_kk_ins2_mosin_so.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x7cff9e71",
-          "sizeKB": 3.4,
+          "checksum": "0xeb419056",
+          "sizeKB": 4.8,
           "bounds": {
             "min": [
-              19,
-              -1.3,
-              0.4
+              -14.8,
+              -2.4,
+              -5.5
             ],
             "max": [
-              27.4,
-              1.2,
-              2.5
+              38,
+              1,
+              4.1
             ],
             "size": [
-              8.4,
-              2.5,
-              2.1
+              52.8,
+              3.4,
+              9.6
             ],
             "sizeMeters": [
-              0.21,
-              0.06,
-              0.05
+              1.34,
+              0.09,
+              0.24
             ]
           },
           "counts": {
-            "bones": 4,
+            "bones": 7,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
+            "animations": 1,
+            "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "a_bipod_w_dm"
+            "weapon_w_mosin_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\mosin\\"
           ],
           "eyeposition": [
             0,
@@ -24628,6 +25660,33 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_mosin.mdl",
+          "addonId": "3432043114",
+          "label": "v_mosin"
+        },
+        {
+          "file": "models/weapons/w_mosin.mdl",
+          "addonId": "3432043114",
+          "label": "w_mosin"
+        },
+        {
+          "file": "models/weapons/upgrades/w_scope_mosin.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_mosin"
+        },
+        {
+          "file": "models/weapons/upgrades/w_bipod_mosin.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_mosin"
+        },
+        {
+          "file": "models/weapons/upgrades/w_modkit_mosin.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_mosin"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -24918,6 +25977,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_cw_kk_ins2_mp40.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_mp40"
+        },
+        {
+          "file": "models/weapons/v_mp40.mdl",
+          "addonId": "3432043114",
+          "label": "v_mp40"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_mp40.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_mp40"
+        },
+        {
+          "file": "models/weapons/w_mp40.mdl",
+          "addonId": "3432043114",
+          "label": "w_mp40"
+        }
+      ],
       "tracks": [
         {
           "title": "v_g43",
@@ -25014,6 +26095,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -25143,6 +26225,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/w_mp7.mdl",
+          "addonId": "3432043114",
+          "label": "w_mp7"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -25384,44 +26473,44 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/msr/upgrades/w_bipod_m40.mdl",
+          "file": "models/weapons/cw_cultist/msr/w_msr.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xc995775c",
-          "sizeKB": 2.2,
+          "checksum": "0xa713b99f",
+          "sizeKB": 6.5,
           "bounds": {
             "min": [
-              18.8,
+              -14.8,
               -1.9,
-              -0.1
+              -5.5
             ],
             "max": [
-              27.3,
-              1.8,
-              2.5
+              33.8,
+              1,
+              4.1
             ],
             "size": [
-              8.4,
-              3.6,
-              2.6
+              48.6,
+              3,
+              9.6
             ],
             "sizeMeters": [
-              0.21,
-              0.09,
-              0.07
+              1.23,
+              0.08,
+              0.24
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 11,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
+            "animations": 1,
+            "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 8
           },
           "layout": "offset-names",
           "textures": [
@@ -25439,6 +26528,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/msr/upgrades/w_scope_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_m40"
+        },
+        {
+          "file": "models/weapons/cw_cultist/msr/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        }
+      ],
       "tracks": [
         {
           "title": "w_msr",
@@ -25552,61 +26653,84 @@
           ]
         },
         "worldmodel": {
-          "file": "models/rx_mio/safufu/rx_new_weapon/sig_m250/w_m250.mdl",
+          "file": "models/weapons/cw2/trg_m10/w_trg_m10.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
           "engineFormat": "Source MDL v48",
-          "checksum": "0x767f2dff",
-          "sizeKB": 9.2,
+          "checksum": "0x214c8428",
+          "sizeKB": 605,
           "bounds": {
             "min": [
-              -15.4,
-              -5.4,
-              -5
+              0,
+              0,
+              0
             ],
             "max": [
-              25.9,
-              4.3,
-              8.5
+              0,
+              0,
+              0
             ],
             "size": [
-              41.3,
-              9.8,
-              13.4
+              0,
+              0,
+              0
             ],
             "sizeMeters": [
-              1.05,
-              0.25,
-              0.34
+              0,
+              0,
+              0
             ]
           },
           "counts": {
-            "bones": 12,
+            "bones": 103,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
-            "textures": 10,
-            "skinFamilies": 1,
+            "bodyParts": 11,
+            "animations": 36,
+            "sequences": 36,
+            "textures": 32,
+            "skinFamilies": 2,
             "attachments": 6
           },
           "layout": "offset-names",
           "textures": [
-            "Muz_M-F_M250_096",
-            "Bip_XM250_006",
-            "mg25_diff",
-            "Mag_6851-75_xm250_089",
-            "PisG_B_XM250_065",
-            "Rec_LMG_XM250_056_001",
-            "Rec_LMG_XM250_056_002",
-            "Other_mlok-rail",
-            "Bar_M-440_xm250_119",
-            "Sto_A_XM250STD_090"
+            "weapon_sako_trg_m10_86x70_LOD0",
+            "chagre_trg_sako_trg_m10_bolt_86x70_LOD0",
+            "mount_trg_sako_m10_scope_mount_LOD0",
+            "mag_trg_sako_trg_m10_86x70_8_LOD0",
+            "barrel_trg_sako_m10_508mm_86x70_LOD0",
+            "barrel_trg_sako_m10_597mm_86x70_LOD0",
+            "barrel_trg_sako_m10_685mm_86x70_LOD0",
+            "stock_trg_sako_trg_m10_chassis_axis_LOD0",
+            "stock_trg_sako_trg_m10_chassis_body_LOD0",
+            "stock_trg_sako_trg_m10_chassis_pistolgrip_LOD0",
+            "handguard_trg_sako_m10_forend_11_inch_LOD0",
+            "handguard_trg_sako_m10_forend_15_inch_LOD0",
+            "handguard_trg_sako_m10_forend_m_lok_15_inch_LOD0",
+            "foregrip_trg_sako_m10_base_pad_LOD0",
+            "tactical_all_sako_m10_rear_hook_LOD0",
+            "patron_86x70_lapua_magnum_upz",
+            "patron_86x70_lapua_magnum",
+            "patron_86x70_lapua_ap",
+            "patron_86x70_lapua_tac_x",
+            "weapon_sako_trg_m10_86x70_LOD0_b",
+            "chagre_trg_sako_trg_m10_bolt_86x70_LOD0_b",
+            "mount_trg_sako_m10_scope_mount_LOD0_b",
+            "mag_trg_sako_trg_m10_86x70_8_LOD0_b",
+            "barrel_trg_sako_m10_685mm_86x70_LOD0_b",
+            "stock_trg_sako_trg_m10_chassis_axis_LOD0_b",
+            "stock_trg_sako_trg_m10_chassis_body_LOD0_b",
+            "stock_trg_sako_trg_m10_chassis_pistolgrip_LOD0_b",
+            "handguard_trg_sako_m10_forend_11_inch_LOD0_b",
+            "handguard_trg_sako_m10_forend_15_inch_LOD0_b",
+            "handguard_trg_sako_m10_forend_m_lok_15_inch_LOD0_b",
+            "foregrip_trg_sako_m10_base_pad_LOD0_b",
+            "tactical_all_sako_m10_rear_hook_LOD0_b"
           ],
           "textureDirs": [
-            "models\\Weapons\\v_models\\mg25\\",
-            "DF\\weapon\\M250\\"
+            "models\\weapons\\cw2\\trg_m10\\mats\\",
+            "models\\weapons\\cw2\\trg_m10\\mats\\",
+            "models\\weapons\\cw2\\trg_m10\\mats\\"
           ],
           "eyeposition": [
             0,
@@ -25615,6 +26739,573 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/ethereal/v_m14_wood.mdl",
+          "addonId": "3392469139",
+          "label": "v_m14_wood"
+        },
+        {
+          "file": "models/weapons/ethereal/v_m4spec.mdl",
+          "addonId": "3392469139",
+          "label": "v_m4spec"
+        },
+        {
+          "file": "models/weapons/m240b/v_m249.mdl",
+          "addonId": "3392469139",
+          "label": "v_m249"
+        },
+        {
+          "file": "models/weapons/m98/v_m98b.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b"
+        },
+        {
+          "file": "models/weapons/m98/v_m98b_cartel.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b_cartel"
+        },
+        {
+          "file": "models/weapons/m98/v_m98b_pink.mdl",
+          "addonId": "3392469139",
+          "label": "v_m98b_pink"
+        },
+        {
+          "file": "models/weapons/v_m250_test.mdl",
+          "addonId": "3392469139",
+          "label": "v_m250_test"
+        },
+        {
+          "file": "models/viewmodels/c_l4d2_m320.mdl",
+          "addonId": "3432043114",
+          "label": "c_l4d2_m320"
+        },
+        {
+          "file": "models/weapons/aof/v_m79.mdl",
+          "addonId": "3432043114",
+          "label": "v_m79"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_acog_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_acog_m"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_barska_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_barska_m"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_cmore_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_cmore_m"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_compm4s_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_compm4s_m"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_compm4s_m_2x.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_compm4s_m_2x"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_eotechxps_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_eotechxps_m"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_eotechxps_m_2x.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_eotechxps_m_2x"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_m6x.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_m6x"
+        },
+        {
+          "file": "models/weapons/attachments/v_cw_kk_ins2_cstm_microt1_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_microt1_m"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m200/v_m200.mdl",
+          "addonId": "3432043114",
+          "label": "v_m200"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m23/v_m23.mdl",
+          "addonId": "3432043114",
+          "label": "v_m23"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m4a1_tech/v_m4a1_tech.mdl",
+          "addonId": "3432043114",
+          "label": "v_m4a1_tech"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m60/v_m60.mdl",
+          "addonId": "3432043114",
+          "label": "v_m60"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m72/v_m72.mdl",
+          "addonId": "3432043114",
+          "label": "v_m72"
+        },
+        {
+          "file": "models/weapons/m1014/v_m1014.mdl",
+          "addonId": "3432043114",
+          "label": "v_m1014"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_doi_enfield_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_doi_enfield_m"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_doi_k98_m.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_doi_k98_m"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_doi_m1912.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_doi_m1912"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_doi_m3a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_doi_m3a1"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_doi_m3a1_a.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_doi_m3a1_a"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_cstm_m14.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_m14"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_cstm_m500.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_m500"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_cstm_nade_m39.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_cstm_nade_m39"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m1.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m1"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m14ebr.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m14ebr"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m18.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m18"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m1911"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m1a1"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m213.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m213"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_m67.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_m67"
+        },
+        {
+          "file": "models/weapons/v_m14.mdl",
+          "addonId": "3432043114",
+          "label": "v_m14"
+        },
+        {
+          "file": "models/weapons/v_m16a3.mdl",
+          "addonId": "3432043114",
+          "label": "v_m16a3"
+        },
+        {
+          "file": "models/weapons/v_m18.mdl",
+          "addonId": "3432043114",
+          "label": "v_m18"
+        },
+        {
+          "file": "models/weapons/v_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "v_m1911"
+        },
+        {
+          "file": "models/weapons/v_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_m1a1"
+        },
+        {
+          "file": "models/weapons/v_m249.mdl",
+          "addonId": "3432043114",
+          "label": "v_m249"
+        },
+        {
+          "file": "models/weapons/v_m39.mdl",
+          "addonId": "3432043114",
+          "label": "v_m39"
+        },
+        {
+          "file": "models/weapons/v_m40a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_m40a1"
+        },
+        {
+          "file": "models/weapons/v_m45.mdl",
+          "addonId": "3432043114",
+          "label": "v_m45"
+        },
+        {
+          "file": "models/weapons/v_m4a1.mdl",
+          "addonId": "3432043114",
+          "label": "v_m4a1"
+        },
+        {
+          "file": "models/weapons/v_m590.mdl",
+          "addonId": "3432043114",
+          "label": "v_m590"
+        },
+        {
+          "file": "models/weapons/v_m67.mdl",
+          "addonId": "3432043114",
+          "label": "v_m67"
+        },
+        {
+          "file": "models/weapons/v_m84.mdl",
+          "addonId": "3432043114",
+          "label": "v_m84"
+        },
+        {
+          "file": "models/weapons/m240b/w_m249.mdl",
+          "addonId": "3392469139",
+          "label": "w_m249"
+        },
+        {
+          "file": "models/rx_mio/safufu/rx_new_weapon/sig_m250/w_m250.mdl",
+          "addonId": "3392469139",
+          "label": "w_m250"
+        },
+        {
+          "file": "models/weapons/w_m250.mdl",
+          "addonId": "3392469139",
+          "label": "w_m250"
+        },
+        {
+          "file": "models/worldmodels/w_l4d2_m320_wm.mdl",
+          "addonId": "3432043114",
+          "label": "w_l4d2_m320_wm"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m60/w_m60.mdl",
+          "addonId": "3432043114",
+          "label": "w_m60"
+        },
+        {
+          "file": "models/weapons/ethereal/w_m14_wood.mdl",
+          "addonId": "3392469139",
+          "label": "w_m14_wood"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m200/w_m200.mdl",
+          "addonId": "3432043114",
+          "label": "w_m200"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_m14.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_m14"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m23/w_m23.mdl",
+          "addonId": "3432043114",
+          "label": "w_m23"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m200/upgrades/w_scope_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_m40"
+        },
+        {
+          "file": "models/weapons/aof/w_m79.mdl",
+          "addonId": "3432043114",
+          "label": "w_m79"
+        },
+        {
+          "file": "models/weapons/cw_cultist/msr/upgrades/w_scope_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_m40"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m14ebr.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m14ebr"
+        },
+        {
+          "file": "models/weapons/m1014/w_m1014.mdl",
+          "addonId": "3432043114",
+          "label": "w_m1014"
+        },
+        {
+          "file": "models/weapons/cw_cultist/msr/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_doi_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_doi_m1911"
+        },
+        {
+          "file": "models/weapons/w_m39.mdl",
+          "addonId": "3432043114",
+          "label": "w_m39"
+        },
+        {
+          "file": "models/weapons/w_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m72/w_m72.mdl",
+          "addonId": "3432043114",
+          "label": "w_m72"
+        },
+        {
+          "file": "models/weapons/w_m249.mdl",
+          "addonId": "3432043114",
+          "label": "w_m249"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m14_2.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m14_2"
+        },
+        {
+          "file": "models/weapons/w_m14.mdl",
+          "addonId": "3432043114",
+          "label": "w_m14"
+        },
+        {
+          "file": "models/weapons/customupgrades/w_standard_m98b.mdl",
+          "addonId": "3392469139",
+          "label": "w_standard_m98b"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_doi_m1.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_doi_m1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m200/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_doi_m1912.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_doi_m1912"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_m500.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_m500"
+        },
+        {
+          "file": "models/weapons/w_m4a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_m4a1"
+        },
+        {
+          "file": "models/weapons/upgrades/ddm4v5/w_gl_m320.mdl",
+          "addonId": "3422245477",
+          "label": "w_gl_m320"
+        },
+        {
+          "file": "models/weapons/w_m18.mdl",
+          "addonId": "3432043114",
+          "label": "w_m18"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_cstm_nade_m39.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_cstm_nade_m39"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b_cartel.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b_cartel"
+        },
+        {
+          "file": "models/weapons/m98/w_m98b_pink.mdl",
+          "addonId": "3392469139",
+          "label": "w_m98b_pink"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m1a1"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m1911.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m1911"
+        },
+        {
+          "file": "models/weapons/w_m45.mdl",
+          "addonId": "3432043114",
+          "label": "w_m45"
+        },
+        {
+          "file": "models/weapons/w_m16.mdl",
+          "addonId": "3432043114",
+          "label": "w_m16"
+        },
+        {
+          "file": "models/weapons/ethereal/w_m4spec.mdl",
+          "addonId": "3392469139",
+          "label": "w_m4spec"
+        },
+        {
+          "file": "models/weapons/w_m9.mdl",
+          "addonId": "3432043114",
+          "label": "w_m9"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_modkit_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_m1a1"
+        },
+        {
+          "file": "models/weapons/w_m84.mdl",
+          "addonId": "3432043114",
+          "label": "w_m84"
+        },
+        {
+          "file": "models/weapons/w_m590.mdl",
+          "addonId": "3432043114",
+          "label": "w_m590"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_m67.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_m67"
+        },
+        {
+          "file": "models/weapons/w_m67.mdl",
+          "addonId": "3432043114",
+          "label": "w_m67"
+        },
+        {
+          "file": "models/weapons/upgrades/w_scope_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_scope_m40"
+        },
+        {
+          "file": "models/weapons/upgrades/w_flipup_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup_m40"
+        },
+        {
+          "file": "models/weapons/ethereal/upgrades/w_m14_scope.mdl",
+          "addonId": "3392469139",
+          "label": "w_m14_scope"
+        },
+        {
+          "file": "models/weapons/upgrades/w_m203.mdl",
+          "addonId": "3432043114",
+          "label": "w_m203"
+        },
+        {
+          "file": "models/weapons/w_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_m40"
+        },
+        {
+          "file": "models/weapons/cw_cultist/m72/w_m72_projectile.mdl",
+          "addonId": "3432043114",
+          "label": "w_m72_projectile"
+        },
+        {
+          "file": "models/weapons/upgrades/w_bipod_m40.mdl",
+          "addonId": "3432043114",
+          "label": "w_bipod_m40"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m45_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m45_15"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m45_8.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m45_8"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_30.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_30"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m1a1_30.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_30"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_standard_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_m1a1"
+        },
+        {
+          "file": "models/weapons/upgrades/w_standard_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_m1a1"
+        },
+        {
+          "file": "models/weapons/upgrades/w_modkit_m1a1.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_m1a1"
+        },
+        {
+          "file": "models/weapons/cw_cultist/dragunov/upgrades/w_magazine_m1a1_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_15"
+        },
+        {
+          "file": "models/weapons/upgrades/w_magazine_m1a1_15.mdl",
+          "addonId": "3432043114",
+          "label": "w_magazine_m1a1_15"
+        }
+      ],
       "tracks": [
         {
           "title": "w_trg_m10",
@@ -25697,52 +27388,53 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/nv4/upgrades/w_flipup3.mdl",
+          "file": "models/weapons/cw_cultist/nv4/w_nv4.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0xba1750bf",
-          "sizeKB": 2.3,
+          "checksum": "0x4b24ed58",
+          "sizeKB": 6.8,
           "bounds": {
             "min": [
-              32.5,
-              -0.8,
-              25.1
+              -15,
+              -4.4,
+              -7.7
             ],
             "max": [
-              51.8,
-              0.6,
-              27.1
+              25,
+              4.7,
+              8.6
             ],
             "size": [
-              19.3,
-              1.4,
-              2
+              40,
+              9.1,
+              16.3
             ],
             "sizeMeters": [
-              0.49,
-              0.04,
-              0.05
+              1.02,
+              0.23,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 10,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
+            "bodyParts": 2,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 3,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 9
           },
           "layout": "offset-names",
           "textures": [
-            "sight"
+            "weapon",
+            "mag",
+            "accessory"
           ],
           "textureDirs": [
-            "models\\weapons\\nv4\\",
-            "models\\weapons\\iron\\"
+            "models\\weapons\\nv4\\"
           ],
           "eyeposition": [
             0,
@@ -25751,6 +27443,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/nv4/upgrades/w_flipup3.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup3"
+        }
+      ],
       "tracks": [
         {
           "title": "w_nv4",
@@ -25884,6 +27583,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -26178,6 +27878,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -26472,6 +28173,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -26761,6 +28463,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -27054,6 +28757,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_pecheneg",
@@ -27208,6 +28912,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -27500,6 +29205,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_qbz03",
@@ -27643,6 +29349,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -27940,6 +29647,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_r3k",
@@ -28073,6 +29781,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -28372,6 +30081,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -28551,56 +30261,55 @@
         "addon": "[RXSEND Content] Breach Weapons",
         "addonId": "3432043114",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 48
+        "gmaVersion": 49
       },
       "model": {
         "worldmodel": {
-          "file": "models/weapons/w_cw_kk_ins2_rpg7_projectile_pd2.mdl",
+          "file": "models/weapons/w_rpg7.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
-          "engineFormat": "Source MDL v48",
-          "checksum": "0xba552eed",
-          "sizeKB": 2.1,
+          "engineFormat": "Source MDL v49",
+          "checksum": "0xa0a103ac",
+          "sizeKB": 3.3,
           "bounds": {
             "min": [
-              0,
-              -2.1,
-              -2
+              -34.3,
+              -16.3,
+              -23.4
             ],
             "max": [
-              39.6,
-              2.1,
-              2.2
+              31.7,
+              14.5,
+              29.6
             ],
             "size": [
-              39.6,
-              4.2,
-              4.2
+              66,
+              30.8,
+              53
             ],
             "sizeMeters": [
-              1.01,
-              0.11,
-              0.11
+              1.68,
+              0.78,
+              1.35
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 3,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
+            "bodyParts": 2,
             "animations": 1,
             "sequences": 1,
-            "textures": 2,
-            "skinFamilies": 2,
-            "attachments": 1
+            "textures": 1,
+            "skinFamilies": 1,
+            "attachments": 2
           },
           "layout": "offset-names",
           "textures": [
-            "rack-it",
-            "rack-it_pd"
+            "weapon_w_rpg_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\cw_kk_ins2_rpg7_projectile_pd2\\"
+            "models\\weapons\\rpg\\"
           ],
           "eyeposition": [
             0,
@@ -28609,6 +30318,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/w_cw_kk_ins2_rpg7_projectile_pd2.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_rpg7_projectile_pd2"
+        },
+        {
+          "file": "models/weapons/w_rpg7_projectile.mdl",
+          "addonId": "3432043114",
+          "label": "w_rpg7_projectile"
+        }
+      ],
       "tracks": []
     },
     {
@@ -28627,7 +30348,7 @@
         "addon": "[RXSEND Content] Breach Weapons",
         "addonId": "3432043114",
         "workshopCollection": "RXSEND Content",
-        "gmaVersion": 48
+        "gmaVersion": 49
       },
       "model": {
         "viewmodel": {
@@ -28684,52 +30405,51 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/w_cw_kk_ins2_rpg7_projectile_pd2.mdl",
+          "file": "models/weapons/w_rpg7.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
-          "engineFormat": "Source MDL v48",
-          "checksum": "0xba552eed",
-          "sizeKB": 2.1,
+          "engineFormat": "Source MDL v49",
+          "checksum": "0xa0a103ac",
+          "sizeKB": 3.3,
           "bounds": {
             "min": [
-              0,
-              -2.1,
-              -2
+              -34.3,
+              -16.3,
+              -23.4
             ],
             "max": [
-              39.6,
-              2.1,
-              2.2
+              31.7,
+              14.5,
+              29.6
             ],
             "size": [
-              39.6,
-              4.2,
-              4.2
+              66,
+              30.8,
+              53
             ],
             "sizeMeters": [
-              1.01,
-              0.11,
-              0.11
+              1.68,
+              0.78,
+              1.35
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 3,
             "boneControllers": 0,
             "hitboxSets": 1,
-            "bodyParts": 1,
+            "bodyParts": 2,
             "animations": 1,
             "sequences": 1,
-            "textures": 2,
-            "skinFamilies": 2,
-            "attachments": 1
+            "textures": 1,
+            "skinFamilies": 1,
+            "attachments": 2
           },
           "layout": "offset-names",
           "textures": [
-            "rack-it",
-            "rack-it_pd"
+            "weapon_w_rpg_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\cw_kk_ins2_rpg7_projectile_pd2\\"
+            "models\\weapons\\rpg\\"
           ],
           "eyeposition": [
             0,
@@ -28738,6 +30458,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/v_cw_kk_ins2_rpg_pro.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_rpg_pro"
+        },
+        {
+          "file": "models/weapons/v_rpg.mdl",
+          "addonId": "3432043114",
+          "label": "v_rpg"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_rpg7_projectile_pd2.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_rpg7_projectile_pd2"
+        },
+        {
+          "file": "models/weapons/w_rpg7_projectile.mdl",
+          "addonId": "3432043114",
+          "label": "w_rpg7_projectile"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -29039,6 +30781,38 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/rpk74/v_rpk74.mdl",
+          "addonId": "3432043114",
+          "label": "v_rpk74"
+        },
+        {
+          "file": "models/weapons/v_cw_kk_ins2_rpk_tac.mdl",
+          "addonId": "3432043114",
+          "label": "v_cw_kk_ins2_rpk_tac"
+        },
+        {
+          "file": "models/weapons/v_rpk.mdl",
+          "addonId": "3432043114",
+          "label": "v_rpk"
+        },
+        {
+          "file": "models/weapons/w_cw_kk_ins2_rpk_tac.mdl",
+          "addonId": "3432043114",
+          "label": "w_cw_kk_ins2_rpk_tac"
+        },
+        {
+          "file": "models/weapons/cw_cultist/rpk74/w_rpk74.mdl",
+          "addonId": "3432043114",
+          "label": "w_rpk74"
+        },
+        {
+          "file": "models/weapons/w_rpk.mdl",
+          "addonId": "3432043114",
+          "label": "w_rpk"
+        }
+      ],
       "tracks": [
         {
           "title": "v_abakan",
@@ -29340,6 +31114,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "v_abakan",
@@ -29636,6 +31411,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "m16a3_anims",
@@ -29928,6 +31704,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_saiga",
@@ -30064,6 +31841,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_saiga",
@@ -30199,6 +31977,28 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/saigaspike/v_saiga_spike_joke.mdl",
+          "addonId": "3392469139",
+          "label": "v_saiga_spike_joke"
+        },
+        {
+          "file": "models/weapons/saigaspike/v_saiga_spike_syndicate.mdl",
+          "addonId": "3392469139",
+          "label": "v_saiga_spike_syndicate"
+        },
+        {
+          "file": "models/weapons/saigaspike/w_saiga_spike_joke.mdl",
+          "addonId": "3392469139",
+          "label": "w_saiga_spike_joke"
+        },
+        {
+          "file": "models/weapons/saigaspike/w_saiga_spike_syndicate.mdl",
+          "addonId": "3392469139",
+          "label": "w_saiga_spike_syndicate"
+        }
+      ],
       "tracks": [
         {
           "title": "v_saiga_spike_joke",
@@ -30352,6 +32152,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "a_bipod_scar",
@@ -30521,6 +32322,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "a_bipod_scar",
@@ -30691,6 +32493,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "a_sig_mag",
@@ -30722,61 +32525,69 @@
       },
       "model": {
         "worldmodel": {
-          "file": "models/rx_mio/safufu/rx_new_weapon/sig_m250/w_m250.mdl",
+          "file": "models/rx_mio/safufu/rx_new_weapon/sig_mcx_spear/w_sig_mcx_spear.mdl",
           "addon": "[RXSEND Content]Weapon Content",
           "addonId": "3392469139",
           "engineFormat": "Source MDL v48",
-          "checksum": "0x767f2dff",
-          "sizeKB": 9.2,
+          "checksum": "0x55690bdd",
+          "sizeKB": 10.6,
           "bounds": {
             "min": [
-              -15.4,
-              -5.4,
-              -5
+              -15.3,
+              -4.8,
+              -6.4
             ],
             "max": [
-              25.9,
-              4.3,
-              8.5
+              30.8,
+              5.3,
+              8.8
             ],
             "size": [
-              41.3,
-              9.8,
-              13.4
+              46.1,
+              10,
+              15.2
             ],
             "sizeMeters": [
-              1.05,
+              1.17,
               0.25,
-              0.34
+              0.39
             ]
           },
           "counts": {
-            "bones": 12,
+            "bones": 11,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
-            "animations": 2,
-            "sequences": 2,
-            "textures": 10,
+            "animations": 1,
+            "sequences": 1,
+            "textures": 19,
             "skinFamilies": 1,
-            "attachments": 6
+            "attachments": 10
           },
           "layout": "offset-names",
           "textures": [
-            "Muz_M-F_M250_096",
-            "Bip_XM250_006",
-            "mg25_diff",
-            "Mag_6851-75_xm250_089",
-            "PisG_B_XM250_065",
-            "Rec_LMG_XM250_056_001",
-            "Rec_LMG_XM250_056_002",
-            "Other_mlok-rail",
-            "Bar_M-440_xm250_119",
-            "Sto_A_XM250STD_090"
+            "charge_spear_sig_spear_std_LOD0",
+            "muzzle_ar10_sig_clutch_lok_qd_flash_hider_68x51_LOD0",
+            "spear_internals_LOD0",
+            "reciever_mcx_sig_spear_upper_details_metal_LOD0",
+            "stock_all_sig_stock_locking_hinge_assembly_LOD0",
+            "stock_ar15_magpul_moe_sl_k_carbine_LOD0",
+            "stock_base_sig_low_profile_tube_LOD0",
+            "weapon_sig_mcx_spear_68x51_LOD0",
+            "weapon_sig_mcx_spear_metal_68x51_LOD0",
+            "barrel_mcx_sig_spear_330mm_68x51_LOD0",
+            "gas_block_mcx_sig_adjustable_gas_piston_LOD0",
+            "handguard_mcx_sig_spear_m_lok_LOD0",
+            "handguard_mcx_sig_spear_m_lok_metal_LOD0",
+            "pistolgrip_ar15_sig_reduced_angle_pistol_grip_LOD0",
+            "reciever_mcx_sig_spear_upper_LOD0",
+            "reciever_mcx_sig_spear_upper_details_LOD0",
+            "reciever_mcx_sig_spear_upper_metal_LOD0",
+            "patron_68x51_LOD0",
+            "mag_ar10_lancer_l7_awm_762x51_20_LOD0"
           ],
           "textureDirs": [
-            "models\\Weapons\\v_models\\mg25\\",
-            "DF\\weapon\\M250\\"
+            "weapons\\EFT\\sig_spear6.8\\"
           ],
           "eyeposition": [
             0,
@@ -30785,6 +32596,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/rx_mio/safufu/rx_new_weapon/sig_m250/w_m250.mdl",
+          "addonId": "3392469139",
+          "label": "w_m250"
+        }
+      ],
       "tracks": []
     },
     {
@@ -30913,6 +32731,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -31202,6 +33021,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -31440,6 +33260,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -31743,6 +33564,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_gauss_fixed_2",
@@ -31884,6 +33706,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_sq300",
@@ -32028,6 +33851,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_sr25",
@@ -32163,6 +33987,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -32399,36 +34224,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_modkit_sterling.mdl",
+          "file": "models/weapons/w_sterling.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x6a5a9ab2",
-          "sizeKB": 1.7,
+          "checksum": "0xda25c1ea",
+          "sizeKB": 5.6,
           "bounds": {
             "min": [
-              -2.3,
-              -0.4,
-              2.7
+              -17.5,
+              -2.6,
+              -4.8
             ],
             "max": [
-              2.5,
-              0.4,
-              3.1
+              17.2,
+              10.9,
+              4.3
             ],
             "size": [
-              4.8,
-              0.8,
-              0.4
+              34.7,
+              13.5,
+              9.2
             ],
             "sizeMeters": [
-              0.12,
-              0.02,
-              0.01
+              0.88,
+              0.34,
+              0.23
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -32436,14 +34261,14 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "weapon_w_sterling_attach_dm"
+            "weapon_w_sterling_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\sterling\\"
           ],
           "eyeposition": [
             0,
@@ -32452,6 +34277,23 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_sil_sterling.mdl",
+          "addonId": "3432043114",
+          "label": "w_sil_sterling"
+        },
+        {
+          "file": "models/weapons/upgrades/w_standard_sterling.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_sterling"
+        },
+        {
+          "file": "models/weapons/upgrades/w_modkit_sterling.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_sterling"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -32688,36 +34530,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/upgrades/w_modkit_sterling.mdl",
+          "file": "models/weapons/w_sterling.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x6a5a9ab2",
-          "sizeKB": 1.7,
+          "checksum": "0xda25c1ea",
+          "sizeKB": 5.6,
           "bounds": {
             "min": [
-              -2.3,
-              -0.4,
-              2.7
+              -17.5,
+              -2.6,
+              -4.8
             ],
             "max": [
-              2.5,
-              0.4,
-              3.1
+              17.2,
+              10.9,
+              4.3
             ],
             "size": [
-              4.8,
-              0.8,
-              0.4
+              34.7,
+              13.5,
+              9.2
             ],
             "sizeMeters": [
-              0.12,
-              0.02,
-              0.01
+              0.88,
+              0.34,
+              0.23
             ]
           },
           "counts": {
-            "bones": 1,
+            "bones": 9,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -32725,14 +34567,14 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 7
           },
           "layout": "offset-names",
           "textures": [
-            "weapon_w_sterling_attach_dm"
+            "weapon_w_sterling_dm"
           ],
           "textureDirs": [
-            "models\\weapons\\upgrades\\"
+            "models\\weapons\\sterling\\"
           ],
           "eyeposition": [
             0,
@@ -32741,6 +34583,23 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/upgrades/w_sil_sterling.mdl",
+          "addonId": "3432043114",
+          "label": "w_sil_sterling"
+        },
+        {
+          "file": "models/weapons/upgrades/w_standard_sterling.mdl",
+          "addonId": "3432043114",
+          "label": "w_standard_sterling"
+        },
+        {
+          "file": "models/weapons/upgrades/w_modkit_sterling.mdl",
+          "addonId": "3432043114",
+          "label": "w_modkit_sterling"
+        }
+      ],
       "tracks": [
         {
           "title": "c_rsh",
@@ -33034,6 +34893,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_stonerlmg",
@@ -33171,6 +35031,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_svd",
@@ -33310,6 +35171,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/mio/items/c_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "c_syringe"
+        },
+        {
+          "file": "models/weapons/mio/items/w_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "w_syringe"
+        }
+      ],
       "tracks": [
         {
           "title": "w_syringe",
@@ -33449,6 +35322,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/mio/items/c_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "c_syringe"
+        },
+        {
+          "file": "models/weapons/mio/items/w_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "w_syringe"
+        }
+      ],
       "tracks": [
         {
           "title": "w_syringe",
@@ -33588,6 +35473,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/mio/items/c_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "c_syringe"
+        },
+        {
+          "file": "models/weapons/mio/items/w_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "w_syringe"
+        }
+      ],
       "tracks": [
         {
           "title": "w_syringe",
@@ -33727,6 +35624,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/mio/items/c_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "c_syringe"
+        },
+        {
+          "file": "models/weapons/mio/items/w_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "w_syringe"
+        }
+      ],
       "tracks": [
         {
           "title": "w_syringe",
@@ -33866,6 +35775,18 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/mio/items/c_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "c_syringe"
+        },
+        {
+          "file": "models/weapons/mio/items/w_syringe.mdl",
+          "addonId": "3406224698",
+          "label": "w_syringe"
+        }
+      ],
       "tracks": [
         {
           "title": "w_syringe",
@@ -34001,6 +35922,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -34293,6 +36215,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_typhoon12",
@@ -34371,49 +36294,47 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/cw_cultist/uar556/upgrades/w_flipup3.mdl",
+          "file": "models/weapons/cw_cultist/uar556/w_uar556.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x1b1a59ec",
-          "sizeKB": 2.3,
+          "checksum": "0xc552debd",
+          "sizeKB": 7.8,
           "bounds": {
             "min": [
-              32.5,
-              -0.8,
-              25.1
+              -15,
+              -4.4,
+              -7.7
             ],
             "max": [
-              51.8,
-              0.6,
-              27.1
+              25,
+              4.7,
+              8.6
             ],
             "size": [
-              19.3,
-              1.4,
-              2
+              40,
+              9.1,
+              16.3
             ],
             "sizeMeters": [
-              0.49,
-              0.04,
-              0.05
+              1.02,
+              0.23,
+              0.41
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 10,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
             "animations": 1,
             "sequences": 1,
-            "textures": 1,
+            "textures": 10,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 9
           },
           "layout": "offset-names",
-          "textures": [
-            "sight"
-          ],
+          "textures": [],
           "textureDirs": [
             "models\\weapons\\556\\"
           ],
@@ -34424,6 +36345,13 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/cw_cultist/uar556/upgrades/w_flipup3.mdl",
+          "addonId": "3432043114",
+          "label": "w_flipup3"
+        }
+      ],
       "tracks": [
         {
           "title": "w_uar556",
@@ -34557,6 +36485,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -34793,36 +36722,36 @@
           ]
         },
         "worldmodel": {
-          "file": "models/weapons/usp/w_extuspmag.mdl",
+          "file": "models/weapons/usp/w_usp.mdl",
           "addon": "[RXSEND Content] Breach Weapons",
           "addonId": "3432043114",
           "engineFormat": "Source MDL v49",
-          "checksum": "0x54c741af",
-          "sizeKB": 2.3,
+          "checksum": "0x10da16d9",
+          "sizeKB": 4.2,
           "bounds": {
             "min": [
-              -5.7,
-              -0.9,
-              -5.4
+              -5.9,
+              -2.2,
+              -3.6
             ],
             "max": [
-              0.1,
-              0.6,
-              2.2
+              6.5,
+              1.7,
+              3.3
             ],
             "size": [
-              5.8,
-              1.5,
-              7.6
+              12.4,
+              3.9,
+              6.9
             ],
             "sizeMeters": [
-              0.15,
-              0.04,
-              0.19
+              0.31,
+              0.1,
+              0.18
             ]
           },
           "counts": {
-            "bones": 2,
+            "bones": 6,
             "boneControllers": 0,
             "hitboxSets": 1,
             "bodyParts": 1,
@@ -34830,7 +36759,7 @@
             "sequences": 1,
             "textures": 1,
             "skinFamilies": 1,
-            "attachments": 0
+            "attachments": 4
           },
           "layout": "offset-names",
           "textures": [
@@ -34846,6 +36775,23 @@
           ]
         }
       },
+      "variants": [
+        {
+          "file": "models/weapons/usp/w_match.mdl",
+          "addonId": "3432043114",
+          "label": "w_match"
+        },
+        {
+          "file": "models/weapons/usp/w_extuspmag.mdl",
+          "addonId": "3432043114",
+          "label": "w_extuspmag"
+        },
+        {
+          "file": "models/weapons/usp/w_uspmag.mdl",
+          "addonId": "3432043114",
+          "label": "w_uspmag"
+        }
+      ],
       "tracks": [
         {
           "title": "a_magazine_usp_15",
@@ -35015,6 +36961,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_usr",
@@ -35148,6 +37095,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -35452,6 +37400,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "c_rsh",
@@ -35749,6 +37698,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_volk",
@@ -35889,6 +37839,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_vss",
@@ -36022,6 +37973,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_500",
@@ -36106,6 +38058,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": []
     },
     {
@@ -36243,6 +38196,7 @@
           ]
         }
       },
+      "variants": [],
       "tracks": [
         {
           "title": "w_xm8",

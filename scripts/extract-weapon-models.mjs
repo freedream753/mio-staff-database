@@ -311,13 +311,20 @@ function stemVariants(stem) {
   return list;
 }
 function matchWeapon(stem, mdlIndex) {
+  // 几何体体积：.vvd（顶点数据）大小最贴近模型规模；缺失时退回 .mdl 本体大小
+  const geomSize = (e) => {
+    const base = e.pathLower.replace(/\.mdl$/, '');
+    const vvd = e.gma.files.find(f => f.path.toLowerCase() === base + '.vvd');
+    return vvd ? Number(vvd.size) : e.file.size;
+  };
   const tryList = stemVariants(stem).concat(ALIAS[stem] ? [normalize(ALIAS[stem])] : []);
   for (const cand of tryList) {
     const cands = mdlIndex.filter(e => tokenMatch(e.pathLower, cand));
     if (!cands.length) continue;
     // v_/viewmodel/c_ 为视角模型，w_/worldmodel 为世界模型
     const v = cands.filter(e => /\/v_[^\/]*\.mdl$/.test(e.pathLower) || /\/viewmodel\.mdl$/.test(e.pathLower) || /\/c_[^\/]*\.mdl$/.test(e.pathLower) || /\/v_[^\/]*_anims\.mdl$/.test(e.pathLower));
-    const w = cands.filter(e => /\/w_[^\/]*\.mdl$/.test(e.pathLower) || /\/worldmodel\.mdl$/.test(e.pathLower));
+    // 纯动画模型（*_anims.mdl）没有完整几何体，不作为世界模型候选
+    const w = cands.filter(e => (/\/w_[^\/]*\.mdl$/.test(e.pathLower) || /\/worldmodel\.mdl$/.test(e.pathLower)) && !/_anims\.mdl$/.test(e.pathLower));
     const dirMatch = (list) => list.filter(e => e.pathLower.includes('/' + cand + '/'));
     const pick = (list) => {
       let r = dirMatch(list);
@@ -328,8 +335,20 @@ function matchWeapon(stem, mdlIndex) {
     if (!vPick.length) vPick = v;
     let wPick = pick(w);
     if (!wPick.length) wPick = w;
+    // 站务指定：世界模型取几何体最大的候选（完整枪械），避免误选弹匣/枪机等换弹动画部件
+    wPick = wPick.slice().sort((a, b) => geomSize(b) - geomSize(a));
+    // 站务指定：全部候选文件都作为可选槽位输出（用户逐个浏览），默认视角/世界槽仅是别名
+    const seen = new Set();
+    const variants = [];
+    for (const e of [...vPick, ...wPick]) {
+      // 纯动画模型（*_anims.mdl）无可见几何体，不作为可选槽位
+      if (/_anims\.mdl$/i.test(e.pathLower)) continue;
+      if (seen.has(e.file.path)) continue;
+      seen.add(e.file.path);
+      variants.push({ file: e.file, gma: e.gma, label: path.basename(e.file.path, '.mdl') });
+    }
     if (vPick.length || wPick.length) {
-      return { view: vPick[0] || null, world: wPick[0] || null, stemUsed: cand, aliased: !!ALIAS[stem] && cand === normalize(ALIAS[stem]), candidates: cands.length };
+      return { view: vPick[0] || null, world: wPick[0] || null, variants, stemUsed: cand, aliased: !!ALIAS[stem] && cand === normalize(ALIAS[stem]), candidates: cands.length };
     }
   }
   return { view: null, world: null, stemUsed: null, candidates: 0 };
@@ -381,6 +400,10 @@ for (const wf of weaponFiles) {
     match: { stem: stem, resolved: m.stemUsed, aliased: !!m.aliased },
     source: {},
     model: {},
+    // 站务指定：除默认视角/世界槽外的全部候选文件（逐个浏览的选项）
+    variants: (m.variants || [])
+      .filter(e => e.file !== (m.view && m.view.file) && e.file !== (m.world && m.world.file))
+      .map(e => ({ file: e.file.path, addonId: e.gma.id, label: e.label })),
     tracks: [],
   };
   for (const [slot, entry] of [['viewmodel', m.view], ['worldmodel', m.world]]) {

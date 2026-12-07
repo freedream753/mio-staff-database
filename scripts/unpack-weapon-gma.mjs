@@ -161,45 +161,58 @@ fs.mkdirSync(DECOMP_IN, { recursive: true });
 // 逐武器解包模型文件（key = 武器槽位，与 3d.html 路由一致）
 const weaponMap = {};
 const failures = [];
-for (const album of collection.albums) {
-  for (const [slot, key, model] of [
-    ['view', album.id, album.model.viewmodel],
-    ['world', album.id + '_world', album.model.worldmodel],
-  ]) {
-    if (!model || !model.file) continue;
-    const gma = addons.get(model.addonId);
-    if (!gma) continue;
-    const stem = album.match && album.match.resolved ? album.match.resolved : album.id;
-    try {
-      const resolved = resolveGeom(gma, model.file, stem);
-      if (!resolved) throw new Error('GMA 内未找到可用的 mdl+vvd+vtx');
-      const outDir = path.join(DECOMP_IN, key);
-      fs.mkdirSync(outDir, { recursive: true });
-      // 每槽位文件以 key 命名，保证 Crowbar 反编译输出目录唯一（不同槽位可复用同一 mdl）
-      const baseLower = resolved.mdl.path.toLowerCase().replace(/\.mdl$/, '');
-      const baseName = key;
-      const map = gmaFileMap(gma);
-      for (const [entry, ext] of [
-        [resolved.mdl, '.mdl'], [resolved.vvd, '.vvd'],
-        [resolved.vtx, resolved.vtx.path.toLowerCase().endsWith('.dx90.vtx') ? '.dx90.vtx' : '.vtx'],
-        [map.get(baseLower + '.phy'), '.phy'],
-        [map.get(baseLower + '.ani'), '.ani'],
-      ]) {
-        if (!entry) continue;
-        fs.writeFileSync(path.join(outDir, baseName + ext), readGmaFile(gma, entry));
-      }
-      weaponMap[key] = {
-        title: album.title, kind: album.kind, cover: album.cover, slot,
-        addonId: gma.id,
-        mdlGmaPath: resolved.mdl.path,
-        vtxGmaPath: resolved.vtx.path,
-        picked: resolved.picked,
-        outDir: outDir.replace(/\\/g, '/'),
-        match: stem,
-      };
-    } catch (e) {
-      failures.push({ key, slot, reason: e.message, file: model.file });
+const usedKeys = new Set();
+function uniqueKey(base) {
+  let k = base, i = 2;
+  while (usedKeys.has(k)) k = base + '_' + i++;
+  usedKeys.add(k);
+  return k;
+}
+function unpackSlot(album, key, slot, model, label) {
+  if (!model || !model.file) return;
+  const gma = addons.get(model.addonId);
+  if (!gma) return;
+  const stem = album.match && album.match.resolved ? album.match.resolved : album.id;
+  try {
+    const resolved = resolveGeom(gma, model.file, stem);
+    if (!resolved) throw new Error('GMA 内未找到可用的 mdl+vvd+vtx');
+    const outDir = path.join(DECOMP_IN, key);
+    fs.mkdirSync(outDir, { recursive: true });
+    // 每槽位文件以 key 命名，保证 Crowbar 反编译输出目录唯一（不同槽位可复用同一 mdl）
+    const baseLower = resolved.mdl.path.toLowerCase().replace(/\.mdl$/, '');
+    const baseName = key;
+    const map = gmaFileMap(gma);
+    for (const [entry, ext] of [
+      [resolved.mdl, '.mdl'], [resolved.vvd, '.vvd'],
+      [resolved.vtx, resolved.vtx.path.toLowerCase().endsWith('.dx90.vtx') ? '.dx90.vtx' : '.vtx'],
+      [map.get(baseLower + '.phy'), '.phy'],
+      [map.get(baseLower + '.ani'), '.ani'],
+    ]) {
+      if (!entry) continue;
+      fs.writeFileSync(path.join(outDir, baseName + ext), readGmaFile(gma, entry));
     }
+    weaponMap[key] = {
+      title: album.title, kind: album.kind, cover: album.cover, slot,
+      albumId: album.id,
+      label: label || (slot === 'view' ? '视角模型' : '世界模型'),
+      addonId: gma.id,
+      mdlGmaPath: resolved.mdl.path,
+      vtxGmaPath: resolved.vtx.path,
+      picked: resolved.picked,
+      outDir: outDir.replace(/\\/g, '/'),
+      match: stem,
+    };
+  } catch (e) {
+    failures.push({ key, slot, reason: e.message, file: model.file });
+  }
+}
+for (const album of collection.albums) {
+  unpackSlot(album, album.id, 'view', album.model.viewmodel);
+  unpackSlot(album, album.id + '_world', 'world', album.model.worldmodel);
+  // 站务指定：其余全部候选文件各自成为可选槽位（key = 武器id_文件名，去重）
+  for (const v of album.variants || []) {
+    const base = (album.id + '_' + v.label.toLowerCase().replace(/[^a-z0-9_]/g, '')).slice(0, 80);
+    unpackSlot(album, uniqueKey(base), 'variant', { file: v.file, addonId: v.addonId }, v.label);
   }
 }
 fs.writeFileSync(path.join(WORK, 'weapon_map.json'), JSON.stringify(weaponMap, null, 2));

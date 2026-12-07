@@ -18,11 +18,14 @@ fs.mkdirSync(MODELS_DIR, { recursive: true });
 // 打包全部 GLB → JSONP
 const packed = new Set();
 for (const [key, info] of Object.entries(weaponMap)) {
+  // 纯动画模型无可见几何体（反编译无 reference SMD），不作为失败记录
+  if (/(_anims|\.ani)\.mdl$/i.test(info.mdlGmaPath || '')) continue;
   const glbPath = path.join(GLB_DIR, key + '.glb');
   if (!fs.existsSync(glbPath)) continue;
   const b64 = fs.readFileSync(glbPath).toString('base64');
+  const name = info.slot === 'view' ? '视角模型' : info.slot === 'world' ? '世界模型' : '可选文件 ' + info.label;
   fs.writeFileSync(path.join(MODELS_DIR, key + '.js'),
-    `// 自动生成：${info.title}（${info.slot === 'view' ? '视角模型' : '世界模型'}）Crowbar+Blender 官方流水线 glTF\nWEAPON_GLB[${JSON.stringify(key)}] = "${b64}";\n`, 'utf8');
+    `// 自动生成：${info.title}（${name}）Crowbar+Blender 官方流水线 glTF\nWEAPON_GLB[${JSON.stringify(key)}] = "${b64}";\n`, 'utf8');
   packed.add(key);
 }
 
@@ -32,25 +35,37 @@ for (const f of fs.readdirSync(MODELS_DIR)) {
   if (!packed.has(f.slice(0, -3))) fs.unlinkSync(path.join(MODELS_DIR, f));
 }
 
-// 清单：按武器 id 聚合双槽位统计
+// 清单：按武器 id 聚合槽位（视角/世界 → slots；可选文件 → variants）
 const list = [];
 const failList = [];
 const byId = new Map();
 for (const [key, info] of Object.entries(weaponMap)) {
-  const id = info.slot === 'world' ? key.replace(/_world$/, '') : key;
+  // 纯动画模型无可见几何体，不聚合进清单
+  if (/(_anims|\.ani)\.mdl$/i.test(info.mdlGmaPath || '')) continue;
+  const id = info.albumId || (info.slot === 'world' ? key.replace(/_world$/, '') : key);
   if (!byId.has(id)) {
     byId.set(id, {
-      id, title: info.title, kind: info.kind, cover: info.cover, slots: {},
+      id, title: info.title, kind: info.kind, cover: info.cover, slots: {}, variants: [],
     });
   }
   const entry = byId.get(id);
   const st = stats[key];
-  if (st) entry.slots[info.slot] = { verts: st.verts, tris: st.tris, meshes: st.meshes };
-  else failList.push({ id, slot: info.slot, reason: 'GLB 导出失败', file: key });
+  if (st) {
+    if (info.slot === 'variant') entry.variants.push({ key, label: info.label, verts: st.verts, tris: st.tris, meshes: st.meshes });
+    else entry.slots[info.slot] = { verts: st.verts, tris: st.tris, meshes: st.meshes };
+  } else {
+    failList.push({ id, slot: info.slot === 'variant' ? info.label : info.slot, reason: 'GLB 导出失败', file: key });
+  }
 }
-for (const entry of byId.values()) if (Object.keys(entry.slots).length) list.push(entry);
+// 可选文件按键名排序，保证清单稳定
+for (const entry of byId.values()) entry.variants.sort((a, b) => a.key.localeCompare(b.key));
+for (const entry of byId.values()) if (Object.keys(entry.slots).length || entry.variants.length) list.push(entry);
 for (const f of failures) {
-  failList.push({ id: f.key.replace(/_world$/, ''), slot: f.key.endsWith('_world') ? 'world' : 'view', reason: f.error, file: f.key });
+  failList.push({
+    id: f.key.replace(/_world$/, ''),
+    slot: f.key.endsWith('_world') ? 'world' : 'view',
+    reason: f.error, file: f.key,
+  });
 }
 
 const manifest = {

@@ -35,6 +35,7 @@
   #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 12px 16px; pointer-events: none; }
   #topbar > * { pointer-events: auto; }
   #wtitle { font-size: 18px; font-weight: bold; }
+  #slotBtns { display: flex; flex-wrap: wrap; gap: 6px; max-width: 70%; }
   #slotBtns button { font-family: inherit; font-size: 13px; padding: 4px 14px; border: 1px solid #999; background: #fff; cursor: pointer; }
   #slotBtns button.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
   #hint { position: absolute; right: 16px; bottom: 12px; font-size: 12px; color: #999; }
@@ -490,8 +491,12 @@ function render() {
 
 // ================= 按需加载 JSONP（base64 GLB） =================
 let currentToken = 0;
+// 槽位 → 数据键：视角 = <id>，世界 = <id>_world，其余为可选文件的独立键
+function slotKey(id, slot) {
+  return slot === 'view' ? id : (slot === 'world' ? id + '_world' : slot);
+}
 function loadWeapon(id, slot) {
-  const key = id + (slot === 'world' ? '_world' : '');
+  const key = slotKey(id, slot);
   const token = ++currentToken;
   const loading = document.getElementById('loading');
   const placeholder = document.getElementById('placeholder');
@@ -540,16 +545,29 @@ function renderLegend(glb) {
   }).join('');
   document.getElementById('legend').innerHTML = chips ? '<div>' + chips + '</div>' : '';
 }
+function slotStats(w, slot) {
+  if (!w) return null;
+  if (slot === 'view' || slot === 'world') return w.slots ? w.slots[slot] || null : null;
+  const v = (w.variants || []).find(x => x.key === slot);
+  return v || null;
+}
+function slotLabel(w, slot) {
+  if (slot === 'view') return '视角模型';
+  if (slot === 'world') return '世界模型';
+  const v = (w && w.variants || []).find(x => x.key === slot);
+  return v ? v.label : slot;
+}
 function renderStats(key) {
   const w = MAN.list.find(x => x.id === curId);
-  const s = w && w.slots ? w.slots[key === curId + '_world' ? 'world' : 'view'] : null;
+  const slot = key === curId ? 'view' : (key === curId + '_world' ? 'world' : curSlot);
+  const s = slotStats(w, slot);
   const sz = curBounds ? [
     (curBounds.max[0] - curBounds.min[0]) * UNIT_TO_M,
     (curBounds.max[1] - curBounds.min[1]) * UNIT_TO_M,
     (curBounds.max[2] - curBounds.min[2]) * UNIT_TO_M,
   ].map(v => v.toFixed(2) + ' 米').join(' × ') : '-';
   document.getElementById('stats').innerHTML =
-    '<b>' + esc(w ? w.title : curId) + '</b><br>'
+    '<b>' + esc((w ? w.title : curId) + ' · ' + slotLabel(w, slot)) + '</b><br>'
     + (s ? '顶点 ' + s.verts + ' ｜ 三角形 ' + s.tris + ' ｜ 材质 ' + s.meshes + '<br>' : '')
     + '外形尺寸 ' + sz;
 }
@@ -600,17 +618,24 @@ canvas.addEventListener('touchmove', (e) => {
 }, { passive: false });
 
 // ================= 槽位与路由 =================
+// 全部可用槽位：视角/世界（有数据时）+ 全部可选文件（站务指定，逐个浏览）
+function weaponSlots(w) {
+  const s = [];
+  if (w && w.slots) for (const k of ['view', 'world']) if (w.slots[k]) s.push(k);
+  if (w && w.variants) for (const v of w.variants) s.push(v.key);
+  return s;
+}
 function renderSlotBtns(w) {
   const el = document.getElementById('slotBtns');
-  const slots = w && w.slots ? Object.keys(w.slots) : [];
+  const slots = weaponSlots(w);
   if (slots.length < 2) { el.innerHTML = ''; return; }
   el.innerHTML = slots.map(s =>
-    '<button data-slot="' + s + '" class="' + (s === curSlot ? 'on' : '') + '">' + (s === 'view' ? '视角模型' : '世界模型') + '</button>').join('');
+    '<button data-slot="' + esc(s) + '" class="' + (s === curSlot ? 'on' : '') + '">' + esc(slotLabel(w, s)) + '</button>').join('');
 }
 function selectWeapon(id, slot) {
   const w = MAN.list.find(x => x.id === id);
   curId = id;
-  const slots = w && w.slots ? Object.keys(w.slots) : [];
+  const slots = weaponSlots(w);
   if (!slots.includes(slot)) slot = slots[0] || 'view';
   curSlot = slot;
   document.getElementById('wtitle').textContent = w ? w.title : id;
@@ -634,7 +659,7 @@ function route() {
   const id = decodeURIComponent(h || '');
   const [wid, slot] = id.split('/');
   if (wid && MAN.list.some(w => w.id === wid)) {
-    selectWeapon(wid, slot === 'world' ? 'world' : 'view');
+    selectWeapon(wid, slot ? decodeURIComponent(slot) : 'view');
   } else {
     curId = '';
     renderList();
