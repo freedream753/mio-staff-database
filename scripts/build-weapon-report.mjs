@@ -10,6 +10,12 @@ try {
   const manSrc = fs.readFileSync(path.join(OUT_DIR, 'models', 'manifest.js'), 'utf8');
   geoReady = JSON.parse(manSrc.match(/WEAPON_MANIFEST = (.*);/s)[1]).list.length;
 } catch { /* 未生成几何数据 */ }
+// 插件原生视图已转换数（models_native/manifest_native.js 由 pack-native-jsonp.mjs 生成，缺失时显示 0）
+let nativeReady = 0;
+try {
+  const natSrc = fs.readFileSync(path.join(OUT_DIR, 'models_native', 'manifest_native.js'), 'utf8');
+  nativeReady = JSON.parse(natSrc.match(/WEAPON_NATIVE_MANIFEST = (.*);/s)[1]).converted;
+} catch { /* 未生成原生视图数据 */ }
 
 const kinds = [...new Set(data.albums.map(a => a.kind))];
 
@@ -131,7 +137,7 @@ function home() {
   D.albums.forEach(a => cats[a.kind] = (cats[a.kind] || 0) + 1);
   let s = '<h1>RXSEND MIO 武器建模图鉴</h1>'
     + '<p class="sub">' + esc(D.theme.description) + '</p>'
-    + '<p><a href="3d.html" style="display:inline-block;border:1px solid #1a1a1a;padding:6px 18px;font-size:14px;text-decoration:none;color:inherit;background:#fff">打开 3D 模型查看器（可拖拽旋转/缩放，' + geoReady + ' 款已收录几何）</a></p>'
+    + '<p><a href="3d.html" style="display:inline-block;border:1px solid #1a1a1a;padding:6px 18px;font-size:14px;text-decoration:none;color:inherit;background:#fff">打开 3D 模型查看器（可拖拽旋转/缩放，${geoReady} 款已收录几何）</a>　<a href="native.html" style="display:inline-block;border:1px solid #999;padding:6px 18px;font-size:14px;text-decoration:none;color:#555;background:#fff">打开插件原生视图（按插件目录原样分组，${nativeReady} 个模型已转换）</a></p>'
     + '<div class="stats">数据日期 ' + esc(D.theme.dataDate) + ' ｜ 收录武器 ' + D.albums.length + ' 款 ｜ 未匹配 ' + D.unmatched.length + ' 款 ｜ 单位: ' + esc(D.theme.unit)
     + ' ｜ 已排除: ' + esc(D.theme.excluded.join('、')) + ' ｜ 分类: ' + Object.entries(cats).map(([k, n]) => esc(k) + ' ' + n).join(' · ') + '</div>'
     + grid() + unmatched();
