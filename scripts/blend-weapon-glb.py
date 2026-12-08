@@ -23,8 +23,11 @@ def arg_value(name, default=None):
 WORK = arg_value("--work", "D:/gm/mio_glb_work")
 OUT = arg_value("--out", os.path.join(WORK, "glb_out"))
 ONLY = arg_value("--only")
+# 可选：指定元数据/统计文件名（原生视图流水线用，避免覆盖 wiki 流程产物）
+META_FILE = arg_value("--meta", "textures_meta.json")
+STATS_FILE = arg_value("--stats-out", "glb_stats.json")
 
-META = json.load(open(os.path.join(WORK, "textures_meta.json"), encoding="utf8"))
+META = json.load(open(os.path.join(WORK, META_FILE), encoding="utf8"))
 keys = sorted(META.keys())
 if ONLY:
     keys = [k for k in keys if k in ONLY.split(",")]
@@ -188,6 +191,6 @@ for i, key in enumerate(keys):
     finally:
         clear_scene()
 
-with open(os.path.join(WORK, "glb_stats.json"), "w", encoding="utf8") as f:
+with open(os.path.join(WORK, STATS_FILE), "w", encoding="utf8") as f:
     json.dump({"stats": stats, "failures": failures}, f, ensure_ascii=False, indent=1)
 print("GLB 导出完成：成功 %d，失败 %d" % (len(stats), len(failures)))

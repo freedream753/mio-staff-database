@@ -7,9 +7,18 @@ import path from 'node:path';
 const WORK = 'D:/gm/mio_glb_work';
 const ROOT = 'D:/gm/steam/steamapps/workshop/content/4000';
 const DECOMP_OUT = path.join(WORK, 'decomp_out');
+// 可选参数：--map <映射文件> --meta-out <元数据文件> --misses-out <缺失文件>（默认按 wiki 槽位流程）
+const argvStr = process.argv.slice(2);
+function argVal(name, def) {
+  const i = argvStr.indexOf(name);
+  return i !== -1 ? argvStr[i + 1] : def;
+}
+const MAP_FILE = argVal('--map', 'weapon_map.json');
+const META_FILE = argVal('--meta-out', 'textures_meta.json');
+const MISSES_FILE = argVal('--misses-out', 'textures_misses.json');
 const TEXTURES = path.join(WORK, 'textures');
 
-const weaponMap = JSON.parse(fs.readFileSync(path.join(WORK, 'weapon_map.json'), 'utf8'));
+const weaponMap = JSON.parse(fs.readFileSync(path.join(WORK, MAP_FILE), 'utf8'));
 const materialIndex = JSON.parse(fs.readFileSync(path.join(WORK, 'material_index.json'), 'utf8'));
 
 // ---------- GMA 读取（与 unpack-weapon-gma.mjs 相同实现） ----------
@@ -147,7 +156,8 @@ function findVtf(basetexture) {
 }
 
 // ---------- 主流程 ----------
-fs.rmSync(TEXTURES, { recursive: true, force: true });
+// 仅默认 wiki 流程清空纹理目录（原生流程与 wiki 共享 textures/，避免误删已有 PNG）
+if (MAP_FILE === 'weapon_map.json') fs.rmSync(TEXTURES, { recursive: true, force: true });
 fs.mkdirSync(TEXTURES, { recursive: true });
 
 const meta = {};
@@ -235,7 +245,7 @@ for (const [key, info] of Object.entries(weaponMap)) {
   meta[key] = { title: info.title, qc: qc[0].replace(/\\/g, '/'), smds: smdFiles.map(s => s.replace(/\\/g, '/')), cdmaterials, materials: list };
 }
 
-fs.writeFileSync(path.join(WORK, 'textures_meta.json'), JSON.stringify(meta, null, 1));
-fs.writeFileSync(path.join(WORK, 'textures_misses.json'), JSON.stringify(misses, null, 1));
+fs.writeFileSync(path.join(WORK, META_FILE), JSON.stringify(meta, null, 1));
+fs.writeFileSync(path.join(WORK, MISSES_FILE), JSON.stringify(misses, null, 1));
 console.error(`材质提取完成：${Object.keys(meta).length} 个槽位，${totalMats} 个材质中 ${okMats} 个成功提取 VTF，${misses.length} 项缺失`);
 console.log('输出目录: ' + TEXTURES);

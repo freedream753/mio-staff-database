@@ -116,7 +116,7 @@ function home() {
   D.albums.forEach(a => cats[a.kind] = (cats[a.kind] || 0) + 1);
   let s = '<h1>RXSEND MIO 武器建模图鉴</h1>'
     + '<p class="sub">' + esc(D.theme.description) + '</p>'
-    + '<p><a href="3d.html" style="display:inline-block;border:1px solid #1a1a1a;padding:6px 18px;font-size:14px;text-decoration:none;color:inherit;background:#fff">打开 3D 模型查看器（可拖拽旋转/缩放，' + geoReady + ' 款已收录几何）</a></p>'
+    + '<p><a href="3d.html" style="display:inline-block;border:1px solid #1a1a1a;padding:6px 18px;font-size:14px;text-decoration:none;color:inherit;background:#fff">打开 3D 模型查看器（可拖拽旋转/缩放，' + geoReady + ' 款已收录几何）</a>　<a href="native.html" style="display:inline-block;border:1px solid #999;padding:6px 18px;font-size:14px;text-decoration:none;color:#555;background:#fff">打开插件原生视图（按插件目录原样分组，全部模型文件逐一展示）</a></p>'
     + '<div class="stats">数据日期 ' + esc(D.theme.dataDate) + ' ｜ 收录武器 ' + D.albums.length + ' 款 ｜ 未匹配 ' + D.unmatched.length + ' 款 ｜ 单位: ' + esc(D.theme.unit)
     + ' ｜ 已排除: ' + esc(D.theme.excluded.join('、')) + ' ｜ 分类: ' + Object.entries(cats).map(([k, n]) => esc(k) + ' ' + n).join(' · ') + '</div>'
     + grid() + unmatched();
