@@ -128,6 +128,22 @@ for (const a of ADDONS) {
 }
 console.error(`已加载 ${addons.size} 个插件`);
 
+// ---------- 虚拟编号（人工分类用） ----------
+// 编号必须跨次生成保持稳定：优先从已提交的 manifest_native.js 读旧编号（插件id|路径 → n），
+// 未知文件按遍历顺序（插件固定顺序 → 目录排序 → 文件排序）从现有最大号之后顺次分配。
+const OUT_DIR = path.resolve('src/RXSEND MIO服 WIKI/mio/武器/建模数据');
+const idMap = new Map();
+let idCounter = 0;
+try {
+  const manSrc = fs.readFileSync(path.join(OUT_DIR, 'models_native', 'manifest_native.js'), 'utf8');
+  const man = JSON.parse(manSrc.match(/WEAPON_NATIVE_MANIFEST = (.*);/s)[1]);
+  for (const a of man.addons) for (const d of a.dirs) for (const f of d.files) {
+    if (typeof f.n === 'number' && f.n > idCounter) idCounter = f.n;
+    idMap.set(a.id + '|' + f.path, f.n);
+  }
+  console.error(`已从既有清单继承 ${idMap.size} 个编号（当前最大 ${idCounter}）`);
+} catch { /* 首次生成，从 1 开始 */ }
+
 // 已有 GLB 复用映射：插件id|mdl路径小写 → 槽位 key
 const weaponMap = JSON.parse(fs.readFileSync(path.join(WORK, 'weapon_map.json'), 'utf8'));
 const oldStats = JSON.parse(fs.readFileSync(path.join(WORK, 'glb_stats.json'), 'utf8'));
@@ -174,7 +190,11 @@ for (const a of ADDONS) {
       const stem = f.path.split('/').pop().replace(/\.mdl$/i, '');
       const key = uniqueKey(a.id + '__' + f.path.replace(/^models\//i, '').replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 96));
       const reuseKey = reuseByFile.get(a.id + '|' + f.path.toLowerCase());
-      const entry = { path: f.path, key, stem, addon: a.id };
+      // 稳定虚拟编号：老文件继承，新文件追加
+      const idKey = a.id + '|' + f.path;
+      let n = idMap.get(idKey);
+      if (n == null) { n = ++idCounter; idMap.set(idKey, n); }
+      const entry = { path: f.path, key, stem, addon: a.id, n };
       if (!convertible) {
         entry.state = 'non-weapon';
         skipAddonN++;

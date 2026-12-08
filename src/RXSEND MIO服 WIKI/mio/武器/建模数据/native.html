@@ -24,9 +24,11 @@
   .dir > summary { list-style: none; cursor: pointer; padding: 4px 14px 4px 26px; font-size: 12px; color: #555; background: #fafafa; border-top: 1px solid #f2f2f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dir > summary::-webkit-details-marker { display: none; }
   .dir > summary:hover { background: #f0f0f0; }
-  .file { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 14px 5px 40px; cursor: pointer; border-top: 1px solid #f7f7f7; font-size: 12px; }
+  .file { display: flex; align-items: center; gap: 8px; padding: 5px 14px 5px 40px; cursor: pointer; border-top: 1px solid #f7f7f7; font-size: 12px; }
   .file:hover { background: #f5f5f5; }
   .file.on { background: #e8e8e8; }
+  .file .no { flex: none; width: 40px; font-size: 11px; color: #999; font-family: Consolas, monospace; }
+  .file.ok .no { color: #555; }
   .file .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .file .st { flex: none; font-size: 10px; color: #999; }
   .file.ok .st { color: #2a7a2a; }
@@ -59,7 +61,7 @@
 <div id="side">
   <h1>插件原生模型视图</h1>
   <div class="sub">按插件内目录结构原样展示全部模型文件（不做 wiki 匹配）。左侧点击文件名查看；灰色条目未纳入转换。拖拽旋转、滚轮缩放、双击复位。</div>
-  <input id="search" type="text" placeholder="搜索文件路径或文件名">
+  <input id="search" type="text" placeholder="搜索文件名/路径，或输入编号（如 12 或 #12）">
   <div id="tree"></div>
   <div id="failNote"></div>
 </div>
@@ -90,25 +92,29 @@ for (const a of MAN.addons) for (const d of a.dirs) for (const f of d.files) byK
 
 // ================= 树渲染 =================
 let curSearch = '', curKey = '';
+function pad4(n) { return String(n).padStart(4, '0'); }
 function fileRow(f) {
   const ok = f.verts != null;
   const cls = ok ? 'file ok' : (f.state === 'pending' ? 'file na pen' : 'file na');
   const st = ok ? f.tris + ' 三角形' : (STATE_TXT[f.state] || f.state);
-  return '<div class="' + cls + (f.key === curKey ? ' on' : '') + '" data-key="' + esc(f.key) + '">'
-    + '<span class="nm">' + esc(f.stem + '.mdl') + '</span><span class="st">' + esc(st) + '</span></div>';
+  return '<div class="' + cls + (f.key === curKey ? ' on' : '') + '" data-key="' + esc(f.key) + '" title="编号 ' + pad4(f.n) + '">'
+    + '<span class="no">#' + pad4(f.n) + '</span><span class="nm">' + esc(f.stem + '.mdl') + '</span><span class="st">' + esc(st) + '</span></div>';
 }
 function renderTree() {
   const q = curSearch.trim().toLowerCase();
+  // 纯数字（可带 # 前缀）按编号精确匹配，其余按路径/文件名包含匹配
+  const num = /^#?\d+$/.test(q) ? parseInt(q.replace('#', ''), 10) : null;
   const html = MAN.addons.map(a => {
     let dirsHtml = '';
     for (const d of a.dirs) {
-      const files = q ? d.files.filter(f => (f.path + ' ' + f.stem).toLowerCase().includes(q)) : d.files;
+      const files = d.files.filter(f =>
+        num != null ? f.n === num : (f.path + ' ' + f.stem).toLowerCase().includes(q));
       if (!files.length) continue;
       const dirName = d.dir.replace(/^models\//, '');
       dirsHtml += '<details class="dir" open><summary>' + esc(dirName) + '（' + files.length + '）</summary>'
         + files.map(fileRow).join('') + '</details>';
     }
-    if (q && !dirsHtml) return '';
+    if (!dirsHtml) return '';
     const convN = a.dirs.reduce((n, d) => n + d.files.filter(f => f.verts != null).length, 0);
     return '<details class="addon" open><summary>' + esc(a.label) + '<span class="n">' + convN + '/' + a.mdl + ' 已转换</span></summary>'
       + (dirsHtml || '<div class="file na"><span class="nm">无匹配文件</span></div>') + '</details>';
@@ -117,7 +123,7 @@ function renderTree() {
 }
 function renderFailNote() {
   document.getElementById('failNote').textContent =
-    '共 ' + MAN.total + ' 个模型文件，已转换 ' + MAN.converted + ' 个。角色/头像/地图道具等非武器插件只展示目录，未纳入转换。';
+    '共 ' + MAN.total + ' 个模型文件，每个文件有固定虚拟编号（#0001 起，跨次生成保持不变），已转换 ' + MAN.converted + ' 个。搜索框输入编号可直达对应文件。';
 }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
@@ -557,9 +563,9 @@ function renderStats(key) {
     (curBounds.max[2] - curBounds.min[2]) * UNIT_TO_M,
   ].map(v => v.toFixed(2) + ' 米').join(' × ') : '-';
   const path = f ? rec.addon.label + ' / ' + f.path : key;
-  document.getElementById('wtitle').innerHTML = esc(f ? f.stem : key) + ' <small>' + esc(rec ? rec.addon.label : '') + '</small>';
+  document.getElementById('wtitle').innerHTML = (f ? '#' + pad4(f.n) + ' ' : '') + esc(f ? f.stem : key) + ' <small>' + esc(rec ? rec.addon.label : '') + '</small>';
   document.getElementById('stats').innerHTML =
-    '<b>' + esc(path) + '</b><br>'
+    '<b>编号 ' + (f ? pad4(f.n) : '-') + ' ｜ ' + esc(path) + '</b><br>'
     + (f && f.verts != null ? '顶点 ' + f.verts + ' ｜ 三角形 ' + f.tris + ' ｜ 网格 ' + f.meshes + '<br>' : '')
     + '外形尺寸 ' + sz;
 }
