@@ -47,7 +47,18 @@ const ADDONS = [
   { id: '3766364920', label: 'server_files_ntf_head' },
   { id: '3820742739', label: '事件-CI-掠夺者' },
   { id: '3820743610', label: '事件-SCP基金会-快速反应特遣队（RTF）' },
+  { id: '3767574980', label: 'cw_kk_doi' },
 ];
+
+// 站务指定：3767574980（cw_kk_doi）仅纳入指定 6 个武器文件（mg42/aks74uz/hk416 各 v+w），其余按非武器排除
+const LIMITED_FILES = new Set([
+  '3767574980|models/weapons/v_mg42.mdl',
+  '3767574980|models/weapons/w_mg42.mdl',
+  '3767574980|models/weapons/ethereal/v_aks74uz.mdl',
+  '3767574980|models/weapons/ethereal/w_aks74uz.mdl',
+  '3767574980|models/weapons/ethereal/v_hk416.mdl',
+  '3767574980|models/weapons/ethereal/w_hk416.mdl',
+]);
 
 // 仅转换武器相关插件（角色/头像/地图道具/动画等只进目录树，不转换）
 const NO_CONVERT = new Set([
@@ -195,9 +206,11 @@ for (const a of ADDONS) {
       let n = idMap.get(idKey);
       if (n == null) { n = ++idCounter; idMap.set(idKey, n); }
       const entry = { path: f.path, key, stem, addon: a.id, n };
-      // 站务指定：非武器插件整包排除，但两类例外纳入转换——
-      // ① 武器流水线已转换过的文件（复用其 GLB）；② Breach Client（3431725973）内 rx_mio/ 以外的武器配件文件
-      const skip = !convertible && !reuseKey && (a.id !== '3431725973' || /rx_mio\//i.test(f.path));
+      // 站务指定：非武器插件整包排除，但例外纳入转换——
+      // ① 武器流水线已转换过的文件（复用其 GLB）；② Breach Client（3431725973）内 rx_mio/ 以外的武器配件文件；
+      // ③ cw_kk_doi（3767574980）白名单 LIMITED_FILES 之外的文件按非武器排除
+      const skip = (!convertible && !reuseKey && (a.id !== '3431725973' || /rx_mio\//i.test(f.path)))
+        || (a.id === '3767574980' && !LIMITED_FILES.has(a.id + '|' + f.path) && !reuseKey);
       if (skip) {
         entry.state = 'non-weapon';
         skipAddonN++;
