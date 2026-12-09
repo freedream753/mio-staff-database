@@ -1,121 +1,107 @@
 /**
  * 生成武器展示页公开数据：docs/public/mio/武器/建模数据/manifest.js
  *
- * 数据源：src/建模数据/models/manifest.js（图鉴母清单，177 条）
- *       + scripts/config/weapon-keep.mjs（清单化保留裁决，站务指定）
- *       + 全物品文档WIKI（档案锚点反查）
+ * 数据源：外部数据归档 models_native/manifest_native.js（原生模型编号索引，站务指定权威）
+ *       + scripts/config/weapon-keep.mjs（清单 169 行：武器名 + 模型编号）
+ *       + src/.../collection.json（图鉴条目，按模型文件路径精确匹配后才采用展示数据）
  *
- * 输出结构（全局变量 WEAPON_PAGE_DATA，JSONP 形式可直接 <script> 引入）：
- *   weapons[]：按 武器型号清单.xlsx 行顺序排列
- *     - id        主图鉴 id（无模型时为 null）
- *     - title     展示名（主 id 图鉴标题；无模型时回退清单武器名）
- *     - kind      武器类别（手枪/步枪/…）
- *     - cover     封面 /mio/武器/*.webp（无图时 null）
- *     - skins[]   模型列表。站务指定：一行 = 一件武器 = 一个标号模型（一对一），
- *                 皮肤仅限清单「同样的模型」列明确列出的第二模型，
- *                 绝大多数武器只有 skins[0] 单模型，不做视角/世界模型分类
- *         { key: 模型数据键, label: 展示名, cover, stats: {verts,tris,meshes}|null }
- *     - link      武器档案库锚点 /weapons/archive#<slug>（标题命中物品条目时）
+ * 绑定规则（站务确认）：
+ *   - 每行武器严格使用编号对应的原生模型文件（GLB JSONP，与渲染器同格式），禁止代入；
+ *   - 一行 = 一件武器 = 一个编号文件，无皮肤；
+ *   - 图鉴展示名/类别/封面/档案链接仅在编号文件的 mdl 路径与图鉴条目
+ *     model.viewmodel.file / worldmodel.file 精确一致时采用，否则回退清单武器名。
+ *
+ * 输出（全局变量 WEAPON_PAGE_DATA，JSONP 可直接 <script> 引入）：
+ *   weapons[]：按清单行顺序，{ title, name, kind, cover, link,
+ *               skins: [{ key, label, tip, cover, stats }] }
  *
  * 用法: node scripts/build-weapon-page-data.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './slugify.mjs';
-import { WEAPON_ROWS, WEAPON_ARCHIVE_IDS } from './config/weapon-keep.mjs';
+import { WEAPON_ROWS } from './config/weapon-keep.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const SRC_MANIFEST = path.join(ROOT, 'src/RXSEND MIO服 WIKI/mio/武器/建模数据/models/manifest.js');
+const NATIVE_MANIFEST = path.join(ROOT, '归档-非必要模型数据/建模数据/models_native/manifest_native.js');
+const COLLECTION = path.join(ROOT, 'src/RXSEND MIO服 WIKI/mio/武器/建模数据/collection.json');
 const PUB_DIR = path.join(ROOT, 'docs/public/mio/武器/建模数据');
 const PUB_MODELS = path.join(PUB_DIR, 'models');
 const ICON_DIR = path.join(ROOT, 'docs/public/mio/武器');
 const ITEMS_DOC = path.join(ROOT, 'src/RXSEND MIO服 WIKI/RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md');
 
-// 母清单解析（全局赋值形式：WEAPON_MANIFEST = {...};）
-const manRaw = fs.readFileSync(SRC_MANIFEST, 'utf8');
-const src = JSON.parse(manRaw.slice(manRaw.indexOf('=') + 1, manRaw.lastIndexOf(';')));
-const byId = new Map(src.list.map((x) => [x.id, x]));
+// 原生编号索引（编号 → { path, key, stem, state, verts, tris, meshes }）
+const natRaw = fs.readFileSync(NATIVE_MANIFEST, 'utf8');
+const native = JSON.parse(natRaw.slice(natRaw.indexOf('=') + 1, natRaw.lastIndexOf(';')));
+const byN = new Map();
+for (const a of native.addons) for (const d of a.dirs) for (const f of d.files) byN.set(f.n, f);
 
-// 物品条目名索引（###/#### 标题），供展示名反查武器档案库锚点
+// 图鉴条目按模型文件路径索引（小写 mdl 路径 → album，文件级精确匹配，禁止名称推断）
+const colRaw = fs.readFileSync(COLLECTION, 'utf8');
+const collection = JSON.parse(colRaw.trim().startsWith('WEAPON') ? colRaw.slice(colRaw.indexOf('=') + 1, colRaw.lastIndexOf(';')) : colRaw);
+const albumByFile = new Map();
+for (const album of collection.albums) {
+  for (const f of [album.model?.viewmodel?.file, album.model?.worldmodel?.file]) {
+    if (typeof f === 'string' && f) albumByFile.set(f.toLowerCase(), album);
+  }
+}
+
+// 物品条目名索引（###/#### 标题），供武器档案库锚点反查
 const itemNames = new Set([...fs.readFileSync(ITEMS_DOC, 'utf8').matchAll(/^#{3,4} (?!#)(.+)/gm)].map((m) => m[1].trim()));
 const archiveLinkOf = (title) => (itemNames.has(title) ? `/weapons/archive#${slugify(title)}` : null);
-
-// 模型文件存在性（以部署目录为准）
 const hasModel = (key) => fs.existsSync(path.join(PUB_MODELS, key + '.js'));
-// 标号模型文件：取 <id>.js（缺失时回退 <id>_world.js，站务指定一对一单模型）
-const modelKeyOf = (id) => {
-  if (hasModel(id)) return { key: id, stats: byId.get(id)?.slots?.view ?? null };
-  const w = id + '_world';
-  if (hasModel(w)) return { key: w, stats: byId.get(id)?.slots?.world ?? null };
-  return null;
-};
-// 封面：图鉴相对路径 ../xxx.webp → /mio/武器/xxx.webp；无图时按 id 探测图标目录
-const coverOf = (id, entry) => {
-  if (entry?.cover) return '/mio/武器/' + encodeURIComponent(entry.cover.slice(3));
-  const hit = fs.readdirSync(ICON_DIR).find((f) => f.toLowerCase() === id.toLowerCase() + '.webp');
+const iconOf = (name) => {
+  const hit = fs.readdirSync(ICON_DIR).find((f) => f.toLowerCase() === name.toLowerCase() + '.webp');
   return hit ? '/mio/武器/' + encodeURIComponent(hit) : null;
 };
-const statOf = (s) => (s ? { verts: s.verts, tris: s.tris, meshes: s.meshes } : null);
-
-// 皮肤展开：主模型（默认）+「同样的模型」列明确标注的第二模型（皮肤）。
-// 绝大多数武器无 alias， skins 仅一项；别名 id 无 GLB 数据时不产出皮肤（如 kvd）
-function expandSkins(row) {
-  const skins = [];
-  const push = (id, label, tip) => {
-    const entry = byId.get(id);
-    if (!entry) return false;
-    const mk = modelKeyOf(id);
-    if (!mk) return false;
-    skins.push({
-      key: mk.key,
-      label,
-      tip: tip ?? mk.key,
-      cover: coverOf(id, entry),
-      stats: statOf(mk.stats),
-    });
-    return true;
-  };
-  push(row.id, '默认');
-  if (row.alias) push(row.alias, '皮肤 2', row.alias);
-  return skins;
-}
 
 const weapons = [];
+const problems = [];
 for (const row of WEAPON_ROWS) {
-  const missing = [row.id, row.alias].filter((id) => id && !byId.has(id));
-  for (const id of missing) {
-    if (id === 'kvd') continue; // 已知：dmr25 的别名无 GLB 数据
-    console.error(`警告：保留行 ${row.name} 引用了母清单中不存在的 id: ${id}`);
+  const file = byN.get(row.n);
+  if (!file || file.state !== 'converted') {
+    problems.push(`${row.name}: 编号 #${row.n} 不存在或未转换`);
+    continue;
   }
-  const primary = byId.get(row.id);
-  const title = primary?.title ?? row.name;
-  const kind = primary?.kind ?? null;
-  const cover = primary ? coverOf(row.id, primary) : coverOf(row.name, null);
-  const skins = expandSkins(row);
-  if (row.id && !skins.length) console.error(`警告：保留行 ${row.name}（${row.id}）在部署目录中没有模型文件`);
-  weapons.push({ id: row.id, name: row.name, title, kind, cover, skins, link: archiveLinkOf(title) });
+  if (!hasModel(file.key)) {
+    problems.push(`${row.name}: 编号文件 ${file.key}.js 未部署到 public/models`);
+    continue;
+  }
+  const album = albumByFile.get(file.path.toLowerCase());
+  const title = album?.title ?? row.name;
+  weapons.push({
+    id: album?.id ?? null,
+    name: row.name,
+    title,
+    kind: album?.kind ?? null,
+    cover: album?.cover ? '/mio/武器/' + encodeURIComponent(album.cover.slice(3)) : iconOf(row.name),
+    link: archiveLinkOf(title),
+    skins: [{
+      key: file.key,
+      label: '默认',
+      tip: file.path,
+      stats: { verts: file.verts, tris: file.tris, meshes: file.meshes },
+    }],
+  });
 }
 
-// 保留完整性校验：母清单 id 必须全部落在 保留(行id∪别名) ∪ 归档 内（防止配置遗漏静默丢数据）
-const keepAll = new Set(WEAPON_ROWS.flatMap((r) => [r.id, r.alias]).filter(Boolean));
-const archiveAll = new Set(WEAPON_ARCHIVE_IDS);
-const leaked = src.list.filter((x) => !keepAll.has(x.id) && !archiveAll.has(x.id)).map((x) => x.id);
-if (leaked.length) {
-  console.error('母清单中以下 id 未被保留/归档配置覆盖（数据会丢失）: ' + leaked.join(', '));
+if (problems.length) {
+  console.error('绑定异常（中止生成）:\n  ' + problems.join('\n  '));
   process.exitCode = 1;
 }
 
 const data = {
   date: new Date().toISOString().slice(0, 10),
+  source: '武器型号清单.xlsx 编号绑定（native.html 虚拟编号，站务指定）',
   total: weapons.length,
-  withModel: weapons.filter((w) => w.skins.length).length,
+  withModel: weapons.length,
   weapons,
 };
 fs.mkdirSync(PUB_DIR, { recursive: true });
 fs.writeFileSync(
   path.join(PUB_DIR, 'manifest.js'),
-  '// 自动生成（scripts/build-weapon-page-data.mjs）：武器展示页数据（清单化裁剪，站务指定一对一标号模型）\n'
+  '// 自动生成（scripts/build-weapon-page-data.mjs）：武器展示页数据（编号严格绑定，站务指定单模型无皮肤）\n'
   + 'WEAPON_PAGE_DATA = ' + JSON.stringify(data) + ';\n',
   'utf8'
 );
-console.log(`生成完成：${data.total} 件武器（含 3D 模型 ${data.withModel} 件，多皮肤武器 ${weapons.filter((w) => w.skins.length > 1).length} 件）`);
+console.log(`生成完成：${data.total} 件武器，全部按编号绑定单模型（图鉴级展示 ${weapons.filter((w) => w.id).length} 件）`);
