@@ -760,9 +760,11 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   function fitCamera() {
     const b = curBounds;
     const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2, cz = (b.min[2] + b.max[2]) / 2;
-    const size = Math.max(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) || 0.5;
+    // 统一模型显示大小（站务指定）：按侧面可见轮廓（长度/高度较大者）归一，
+    // 不再计入厚度——长短武器取景一致；系数 2.1→1.7 整体放大约四分之一
+    const size = Math.max(b.max[0] - b.min[0], b.max[2] - b.min[2]) || 0.5;
     cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
-    cam.dist = size * 2.1; cam.dist0 = cam.dist;
+    cam.dist = size * 1.7; cam.dist0 = cam.dist;
     cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面朝向用户（站务指定）：相机贴近水平，取枪身侧视轮廓
   }
 
