@@ -458,8 +458,9 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       evictFar(sk.key);
       await loadGlb(sk.key);
       if (token !== loadToken) return;
+      // engineLoad 返回揭示门禁 promise：几何 + 全部纹理就绪后才解析
+      await engineLoad(window.WEAPON_GLB[sk.key], mode, dir, token);
       elRing.classList.remove('show');
-      engineLoad(window.WEAPON_GLB[sk.key], mode, dir);
       if (!revealDone) {
         revealDone = true;
         cv.classList.add('reveal');
@@ -573,18 +574,22 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     if (shadowVbo && gl) { gl.deleteBuffer(shadowVbo); shadowVbo = null; }
     curBounds = null;
   }
-  function engineLoad(b64, mode, dir) {
-    if (!gl) return;
+  function engineLoad(b64, mode, dir, token) {
+    if (!gl) return Promise.resolve();
     let glb;
-    try { glb = parseGLB(base64ToBytes(b64)); } catch { elMeta.textContent = '模型数据解析失败'; return; }
+    try { glb = parseGLB(base64ToBytes(b64)); } catch { elMeta.textContent = '模型数据解析失败'; return Promise.resolve(); }
     engineClear();
-    uploadGLB(glb);
-    // 落位动画：方向性入场（相邻切换自切换方向旋入，直达/淡入自正面微推近），
-    // quintic smootherstep 一次缓动落位，落位后渲染循环静止即停
-    settle.active = !REDUCED;
-    settle.t0 = performance.now();
-    settle.dir = mode === 'fade' ? 0 : dir;
-    needFrame();
+    // 入场动画即揭示门禁（站务指定）：几何上传 + 全部纹理解码就绪（6s 超时兜底，
+    // 劣化网络下宁可晚些也不展示白膜）之前不渲染任何帧——用户只看到发丝加载环；
+    // 门禁解除后才开始旋入/升起/推近的落位动画
+    const texDone = uploadGLB(glb);
+    return Promise.race([texDone, new Promise((r) => setTimeout(r, 6000))]).then(() => {
+      if (token !== loadToken || !gl) return;
+      settle.active = !REDUCED;
+      settle.t0 = performance.now();
+      settle.dir = mode === 'fade' ? 0 : dir;
+      needFrame();
+    });
   }
 
   function base64ToBytes(b64) {
@@ -657,6 +662,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   }
 
   function uploadGLB(glb) {
+    const texJobs = [];
     const bmin = [Infinity, Infinity, Infinity], bmax = [-Infinity, -Infinity, -Infinity];
     for (const it of glb.items) {
       const { prim, mat, matrix } = it;
@@ -693,31 +699,33 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       gpuPrims.push({ vbo, ibo, count: idxAcc.arr.length, type: idxAcc.arr instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat });
     }
     curBounds = { min: bmin, max: bmax };
-    let pending = 0;
     for (const m of glb.mats) {
       if (!m.texSrc) continue;
-      pending++;
       const blob = new Blob([m.texSrc], { type: 'image/png' });
       const url = URL.createObjectURL(blob);
       const img = new Image();
-      img.onload = () => {
-        m.tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, m.tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        m.ready = true;
-        URL.revokeObjectURL(url);
-        needFrame();
-      };
-      img.onerror = () => URL.revokeObjectURL(url);
-      img.src = url;
+      // 每张贴图一个完成 promise（成功或失败都算完成）：全部就绪后才允许入场揭示
+      texJobs.push(new Promise((res2) => {
+        img.onload = () => {
+          m.tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, m.tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          m.ready = true;
+          URL.revokeObjectURL(url);
+          res2();
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); res2(); };
+        img.src = url;
+      }));
     }
     buildShadow();
     fitCamera();
+    return Promise.allSettled(texJobs); // 全部贴图就绪（失败也算就绪）后解除入场门禁
   }
 
   // 接触阴影：模型正下方椭圆软影（纯色扁平，径向衰减，无网格地面）
