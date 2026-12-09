@@ -306,7 +306,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   const GLB_CACHE_MAX = 6;      // 内存保留的已加载模型数据上限（LRU）
   const SWAP_MS = 180;          // 题注退场时长（进场由 smootherstep 接管）
   const VIEW_BUSY_MS = 420;     // 视图切换期间封锁输入（参考站 viewBusy）
-  const SETTLE_MS = 650;        // 模型落位动画时长（一次性，静止即停）
+  const SETTLE_MS = 850;        // 入场动画时长（站务指定：正侧面落位入场，一次连续运动）
   const EASE_K = 1;             // smootherstep 强度（参考站 bookletEase 默认）
 
   const smootherstep = (t) => {
@@ -745,7 +745,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     const size = Math.max(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) || 0.5;
     cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
     cam.dist = size * 2.1; cam.dist0 = cam.dist;
-    cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
+    cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面朝向用户（站务指定）：相机贴近水平，取枪身侧视轮廓
   }
 
   function resize() {
@@ -763,24 +763,28 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     gl.clearColor(0.922, 0.890, 0.831, 1); // 米白纸底
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!gpuPrims.length) return;
-    // 落位动画进度：az 与 dist 的一次性 smootherstep 收敛
-    let azOff = 0, distMul = 1;
+    // 入场动画（站务指定设计）：一次连续运动完成「旋入正侧面 + 自阴影线上方升起 + 推近」，
+    // 三属性共用同一条 quintic smootherstep 曲线（参考站规格：过渡只做一次缓动、
+    // 属性间隔可重叠但整体是一个动作）；落位后静止即停
+    let azOff = 0, distMul = 1, rise = 0;
     if (settle.active) {
       const t = (performance.now() - settle.t0) / SETTLE_MS;
       if (t >= 1) settle.active = false;
       else {
         const k = 1 - smootherstep(t);
-        azOff = settle.dir * 0.32 * k;
-        distMul = 1 + 0.07 * k;
+        azOff = settle.dir * 0.55 * k;
+        distMul = 1 + 0.14 * k;
+        rise = (curBounds.max[2] - curBounds.min[2]) * 0.3 * k;
       }
     }
+    const tz = cam.target[2] - rise;
     const eye = [
       cam.target[0] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.cos(cam.az + tilt.x + azOff),
       cam.target[1] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.sin(cam.az + tilt.x + azOff),
-      cam.target[2] + cam.dist * distMul * Math.sin(cam.el + tilt.y),
+      tz + cam.dist * distMul * Math.sin(cam.el + tilt.y),
     ];
     const proj = mat4Perspective(Math.PI / 5, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
-    const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
+    const view = mat4LookAt(eye, [cam.target[0], cam.target[1], tz], [0, 0, 1]);
     gl.uniformMatrix4fv(loc.uMVP, false, mat4Mul(proj, view));
     // 接触阴影（先画，关闭深度写入，避免参与深度排序）
     if (shadowVbo) {
@@ -889,7 +893,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
     }, { passive: false });
     cv.addEventListener('dblclick', () => {
-      cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
+      cam.az = Math.PI * 0.5; cam.el = 0.14;
       cam.dist = cam.dist0; cam.target = cam.target0.slice();
       needFrame();
     });
