@@ -14,12 +14,11 @@
  *   id 为 null 表示清单内有此武器但 3D 管线未产出 GLB（页面仅展示封面卡）；
  *   alias 仅在清单「同样的模型」列明确标注时填写（皮肤第二模型）。
  *
- * 归属裁决备注：
- *   - hk433（图鉴标题「HK443突击步枪」）归入清单行 hk443；
- *   - l85（图鉴标题「L85突击步枪」）归入清单行 I85（L/I 大小写笔误，无其他匹配 id）；
- *   - m84 行对应图鉴 id m84_nade，m84 闪弹图鉴无独立 m84 id；
- *   - 「同样的模型」列为同一模型的别名标注（m18_smoke↔m18_smoke_grenade 等），
- *     作为该武器的第二皮肤模型；dmr25 的别名 kvd 无 GLB 数据，仅有标注不产出皮肤。
+ * 归属裁决备注（站务指定：禁止代入，模型只按清单武器名精确对应）：
+ *   - 行 hk443、I85、m84、g36 (2) 的武器名在图鉴中无精确同名模型 id，
+ *     按清单字面执行不绑定任何模型（hk433 / l85 / m84_nade / g36 归档）；
+ *   - 「同样的模型」列为清单明确标注的第二模型（皮肤），仅精确同名者生效
+ *     （dmr25 的别名 kvd 无 GLB 数据，仅有标注不产出皮肤）。
  */
 export const WEAPON_ROWS = [
   { name: '105b', id: null },
@@ -30,7 +29,7 @@ export const WEAPON_ROWS = [
   { name: 'ash12', id: 'ash12' },
   { name: 'hk416d', id: 'hk416d' },
   { name: 'hk4167', id: null },
-  { name: 'hk443', id: 'hk433' },
+  { name: 'hk443', id: null }, // 图鉴无精确同名模型 hk443（站务指定禁止代入 hk433）
   { name: 'aa12', id: 'aa12' },
   { name: 'aek971', id: 'aek971' },
   { name: 'edge', id: 'edge' },
@@ -68,10 +67,10 @@ export const WEAPON_ROWS = [
   { name: 'aug', id: 'aug', alias: 'goc_aug' },
   { name: 'famas', id: 'famas' },
   { name: 'gloc_19', id: 'gloc_19', alias: 'g19' },
-  { name: 'g36 (2)', id: 'g36' },
+  { name: 'g36 (2)', id: null }, // 图鉴无精确同名模型 g36 (2)（站务指定禁止代入 g36）
   { name: 'vector', id: 'vector' },
   { name: 'ksg', id: 'ksg' },
-  { name: 'I85', id: 'l85' },
+  { name: 'I85', id: null }, // 图鉴无精确同名模型 I85（站务指定禁止代入 l85）
   { name: 'm14_wood', id: 'm14_wood' },
   { name: 'm500', id: 'm500' },
   { name: 'mp4a1', id: null },
@@ -88,7 +87,7 @@ export const WEAPON_ROWS = [
   { name: 'm40', id: 'm40' },
   { name: 'm4a1', id: 'm4a1', alias: 'goc_m4a1' },
   { name: 'm590', id: 'm590' },
-  { name: 'm84', id: 'm84_nade' },
+  { name: 'm84', id: null }, // 图鉴无精确同名模型 m84（站务指定禁止代入 m84_nade）
   { name: 'mk18', id: 'mk18' },
   { name: 'molotov', id: 'molotov' },
   { name: 'mosin', id: 'mosin' },
@@ -194,10 +193,15 @@ export const WEAPON_ROWS = [
 ];
 
 /* 清单外归档的图鉴 id（对应模型文件移入 归档-非必要模型数据/，不入库不上传）：
-   含 9 个清单外武器/物品 id 与 4 个同名武器变体模型（arx_b / mini_14 / rpg_rocket / sterling） */
+   - 9 个清单外武器/物品 id；
+   - 4 个同名武器变体模型（arx_b / mini_14 / rpg_rocket / sterling）；
+   - 4 个曾被推断绑定的 id（hk433 / l85 / m84_nade / g36）——站务指定禁止代入：
+     清单行 hk443、I85、m84、g36 (2) 的武器名在图鉴中无精确同名模型，
+     严格按清单字面执行，这些行不绑定任何模型（页面展示封面卡） */
 export const WEAPON_ARCHIVE_IDS = [
   'hk417', 'item_doro', 'special_gaus',
   'syringe_heal', 'syringe_poison', 'syringe_posion', 'syringe_scarlet', 'syringe_speed',
   'weird_500',
   'arx_b', 'mini_14', 'rpg_rocket', 'sterling',
+  'hk433', 'l85', 'm84_nade', 'g36',
 ];
