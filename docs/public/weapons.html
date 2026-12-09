@@ -307,6 +307,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   const SWAP_MS = 180;          // 题注退场时长（进场由 smootherstep 接管）
   const VIEW_BUSY_MS = 420;     // 视图切换期间封锁输入（参考站 viewBusy）
   const SETTLE_MS = 850;        // 入场动画时长（站务指定：正侧面落位入场，一次连续运动）
+  const ENTRANCE_MIN_MS = 1000; // 站务指定：每次入场强制保留 1s 加载动画（模型再快也不提前揭示）
   const EASE_K = 1;             // smootherstep 强度（参考站 bookletEase 默认）
 
   const smootherstep = (t) => {
@@ -583,7 +584,13 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     // 劣化网络下宁可晚些也不展示白膜）之前不渲染任何帧——用户只看到发丝加载环；
     // 门禁解除后才开始旋入/升起/推近的落位动画
     const texDone = uploadGLB(glb);
-    return Promise.race([texDone, new Promise((r) => setTimeout(r, 6000))]).then(() => {
+    // 强制 1s 加载动画（站务指定）：几何 + 纹理就绪后仍须等满 1s 才揭示，
+    // 缓存命中也一样——用户每次入场都看到完整的发丝加载环节奏
+    const minWait = new Promise((r) => setTimeout(r, ENTRANCE_MIN_MS));
+    return Promise.all([
+      Promise.race([texDone, new Promise((r) => setTimeout(r, 6000))]),
+      minWait,
+    ]).then(() => {
       if (token !== loadToken || !gl) return;
       settle.active = !REDUCED;
       settle.t0 = performance.now();
