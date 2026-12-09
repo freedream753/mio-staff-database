@@ -2,47 +2,98 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>武器图鉴 · RXSEND MIO Wiki</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>武器 · RXSEND MIO Wiki</title>
 <!--
-  武器图鉴独立页（站务指定：脱离 VitePress 框架，排版对照 dmtrbrl.github.io/discography）
-  纯静态 HTML + 原生 JS，不经过站点构建打包；部署时由 docs/public 原样拷贝。
-  数据源 /mio/武器/建模数据/manifest.js（scripts/build-weapon-page-data.mjs 生成）。
-
-  性能策略（与原 Vue 组件一致）：
-    - 单模型 JSONP <script> 按需加载（每件 1~2MB），杜绝全量加载；
-    - 邻位预取（requestIdleCallback，左右各一件）；
-    - WEAPON_GLB 内存 LRU 上限 6 个，超限淘汰 base64（回切走 HTTP 缓存）；
-    - devicePixelRatio 上限 1.5；标签页隐藏暂停渲染循环；页面卸载销毁 WebGL 上下文。
+  武器图鉴独立页（站务指定：脱离 VitePress 框架）
+  交互逻辑与动效采纳 外部数据/discography-main（dmtrbrl/discography，PolyForm NC / OFL 许可）：
+    - 设计语言：米白纸感底色 + 15% 纸纹，Instrument Serif 标题（链接斜体）、
+      DM Mono 编号、DM Sans 正文，全部自托管（/fonts/，font-display: swap）；
+    - 哈希路由 #/<武器名>：浏览切换替换历史条目，直达/回退播放对应过渡；
+      标签页标题跟随路由；
+    - 视图切换期间封锁输入（viewBusy）；相邻切换方向性滑动，直达/远距淡入；
+    - 缓动统一为 quintic smootherstep（6t⁵-15t⁴+10t³），过渡只做一次缓动；
+    - 静止即停的按需渲染循环：模型落位后停止自转，仅拖拽/悬停倾斜/过渡期间渲染；
+    - 悬停倾斜（gallery hover tilt），拖拽旋转检视，双击复位，捏合/Ctrl+滚轮缩放，
+      滚轮与触屏横向轻扫 = 切换（触屏横向拖拽浏览为参考站决策）；
+    - 气泡光标：指针处圆点，悬停可点元素放大为细环（参考站签名交互，精确跟随不滞后）；
+    - 焦点环 :focus-visible 统一、aria-live 播报当前武器；
+    - 加载策略：单模型 JSONP 按需加载、邻位预取、LRU 内存上限、自适应 DPR
+      （长帧逐步降档，静止 250ms 后恢复）、标签页隐藏暂停；
+    - prefers-reduced-motion：过渡直接落位。
+  数据源 /mio/武器/建模数据/manifest.js（scripts/build-weapon-page-data.mjs 生成，
+  编号绑定见 scripts/config/weapon-keep.mjs）。
 -->
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* 纯色扁平（站务指定：无渐变/无投影/无emoji），全站微软雅黑 */
-:root { color-scheme: dark; }
+/* 米白纸感纯色扁平（站务指定：无渐变装饰/无投影/无emoji） */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/dm-mono-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/dm-mono-500.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #ebe3d4;
+  --ink: #191914;
+  --ink-dim: #6f6a5e;
+  --hairline: rgba(25, 25, 20, 0.16);
+  --band: 76px;
+  --serif: 'Instrument Serif', 'Microsoft YaHei', 微软雅黑, serif;
+  --sans: 'DM Sans', 'Microsoft YaHei', 微软雅黑, sans-serif;
+  --mono: 'DM Mono', Consolas, monospace;
+}
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
   height: 100%;
-  background: #0e0f11;
-  color: #dfe1e5;
-  font-family: "Microsoft YaHei", 微软雅黑, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
   overflow: hidden;
   user-select: none;
 }
+html.bub, html.bub * { cursor: none !important; }
+
 #stage3d {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  cursor: grab;
   touch-action: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
-#stage3d:active { cursor: grabbing; }
-#stage3d.hidden { display: none; }
+#stage3d.reveal { opacity: 1; }
+
 /* 无模型武器：封面图占位居中 */
 #coverwrap {
   position: fixed;
-  inset: 0;
+  inset: var(--band) 0;
   display: none;
   align-items: center;
   justify-content: center;
@@ -51,102 +102,168 @@ html, body {
 #coverwrap.show { display: flex; }
 #coverwrap img { max-width: 44%; max-height: 58%; object-fit: contain; }
 
-/* 顶部栏：品牌 + 链接（对照参考站 Discography / About / GitHub） */
+/* 模型加载指示：发丝环（参考站加载屏同款样式，环形顺时针） */
+#loadring {
+  position: fixed;
+  left: 50%; top: 50%;
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;
+  display: none;
+}
+#loadring.show { display: block; }
+#loadring circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 26 57;
+  transform-origin: 50% 50%;
+  animation: ring 0.9s linear infinite;
+}
+@keyframes ring { to { transform: rotate(360deg); } }
+
+/* 顶栏：词标 + 链接（词标为纯文本，点击无动作——参考站决策） */
 header.bar {
   position: fixed;
   top: 0; left: 0; right: 0;
+  height: var(--band);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 26px;
-  font-size: 14px;
+  padding: 0 26px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  z-index: 5;
 }
-header.bar .brand { color: #dfe1e5; text-decoration: none; letter-spacing: 1px; }
-header.bar nav { display: flex; gap: 22px; }
-header.bar a { color: #8b909a; text-decoration: none; }
-header.bar a:hover { color: #ffffff; }
-
-/* 中央叠加层 */
-main.overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  pointer-events: none;
-  text-align: center;
-}
-main.overlay > * { pointer-events: none; }
-main.overlay a, main.overlay button { pointer-events: auto; }
-
-.counter {
-  font-family: Consolas, monospace;
+header.bar .brand {
+  font-family: var(--sans);
   font-size: 13px;
-  color: #6d727b;
+  font-weight: 500;
   letter-spacing: 2px;
+  color: var(--ink);
 }
-.skinrow {
-  font-size: 13px;
-  display: none;
-  gap: 14px;
-  align-items: baseline;
+header.bar nav a {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.18s ease;
 }
-.skinrow.show { display: flex; }
-.skinrow .label { color: #6d727b; }
-.skinrow button {
-  font-family: inherit;
-  font-size: 13px;
+header.bar nav a:hover { color: var(--ink); }
+
+/* 底栏：左右箭头 | 题注（类别斜体 + 武器名衬线大字） | 编号 + 档案链接 */
+footer.bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--band);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 26px;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper);
+  z-index: 5;
+}
+.arrows { display: flex; gap: 6px; }
+.arrow {
+  font-family: var(--serif);
   background: none;
   border: none;
-  padding: 0;
-  color: #8b909a;
-  cursor: pointer;
+  color: var(--ink-dim);
+  font-size: 26px;
+  line-height: 1;
+  padding: 8px 12px;
+  transition: color 0.18s ease;
 }
-.skinrow button.on { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
-.skinrow button:hover { color: #ffffff; }
+.arrow:hover { color: var(--ink); }
 
-.title-row {
+.caption {
+  text-align: center;
+  min-width: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.caption.out { opacity: 0; transform: translateY(6px); transition: none; }
+.caption .kind {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.caption h1 {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caption h1 a { color: inherit; text-decoration: none; }
+
+.side-right {
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
-.arrow {
-  font-family: inherit;
-  background: none;
-  border: none;
-  color: #6d727b;
-  font-size: 30px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 6px 10px;
+.num { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--ink-dim); }
+.arch {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.18s ease;
 }
-.arrow:hover { color: #ffffff; }
-.title-block .meta {
-  font-size: 14px;
-  color: #8b909a;
-  letter-spacing: 1px;
+.arch:hover { color: var(--ink); }
+.arch[hidden] { display: none; }
+
+/* 焦点环与读屏 */
+a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-.title-block h1 {
-  margin: 6px 0 0;
-  font-size: 30px;
-  font-weight: 600;
-  color: #f2f3f5;
-  letter-spacing: 1px;
+
+/* 气泡光标：圆点精确跟随，可点元素上放大为细环（参考站决策：不用滞后跟随） */
+#bub {
+  position: fixed;
+  left: 0; top: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid transparent;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.16s ease, height 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  opacity: 0;
+  z-index: 50;
 }
-.actions { font-size: 14px; display: flex; gap: 20px; }
-.actions a { color: #8b909a; text-decoration: none; }
-.actions a:hover { color: #ffffff; }
-.status {
-  font-size: 12px;
-  color: #5c616b;
-  min-height: 18px;
+#bub.on { opacity: 1; }
+#bub.hot { width: 34px; height: 34px; background: transparent; border-color: var(--ink); }
+
+@media (max-width: 650px) {
+  :root { --band: 64px; }
+  header.bar { padding: 0 16px; }
+  footer.bar { padding: 0 16px; }
+  .caption h1 { font-size: 28px; }
+  .arrow { font-size: 22px; padding: 8px 8px; }
+  header.bar nav a, .arch { font-size: 15px; }
+  .side-right { gap: 14px; }
+  .num { display: none; }
+  #bub { display: none; }
 }
-@media (max-width: 720px) {
-  .title-block h1 { font-size: 20px; }
-  .title-row { gap: 12px; }
-  header.bar { padding: 14px 16px; }
+@media (prefers-reduced-motion: reduce) {
+  #stage3d { transition: none; }
+  .caption { transition: none; }
 }
 </style>
 </head>
@@ -154,28 +271,30 @@ main.overlay a, main.overlay button { pointer-events: auto; }
 
 <canvas id="stage3d"></canvas>
 <div id="coverwrap"><img id="cover" alt=""></div>
+<svg id="loadring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/></svg>
 
 <header class="bar">
-  <a class="brand" href="/">RXSEND MIO WIKI</a>
-  <nav>
-    <a href="/weapons/archive">武器档案库</a>
-  </nav>
+  <span class="brand">RXSEND MIO</span>
+  <nav><a href="/weapons/archive">武器档案库</a></nav>
 </header>
 
-<main class="overlay">
-  <div class="counter" id="counter"></div>
-  <div class="skinrow" id="skinrow"><span class="label">皮肤</span></div>
-  <div class="title-row">
-    <button type="button" class="arrow" id="prev" aria-label="上一件">←</button>
-    <div class="title-block">
-      <div class="meta" id="meta"></div>
-      <h1 class="title" id="title"></h1>
-    </div>
-    <button type="button" class="arrow" id="next" aria-label="下一件">→</button>
+<footer class="bar">
+  <div class="arrows">
+    <button type="button" class="arrow" id="prev" aria-label="上一件">&#8249;</button>
+    <button type="button" class="arrow" id="next" aria-label="下一件">&#8250;</button>
   </div>
-  <div class="actions"><a id="archlink" hidden>武器档案</a></div>
-  <div class="status" id="status"></div>
-</main>
+  <div class="caption" id="caption">
+    <div class="kind" id="meta"></div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="side-right">
+    <span class="num" id="num"></span>
+    <a class="arch" id="archlink" hidden>武器档案</a>
+  </div>
+</footer>
+
+<div class="sr" aria-live="polite" id="live"></div>
+<div id="bub"></div>
 
 <script>window.WEAPON_GLB = window.WEAPON_GLB || {};</script>
 <script>
@@ -184,19 +303,33 @@ main.overlay a, main.overlay button { pointer-events: auto; }
   /* ---------------- 常量 ---------------- */
   const DATA_URL = '/mio/武器/建模数据/manifest.js';
   const MODEL_URL = '/mio/武器/建模数据/models/';
-  const GLB_CACHE_MAX = 6; // 内存保留的已加载模型数据上限（LRU）
+  const GLB_CACHE_MAX = 6;      // 内存保留的已加载模型数据上限（LRU）
+  const SWAP_MS = 180;          // 题注退场时长（进场由 smootherstep 接管）
+  const VIEW_BUSY_MS = 420;     // 视图切换期间封锁输入（参考站 viewBusy）
+  const SETTLE_MS = 650;        // 模型落位动画时长（一次性，静止即停）
+  const EASE_K = 1;             // smootherstep 强度（参考站 bookletEase 默认）
+
+  const smootherstep = (t) => {
+    const x = Math.min(1, Math.max(0, t));
+    const s = x * x * x * (x * (x * 6 - 15) + 10);
+    return x + (s - x) * EASE_K;
+  };
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(pointer: fine)').matches;
 
   /* ---------------- 状态 ---------------- */
   let weapons = [];
   let curIdx = 0;
-  let skinIdx = 0;
   let loadToken = 0;
+  let busyUntil = 0;
+  let revealDone = false;
   const glbOrder = []; // LRU 淘汰顺序
 
   const $ = (id) => document.getElementById(id);
-  const elCounter = $('counter'), elSkinRow = $('skinrow'), elMeta = $('meta'),
-        elTitle = $('title'), elArch = $('archlink'), elStatus = $('status'),
-        elCoverWrap = $('coverwrap'), elCover = $('cover'), cv = $('stage3d');
+  const elMeta = $('meta'), elTitle = $('title'), elCaption = $('caption'),
+        elArch = $('archlink'), elNum = $('num'), elLive = $('live'),
+        elCoverWrap = $('coverwrap'), elCover = $('cover'),
+        elRing = $('loadring'), elBub = $('bub'), cv = $('stage3d');
 
   /* ---------------- 数据加载 ---------------- */
   function injectScript(src) {
@@ -212,40 +345,75 @@ main.overlay a, main.overlay button { pointer-events: auto; }
     const data = window.WEAPON_PAGE_DATA;
     if (!data?.weapons?.length) throw new Error('清单为空');
     weapons = data.weapons;
+    // 哈希路由直达：#/武器名；未知哈希回落第一件
+    const want = decodeURIComponent(location.hash.slice(1));
+    const hit = weapons.findIndex((w) => w.name === want);
+    curIdx = hit >= 0 ? hit : 0;
     engineInit();
-    render();
-  }).catch(() => { elStatus.textContent = '图鉴数据加载失败，请刷新重试'; });
+    bindChrome();
+    bindBubble();
+    apply(weapons[curIdx], { mode: 'intro', dir: 0 });
+  }).catch(() => { elMeta.textContent = '图鉴数据加载失败，请刷新重试'; });
 
-  /* ---------------- 切换与皮肤 ---------------- */
+  /* ---------------- 路由与切换 ---------------- */
+  // 浏览切换替换历史条目（参考站决策）；hashchange（回退/直达）按索引差定向过渡
   function step(dir) {
     const n = weapons.length;
-    if (!n) return;
-    curIdx = (curIdx + dir + n) % n;
-    skinIdx = 0;
-    render();
+    if (!n || performance.now() < busyUntil) return;
+    const next = (curIdx + dir + n) % n;
+    if (next === curIdx) return;
+    busyUntil = performance.now() + VIEW_BUSY_MS;
+    curIdx = next;
+    history.replaceState(null, '', '#' + encodeURIComponent(weapons[curIdx].name));
+    apply(weapons[curIdx], { mode: 'slide', dir });
   }
-  function pickSkin(i) { skinIdx = i; render(); }
+  function jumpTo(i) {
+    if (performance.now() < busyUntil || i === curIdx) return;
+    busyUntil = performance.now() + VIEW_BUSY_MS;
+    const far = Math.abs(i - curIdx) > 1;
+    curIdx = i;
+    history.replaceState(null, '', '#' + encodeURIComponent(weapons[curIdx].name));
+    apply(weapons[curIdx], { mode: far ? 'fade' : 'slide', dir: Math.sign(i - curIdx) });
+  }
+  window.addEventListener('hashchange', () => {
+    const want = decodeURIComponent(location.hash.slice(1));
+    const i = weapons.findIndex((w) => w.name === want);
+    if (i >= 0 && i !== curIdx) jumpTo(i);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'Home') jumpTo(0);
+    else if (e.key === 'End') jumpTo(weapons.length - 1);
+  });
 
-  function render() {
-    const w = weapons[curIdx] ?? { skins: [] };
-    const n = String(weapons.length).padStart(3, '0');
-    elCounter.textContent = String(curIdx + 1).padStart(3, '0') + ' / ' + n;
-    elMeta.textContent = w.kind || '武器';
-    elTitle.textContent = w.title;
-    if (w.link) { elArch.hidden = false; elArch.href = w.link; } else elArch.hidden = true;
-    // 皮肤行（一对多模型保留为不同皮肤）
-    elSkinRow.classList.toggle('show', w.skins.length > 1);
-    elSkinRow.querySelectorAll('button').forEach((b) => b.remove());
-    (w.skins || []).forEach((s, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = s.label;
-      b.title = s.tip;
-      if (i === skinIdx) b.className = 'on';
-      b.addEventListener('click', () => pickSkin(i));
-      elSkinRow.appendChild(b);
-    });
-    loadCurrent(w);
+  function apply(w, { mode, dir }) {
+    const swap = () => {
+      elMeta.textContent = w.kind || '武器';
+      elNum.textContent = w.num != null ? '编号 ' + String(w.num).padStart(4, '0') : '';
+      elTitle.textContent = '';
+      if (w.link) {
+        const a = document.createElement('a');
+        a.href = w.link; a.textContent = w.title;
+        elTitle.appendChild(a);
+      } else {
+        elTitle.textContent = w.title;
+      }
+      if (w.link) { elArch.hidden = false; elArch.href = w.link; } else elArch.hidden = true;
+      document.title = '武器 · ' + w.title + ' · RXSEND MIO Wiki';
+      elLive.textContent = '第 ' + (curIdx + 1) + ' 件：' + w.title;
+    };
+    // 过渡：相邻方向性滑动（退场立即、进场由模型落位动画接管），直达/远距淡入
+    if (REDUCED || mode === 'intro') {
+      swap();
+    } else if (mode === 'slide') {
+      elCaption.classList.add('out');
+      setTimeout(() => { swap(); elCaption.classList.remove('out'); }, SWAP_MS);
+    } else {
+      elCaption.style.opacity = '0';
+      setTimeout(() => { swap(); elCaption.style.opacity = '1'; }, 120);
+    }
+    loadCurrent(w, mode, dir);
   }
 
   /* ---------------- JSONP 按需加载（LRU + 邻位预取） ---------------- */
@@ -273,30 +441,34 @@ main.overlay a, main.overlay button { pointer-events: auto; }
       document.head.appendChild(s);
     });
   }
-  async function loadCurrent(w) {
-    const sk = (w.skins || [])[skinIdx];
+  async function loadCurrent(w, mode, dir) {
+    const sk = (w.skins || [])[0];
     const token = ++loadToken;
-    elStatus.textContent = '';
     if (!sk) {
       // 清单内无 3D 模型的武器：封面占位
       engineClear();
+      elRing.classList.remove('show');
       elCoverWrap.classList.toggle('show', !!w.cover);
       if (w.cover) elCover.src = w.cover;
-      elStatus.textContent = w.cover ? '该武器暂未收录 3D 模型数据' : '该武器暂未收录 3D 模型数据与封面';
       return;
     }
     elCoverWrap.classList.remove('show');
-    elStatus.textContent = '模型载入中';
+    elRing.classList.add('show');
     try {
       evictFar(sk.key);
       await loadGlb(sk.key);
       if (token !== loadToken) return;
-      engineLoad(window.WEAPON_GLB[sk.key], sk);
-      elStatus.textContent = '';
+      elRing.classList.remove('show');
+      engineLoad(window.WEAPON_GLB[sk.key], mode, dir);
+      if (!revealDone) {
+        revealDone = true;
+        cv.classList.add('reveal');
+      }
       schedulePrefetch();
     } catch {
       if (token !== loadToken) return;
-      elStatus.textContent = '模型加载失败，请重试或切换其他武器';
+      elRing.classList.remove('show');
+      elMeta.textContent = '模型加载失败，请重试或切换其他武器';
       engineClear();
     }
   }
@@ -313,13 +485,17 @@ main.overlay a, main.overlay button { pointer-events: auto; }
   }
 
   /* ---------------- WebGL 引擎（零依赖轻量 GLB 管线） ---------------- */
-  let gl = null, loc = {}, gpuPrims = [], gridVbo = null, gridCount = 0, curBounds = null;
-  let rafId = 0, running = false, lastFrame = 0, curSkinRef = null;
+  let gl = null, loc = {}, gpuPrims = [], shadowVbo = null, shadowCount = 0, curBounds = null;
+  let running = false, rafId = 0, lastFrame = 0;
+  let dprScale = 1, slowFrames = 0, dprRestoreTimer = 0;
   const cam = { az: Math.PI * 0.5, el: Math.PI * 0.26, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
-  const float = { az: 0, tiltX: 0, tiltY: 0, hoverX: 0, hoverY: 0, dragging: false };
+  // settle：落位动画（方向性入场）；tilt：悬停倾斜；drag：检视旋转
+  const settle = { active: false, t0: 0, dir: 0 };
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  const drag = { on: false };
 
   const VS = 'attribute vec3 aPos;attribute vec3 aNormal;attribute vec2 aUV;uniform mat4 uMVP;varying vec3 vNormal;varying vec2 vUV;\nvoid main(){vNormal=aNormal;vUV=aUV;gl_Position=uMVP*vec4(aPos,1.0);}';
-  const FS = 'precision mediump float;varying vec3 vNormal;varying vec2 vUV;uniform sampler2D uTex;uniform float uUseTex;uniform vec3 uColor;uniform float uUnlit;\nvoid main(){vec3 base=uColor;if(uUseTex>0.5){vec4 t=texture2D(uTex,vUV);base=t.rgb;base=pow(base,vec3(0.72));}\nif(uUnlit>0.5){gl_FragColor=vec4(base,1.0);return;}\nvec3 n=normalize(vNormal);float diff=max(dot(n,normalize(vec3(0.35,-0.5,0.8))),0.0);diff=diff*0.5+0.5;float shade=0.84+0.16*diff;gl_FragColor=vec4(base*shade,1.0);}';
+  const FS = 'precision mediump float;varying vec3 vNormal;varying vec2 vUV;uniform sampler2D uTex;uniform float uUseTex;uniform vec3 uColor;uniform float uUnlit;uniform float uAlpha;\nvoid main(){vec3 base=uColor;if(uUseTex>0.5){vec4 t=texture2D(uTex,vUV);base=t.rgb;base=pow(base,vec3(0.72));}\nfloat shade=0.84+0.16*(max(dot(normalize(vNormal),normalize(vec3(0.35,-0.5,0.8))),0.0)*0.5+0.5);\nvec3 c=uUnlit>0.5?base:base*shade;\ngl_FragColor=vec4(c,uAlpha);}';
 
   const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -353,8 +529,10 @@ main.overlay a, main.overlay button { pointer-events: auto; }
 
   function engineInit() {
     gl = cv.getContext('webgl', { antialias: true });
-    if (!gl) { elStatus.textContent = '浏览器不支持 WebGL，已降级为封面展示'; return; }
+    if (!gl) { elMeta.textContent = '浏览器不支持 WebGL，已降级为封面展示'; return; }
     gl.getExtension('OES_element_index_uint');
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     const compile = (type, src) => {
       const s = gl.createShader(type);
       gl.shaderSource(s, src); gl.compileShader(s);
@@ -376,14 +554,12 @@ main.overlay a, main.overlay button { pointer-events: auto; }
       uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
       uColor: gl.getUniformLocation(prog, 'uColor'),
       uUnlit: gl.getUniformLocation(prog, 'uUnlit'),
+      uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
     };
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
     gl.cullFace(gl.BACK);
     bindInteractions();
-    running = true;
-    lastFrame = performance.now();
-    rafId = requestAnimationFrame(tick);
   }
   function engineDestroy() {
     running = false;
@@ -394,16 +570,21 @@ main.overlay a, main.overlay button { pointer-events: auto; }
   function engineClear() {
     for (const m of gpuPrims) { gl?.deleteBuffer(m.vbo); gl?.deleteBuffer(m.ibo); }
     gpuPrims = [];
-    if (gridVbo && gl) { gl.deleteBuffer(gridVbo); gridVbo = null; }
-    curBounds = null; curSkinRef = null;
+    if (shadowVbo && gl) { gl.deleteBuffer(shadowVbo); shadowVbo = null; }
+    curBounds = null;
   }
-  function engineLoad(b64, sk) {
+  function engineLoad(b64, mode, dir) {
     if (!gl) return;
     let glb;
-    try { glb = parseGLB(base64ToBytes(b64)); } catch { elStatus.textContent = '模型数据解析失败'; return; }
+    try { glb = parseGLB(base64ToBytes(b64)); } catch { elMeta.textContent = '模型数据解析失败'; return; }
     engineClear();
-    curSkinRef = sk;
     uploadGLB(glb);
+    // 落位动画：方向性入场（相邻切换自切换方向旋入，直达/淡入自正面微推近），
+    // quintic smootherstep 一次缓动落位，落位后渲染循环静止即停
+    settle.active = !REDUCED;
+    settle.t0 = performance.now();
+    settle.dir = mode === 'fade' ? 0 : dir;
+    needFrame();
   }
 
   function base64ToBytes(b64) {
@@ -530,30 +711,31 @@ main.overlay a, main.overlay button { pointer-events: auto; }
         gl.generateMipmap(gl.TEXTURE_2D);
         m.ready = true;
         URL.revokeObjectURL(url);
+        needFrame();
       };
       img.onerror = () => URL.revokeObjectURL(url);
       img.src = url;
     }
-    buildGrid();
+    buildShadow();
     fitCamera();
   }
 
-  function buildGrid() {
+  // 接触阴影：模型正下方椭圆软影（纯色扁平，径向衰减，无网格地面）
+  function buildShadow() {
     const min = curBounds.min, max = curBounds.max;
-    const size = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) || 1;
-    const step = Math.pow(10, Math.floor(Math.log10(size / 2)));
-    const z = min[2] - size * 0.08;
-    const ext = Math.max(max[0] - min[0], max[1] - min[1]) * 1.6 + step * 4;
     const cx = (min[0] + max[0]) / 2, cy = (min[1] + max[1]) / 2;
-    const g = [0.22, 0.22, 0.24];
-    const verts = [];
-    for (let d = -ext; d <= ext + 0.001; d += step) {
-      verts.push(cx + d, cy - ext, z, ...g, cx + d, cy + ext, z, ...g);
-      verts.push(cx - ext, cy + d, z, ...g, cx + ext, cy + d, z, ...g);
+    const rx = (max[0] - min[0]) * 0.46 + 0.08, ry = (max[1] - min[1]) * 0.46 + 0.08;
+    const z = min[2] - 0.012;
+    const SEG = 36;
+    const verts = [cx, cy, z, 0, 0, 0, 0, 0];
+    for (let i = 0; i <= SEG; i++) {
+      const a = (i / SEG) * Math.PI * 2;
+      const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
+      verts.push(x, y, z, Math.cos(a), Math.sin(a), 0, 0, 0);
     }
-    gridCount = verts.length / 6;
-    gridVbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, gridVbo);
+    shadowCount = SEG + 2;
+    shadowVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
   }
 
@@ -567,7 +749,7 @@ main.overlay a, main.overlay button { pointer-events: auto; }
   }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // DPR 上限：高倍屏渲染开销减半
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * dprScale; // DPR 上限 + 长帧自适应降档
     const w = cv.clientWidth, h = cv.clientHeight;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
       cv.width = Math.round(w * dpr);
@@ -576,31 +758,47 @@ main.overlay a, main.overlay button { pointer-events: auto; }
     gl.viewport(0, 0, cv.width, cv.height);
   }
 
-  function renderFrame() {
+  function renderFrame(dt) {
     resize();
-    gl.clearColor(0.055, 0.059, 0.067, 1);
+    gl.clearColor(0.922, 0.890, 0.831, 1); // 米白纸底
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!gpuPrims.length && !gridVbo) return;
+    if (!gpuPrims.length) return;
+    // 落位动画进度：az 与 dist 的一次性 smootherstep 收敛
+    let azOff = 0, distMul = 1;
+    if (settle.active) {
+      const t = (performance.now() - settle.t0) / SETTLE_MS;
+      if (t >= 1) settle.active = false;
+      else {
+        const k = 1 - smootherstep(t);
+        azOff = settle.dir * 0.32 * k;
+        distMul = 1 + 0.07 * k;
+      }
+    }
     const eye = [
-      cam.target[0] + cam.dist * Math.cos(cam.el + float.tiltY) * Math.cos(cam.az + float.az + float.tiltX),
-      cam.target[1] + cam.dist * Math.cos(cam.el + float.tiltY) * Math.sin(cam.az + float.az + float.tiltX),
-      cam.target[2] + cam.dist * Math.sin(cam.el + float.tiltY),
+      cam.target[0] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.cos(cam.az + tilt.x + azOff),
+      cam.target[1] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.sin(cam.az + tilt.x + azOff),
+      cam.target[2] + cam.dist * distMul * Math.sin(cam.el + tilt.y),
     ];
     const proj = mat4Perspective(Math.PI / 5, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
     const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
     gl.uniformMatrix4fv(loc.uMVP, false, mat4Mul(proj, view));
-    gl.uniform1f(loc.uUnlit, 1);
-    if (gridVbo) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, gridVbo);
-      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 24, 0);
-      gl.disableVertexAttribArray(loc.aNormal);
-      gl.disableVertexAttribArray(loc.aUV);
-      gl.vertexAttrib3f(loc.aNormal, 0, 0, 1);
-      gl.vertexAttrib2f(loc.aUV, 0, 0);
+    // 接触阴影（先画，关闭深度写入，避免参与深度排序）
+    if (shadowVbo) {
+      gl.depthMask(false);
+      gl.uniform1f(loc.uUnlit, 1);
+      gl.uniform1f(loc.uUseTex, 0);
+      gl.uniform1f(loc.uAlpha, 0.14);
+      gl.uniform3f(loc.uColor, 0.06, 0.06, 0.05);
+      gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
       gl.enableVertexAttribArray(loc.aPos);
-      gl.drawArrays(gl.LINES, 0, gridCount);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 32, 0);
+      gl.enableVertexAttribArray(loc.aUV);
+      gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
+      gl.disableVertexAttribArray(loc.aNormal);
+      gl.vertexAttrib3f(loc.aNormal, 0, 0, 1);
+      gl.drawArrays(gl.TRIANGLE_FAN, 0, shadowCount);
+      gl.depthMask(true);
     }
-    gl.uniform1f(loc.uUnlit, 0);
     for (const p of gpuPrims) {
       gl.bindBuffer(gl.ARRAY_BUFFER, p.vbo);
       gl.enableVertexAttribArray(loc.aPos);
@@ -610,6 +808,7 @@ main.overlay a, main.overlay button { pointer-events: auto; }
       gl.enableVertexAttribArray(loc.aUV);
       gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ibo);
+      gl.uniform1f(loc.uAlpha, 1);
       gl.uniform1f(loc.uUseTex, p.mat.ready ? 1 : 0);
       gl.uniform3f(loc.uColor, p.mat.color[0], p.mat.color[1], p.mat.color[2]);
       if (p.mat.ready) {
@@ -623,21 +822,32 @@ main.overlay a, main.overlay button { pointer-events: auto; }
     gl.enable(gl.CULL_FACE);
   }
 
-  // 帧循环：自转 + 视差缓动（悬浮显示），页面隐藏时整体暂停
+  /* ---------------- 按需渲染循环（静止即停，参考站帧预算决策） ---------------- */
+  function motionPending() {
+    return settle.active || drag.on || Math.abs(tilt.x - tilt.tx) > 0.0004 || Math.abs(tilt.y - tilt.ty) > 0.0004;
+  }
   function tick(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    const dt = Math.min(0.05, (now - lastFrame) / 1000); // 单帧步进上限 50ms：卡顿减速而非跳变
     lastFrame = now;
-    if (!float.dragging) float.az += dt * 0.45;
     const ease = 1 - Math.exp(-dt * 6);
-    float.tiltX += (float.hoverX - float.tiltX) * ease;
-    float.tiltY += (float.hoverY - float.tiltY) * ease;
-    renderFrame();
-    rafId = requestAnimationFrame(tick);
+    tilt.x += (tilt.tx - tilt.x) * ease;
+    tilt.y += (tilt.ty - tilt.y) * ease;
+    renderFrame(dt);
+    // 自适应 DPR：长帧累计降档，静止后恢复
+    if (dt > 0.024) slowFrames++; else slowFrames = Math.max(0, slowFrames - 2);
+    if (slowFrames > 40) { dprScale = Math.max(0.7, dprScale - 0.12); slowFrames = 0; }
+    if (motionPending()) rafId = requestAnimationFrame(tick);
+    else {
+      running = false;
+      clearTimeout(dprRestoreTimer);
+      dprRestoreTimer = setTimeout(() => {
+        if (!running && dprScale < 1) { dprScale = 1; slowFrames = 0; needFrame(); }
+      }, 400);
+    }
   }
-  function pauseLoop() { running = false; cancelAnimationFrame(rafId); }
-  function resumeLoop() {
-    if (running || !gl) return;
+  function needFrame() {
+    if (running || !gl || document.hidden) return;
     running = true;
     lastFrame = performance.now();
     rafId = requestAnimationFrame(tick);
@@ -645,61 +855,106 @@ main.overlay a, main.overlay button { pointer-events: auto; }
 
   /* ---------------- 交互 ---------------- */
   function bindInteractions() {
-    let lastX = 0, lastY = 0, pinchDist = 0, touchStartX = 0;
-    cv.addEventListener('mousedown', (e) => { float.dragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener('mouseup', () => { float.dragging = false; });
+    let lastX = 0, lastY = 0, pinchDist = 0;
+    let touchT0 = 0, touchX0 = 0, touchY0 = 0, touchRotated = false;
+    cv.addEventListener('mousedown', (e) => { drag.on = true; lastX = e.clientX; lastY = e.clientY; needFrame(); });
+    window.addEventListener('mouseup', () => { drag.on = false; needFrame(); });
     window.addEventListener('mousemove', (e) => {
-      if (float.dragging) {
+      if (drag.on) {
         cam.az -= (e.clientX - lastX) * 0.008;
         cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (e.clientY - lastY) * 0.008));
         lastX = e.clientX; lastY = e.clientY;
-      } else {
-        // 视差：指针在视口内的相对位置决定倾斜目标（悬出回正）
-        float.hoverX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-        float.hoverY = (e.clientY / window.innerHeight - 0.5) * -0.3;
+        needFrame();
+      } else if (FINE) {
+        // 悬停倾斜（gallery hover tilt）：指针相对位置决定倾斜目标，幅度克制
+        tilt.tx = (e.clientX / window.innerWidth - 0.5) * 0.34;
+        tilt.ty = (e.clientY / window.innerHeight - 0.5) * -0.2;
+        needFrame();
       }
     });
-    cv.addEventListener('mouseleave', () => { float.hoverX = 0; float.hoverY = 0; });
+    cv.addEventListener('mouseleave', () => { tilt.tx = 0; tilt.ty = 0; needFrame(); });
+    // 滚轮 = 切换（参考站决策）；Ctrl/⌘+滚轮 = 缩放检视
+    let wheelAt = 0;
     cv.addEventListener('wheel', (e) => {
       e.preventDefault();
-      cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * Math.exp(e.deltaY * 0.0012)));
+      if (e.ctrlKey || e.metaKey) {
+        cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * Math.exp(e.deltaY * 0.0012)));
+        needFrame();
+        return;
+      }
+      const now = performance.now();
+      if (now < wheelAt || now - wheelAt < 160) return;
+      if (Math.abs(e.deltaY) < 4 && Math.abs(e.deltaX) < 4) return;
+      wheelAt = now + 160;
+      step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
     }, { passive: false });
     cv.addEventListener('dblclick', () => {
       cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
       cam.dist = cam.dist0; cam.target = cam.target0.slice();
+      needFrame();
     });
     cv.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) { lastX = touchStartX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
-      else if (e.touches.length === 2) pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (e.touches.length === 1) {
+        lastX = touchX0 = e.touches[0].clientX;
+        lastY = touchY0 = e.touches[0].clientY;
+        touchT0 = performance.now();
+        touchRotated = false;
+      } else if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
     }, { passive: true });
     cv.addEventListener('touchmove', (e) => {
       e.preventDefault();
       if (e.touches.length === 1) {
         const t = e.touches[0];
-        cam.az -= (t.clientX - lastX) * 0.008;
-        cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (t.clientY - lastY) * 0.008));
+        const dx = t.clientX - touchX0, dy = t.clientY - touchY0;
+        // 触屏横向轻扫 = 切换（参考站决策：横向触摸拖拽用于浏览）；
+        // 快速横向位移确立后本次触摸不再旋转
+        if (!touchRotated && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6
+            && performance.now() - touchT0 < 400) {
+          step(dx > 0 ? -1 : 1);
+          touchRotated = true;
+          return;
+        }
+        if (!touchRotated) {
+          cam.az -= (t.clientX - lastX) * 0.008;
+          cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (t.clientY - lastY) * 0.008));
+          needFrame();
+        }
         lastX = t.clientX; lastY = t.clientY;
       } else if (e.touches.length === 2 && pinchDist > 0) {
         const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
         cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * pinchDist / d));
         pinchDist = d;
+        needFrame();
       }
     }, { passive: false });
-    cv.addEventListener('touchend', (e) => {
-      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
-      if (Math.abs(dx) > 60) step(dx > 0 ? -1 : 1);
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'ArrowRight') step(1);
-    });
-    document.addEventListener('visibilitychange', () => (document.hidden ? pauseLoop() : resumeLoop()));
-    window.addEventListener('resize', () => { if (running) renderFrame(); });
+    document.addEventListener('visibilitychange', () => (document.hidden ? (running = false, cancelAnimationFrame(rafId)) : needFrame()));
+    window.addEventListener('resize', () => needFrame());
     window.addEventListener('pagehide', engineDestroy);
   }
 
-  $('prev').addEventListener('click', () => step(-1));
-  $('next').addEventListener('click', () => step(1));
+  /* ---------------- 页面控件 ---------------- */
+  function bindChrome() {
+    $('prev').addEventListener('click', () => step(-1));
+    $('next').addEventListener('click', () => step(1));
+  }
+
+  /* ---------------- 气泡光标（参考站签名交互：精确跟随，可点元素放大） ---------------- */
+  function bindBubble() {
+    if (!FINE || matchMedia('(hover: none)').matches) return;
+    document.documentElement.classList.add('bub');
+    window.addEventListener('mousemove', (e) => {
+      elBub.style.left = e.clientX + 'px';
+      elBub.style.top = e.clientY + 'px';
+      elBub.classList.add('on');
+      elBub.classList.toggle('hot', !!(e.target instanceof Element && e.target.closest('a, button')));
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => elBub.classList.remove('on'));
+    document.addEventListener('mouseleave', (e) => {
+      if (!e.relatedTarget) elBub.classList.remove('on');
+    });
+  }
 })();
 </script>
 </body>

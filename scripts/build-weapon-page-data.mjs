@@ -72,6 +72,7 @@ for (const row of WEAPON_ROWS) {
   weapons.push({
     id: album?.id ?? null,
     name: row.name,
+    num: row.n,
     title,
     kind: album?.kind ?? null,
     cover: album?.cover ? '/mio/武器/' + encodeURIComponent(album.cover.slice(3)) : iconOf(row.name),
