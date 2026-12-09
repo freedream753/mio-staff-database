@@ -195,8 +195,10 @@ for (const a of ADDONS) {
       let n = idMap.get(idKey);
       if (n == null) { n = ++idCounter; idMap.set(idKey, n); }
       const entry = { path: f.path, key, stem, addon: a.id, n };
-      if (!convertible && !reuseKey) {
-        // 站务指定：非武器插件整包不转换，但武器流水线已转换过的文件（如 Breach Client 内 fnf2000）例外复用
+      // 站务指定：非武器插件整包排除，但两类例外纳入转换——
+      // ① 武器流水线已转换过的文件（复用其 GLB）；② Breach Client（3431725973）内 rx_mio/ 以外的武器配件文件
+      const skip = !convertible && !reuseKey && (a.id !== '3431725973' || /rx_mio\//i.test(f.path));
+      if (skip) {
         entry.state = 'non-weapon';
         skipAddonN++;
       } else if (!vvd || !vtx) {
