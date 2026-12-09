@@ -493,6 +493,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   const cam = { az: Math.PI * 0.5, el: Math.PI * 0.26, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
   // settle：落位动画（方向性入场）；tilt：悬停倾斜；drag：检视旋转
   const settle = { active: false, t0: 0, dir: 0 };
+  let gateClosed = false; // 站务指定：揭示门禁未开时不渲染任何模型（几何已就位也禁画）
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   const drag = { on: false };
 
@@ -580,6 +581,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     let glb;
     try { glb = parseGLB(base64ToBytes(b64)); } catch { elMeta.textContent = '模型数据解析失败'; return Promise.resolve(); }
     engineClear();
+    gateClosed = true; // 站务指定：1s 加载动画期间画面上不出现任何模型
     // 入场动画即揭示门禁（站务指定）：几何上传 + 全部纹理解码就绪（6s 超时兜底，
     // 劣化网络下宁可晚些也不展示白膜）之前不渲染任何帧——用户只看到发丝加载环；
     // 门禁解除后才开始旋入/升起/推近的落位动画
@@ -592,6 +594,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       minWait,
     ]).then(() => {
       if (token !== loadToken || !gl) return;
+      gateClosed = false;
       settle.active = !REDUCED;
       settle.t0 = performance.now();
       settle.dir = mode === 'fade' ? 0 : dir;
@@ -777,7 +780,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     resize();
     gl.clearColor(0.922, 0.890, 0.831, 1); // 米白纸底
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!gpuPrims.length) return;
+    if (!gpuPrims.length || gateClosed) return;
     // 入场动画（站务指定设计）：一次连续运动完成「旋入正侧面 + 自阴影线上方升起 + 推近」，
     // 三属性共用同一条 quintic smootherstep 曲线（参考站规格：过渡只做一次缓动、
     // 属性间隔可重叠但整体是一个动作）；落位后静止即停
