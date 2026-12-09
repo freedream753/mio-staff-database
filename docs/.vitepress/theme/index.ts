@@ -13,6 +13,7 @@ import ResistanceGrid from './components/ResistanceGrid.vue';
 import ContributeLinks from './components/ContributeLinks.vue';
 import HomeHeroSearch from './components/HomeHeroSearch.vue';
 import PageFade from './components/PageFade.vue';
+import WeaponShowcase from './components/WeaponShowcase.vue';
 
 export default {
   extends: DefaultTheme,
@@ -29,7 +30,7 @@ export default {
         if (typeof document === 'undefined') return;
         document.documentElement.classList.toggle(
           'mio-no-toc',
-          p.startsWith('/items') || p.startsWith('/events')
+          p.startsWith('/items') || p.startsWith('/events') || p.startsWith('/weapons')
         );
       };
       watch(() => route.path, updateTocFlag, { immediate: true });
@@ -398,5 +399,6 @@ export default {
     app.component('StatGrid', StatGrid);
     app.component('ResistanceGrid', ResistanceGrid);
     app.component('HomeHeroSearch', HomeHeroSearch);
+    app.component('WeaponShowcase', WeaponShowcase);
   },
 };

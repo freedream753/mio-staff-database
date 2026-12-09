@@ -28,9 +28,9 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/咖啡.webp" alt="咖啡" width="256" height="256" loading="lazy" decoding="async"> | [咖啡](/items/#咖啡) |
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" width="256" height="256" loading="lazy" decoding="async"> | [苏打水](/items/#苏打水) |
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-| 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" width="256" height="256" loading="lazy" decoding="async"> | [M240B机枪](/items/#m240b机枪) |
+| 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" width="256" height="256" loading="lazy" decoding="async"> | [M240B机枪](/weapons/archive#m240b机枪) |
 |  |  | 或 |
-|  | <img class="legend" src="/mio/武器/m_134.webp" alt="M134机枪" width="256" height="256" loading="lazy" decoding="async"> | [M134（转轮机枪）](/items/#m134机枪) |
+|  | <img class="legend" src="/mio/武器/m_134.webp" alt="M134机枪" width="256" height="256" loading="lazy" decoding="async"> | [M134（转轮机枪）](/weapons/archive#m134机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" width="256" height="256" loading="lazy" decoding="async"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 注意事项

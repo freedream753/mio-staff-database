@@ -33,6 +33,7 @@ const OUT = {
   events: path.join(outRoot, 'events'),
   items: path.join(outRoot, 'items'),
   fivek: path.join(outRoot, '5k'),
+  weapons: path.join(outRoot, 'weapons'),
 };
 for (const d of Object.values(OUT)) fs.mkdirSync(d, { recursive: true });
 
@@ -256,6 +257,16 @@ const itemCats = [];
 // 过滤空分类（如「目录」）
 for (let i = itemCats.length - 1; i >= 0; i--) if (!itemCats[i].items.length) itemCats.splice(i, 1);
 
+/* 武器板块拆分（站务指定）：武器类物品从物品板块完全提取，独立为 /weapons/ 板块。
+   「投掷武器」为源文档从「消耗品与投掷物」拆出的新分类（6 件投掷武器）。
+   类目名单与源文档 H2 分类一一对应，新增武器分类需同步此清单 */
+const WEAPON_CATS = new Set([
+  '手枪', '冲锋枪', '步枪', '狙击与精确步枪', '机枪', '霰弹枪', '重武器', '特殊与专属武器', '投掷武器',
+]);
+const weaponCats = itemCats.filter((c) => WEAPON_CATS.has(c.name));
+const nonWeaponCats = itemCats.filter((c) => !WEAPON_CATS.has(c.name));
+const isWeaponCat = (name) => WEAPON_CATS.has(name);
+
 /* 事件索引：事件名 → { desc, slug }（站务指定：事件阵营页「事件「X」」同步介绍字段、
    事件档案引用指向事件档案库内该事件锚点）。
    事件名取表格首列：obsidian 链接取 #锚点（如 [[...#事件「脆弱的防线」|脆弱的防线]]），
@@ -304,8 +315,11 @@ const factionPathOf = (f) => is5KFaction(f)
   ? `/5k/${enc(sanitize(f.label))}`
   : `/factions/${enc(sanitize(f.label))}`;
 /* 物品统一跳转到物品一览页锚点（物品/事件采用单页长滚动布局），
-   锚点由 slugify(item.name) 生成，与 VitePress 渲染的标题 id 一致 */
-const itemPathOf = (it) => `/items/#${slugify(it.name)}`;
+   锚点由 slugify(item.name) 生成，与 VitePress 渲染的标题 id 一致；
+   武器条目（站务指定：武器板块独立）跳转武器档案库锚点 /weapons/archive#锚点 */
+const itemPathOf = (it, catName) => (catName && isWeaponCat(catName)
+  ? `/weapons/archive#${slugify(it.name)}`
+  : `/items/#${slugify(it.name)}`);
 
 const charIndex = new Map(), factionIndex = new Map(), itemIndex = new Map();
 /* 角色名 → 页面路径索引（first-wins，B5 固化）：重名角色写盘时依次加 -1/-2 后缀
@@ -326,6 +340,14 @@ for (const [name, slug] of itemIndex) {
   const key = name.replaceAll(' ', '').toLowerCase();
   if (!itemIndexLoose.has(key)) itemIndexLoose.set(key, slug);
 }
+/* 武器锚点集合（站务指定：武器板块独立）：convertLinks 按命中 slug 判定武器条目，
+   路由到武器档案库锚点 /weapons/archive#锚点，其余物品保持 /items/#锚点 */
+const weaponSlugs = new Set();
+for (const cat of weaponCats) for (const it of cat.items) {
+  weaponSlugs.add(slugify(it.name));
+  for (const sub of it.subs) weaponSlugs.add(slugify(sub));
+}
+const itemLinkOf = (slug) => (weaponSlugs.has(slug) ? `/weapons/archive#${slug}` : `/items/#${slug}`);
 
 /* 阵营关系表 #标签 引用（映射见 faction-tags.mjs）：与角色列表 tag 同款站内链接，
    保留 # 前缀；链接文字包一层 .faction-tag 供样式层渲染暗红圆底胶囊；
@@ -357,10 +379,10 @@ function convertLinks(text) {
       if (charIndex.has(anchor)) return `[${label}](${charIndex.get(anchor)})`;
       if (factionIndex.has(anchor)) return `[${label}](${factionIndex.get(anchor)})`;
       const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
-      if (slug) return `[${label}](/items/#${slug})`;
+      if (slug) return `[${label}](${itemLinkOf(slug)})`;
     } else if (docType === 'items') {
       const slug = itemIndex.get(anchor) ?? itemIndexLoose.get(anchor.replaceAll(' ', '').toLowerCase());
-      if (slug) return `[${label}](/items/#${slug})`;
+      if (slug) return `[${label}](${itemLinkOf(slug)})`;
     } else if (docType === 'events') {
       // 事件文档整体引用（如阵营页「事件档案」行）：指向事件档案库页
       return `[${label}](/events/)`;
@@ -897,7 +919,8 @@ function renderItemBody(it, card = false) {
 }
 
 function renderItem(it, cat) {
-  return ['---', `title: ${yamlStr(it.name)}`, `group: 物品`, `category: ${yamlStr(cat.name)}`, '---', '', `# ${it.name}`, '', renderItemBody(it)].join('\n');
+  // 武器条目（站务指定：武器板块独立）frontmatter group 标记为 武器
+  return ['---', `title: ${yamlStr(it.name)}`, `group: ${isWeaponCat(cat.name) ? '武器' : '物品'}`, `category: ${yamlStr(cat.name)}`, '---', '', `# ${it.name}`, '', renderItemBody(it)].join('\n');
 }
 
 // ---------------- 写盘 ----------------
@@ -970,17 +993,20 @@ for (const cat of eventCats) {
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, `${sanitize(cat.name)}.md`), renderEventCat(cat), 'utf8');
 }
-let nItems = 0;
+let nItems = 0, nWeapons = 0;
+// 物品写盘（站务指定：武器板块独立——武器类目写入 /weapons/，其余写入 /items/）
 for (const cat of itemCats) {
-  fs.mkdirSync(path.join(OUT.items, sanitize(cat.name)), { recursive: true });
+  const base = isWeaponCat(cat.name) ? OUT.weapons : OUT.items;
+  fs.mkdirSync(path.join(base, sanitize(cat.name)), { recursive: true });
   for (const it of cat.items) {
-    fs.writeFileSync(path.join(OUT.items, sanitize(cat.name), `${sanitize(it.name)}.md`), renderItem(it, cat), 'utf8');
-    nItems++;
+    fs.writeFileSync(path.join(base, sanitize(cat.name), `${sanitize(it.name)}.md`), renderItem(it, cat), 'utf8');
+    if (isWeaponCat(cat.name)) nWeapons++; else nItems++;
   }
-  const list = cat.items.map((it) => `- [${it.name}](${itemPathOf(it)})`).join('\n');
+  const list = cat.items.map((it) => `- [${it.name}](${itemPathOf(it, cat.name)})`).join('\n');
+  const grp = isWeaponCat(cat.name) ? '武器' : '物品';
   fs.writeFileSync(
-    path.join(OUT.items, `${sanitize(cat.name)}.md`),
-    `---\ntitle: 物品 · ${cat.name}\ngroup: 物品\n---\n\n# ${cat.name}\n\n共 ${cat.items.length} 件：\n\n${list}\n`,
+    path.join(base, `${sanitize(cat.name)}.md`),
+    `---\ntitle: ${grp} · ${cat.name}\ngroup: ${grp}\n---\n\n# ${cat.name}\n\n共 ${cat.items.length} 件：\n\n${list}\n`,
     'utf8'
   );
 }
@@ -1001,7 +1027,7 @@ for (const cat of itemCats) {
     path.join(OUT.events, 'index.md'),
     `---\ntitle: 事件档案库\ngroup: 事件\n---\n\n# 事件档案库\n\n${evIntroBlock}共 ${evTotal} 个事件，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${evSections.join('\n\n')}\n`
   );
-  const itSections = itemCats.map((cat) => {
+  const itSections = nonWeaponCats.map((cat) => {
     const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
     // 一览页卡片化布局：卡片模式渲染，### 标题保留供锚点定位（CSS 隐藏视觉展示）；
     // 卡片间必须空行分隔，否则相邻 ### 会被 Markdown 归入未结束的 HTML 块导致锚点失效
@@ -1011,6 +1037,17 @@ for (const cat of itemCats) {
   fs.writeFileSync(
     path.join(OUT.items, 'index.md'),
     `---\ntitle: 物品档案库\ngroup: 物品\n---\n\n# 物品档案库\n\n共 ${nItems} 件物品，按类别整理，点击左侧分类可直接跳转到对应区块。\n\n${itSections.join('\n\n')}\n`
+  );
+  // 武器档案库（站务指定：武器板块独立）：与物品档案库同构的单页长滚动布局，
+  // 武器条目锚点供全站「武器名」引用跳转（/weapons/archive#锚点）
+  const wpSections = weaponCats.map((cat) => {
+    const intro = cat.intro.length ? `${convertLinks(fixImg(cat.intro.join('\n')))}\n\n` : '';
+    const body = cat.items.map((it) => `### ${it.name}\n\n${renderItemBody(it, true)}`).join('\n\n');
+    return `## ${cat.name}\n\n${intro}${body}`;
+  });
+  fs.writeFileSync(
+    path.join(OUT.weapons, 'archive.md'),
+    `---\ntitle: 武器档案库\ngroup: 武器\n---\n\n# 武器档案库\n\n共 ${nWeapons} 件武器，按类别整理，点击左侧分类可直接跳转到对应区块；3D 模型图鉴请见顶部导航「武器」入口。\n\n${wpSections.join('\n\n')}\n`
   );
 }
 
@@ -1065,7 +1102,9 @@ const manifest = [
     ? { group: f.group, label: f.label, dir: sanitize(f.label), parent: f.parent, type: 'faction' }
     : { group: f.group, label: f.label, dir: sanitize(f.label), type: 'faction' })),
   ...eventCats.map((c) => ({ group: '事件', label: c.name, dir: sanitize(c.name), type: 'events' })),
-  ...itemCats.map((c) => ({ group: '物品', label: c.name, dir: sanitize(c.name), type: 'items' })),
+  ...itemCats.map((c) => (isWeaponCat(c.name)
+    ? { group: '武器', label: c.name, dir: sanitize(c.name), type: 'weapons' }
+    : { group: '物品', label: c.name, dir: sanitize(c.name), type: 'items' })),
 ];
 fs.mkdirSync(path.join(outRoot, '.vitepress'), { recursive: true });
 fs.writeFileSync(path.join(outRoot, '.vitepress/factions.json'), JSON.stringify(manifest, null, 2), 'utf8');
@@ -1093,7 +1132,7 @@ fs.writeFileSync(
   const OVERRIDES_DIR = path.join(ROOT, 'src/overrides/pages');
   const norm = (p) => p.replaceAll('\\', '/');
   // 首段必须是已知命名空间：否则页面会落进 audit 全站校验（固定目录清单）之外的盲区
-  const ALLOWED_ROOTS = new Set(['characters', 'factions', 'events', 'items', '5k']);
+  const ALLOWED_ROOTS = new Set(['characters', 'factions', 'events', 'items', '5k', 'weapons']);
   // 注册表校验：命名空间 / 禁覆盖名单 / sanitize 一致性 / 源文件存在性
   for (const rel of WHITELIST_PAGES.map(norm)) {
     if (!ALLOWED_ROOTS.has(rel.split('/')[0])) {
@@ -1135,4 +1174,4 @@ fs.writeFileSync(
 }
 
 const evCount = eventCats.reduce((n, c) => n + (parseTableSafe(c.rows)?.rows.length ?? 0), 0);
-console.log(`完成：${nChars} 角色 / ${nFactions} 阵营页 / ${evCount} 事件 / ${nItems} 物品 / ${itemCats.length} 物品分类 / ${eventCats.length} 事件分类`);
+console.log(`完成：${nChars} 角色 / ${nFactions} 阵营页 / ${evCount} 事件 / ${nItems} 物品 / ${nWeapons} 武器 / ${weaponCats.length} 武器分类 / ${nonWeaponCats.length} 物品分类 / ${eventCats.length} 事件分类`);

@@ -425,52 +425,58 @@
     "type": "events"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "手枪",
     "dir": "手枪",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "冲锋枪",
     "dir": "冲锋枪",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "步枪",
     "dir": "步枪",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "狙击与精确步枪",
     "dir": "狙击与精确步枪",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "机枪",
     "dir": "机枪",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "霰弹枪",
     "dir": "霰弹枪",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "重武器",
     "dir": "重武器",
-    "type": "items"
+    "type": "weapons"
   },
   {
-    "group": "物品",
+    "group": "武器",
     "label": "特殊与专属武器",
     "dir": "特殊与专属武器",
-    "type": "items"
+    "type": "weapons"
+  },
+  {
+    "group": "武器",
+    "label": "投掷武器",
+    "dir": "投掷武器",
+    "type": "weapons"
   },
   {
     "group": "物品",

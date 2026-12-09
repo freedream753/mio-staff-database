@@ -14,7 +14,7 @@
  */
 
 /* 已登记的整页覆盖清单（docs 相对路径，正斜杠） */
-export const WHITELIST_PAGES = [];
+export const WHITELIST_PAGES = ['weapons/index.md'];
 
 /* 禁覆盖保护名单：落地页与统计守护依赖脚本生成，登记即报错退出 */
 export const PROTECTED_PAGES = [
@@ -23,4 +23,5 @@ export const PROTECTED_PAGES = [
   'events/index.md',
   'items/index.md',
   '5k/index.md',
+  'weapons/archive.md',
 ];

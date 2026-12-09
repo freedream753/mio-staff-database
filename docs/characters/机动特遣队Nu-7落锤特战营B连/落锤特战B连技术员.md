@@ -30,8 +30,8 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [绿色夜视仪](/items/#绿色夜视仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
-| 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" width="256" height="256" loading="lazy" decoding="async"> | [SIGMPX冲锋枪](/items/#sigmpx冲锋枪) |
-|  | <img class="legend" src="/mio/武器/p99.webp" alt="P99手枪" width="256" height="256" loading="lazy" decoding="async"> | [P99手枪](/items/#p99手枪) |
+| 武器 | <img class="legend" src="/mio/武器/sig_mpx.webp" alt="SIGMPX冲锋枪" width="256" height="256" loading="lazy" decoding="async"> | [SIGMPX冲锋枪](/weapons/archive#sigmpx冲锋枪) |
+|  | <img class="legend" src="/mio/武器/p99.webp" alt="P99手枪" width="256" height="256" loading="lazy" decoding="async"> | [P99手枪](/weapons/archive#p99手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 注意事项

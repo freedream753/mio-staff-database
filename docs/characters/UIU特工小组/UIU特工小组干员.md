@@ -23,7 +23,7 @@ status: "verified"
 | 装备栏 | <img class="legend" src="/mio/物品/杂项/对讲机.webp" alt="对讲机" width="256" height="256" loading="lazy" decoding="async"> | [对讲机](/items/#对讲机) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" width="256" height="256" loading="lazy" decoding="async"> | [通用医疗包](/items/#通用医疗包) |
 |  | <img class="legend" src="/mio/物品/夜视仪/蓝色夜视仪.webp" alt="蓝色夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [蓝色夜视仪](/items/#蓝色夜视仪) |
-| 武器 | <img class="legend" src="/mio/武器/aug.webp" alt="AUG突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [AUG突击步枪](/items/#aug突击步枪) |
+| 武器 | <img class="legend" src="/mio/武器/aug.webp" alt="AUG突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [AUG突击步枪](/weapons/archive#aug突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

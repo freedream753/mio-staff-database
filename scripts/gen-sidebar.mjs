@@ -30,11 +30,11 @@ const enc = (s) => encodeURIComponent(s);
    剥离非法字符与空白、去前导点（如「.38左轮手枪」→「38左轮手枪.md」） */
 const sanitizeFileName = (s) => s.replace(/[\\/:*?"<>|\s]+/g, '').replace(/^[.]+/, '');
 
-/* 解析物品一览页的标题结构：## 分类 → ### 条目 → #### 子条目，
-   用于把原「本页目录」的子项整合进左侧导航栏 */
-function parseItemsIndex() {
-  const INDEX = path.join(ROOT, 'docs/items/index.md');
-  const lines = fs.readFileSync(INDEX, 'utf8').split(/\r?\n/);
+/* 解析档案库一览页的标题结构：## 分类 → ### 条目 → #### 子条目，
+   用于把原「本页目录」的子项整合进左侧导航栏；
+   物品与武器（站务指定：武器板块独立）共用同构的一览页结构 */
+function parseArchiveIndex(mdPath) {
+  const lines = fs.readFileSync(mdPath, 'utf8').split(/\r?\n/);
   const cats = [];
   let curCat = null;
   let curItem = null;
@@ -54,6 +54,8 @@ function parseItemsIndex() {
   }
   return cats;
 }
+const parseItemsIndex = () => parseArchiveIndex(path.join(ROOT, 'docs/items/index.md'));
+const parseWeaponsIndex = () => parseArchiveIndex(path.join(ROOT, 'docs/weapons/archive.md'));
 
 function factionGroup(entry, subEntries = [], autoExpand = false) {
   // 5K模式板块的角色页与阵营总览均在 /5k/ 命名空间，其余在 /characters/ 与 /factions/
@@ -105,16 +107,15 @@ function factionGroup(entry, subEntries = [], autoExpand = false) {
   return row;
 }
 
-function itemsGroup(entry, itemsCats) {
-  /* 复刻角色侧边栏逻辑（站务指定）：物品条目直接链接真实物品详情页
-     /items/<类别>/<物品名>，与角色页同构——主题的激活判定（has-active
-     强制展开分类）、选中高亮、路由互斥监听全部原生生效，无需锚点特判。
-     #### 子条目为详情页内的四级标题，链接到父物品页 + 编码锚点
-     （isActive 对带 hash 的链接比对 location.hash 编码形式，原文中文
-     永远匹配不上，必须编码）；分类行仍链到档案库对应分类锚点 */
+/* 复刻角色侧边栏逻辑（站务指定）：物品/武器条目直接链接真实详情页
+   /items|/weapons/<类别>/<条目名>，与角色页同构——主题的激活判定（has-active
+   强制展开分类）、选中高亮、路由互斥监听全部原生生效，无需锚点特判。
+   #### 子条目为详情页内的四级标题，链接到父条目页 + 编码锚点
+   （isActive 对带 hash 的链接比对 location.hash 编码形式，原文中文
+   永远匹配不上，必须编码）；分类行仍链到档案库对应分类锚点 */
+function itemsGroup(entry, itemsCats, base = '/items', indexPage = '/items/') {
   const cat = itemsCats.find((c) => c.text === entry.label);
-  const base = `/items/${enc(entry.dir)}`;
-  const page = (t) => `${base}/${enc(sanitizeFileName(t))}`;
+  const page = (t) => `${base}/${enc(entry.dir)}/${enc(sanitizeFileName(t))}`;
   const children = (cat?.children ?? []).map((child) =>
     child.children.length
       ? {
@@ -130,7 +131,7 @@ function itemsGroup(entry, itemsCats) {
   );
   return {
     text: entry.label,
-    link: `/items/#${encodeURIComponent(slugify(entry.dir))}`,
+    link: `${indexPage}#${encodeURIComponent(slugify(entry.dir))}`,
     collapsed: true,
     items: children,
   };
@@ -155,7 +156,9 @@ export function buildFactionNav() {
 
 export function buildSidebar(scope) {
   const manifest = JSON.parse(fs.readFileSync(FACTIONS_JSON, 'utf8'));
-  const itemsCats = scope === 'items' || scope == null ? parseItemsIndex() : [];
+  const itemsCats = scope === 'items' || scope === 'weapons' || scope == null
+    ? (scope === 'weapons' ? parseWeaponsIndex() : parseItemsIndex())
+    : [];
   const groups = new Map();
   // 子阵营索引：按 parent（所属 H2 阵营/事件）分组，随父阵营行嵌套渲染
   const subsByParent = new Map();
@@ -187,6 +190,17 @@ export function buildSidebar(scope) {
       const g = groups.get('物品') ?? { text: '物品', items: [] };
       g.items.push(itemsGroup(entry, itemsCats));
       groups.set('物品', g);
+    } else if (entry.type === 'weapons') {
+      // 武器板块侧边栏（站务指定：武器板块独立）：图鉴 + 档案库置顶，分类行链接武器档案库锚点
+      const dir = path.join(ROOT, 'docs/weapons', entry.dir);
+      if (!fs.existsSync(dir)) continue;
+      const g = groups.get('武器') ?? { text: '武器', items: [] };
+      if (!g.items.length) g.items.push(
+        { text: '武器图鉴', link: '/weapons/' },
+        { text: '武器档案库', link: '/weapons/archive' },
+      );
+      g.items.push(itemsGroup(entry, itemsCats, '/weapons', '/weapons/archive'));
+      groups.set('武器', g);
     }
   }
   // 一览页放最前
@@ -197,9 +211,10 @@ export function buildSidebar(scope) {
   const fk = groups.get('5K模式');
   if (fk) fk.items.unshift({ text: '5K模式档案', link: '/5k/' });
   const all = [...groups.values()];
-  if (scope === 'characters') return all.filter((g) => g.text !== '事件' && g.text !== '物品');
+  if (scope === 'characters') return all.filter((g) => g.text !== '事件' && g.text !== '物品' && g.text !== '武器');
   if (scope === '5k') return all.filter((g) => g.text === '5K');
   if (scope === 'events') return all.filter((g) => g.text === '事件');
   if (scope === 'items') return all.filter((g) => g.text === '物品');
+  if (scope === 'weapons') return all.filter((g) => g.text === '武器');
   return all;
 }

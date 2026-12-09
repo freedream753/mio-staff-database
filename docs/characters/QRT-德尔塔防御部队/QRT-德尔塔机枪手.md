@@ -25,7 +25,7 @@ QRT-德尔塔机枪手是德尔塔防御部队的火力压制单位，任务随�
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
 |  | <img class="legend" src="/mio/物品/医疗物品/止痛药.webp" alt="止痛药" width="256" height="256" loading="lazy" decoding="async"> | [止痛药](/items/#止痛药) |
-| 武器 | <img class="legend" src="/mio/武器/m249.webp" alt="M249机枪" width="256" height="256" loading="lazy" decoding="async"> | [M249机枪](/items/#m249机枪) |
+| 武器 | <img class="legend" src="/mio/武器/m249.webp" alt="M249机枪" width="256" height="256" loading="lazy" decoding="async"> | [M249机枪](/weapons/archive#m249机枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

@@ -24,8 +24,8 @@ HEOF侦察小队队长是GOC-HEOF侦察小队的指挥单位，配备BAL-27突�
 | 物品栏 | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [绿色夜视仪](/items/#绿色夜视仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/医疗注射器.webp" alt="医疗注射器" width="256" height="256" loading="lazy" decoding="async"> | [医疗注射器](/items/#医疗注射器) |
-| 武器 | <img class="legend" src="/mio/武器/bal27.webp" alt="BAL-27突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [BAL-27突击步枪](/items/#bal-27突击步枪) |
-|  | <img class="legend" src="/mio/武器/deagle.webp" alt="沙漠之鹰手枪" width="256" height="256" loading="lazy" decoding="async"> | [沙漠之鹰手枪](/items/#沙漠之鹰手枪) |
+| 武器 | <img class="legend" src="/mio/武器/bal27.webp" alt="BAL-27突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [BAL-27突击步枪](/weapons/archive#bal-27突击步枪) |
+|  | <img class="legend" src="/mio/武器/deagle.webp" alt="沙漠之鹰手枪" width="256" height="256" loading="lazy" decoding="async"> | [沙漠之鹰手枪](/weapons/archive#沙漠之鹰手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

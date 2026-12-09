@@ -26,7 +26,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" width="256" height="256" loading="lazy" decoding="async"> | [防毒面具](/items/#防毒面具) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
 |  | <img class="legend" src="/mio/物品/夜视仪/绿色夜视仪.webp" alt="绿色夜视仪" width="256" height="256" loading="lazy" decoding="async"> | [绿色夜视仪](/items/#绿色夜视仪) |
-| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [XM8突击步枪](/items/#xm8突击步枪) |
+| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [XM8突击步枪](/weapons/archive#xm8突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" width="256" height="256" loading="lazy" decoding="async"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 属性

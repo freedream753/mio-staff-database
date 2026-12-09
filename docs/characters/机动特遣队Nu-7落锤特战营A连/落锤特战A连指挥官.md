@@ -42,8 +42,8 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" width="256" height="256" loading="lazy" decoding="async"> | [防毒面具](/items/#防毒面具) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" width="256" height="256" loading="lazy" decoding="async"> | [苏打水](/items/#苏打水) |
-| 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [CK Edge突击步枪](/items/#ck-edge突击步枪) |
-|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+| 武器 | <img class="legend" src="/mio/武器/edge.webp" alt="CK Edge突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [CK Edge突击步枪](/weapons/archive#ck-edge突击步枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/weapons/archive#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" width="256" height="256" loading="lazy" decoding="async"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 注意事项

@@ -30,8 +30,8 @@ status: "verified"
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/衣物/防毒面具.webp" alt="防毒面具" width="256" height="256" loading="lazy" decoding="async"> | [防毒面具](/items/#防毒面具) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
-| 武器 | <img class="legend" src="/mio/武器/aa12.webp" alt="AA12霰弹枪" width="256" height="256" loading="lazy" decoding="async"> | [AA12霰弹枪](/items/#aa12霰弹枪) |
-|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+| 武器 | <img class="legend" src="/mio/武器/aa12.webp" alt="AA12霰弹枪" width="256" height="256" loading="lazy" decoding="async"> | [AA12霰弹枪](/weapons/archive#aa12霰弹枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/weapons/archive#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/落锤权限卡.webp" alt="落锤权限卡" width="256" height="256" loading="lazy" decoding="async"> | [落锤权限卡](/items/#落锤权限卡) |
 
 ## 注意事项

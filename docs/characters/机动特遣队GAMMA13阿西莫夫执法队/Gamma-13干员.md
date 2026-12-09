@@ -31,8 +31,8 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" width="256" height="256" loading="lazy" decoding="async"> | [苏打水](/items/#苏打水) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
-| 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" width="256" height="256" loading="lazy" decoding="async"> | [M240B机枪](/items/#m240b机枪) |
-|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+| 武器 | <img class="legend" src="/mio/武器/m240b.webp" alt="M240B机枪" width="256" height="256" loading="lazy" decoding="async"> | [M240B机枪](/weapons/archive#m240b机枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/weapons/archive#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

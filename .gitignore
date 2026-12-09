@@ -32,3 +32,7 @@ scripts/golden/.current/
 
 # 首页更新日志（构建前由 scripts/gen-changelog.mjs 从 git 提交历史生成，不入库）
 docs/.vitepress/generated/changelog.json
+
+# 非必要模型数据归档（2026-12-09 站务指定：按 武器型号清单.xlsx 保留必要模型，
+# 清单外模型与原生插件模型统一归档到根目录该文件夹，不入库不上传）
+归档-非必要模型数据/

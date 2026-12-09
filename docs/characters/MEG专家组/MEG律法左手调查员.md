@@ -36,7 +36,7 @@ status: "verified"
 | 特殊物品栏 | <img class="legend" src="/mio/物品/特殊物品/手铐.webp" alt="手铐（缴械装置）" width="256" height="256" loading="lazy" decoding="async"> | [手铐（缴械装置）](/items/#手铐-缴械装置) |
 | 物品栏 | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/杂项/文件夹.webp" alt="文件夹" width="256" height="244" loading="lazy" decoding="async"> | [文件夹](/items/#文件夹) |
-| 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000步枪" width="382" height="382" loading="lazy" decoding="async"> | [FN2000突击步枪](/items/#fn2000突击步枪) |
+| 武器 | <img class="legend" src="/mio/武器/fnf2000.webp" alt="FN2000步枪" width="382" height="382" loading="lazy" decoding="async"> | [FN2000突击步枪](/weapons/archive#fn2000突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/三级警卫权限卡.webp" alt="三级警卫权限卡" width="256" height="256" loading="lazy" decoding="async"> | [三级警卫权限卡](/items/#三级警卫权限卡) |
 
 ## 属性

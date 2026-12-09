@@ -13,11 +13,12 @@ const META_ITEMS = [
   { text: '投稿指南', link: '/guides/contribution' },
 ];
 
-// 分板块侧边栏：角色 / 5K / 事件 / 物品 / 站务各自独立，页面只挂载所属板块的导航
+// 分板块侧边栏：角色 / 5K / 事件 / 物品 / 武器 / 站务各自独立，页面只挂载所属板块的导航
 const charSidebar = buildSidebar('characters');
 const fivekSidebar = buildSidebar('5k');
 const eventSidebar = buildSidebar('events');
 const itemSidebar = buildSidebar('items');
+const weaponSidebar = buildSidebar('weapons');
 const metaSidebar = [
   {
     text: '站务中心',
@@ -57,6 +58,7 @@ export default defineConfig({
       },
       { text: '5K', link: '/5k/' },
       { text: '事件', link: '/events/' },
+      { text: '武器', link: '/weapons/' },
       { text: '物品', link: '/items/' },
       {
         text: '站务',
@@ -69,6 +71,7 @@ export default defineConfig({
       '/factions/': charSidebar,
       '/events/': eventSidebar,
       '/items/': itemSidebar,
+      '/weapons/': weaponSidebar,
       '/meta/': metaSidebar,
       '/guides/': metaSidebar,
     },

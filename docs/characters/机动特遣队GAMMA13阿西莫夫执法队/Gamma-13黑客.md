@@ -30,8 +30,8 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/特殊护理医疗包.webp" alt="特殊护理医疗包" width="256" height="256" loading="lazy" decoding="async"> | [特殊护理医疗包](/items/#特殊护理医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/苏打.webp" alt="苏打水" width="256" height="256" loading="lazy" decoding="async"> | [苏打水](/items/#苏打水) |
-| 武器 | <img class="legend" src="/mio/武器/evo3.webp" alt="EVO-3冲锋枪" width="256" height="256" loading="lazy" decoding="async"> | [EVO-3冲锋枪](/items/#evo-3冲锋枪) |
-|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/items/#fiveseven手枪) |
+| 武器 | <img class="legend" src="/mio/武器/evo3.webp" alt="EVO-3冲锋枪" width="256" height="256" loading="lazy" decoding="async"> | [EVO-3冲锋枪](/weapons/archive#evo-3冲锋枪) |
+|  | <img class="legend" src="/mio/武器/fn57.webp" alt="FiveSeveN手枪" width="256" height="256" loading="lazy" decoding="async"> | [FiveSeveN手枪](/weapons/archive#fiveseven手枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

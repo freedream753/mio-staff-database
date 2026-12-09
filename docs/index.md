@@ -327,6 +327,19 @@ onBeforeUnmount(() => {
     </span>
     <span class="home-card-desc">按 前言 / 常规 / 支援 / 撤离 / 联动 分类整理，说明内含角色与物品跳转</span>
   </a>
+  <a class="home-card" href="/weapons/">
+    <span class="home-card-top">
+      <span class="home-card-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 14.5 14.5 3l6.5 6.5L9.5 21l-4.5-1-2-2z" />
+          <path d="m13 4.5 6.5 6.5" />
+        </svg>
+      </span>
+      <span class="home-card-title">武器图鉴</span>
+      <span class="home-card-count">117 件武器</span>
+    </span>
+    <span class="home-card-desc">3D 模型悬浮展示与横向切换（含皮肤），按 9 个类别归档；档案资料经「武器档案库」查阅</span>
+  </a>
   <a class="home-card" href="/items/">
     <span class="home-card-top">
       <span class="home-card-icon">
@@ -336,9 +349,9 @@ onBeforeUnmount(() => {
         </svg>
       </span>
       <span class="home-card-title">物品档案库</span>
-      <span class="home-card-count">167 件物品</span>
+      <span class="home-card-count">50 件物品</span>
     </span>
-    <span class="home-card-desc">武器与物品按 13 个类别归档，标注携带角色</span>
+    <span class="home-card-desc">物品按 5 个类别归档，标注携带角色；武器内容已经顶部导航「武器」入口独立成板块</span>
   </a>
   <a class="home-card" href="/meta/navigation">
     <span class="home-card-top">

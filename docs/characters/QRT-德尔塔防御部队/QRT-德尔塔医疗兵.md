@@ -25,8 +25,8 @@ QRT-德尔塔医疗兵是德尔塔防御部队的救护单位，任务随实际�
 |  | <img class="legend" src="/mio/物品/医疗物品/通用医疗包.webp" alt="通用医疗包" width="256" height="256" loading="lazy" decoding="async"> | [通用医疗包](/items/#通用医疗包) |
 |  | <img class="legend" src="/mio/物品/医疗物品/便携式除颤仪.webp" alt="便携式除颤仪" width="256" height="256" loading="lazy" decoding="async"> | [便携式除颤仪](/items/#除颤仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
-|  | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" width="256" height="256" loading="lazy" decoding="async"> | [M18烟雾弹](/items/#m18烟雾弹) |
-| 武器 | <img class="legend" src="/mio/武器/famas.webp" alt="Famas步枪" width="256" height="256" loading="lazy" decoding="async"> | [Famas步枪](/items/#famas步枪) |
+|  | <img class="legend" src="/mio/武器/m18_smoke.webp" alt="M18烟雾弹" width="256" height="256" loading="lazy" decoding="async"> | [M18烟雾弹](/weapons/archive#m18烟雾弹) |
+| 武器 | <img class="legend" src="/mio/武器/famas.webp" alt="Famas步枪" width="256" height="256" loading="lazy" decoding="async"> | [Famas步枪](/weapons/archive#famas步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

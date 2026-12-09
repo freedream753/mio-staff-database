@@ -29,7 +29,7 @@ status: "verified"
 |  | <img class="legend" src="/mio/物品/医疗物品/便携式除颤仪.webp" alt="除颤仪" width="256" height="256" loading="lazy" decoding="async"> | [除颤仪](/items/#除颤仪) |
 |  | <img class="legend" src="/mio/物品/医疗物品/肾上腺素.webp" alt="肾上腺素注射器" width="256" height="256" loading="lazy" decoding="async"> | [肾上腺素注射器](/items/#肾上腺素注射器) |
 |  | <img class="legend" src="/mio/物品/医疗物品/超人针.webp" alt="超人针" width="256" height="256" loading="lazy" decoding="async"> | [超人针](/items/#超人针) |
-| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [XM8突击步枪](/items/#xm8突击步枪) |
+| 武器 | <img class="legend" src="/mio/武器/xm8.webp" alt="XM8突击步枪" width="256" height="256" loading="lazy" decoding="async"> | [XM8突击步枪](/weapons/archive#xm8突击步枪) |
 | 钥匙卡 | <img class="legend" src="/mio/物品/权限卡/未知权限卡.webp" alt="未知权限卡" width="256" height="256" loading="lazy" decoding="async"> | [未知权限卡](/items/#未知权限卡) |
 
 ## 属性

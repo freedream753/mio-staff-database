@@ -597,7 +597,9 @@ for (const cat of srcEvOrder) {
 const itSrc = read('RXSEND MIO服 全物品文档WIKI（MarkDown草版）.md');
 const srcItems = [...itSrc.matchAll(/^### (?!#)(.+)/gm)].map((m) => m[1].trim());
 for (const name of srcItems) {
-  const d = [...fs.readdirSync(path.join(DOCS, 'items'))].find((x) => fs.existsSync(path.join(DOCS, 'items', x, sanitize(name) + '.md')));
+  // 武器板块独立（站务指定）：武器条目生成在 docs/weapons/<类别>/，其余在 docs/items/<类别>/
+  const d = [...fs.readdirSync(path.join(DOCS, 'items')), ...fs.readdirSync(path.join(DOCS, 'weapons'))]
+    .find((x) => fs.existsSync(path.join(DOCS, 'items', x, sanitize(name) + '.md')) || fs.existsSync(path.join(DOCS, 'weapons', x, sanitize(name) + '.md')));
   if (!d) add('items/', '遗漏', `源物品「${name}」没有生成页面`, '检查重名/解析丢失');
 }
 // 宽松索引冲突守护（B3）：parse-wiki 的宽松回退索引以「去空格+小写」为键、first-wins，
@@ -614,10 +616,12 @@ for (const name of srcItems) {
   }
 }
 const itemFiles = [];
-for (const d of fs.readdirSync(path.join(DOCS, 'items'))) {
-  const p = path.join(DOCS, 'items', d);
-  if (!fs.statSync(p).isDirectory()) continue;
-  for (const f of fs.readdirSync(p)) itemFiles.push(`items/${d}/${f}`);
+for (const root of ['items', 'weapons']) {
+  for (const d of fs.readdirSync(path.join(DOCS, root))) {
+    const p = path.join(DOCS, root, d);
+    if (!fs.statSync(p).isDirectory()) continue;
+    for (const f of fs.readdirSync(p)) itemFiles.push(`${root}/${d}/${f}`);
+  }
 }
 for (const rel of itemFiles) {
   const raw = fs.readFileSync(path.join(DOCS, rel), 'utf8');
@@ -655,7 +659,7 @@ for (const rel of itemFiles) {
       else if (f.name.endsWith('.md')) mdFiles.push(p);
     }
   };
-  for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walk(path.join(DOCS, d));
+  for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides', 'weapons']) walk(path.join(DOCS, d));
   for (const f of mdFiles) {
     const raw = fs.readFileSync(f, 'utf8');
     const loc = path.relative(ROOT, f).replaceAll('\\', '/');
@@ -680,13 +684,13 @@ const walkMd = (d) => {
     else if (f.name.endsWith('.md')) mdAll.push(p);
   }
 };
-for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides']) walkMd(path.join(DOCS, d));
+for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'guides', 'weapons']) walkMd(path.join(DOCS, d));
 
 // ---------------- 5.4 img 宽高属性与尺寸清单守护 ----------------
 // 生成页的 <img> 必须携带真实 width/height 属性（浏览器据此预留布局空间，消除懒加载抖动）；
 // Vue 组件引用的尺寸清单 image-sizes.json 必须与 docs/public/mio 实际文件逐项一致。
 {
-  const genDirs = new Set(['characters', '5k', 'items', 'events', 'factions']);
+  const genDirs = new Set(['characters', '5k', 'items', 'events', 'factions', 'weapons']);
   const whitelistRel = new Set(WHITELIST_PAGES); // docs 相对路径，整页手工语义不强制宽高
   for (const f of mdAll) {
     const rel = path.relative(DOCS, f).replaceAll('\\', '/');
@@ -735,6 +739,18 @@ for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'gui
   for (const [slug, n] of seenSlugs) {
     if (n > 1) add('items/index.md', '重名', `物品标题锚点 #${slug} 出现 ${n} 次，跳转会落在第一个条目`, '人工确认是否刻意同名，必要时合并条目');
   }
+  // 武器档案库锚点集合（站务指定：武器板块独立），与物品同规则
+  const weaponSlugSet = new Set();
+  const seenWpSlugs = new Map();
+  const wpRaw = fs.readFileSync(path.join(DOCS, 'weapons', 'archive.md'), 'utf8');
+  for (const m of wpRaw.matchAll(/^####? (.+)$/gm)) {
+    const slug = slugify(m[1].trim());
+    weaponSlugSet.add(slug);
+    seenWpSlugs.set(slug, (seenWpSlugs.get(slug) ?? 0) + 1);
+  }
+  for (const [slug, n] of seenWpSlugs) {
+    if (n > 1) add('weapons/archive.md', '重名', `武器标题锚点 #${slug} 出现 ${n} 次，跳转会落在第一个条目`, '人工确认是否刻意同名，必要时合并条目');
+  }
   for (const f of mdAll) {
     const raw = fs.readFileSync(f, 'utf8');
     const loc = path.relative(ROOT, f).replaceAll('\\', '/');
@@ -746,6 +762,20 @@ for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'gui
       const anchor = decodeURIComponent(href.slice('/items/#'.length));
       if (!slugSet.has(anchor) && !anchor.startsWith('_')) {
         add(loc, '锚点错位', `物品锚点 /items/#${anchor} 无法命中任何物品标题`, '核对物品名或 slugify 结果');
+      }
+    }
+    // 武器锚点校验（站务指定：武器板块独立）：/weapons/archive#锚点 格式，
+    // 锚点集合取自武器档案库渲染的 ### / #### 标题；允许指向档案库本身
+    for (const mm of raw.matchAll(/\]\((\/weapons\/[^)]*)\)/g)) {
+      const href = mm[1];
+      if (href === '/weapons/' || href === '/weapons/archive') continue;
+      if (!href.startsWith('/weapons/archive#')) {
+        add(loc, '链接格式', `武器链接应为武器档案库锚点格式: ${href}`, '重新运行 parse-wiki.mjs 统一为 /weapons/archive#锚点');
+        continue;
+      }
+      const anchor = decodeURIComponent(href.slice('/weapons/archive#'.length));
+      if (!weaponSlugSet.has(anchor) && !anchor.startsWith('_')) {
+        add(loc, '锚点错位', `武器锚点 /weapons/archive#${anchor} 无法命中任何武器标题`, '核对武器名或 slugify 结果');
       }
     }
   }
@@ -785,11 +815,13 @@ for (const d of ['characters', '5k', 'items', 'events', 'factions', 'meta', 'gui
     名角色: mdPageCount(path.join(DOCS, 'characters')) + fivekCharCount,
     个阵营: fs.readdirSync(path.join(DOCS, 'factions')).filter((f) => f.endsWith('.md') && f !== 'index.md').length + fivekFactionCount,
     个事件: eventRowsTotal,
+    件武器: itemPageCount(path.join(DOCS, 'weapons')),
+    个武器类别: fs.readdirSync(path.join(DOCS, 'weapons'), { withFileTypes: true }).filter((d) => d.isDirectory()).length,
     件物品: itemPageCount(path.join(DOCS, 'items')),
     个类别: fs.readdirSync(path.join(DOCS, 'items'), { withFileTypes: true }).filter((d) => d.isDirectory()).length,
   };
   const shown = {};
-  for (const m of home.matchAll(/(\d+)\s*(名角色|个阵营|个事件|件物品|个类别)/g)) shown[m[2]] = Number(m[1]);
+  for (const m of home.matchAll(/(\d+)\s*(名角色|个阵营|个事件|件武器|个武器类别|件物品|个类别)/g)) shown[m[2]] = Number(m[1]);
   for (const [k, v] of Object.entries(actual)) {
     if (shown[k] !== undefined && shown[k] !== v) add('index.md(首页)', '统计过期', `页面写「${shown[k]} ${k}」，实测 ${v}`, '同步首页数字或改为脚本注入');
   }
