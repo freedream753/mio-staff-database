@@ -13,7 +13,6 @@ import ResistanceGrid from './components/ResistanceGrid.vue';
 import ContributeLinks from './components/ContributeLinks.vue';
 import HomeHeroSearch from './components/HomeHeroSearch.vue';
 import PageFade from './components/PageFade.vue';
-import WeaponShowcase from './components/WeaponShowcase.vue';
 
 export default {
   extends: DefaultTheme,
@@ -399,6 +398,5 @@ export default {
     app.component('StatGrid', StatGrid);
     app.component('ResistanceGrid', ResistanceGrid);
     app.component('HomeHeroSearch', HomeHeroSearch);
-    app.component('WeaponShowcase', WeaponShowcase);
   },
 };

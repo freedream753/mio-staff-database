@@ -196,7 +196,8 @@ export function buildSidebar(scope) {
       if (!fs.existsSync(dir)) continue;
       const g = groups.get('武器') ?? { text: '武器', items: [] };
       if (!g.items.length) g.items.push(
-        { text: '武器图鉴', link: '/weapons/' },
+        // 武器图鉴页为 public 直出的独立静态页（脱离 VitePress 框架，站务指定）
+        { text: '武器图鉴', link: '/weapons.html' },
         { text: '武器档案库', link: '/weapons/archive' },
       );
       g.items.push(itemsGroup(entry, itemsCats, '/weapons', '/weapons/archive'));

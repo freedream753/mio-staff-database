@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
     </span>
     <span class="home-card-desc">按 前言 / 常规 / 支援 / 撤离 / 联动 分类整理，说明内含角色与物品跳转</span>
   </a>
-  <a class="home-card" href="/weapons/">
+  <a class="home-card" href="/weapons.html">
     <span class="home-card-top">
       <span class="home-card-icon">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

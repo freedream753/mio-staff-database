@@ -13,8 +13,10 @@
  *  - 覆盖页仍是站点正式页面：语法残留、图片存在性、行尾符等质量守护照常生效
  */
 
-/* 已登记的整页覆盖清单（docs 相对路径，正斜杠） */
-export const WHITELIST_PAGES = ['weapons/index.md'];
+/* 已登记的整页覆盖清单（docs 相对路径，正斜杠）
+   武器图鉴页已脱离 VitePress 框架（站务指定）：独立静态页 docs/public/weapons/index.html
+   直出，不经过构建打包，故不在覆盖清单中 */
+export const WHITELIST_PAGES = [];
 
 /* 禁覆盖保护名单：落地页与统计守护依赖脚本生成，登记即报错退出 */
 export const PROTECTED_PAGES = [

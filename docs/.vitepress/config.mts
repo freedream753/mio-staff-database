@@ -32,6 +32,10 @@ export default defineConfig({
   description: '由玩家社区维护的 MIO 服角色档案库',
   lastUpdated: true,
   cleanUrls: true,
+
+  // 武器图鉴页为 public 直出的独立静态页（脱离 VitePress 框架，站务指定），
+  // 不参与 md 路由生成，站内指向 /weapons.html 的链接在此豁免死链检测
+  ignoreDeadLinks: [/^\/weapons\.html$/],
   // 迁移期放宽死链检查：旧版备份路径 + 中文编码链接可能产生误报
   // ignoreDeadLinks: true,
 

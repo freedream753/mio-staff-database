@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武器图鉴 · RXSEND MIO Wiki</title>
+<!--
+  武器图鉴独立页（站务指定：脱离 VitePress 框架，排版对照 dmtrbrl.github.io/discography）
+  纯静态 HTML + 原生 JS，不经过站点构建打包；部署时由 docs/public 原样拷贝。
+  数据源 /mio/武器/建模数据/manifest.js（scripts/build-weapon-page-data.mjs 生成）。
+
+  性能策略（与原 Vue 组件一致）：
+    - 单模型 JSONP <script> 按需加载（每件 1~2MB），杜绝全量加载；
+    - 邻位预取（requestIdleCallback，左右各一件）；
+    - WEAPON_GLB 内存 LRU 上限 6 个，超限淘汰 base64（回切走 HTTP 缓存）；
+    - devicePixelRatio 上限 1.5；标签页隐藏暂停渲染循环；页面卸载销毁 WebGL 上下文。
+-->
+<style>
+/* 纯色扁平（站务指定：无渐变/无投影/无emoji），全站微软雅黑 */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0e0f11;
+  color: #dfe1e5;
+  font-family: "Microsoft YaHei", 微软雅黑, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+#stage3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#stage3d:active { cursor: grabbing; }
+#stage3d.hidden { display: none; }
+/* 无模型武器：封面图占位居中 */
+#coverwrap {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#coverwrap.show { display: flex; }
+#coverwrap img { max-width: 44%; max-height: 58%; object-fit: contain; }
+
+/* 顶部栏：品牌 + 链接（对照参考站 Discography / About / GitHub） */
+header.bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 26px;
+  font-size: 14px;
+}
+header.bar .brand { color: #dfe1e5; text-decoration: none; letter-spacing: 1px; }
+header.bar nav { display: flex; gap: 22px; }
+header.bar a { color: #8b909a; text-decoration: none; }
+header.bar a:hover { color: #ffffff; }
+
+/* 中央叠加层 */
+main.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  text-align: center;
+}
+main.overlay > * { pointer-events: none; }
+main.overlay a, main.overlay button { pointer-events: auto; }
+
+.counter {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: #6d727b;
+  letter-spacing: 2px;
+}
+.skinrow {
+  font-size: 13px;
+  display: none;
+  gap: 14px;
+  align-items: baseline;
+}
+.skinrow.show { display: flex; }
+.skinrow .label { color: #6d727b; }
+.skinrow button {
+  font-family: inherit;
+  font-size: 13px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #8b909a;
+  cursor: pointer;
+}
+.skinrow button.on { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+.skinrow button:hover { color: #ffffff; }
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.arrow {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: #6d727b;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+.arrow:hover { color: #ffffff; }
+.title-block .meta {
+  font-size: 14px;
+  color: #8b909a;
+  letter-spacing: 1px;
+}
+.title-block h1 {
+  margin: 6px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  color: #f2f3f5;
+  letter-spacing: 1px;
+}
+.actions { font-size: 14px; display: flex; gap: 20px; }
+.actions a { color: #8b909a; text-decoration: none; }
+.actions a:hover { color: #ffffff; }
+.status {
+  font-size: 12px;
+  color: #5c616b;
+  min-height: 18px;
+}
+@media (max-width: 720px) {
+  .title-block h1 { font-size: 20px; }
+  .title-row { gap: 12px; }
+  header.bar { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="stage3d"></canvas>
+<div id="coverwrap"><img id="cover" alt=""></div>
+
+<header class="bar">
+  <a class="brand" href="/">RXSEND MIO WIKI</a>
+  <nav>
+    <a href="/weapons/archive">武器档案库</a>
+  </nav>
+</header>
+
+<main class="overlay">
+  <div class="counter" id="counter"></div>
+  <div class="skinrow" id="skinrow"><span class="label">皮肤</span></div>
+  <div class="title-row">
+    <button type="button" class="arrow" id="prev" aria-label="上一件">←</button>
+    <div class="title-block">
+      <div class="meta" id="meta"></div>
+      <h1 class="title" id="title"></h1>
+    </div>
+    <button type="button" class="arrow" id="next" aria-label="下一件">→</button>
+  </div>
+  <div class="actions"><a id="archlink" hidden>武器档案</a></div>
+  <div class="status" id="status"></div>
+</main>
+
+<script>window.WEAPON_GLB = window.WEAPON_GLB || {};</script>
+<script>
+(() => {
+  'use strict';
+  /* ---------------- 常量 ---------------- */
+  const DATA_URL = '/mio/武器/建模数据/manifest.js';
+  const MODEL_URL = '/mio/武器/建模数据/models/';
+  const GLB_CACHE_MAX = 6; // 内存保留的已加载模型数据上限（LRU）
+
+  /* ---------------- 状态 ---------------- */
+  let weapons = [];
+  let curIdx = 0;
+  let skinIdx = 0;
+  let loadToken = 0;
+  const glbOrder = []; // LRU 淘汰顺序
+
+  const $ = (id) => document.getElementById(id);
+  const elCounter = $('counter'), elSkinRow = $('skinrow'), elMeta = $('meta'),
+        elTitle = $('title'), elArch = $('archlink'), elStatus = $('status'),
+        elCoverWrap = $('coverwrap'), elCover = $('cover'), cv = $('stage3d');
+
+  /* ---------------- 数据加载 ---------------- */
+  function injectScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = res;
+      s.onerror = () => rej(new Error('加载失败: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  injectScript(DATA_URL).then(() => {
+    const data = window.WEAPON_PAGE_DATA;
+    if (!data?.weapons?.length) throw new Error('清单为空');
+    weapons = data.weapons;
+    engineInit();
+    render();
+  }).catch(() => { elStatus.textContent = '图鉴数据加载失败，请刷新重试'; });
+
+  /* ---------------- 切换与皮肤 ---------------- */
+  function step(dir) {
+    const n = weapons.length;
+    if (!n) return;
+    curIdx = (curIdx + dir + n) % n;
+    skinIdx = 0;
+    render();
+  }
+  function pickSkin(i) { skinIdx = i; render(); }
+
+  function render() {
+    const w = weapons[curIdx] ?? { skins: [] };
+    const n = String(weapons.length).padStart(3, '0');
+    elCounter.textContent = String(curIdx + 1).padStart(3, '0') + ' / ' + n;
+    elMeta.textContent = w.kind || '武器';
+    elTitle.textContent = w.title;
+    if (w.link) { elArch.hidden = false; elArch.href = w.link; } else elArch.hidden = true;
+    // 皮肤行（一对多模型保留为不同皮肤）
+    elSkinRow.classList.toggle('show', w.skins.length > 1);
+    elSkinRow.querySelectorAll('button').forEach((b) => b.remove());
+    (w.skins || []).forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = s.label;
+      b.title = s.tip;
+      if (i === skinIdx) b.className = 'on';
+      b.addEventListener('click', () => pickSkin(i));
+      elSkinRow.appendChild(b);
+    });
+    loadCurrent(w);
+  }
+
+  /* ---------------- JSONP 按需加载（LRU + 邻位预取） ---------------- */
+  function evictFar(key) {
+    while (glbOrder.length >= GLB_CACHE_MAX) {
+      const old = glbOrder.shift();
+      if (old !== key) delete window.WEAPON_GLB[old];
+    }
+  }
+  function loadGlb(key) {
+    if (window.WEAPON_GLB[key] != null) return Promise.resolve();
+    const exist = document.querySelector('script[data-glb="' + CSS.escape(key) + '"]');
+    if (exist) {
+      return new Promise((res, rej) => {
+        exist.addEventListener('load', res, { once: true });
+        exist.addEventListener('error', rej, { once: true });
+      });
+    }
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = MODEL_URL + encodeURIComponent(key) + '.js';
+      s.dataset.glb = key;
+      s.onload = () => { glbOrder.push(key); res(); };
+      s.onerror = () => { s.remove(); rej(new Error('模型加载失败: ' + key)); };
+      document.head.appendChild(s);
+    });
+  }
+  async function loadCurrent(w) {
+    const sk = (w.skins || [])[skinIdx];
+    const token = ++loadToken;
+    elStatus.textContent = '';
+    if (!sk) {
+      // 清单内无 3D 模型的武器：封面占位
+      engineClear();
+      elCoverWrap.classList.toggle('show', !!w.cover);
+      if (w.cover) elCover.src = w.cover;
+      elStatus.textContent = w.cover ? '该武器暂未收录 3D 模型数据' : '该武器暂未收录 3D 模型数据与封面';
+      return;
+    }
+    elCoverWrap.classList.remove('show');
+    elStatus.textContent = '模型载入中';
+    try {
+      evictFar(sk.key);
+      await loadGlb(sk.key);
+      if (token !== loadToken) return;
+      engineLoad(window.WEAPON_GLB[sk.key], sk);
+      elStatus.textContent = '';
+      schedulePrefetch();
+    } catch {
+      if (token !== loadToken) return;
+      elStatus.textContent = '模型加载失败，请重试或切换其他武器';
+      engineClear();
+    }
+  }
+  // 邻位预取：当前模型就绪后空闲时预取左右相邻武器主模型
+  function schedulePrefetch() {
+    const run = (w) => {
+      const k = w?.skins?.[0]?.key;
+      if (k && window.WEAPON_GLB[k] == null) loadGlb(k).catch(() => {});
+    };
+    const n = weapons.length, i = curIdx;
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 400));
+    idle(() => run(weapons[(i + 1) % n]));
+    idle(() => run(weapons[(i - 1 + n) % n]));
+  }
+
+  /* ---------------- WebGL 引擎（零依赖轻量 GLB 管线） ---------------- */
+  let gl = null, loc = {}, gpuPrims = [], gridVbo = null, gridCount = 0, curBounds = null;
+  let rafId = 0, running = false, lastFrame = 0, curSkinRef = null;
+  const cam = { az: Math.PI * 0.5, el: Math.PI * 0.26, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
+  const float = { az: 0, tiltX: 0, tiltY: 0, hoverX: 0, hoverY: 0, dragging: false };
+
+  const VS = 'attribute vec3 aPos;attribute vec3 aNormal;attribute vec2 aUV;uniform mat4 uMVP;varying vec3 vNormal;varying vec2 vUV;\nvoid main(){vNormal=aNormal;vUV=aUV;gl_Position=uMVP*vec4(aPos,1.0);}';
+  const FS = 'precision mediump float;varying vec3 vNormal;varying vec2 vUV;uniform sampler2D uTex;uniform float uUseTex;uniform vec3 uColor;uniform float uUnlit;\nvoid main(){vec3 base=uColor;if(uUseTex>0.5){vec4 t=texture2D(uTex,vUV);base=t.rgb;base=pow(base,vec3(0.72));}\nif(uUnlit>0.5){gl_FragColor=vec4(base,1.0);return;}\nvec3 n=normalize(vNormal);float diff=max(dot(n,normalize(vec3(0.35,-0.5,0.8))),0.0);diff=diff*0.5+0.5;float shade=0.84+0.16*diff;gl_FragColor=vec4(base*shade,1.0);}';
+
+  const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    return o;
+  }
+  function mat4Perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function mat4LookAt(eye, target, up) {
+    const z = norm3(sub3(eye, target));
+    const x = norm3(cross3(up, z));
+    const y = cross3(z, x);
+    return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1]);
+  }
+  function mat4Identity() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; }
+  function hashColor(name) {
+    let h = 2166136261;
+    for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h = (h >>> 0) / 4294967295;
+    const hue = (h * 360 + 26) % 360;
+    const f = (n) => { const k = (n + hue / 60) % 6; return 0.78 - 0.38 * Math.max(Math.min(k, 4 - k, 1), 0); };
+    return [f(5), f(3), f(1)];
+  }
+
+  function engineInit() {
+    gl = cv.getContext('webgl', { antialias: true });
+    if (!gl) { elStatus.textContent = '浏览器不支持 WebGL，已降级为封面展示'; return; }
+    gl.getExtension('OES_element_index_uint');
+    const compile = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    loc = {
+      aPos: gl.getAttribLocation(prog, 'aPos'),
+      aNormal: gl.getAttribLocation(prog, 'aNormal'),
+      aUV: gl.getAttribLocation(prog, 'aUV'),
+      uMVP: gl.getUniformLocation(prog, 'uMVP'),
+      uTex: gl.getUniformLocation(prog, 'uTex'),
+      uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
+      uColor: gl.getUniformLocation(prog, 'uColor'),
+      uUnlit: gl.getUniformLocation(prog, 'uUnlit'),
+    };
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+    bindInteractions();
+    running = true;
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+  function engineDestroy() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    engineClear();
+    if (gl) { gl.getExtension('WEBGL_lose_context')?.loseContext(); gl = null; }
+  }
+  function engineClear() {
+    for (const m of gpuPrims) { gl?.deleteBuffer(m.vbo); gl?.deleteBuffer(m.ibo); }
+    gpuPrims = [];
+    if (gridVbo && gl) { gl.deleteBuffer(gridVbo); gridVbo = null; }
+    curBounds = null; curSkinRef = null;
+  }
+  function engineLoad(b64, sk) {
+    if (!gl) return;
+    let glb;
+    try { glb = parseGLB(base64ToBytes(b64)); } catch { elStatus.textContent = '模型数据解析失败'; return; }
+    engineClear();
+    curSkinRef = sk;
+    uploadGLB(glb);
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function parseGLB(data) {
+    const dv = new DataView(data);
+    if (dv.getUint32(0, true) !== 0x46546C67) throw new Error('非 GLB 文件');
+    const jsonLen = dv.getUint32(12, true);
+    const json = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 20, jsonLen)));
+    const binStart = 20 + jsonLen + 8;
+    const binBytes = new Uint8Array(data, binStart, dv.getUint32(20 + jsonLen, true));
+    const CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+    const NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+    function accessor(idx) {
+      const a = json.accessors[idx];
+      const bv = json.bufferViews[a.bufferView];
+      const off = binStart + (bv.byteOffset || 0) + (a.byteOffset || 0);
+      return { arr: new CT[a.componentType](data, off, a.count * NC[a.type]), min: a.min, max: a.max };
+    }
+    const bufferViewBytes = (idx) => {
+      const bv = json.bufferViews[idx];
+      return binBytes.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength);
+    };
+    const mats = (json.materials || []).map((m, mi) => {
+      let texSrc = null;
+      const bct = (m.pbrMetallicRoughness || {}).baseColorTexture;
+      if (bct != null) {
+        const texObj = json.textures[bct.index];
+        const imgObj = json.images[texObj.source];
+        if (imgObj && imgObj.bufferView != null) texSrc = bufferViewBytes(imgObj.bufferView);
+      }
+      const color = (m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1];
+      const fallback = (color[0] > 0.95 && color[1] > 0.95 && color[2] > 0.95 && m.name?.length)
+        ? hashColor(m.name || '材质' + mi)
+        : [color[0], color[1], color[2]];
+      return { name: m.name || '材质' + mi, color: fallback, doubleSided: !!m.doubleSided, texSrc, tex: null, ready: false };
+    });
+    for (const m of mats) if (!m.texSrc) m.color = hashColor(m.name);
+    const out = [];
+    const rootScene = json.scenes[json.scene || 0];
+    function mat4TRS(t, r, s) {
+      const q = r || [0, 0, 0, 1];
+      const [x, y, z, w] = q;
+      const m = mat4Identity();
+      m[0] = 1 - 2 * (y * y + z * z); m[1] = 2 * (x * y + w * z); m[2] = 2 * (x * z - w * y);
+      m[4] = 2 * (x * y - w * z); m[5] = 1 - 2 * (x * x + z * z); m[6] = 2 * (y * z + w * x);
+      m[8] = 2 * (x * z + w * y); m[9] = 2 * (y * z - w * x); m[10] = 1 - 2 * (x * x + y * y);
+      if (s) { for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) m[i * 4 + j] *= s[i]; }
+      if (t) { m[12] = t[0]; m[13] = t[1]; m[14] = t[2]; }
+      return m;
+    }
+    function visit(node, parentMat) {
+      let local = mat4Identity();
+      if (node.matrix) local = new Float32Array(node.matrix);
+      else if (node.translation || node.rotation || node.scale) local = mat4TRS(node.translation, node.rotation, node.scale);
+      const world = parentMat ? mat4Mul(parentMat, local) : local;
+      if (node.mesh != null) {
+        for (const prim of json.meshes[node.mesh].primitives) {
+          out.push({ prim, mat: mats[prim.material] || { name: '未命名', color: hashColor('submesh'), tex: null, ready: false, doubleSided: false }, matrix: world });
+        }
+      }
+      for (const c of node.children || []) visit(json.nodes[c], world);
+    }
+    for (const ni of rootScene.nodes) visit(json.nodes[ni], null);
+    return { mats, items: out, accessor };
+  }
+
+  function uploadGLB(glb) {
+    const bmin = [Infinity, Infinity, Infinity], bmax = [-Infinity, -Infinity, -Infinity];
+    for (const it of glb.items) {
+      const { prim, mat, matrix } = it;
+      const pos = glb.accessor(prim.attributes.POSITION);
+      const nor = prim.attributes.NORMAL != null ? glb.accessor(prim.attributes.NORMAL).arr : null;
+      const uv = prim.attributes.TEXCOORD_0 != null ? glb.accessor(prim.attributes.TEXCOORD_0).arr : null;
+      const idxAcc = glb.accessor(prim.indices);
+      const n = pos.arr.length / 3;
+      const data = new Float32Array(n * 8);
+      if (pos.min && pos.max) {
+        for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
+          const p = [cx ? pos.max[0] : pos.min[0], cy ? pos.max[1] : pos.min[1], cz ? pos.max[2] : pos.min[2]];
+          const v = [0, 0, 0];
+          for (let d = 0; d < 3; d++) v[d] = matrix[d] * p[0] + matrix[4 + d] * p[1] + matrix[8 + d] * p[2] + matrix[12 + d];
+          // 统一姿态：长度轴→水平 X，厚度→水平 Y，上方向→竖直 Z
+          const r = [v[2], v[0], v[1]];
+          for (let d = 0; d < 3; d++) {
+            if (r[d] < bmin[d]) bmin[d] = r[d];
+            if (r[d] > bmax[d]) bmax[d] = r[d];
+          }
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        data[i * 8] = pos.arr[i * 3 + 2]; data[i * 8 + 1] = pos.arr[i * 3]; data[i * 8 + 2] = pos.arr[i * 3 + 1];
+        data[i * 8 + 3] = nor ? nor[i * 3 + 2] : 0; data[i * 8 + 4] = nor ? nor[i * 3] : 0; data[i * 8 + 5] = nor ? nor[i * 3 + 1] : 0;
+        data[i * 8 + 6] = uv ? uv[i * 2] : 0; data[i * 8 + 7] = uv ? uv[i * 2 + 1] : 0;
+      }
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      const ibo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxAcc.arr, gl.STATIC_DRAW);
+      gpuPrims.push({ vbo, ibo, count: idxAcc.arr.length, type: idxAcc.arr instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat });
+    }
+    curBounds = { min: bmin, max: bmax };
+    let pending = 0;
+    for (const m of glb.mats) {
+      if (!m.texSrc) continue;
+      pending++;
+      const blob = new Blob([m.texSrc], { type: 'image/png' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        m.tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, m.tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        m.ready = true;
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    }
+    buildGrid();
+    fitCamera();
+  }
+
+  function buildGrid() {
+    const min = curBounds.min, max = curBounds.max;
+    const size = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) || 1;
+    const step = Math.pow(10, Math.floor(Math.log10(size / 2)));
+    const z = min[2] - size * 0.08;
+    const ext = Math.max(max[0] - min[0], max[1] - min[1]) * 1.6 + step * 4;
+    const cx = (min[0] + max[0]) / 2, cy = (min[1] + max[1]) / 2;
+    const g = [0.22, 0.22, 0.24];
+    const verts = [];
+    for (let d = -ext; d <= ext + 0.001; d += step) {
+      verts.push(cx + d, cy - ext, z, ...g, cx + d, cy + ext, z, ...g);
+      verts.push(cx - ext, cy + d, z, ...g, cx + ext, cy + d, z, ...g);
+    }
+    gridCount = verts.length / 6;
+    gridVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, gridVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+  }
+
+  function fitCamera() {
+    const b = curBounds;
+    const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2, cz = (b.min[2] + b.max[2]) / 2;
+    const size = Math.max(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) || 0.5;
+    cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
+    cam.dist = size * 2.1; cam.dist0 = cam.dist;
+    cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // DPR 上限：高倍屏渲染开销减半
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    gl.viewport(0, 0, cv.width, cv.height);
+  }
+
+  function renderFrame() {
+    resize();
+    gl.clearColor(0.055, 0.059, 0.067, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!gpuPrims.length && !gridVbo) return;
+    const eye = [
+      cam.target[0] + cam.dist * Math.cos(cam.el + float.tiltY) * Math.cos(cam.az + float.az + float.tiltX),
+      cam.target[1] + cam.dist * Math.cos(cam.el + float.tiltY) * Math.sin(cam.az + float.az + float.tiltX),
+      cam.target[2] + cam.dist * Math.sin(cam.el + float.tiltY),
+    ];
+    const proj = mat4Perspective(Math.PI / 5, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
+    const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
+    gl.uniformMatrix4fv(loc.uMVP, false, mat4Mul(proj, view));
+    gl.uniform1f(loc.uUnlit, 1);
+    if (gridVbo) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, gridVbo);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 24, 0);
+      gl.disableVertexAttribArray(loc.aNormal);
+      gl.disableVertexAttribArray(loc.aUV);
+      gl.vertexAttrib3f(loc.aNormal, 0, 0, 1);
+      gl.vertexAttrib2f(loc.aUV, 0, 0);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.drawArrays(gl.LINES, 0, gridCount);
+    }
+    gl.uniform1f(loc.uUnlit, 0);
+    for (const p of gpuPrims) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, p.vbo);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 32, 0);
+      gl.enableVertexAttribArray(loc.aNormal);
+      gl.vertexAttribPointer(loc.aNormal, 3, gl.FLOAT, false, 32, 12);
+      gl.enableVertexAttribArray(loc.aUV);
+      gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ibo);
+      gl.uniform1f(loc.uUseTex, p.mat.ready ? 1 : 0);
+      gl.uniform3f(loc.uColor, p.mat.color[0], p.mat.color[1], p.mat.color[2]);
+      if (p.mat.ready) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, p.mat.tex);
+        gl.uniform1i(loc.uTex, 0);
+      }
+      if (p.mat.doubleSided) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
+      gl.drawElements(gl.TRIANGLES, p.count, p.type, 0);
+    }
+    gl.enable(gl.CULL_FACE);
+  }
+
+  // 帧循环：自转 + 视差缓动（悬浮显示），页面隐藏时整体暂停
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (!float.dragging) float.az += dt * 0.45;
+    const ease = 1 - Math.exp(-dt * 6);
+    float.tiltX += (float.hoverX - float.tiltX) * ease;
+    float.tiltY += (float.hoverY - float.tiltY) * ease;
+    renderFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+  function pauseLoop() { running = false; cancelAnimationFrame(rafId); }
+  function resumeLoop() {
+    if (running || !gl) return;
+    running = true;
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ---------------- 交互 ---------------- */
+  function bindInteractions() {
+    let lastX = 0, lastY = 0, pinchDist = 0, touchStartX = 0;
+    cv.addEventListener('mousedown', (e) => { float.dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('mouseup', () => { float.dragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (float.dragging) {
+        cam.az -= (e.clientX - lastX) * 0.008;
+        cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+      } else {
+        // 视差：指针在视口内的相对位置决定倾斜目标（悬出回正）
+        float.hoverX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+        float.hoverY = (e.clientY / window.innerHeight - 0.5) * -0.3;
+      }
+    });
+    cv.addEventListener('mouseleave', () => { float.hoverX = 0; float.hoverY = 0; });
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * Math.exp(e.deltaY * 0.0012)));
+    }, { passive: false });
+    cv.addEventListener('dblclick', () => {
+      cam.az = Math.PI * 0.5; cam.el = Math.PI * 0.26;
+      cam.dist = cam.dist0; cam.target = cam.target0.slice();
+    });
+    cv.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) { lastX = touchStartX = e.touches[0].clientX; lastY = e.touches[0].clientY; }
+      else if (e.touches.length === 2) pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }, { passive: true });
+    cv.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        cam.az -= (t.clientX - lastX) * 0.008;
+        cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (t.clientY - lastY) * 0.008));
+        lastX = t.clientX; lastY = t.clientY;
+      } else if (e.touches.length === 2 && pinchDist > 0) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * pinchDist / d));
+        pinchDist = d;
+      }
+    }, { passive: false });
+    cv.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      if (Math.abs(dx) > 60) step(dx > 0 ? -1 : 1);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+    document.addEventListener('visibilitychange', () => (document.hidden ? pauseLoop() : resumeLoop()));
+    window.addEventListener('resize', () => { if (running) renderFrame(); });
+    window.addEventListener('pagehide', engineDestroy);
+  }
+
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+})();
+</script>
+</body>
+</html>
