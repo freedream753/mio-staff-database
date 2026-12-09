@@ -62,7 +62,7 @@ export default defineConfig({
       },
       { text: '5K', link: '/5k/' },
       { text: '事件', link: '/events/' },
-      { text: '武器', link: '/weapons/' },
+      { text: '武器', link: '/weapons.html' },
       { text: '物品', link: '/items/' },
       {
         text: '站务',
