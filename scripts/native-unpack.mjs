@@ -50,7 +50,7 @@ const ADDONS = [
   { id: '3767574980', label: 'cw_kk_doi' },
 ];
 
-// 站务指定：3767574980（cw_kk_doi）仅纳入指定 6 个武器文件（mg42/aks74uz/hk416 各 v+w），其余按非武器排除
+// 站务指定：3767574980（cw_kk_doi）仅纳入指定武器文件（mg42/aks74uz/hk416 各 v+w；ak27 四候选 ak5d/ak12u/ak742/akmconc 各 v+w），其余按非武器排除
 const LIMITED_FILES = new Set([
   '3767574980|models/weapons/v_mg42.mdl',
   '3767574980|models/weapons/w_mg42.mdl',
@@ -58,6 +58,14 @@ const LIMITED_FILES = new Set([
   '3767574980|models/weapons/ethereal/w_aks74uz.mdl',
   '3767574980|models/weapons/ethereal/v_hk416.mdl',
   '3767574980|models/weapons/ethereal/w_hk416.mdl',
+  '3767574980|models/weapons/ethereal/v_ak5d.mdl',
+  '3767574980|models/weapons/ethereal/w_ak5d.mdl',
+  '3767574980|models/weapons/ethereal/v_ak12u.mdl',
+  '3767574980|models/weapons/ethereal/w_ak12u.mdl',
+  '3767574980|models/weapons/ethereal/v_ak742.mdl',
+  '3767574980|models/weapons/ethereal/w_ak742.mdl',
+  '3767574980|models/weapons/ethereal/v_akmconc.mdl',
+  '3767574980|models/weapons/ethereal/w_akmconc.mdl',
 ]);
 
 // 仅转换武器相关插件（角色/头像/地图道具/动画等只进目录树，不转换）

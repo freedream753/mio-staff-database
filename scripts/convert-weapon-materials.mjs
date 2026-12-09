@@ -230,8 +230,9 @@ for (const [key, info] of Object.entries(weaponMap)) {
     const vmtText = readGmaFile(gmaPath, gma, vmtEntry).toString('utf8');
     const basetexture = parseVmtBasetexture(vmtText);
     if (!basetexture) { list.push({ mat: name, vmt: vmtHit.path, vtf: null, error: 'VMT 无 $basetexture' }); misses.push({ key, mat: name, reason: 'VMT 无 $basetexture' }); continue; }
-    const vtfHit = findVtf(basetexture);
-    if (!vtfHit) { list.push({ mat: name, vmt: vmtHit.path, vtf: null, error: 'VTF 未找到: ' + basetexture }); misses.push({ key, mat: name, reason: 'VTF 未找到: ' + basetexture }); continue; }
+    const basetextureNorm = basetexture.replace(/\.vtf$/i, ''); // 站务指定：VMT 引用可能自带 .vtf 后缀，剥离后规范化
+    const vtfHit = findVtf(basetextureNorm);
+    if (!vtfHit) { list.push({ mat: name, vmt: vmtHit.path, vtf: null, error: 'VTF 未找到: ' + basetextureNorm }); misses.push({ key, mat: name, reason: 'VTF 未找到: ' + basetextureNorm }); continue; }
     const vtfEntry = materialIndex[vtfHit.path];
     const vtfGma = getGma(vtfEntry.addon);
     const vtfFile = vtfGma.gma.files.find(f => f.path.toLowerCase() === vtfHit.path);
