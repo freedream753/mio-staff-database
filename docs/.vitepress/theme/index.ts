@@ -77,6 +77,28 @@ export default {
         if (document.documentElement.hasAttribute('data-mio-listeners')) return;
         document.documentElement.setAttribute('data-mio-listeners', '');
 
+        /* ---------- 武器展示页整页跳转 ---------- */
+        // /weapons.html 是 docs/public 下的纯静态页（脱离 VitePress 框架）：
+        // 站内点击时 VitePress 路由会把地址归一化为 /weapons 并尝试加载页面数据，
+        // 结果 404。捕获阶段拦截该页链接，改为浏览器原生整页跳转
+        // （dev 服务器与 GitHub Pages 都直接返回静态文件本身）。
+        // 捕获阶段先于 VitePress 路由的冒泡监听执行，stopPropagation 阻断其接管
+        document.addEventListener(
+          'click',
+          (e) => {
+            const t = e.target;
+            if (!(t instanceof Element)) return;
+            const a = t.closest('a');
+            if (!a) return;
+            const href = a.getAttribute('href') || '';
+            if (!href.startsWith('/weapons.html')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            location.href = href;
+          },
+          true
+        );
+
         /* ---------- 物品侧边栏锚点选中自动展开 ---------- */
         // 分类行是锚点链接（/items/#xxx）：选中只改 hash 不改 path，默认主题
         // 对「含当前页分组」的强制展开在整页停留期间不会重新触发（isActive
