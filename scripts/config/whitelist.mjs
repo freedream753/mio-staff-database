@@ -14,9 +14,13 @@
  */
 
 /* 已登记的整页覆盖清单（docs 相对路径，正斜杠）
-   武器图鉴页已脱离 VitePress 框架（站务指定）：独立静态页 docs/public/weapons/index.html
+   武器图鉴页已脱离 VitePress 框架（站务指定）：独立静态页 docs/public/weapons.html
    直出，不经过构建打包，故不在覆盖清单中 */
-export const WHITELIST_PAGES = [];
+export const WHITELIST_PAGES = [
+  // /weapons/ 旧地址兜底重定向页（站务指定）：docs/weapons 重建时整体清空，
+  // 该页必须经覆盖机制回拷，否则旧链接 404
+  'weapons/index.md',
+];
 
 /* 禁覆盖保护名单：落地页与统计守护依赖脚本生成，登记即报错退出 */
 export const PROTECTED_PAGES = [
