@@ -195,7 +195,8 @@ for (const a of ADDONS) {
       let n = idMap.get(idKey);
       if (n == null) { n = ++idCounter; idMap.set(idKey, n); }
       const entry = { path: f.path, key, stem, addon: a.id, n };
-      if (!convertible) {
+      if (!convertible && !reuseKey) {
+        // 站务指定：非武器插件整包不转换，但武器流水线已转换过的文件（如 Breach Client 内 fnf2000）例外复用
         entry.state = 'non-weapon';
         skipAddonN++;
       } else if (!vvd || !vtx) {
