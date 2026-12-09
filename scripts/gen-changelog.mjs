@@ -67,6 +67,11 @@ const SECTION_LINKS = [
   ['阵营档案', '/factions/', /mio\/阵营图标/],
 ]
 
+// 更新日志只关心内容数据（4 份源文档与 mio 资源图标）；建模数据目录为体积巨大的
+// JSONP 模型文件（单文件一整行 base64），纳入 log -p 会产生 GB 级输出撑爆缓冲
+// （2026-12-09 武器模型清单化后实测触发 ENOBUFS），必须显式排除
+const PATHSPECS = [SRC_PREFIX, ':!src/RXSEND MIO服 WIKI/mio/武器/建模数据']
+
 function gitLines(args) {
   return execFileSync('git', args, {
     cwd: ROOT,
@@ -80,7 +85,7 @@ function readMeta() {
   const out = gitLines([
     'log', '--no-merges', '--date=short',
     '--pretty=format:%x1e%H%x1f%ad%x1f%s%x1f%b',
-    '--', SRC_PREFIX,
+    '--', ...PATHSPECS,
   ])
   const metas = []
   for (const seg of out.split('\x1e')) {
@@ -104,7 +109,7 @@ function readFilesByHash() {
     '-c', 'core.quotePath=false',
     'log', '--no-merges', '--name-only',
     '--pretty=format:%x1e%H',
-    '--', SRC_PREFIX,
+    '--', ...PATHSPECS,
   ])
   const map = new Map()
   for (const seg of out.split('\x1e')) {
@@ -123,7 +128,7 @@ function readDiffByHash() {
     '-c', 'core.quotePath=false',
     'log', '-p', '--unified=0', '--no-color',
     '--pretty=format:%x1e%H',
-    '--', SRC_PREFIX,
+    '--', ...PATHSPECS,
   ])
   const map = new Map()
   for (const seg of out.split('\x1e')) {
