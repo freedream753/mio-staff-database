@@ -71,6 +71,19 @@ const latTok = (s) => { const m = normKey(s).match(/^[a-z0-9]+/); return m ? m[0
 const latIdx = new Map(); // 前导拉丁段 → 条目（重复段为 null）
 for (const v of weaponDoc.values()) { const k = latTok(v.name); if (k) latIdx.set(k, latIdx.has(k) ? null : v); }
 const docLookup = (title) => weaponDoc.get(normKey(title)) ?? (latIdx.get(latTok(title)) ?? null);
+/* 类目后缀规则（站务指定：xlsx 展示名自带类目后缀，如「M250机枪」「MORS大狙」）：
+   原武器页未命中时按名称后缀归类，判定顺序不可调换（狙击/栓动名内含「步枪」字样） */
+const kindOfName = (name) => {
+  if (/狙击|大狙|栓动|精确步枪/.test(name)) return '狙击与精确步枪';
+  if (name === '莫辛纳甘') return '狙击与精确步枪'; // 栓动步枪，源文档无条目，按枪械属性归类（站务指定）
+  if (/机枪/.test(name)) return '机枪';
+  if (/冲锋/.test(name)) return '冲锋枪';
+  if (/霰弹|散弹/.test(name)) return '霰弹枪';
+  if (/手枪/.test(name)) return '手枪';
+  if (/火箭筒|发射器|榴弹/.test(name)) return '重武器';
+  if (/步枪/.test(name)) return '步枪';
+  return null;
+};
 const hasModel = (key) => fs.existsSync(path.join(PUB_MODELS, key + '.js'));
 const ICONS = fs.readdirSync(ICON_DIR);
 const iconOf = (name) => {
@@ -120,7 +133,7 @@ for (const row of WEAPON_ROWS) {
     name: row.name,
     num: row.n,
     title,
-    kind: docHit?.kind ?? null,
+    kind: docHit?.kind ?? kindOfName(row.name),
     cover: album?.cover ? '/mio/武器/' + encodeURIComponent(album.cover.slice(3)) : iconOf(row.name),
     link: archiveLinkOf(title),
     skins: [{
