@@ -79,14 +79,35 @@ const iconOf = (name) => {
 
 const weapons = [];
 const problems = [];
+const excluded = [];
+/* 仅保留枪械（站务指定 2026-12-10）：排除投掷物/爆炸物、近战武器与道具等非枪械模型。
+   三层判定：清单 ID 黑名单（逐项经模型文件路径核实）；
+   源文档类目「投掷武器」；图鉴 kind 属投掷/爆炸/近战一族 */
+const NON_GUN_ALBUM_KINDS = new Set(['投掷物/爆炸物', '战术投掷物', '近战武器']);
+const NON_GUN_IDS = new Set([
+  '105b',         // models/maxofs2d/camera.mdl 引擎摄像机道具，非武器
+  '九尾雷',       // v_ntfgrenade 手雷
+  'm18_smoke',    // 烟雾弹
+  'f1',           // v_f1 手雷
+  'rdgm',         // 烟幕弹
+  'm39_nade',     // 手雷
+  'c4',           // 炸药
+  '大G钥匙',      // carkeys 钥匙道具
+  '盾牌',         // shield 盾牌
+  '亚博飞镖',     // shuriken 飞镖
+  'fbi_knife',    // v_knife_fbi 爪刀
+  'fbi_newknife', // v_knife_karambit 爪刀
+]);
+const nonGunReason = (row, docHit, album) => {
+  if (NON_GUN_IDS.has(row.name)) return '清单 ID 黑名单（非枪械道具/投掷物/近战）';
+  if (docHit?.kind === '投掷武器') return '源文档类目「投掷武器」';
+  if (NON_GUN_ALBUM_KINDS.has(album?.kind ?? '')) return '图鉴 kind 属投掷/爆炸/近战';
+  return null;
+};
 for (const row of WEAPON_ROWS) {
   const file = byN.get(row.n);
   if (!file || file.state !== 'converted') {
     problems.push(`${row.name}: 编号 #${row.n} 不存在或未转换`);
-    continue;
-  }
-  if (!hasModel(file.key)) {
-    problems.push(`${row.name}: 编号文件 ${file.key}.js 未部署到 public/models`);
     continue;
   }
   const album = albumByFile.get(file.path.toLowerCase());
@@ -94,6 +115,13 @@ for (const row of WEAPON_ROWS) {
   // 采用源文档真名与 H2 类目；未命中（纯技术 ID）回退图鉴标题/清单名，
   // 类目不采用图鉴 kind（与原武器页类目体系不一致），缺省由前端显示「武器」
   const docHit = album ? docLookup(album.title) : null;
+  // 仅保留枪械（站务指定）：非枪械模型跳过，不进展示页也不部署
+  const reason = nonGunReason(row, docHit, album);
+  if (reason) { excluded.push(`${row.name}(${reason})`); continue; }
+  if (!hasModel(file.key)) {
+    problems.push(`${row.name}: 编号文件 ${file.key}.js 未部署到 public/models`);
+    continue;
+  }
   const title = docHit?.name ?? album?.title ?? row.name;
   weapons.push({
     id: album?.id ?? null,
@@ -131,4 +159,5 @@ fs.writeFileSync(
   + 'WEAPON_PAGE_DATA = ' + JSON.stringify(data) + ';\n',
   'utf8'
 );
-console.log(`生成完成：${data.total} 件武器，全部按编号绑定单模型（图鉴级展示 ${weapons.filter((w) => w.id).length} 件）`);
+console.log(`生成完成：${data.total} 件枪械，全部按编号绑定单模型（图鉴级展示 ${weapons.filter((w) => w.id).length} 件）`);
+if (excluded.length) console.log(`排除非枪械 ${excluded.length} 件：\n  ` + excluded.join('\n  '));
