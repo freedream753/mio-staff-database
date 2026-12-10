@@ -49,6 +49,28 @@ for (const album of collection.albums) {
 // 物品条目名索引（###/#### 标题），供武器档案库锚点反查
 const itemNames = new Set([...fs.readFileSync(ITEMS_DOC, 'utf8').matchAll(/^#{3,4} (?!#)(.+)/gm)].map((m) => m[1].trim()));
 const archiveLinkOf = (title) => (itemNames.has(title) ? `/weapons/archive#${slugify(title)}` : null);
+
+/* 展示名/类目与原武器页一致（站务指定）：源文档武器索引（H3 武器名 → H2 类目）。
+   类目名单与 parse-wiki.mjs 的 WEAPON_CATS 一一对应，新增武器分类需同步两处 */
+const WEAPON_CATS = new Set([
+  '手枪', '冲锋枪', '步枪', '狙击与精确步枪', '机枪', '霰弹枪', '重武器', '特殊与专属武器', '投掷武器',
+]);
+const normKey = (s) => s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
+let docCat = null;
+const weaponDoc = new Map(); // 归一化武器名 → { name, kind }（真名 + 源文档 H2 类目）
+for (const line of fs.readFileSync(ITEMS_DOC, 'utf8').split(/\r?\n/)) {
+  let m = line.match(/^## (?!#)(.+)/);
+  if (m) { docCat = WEAPON_CATS.has(m[1].trim()) ? m[1].trim() : null; continue; }
+  m = line.match(/^### (?!#)(.+)/);
+  if (m && docCat) { const name = m[1].trim(), k = normKey(name); if (!weaponDoc.has(k)) weaponDoc.set(k, { name, kind: docCat }); }
+}
+/* 两级匹配：全名归一精确命中优先；未命中再按前导拉丁段唯一命中
+   （源文档名常带中文后缀，如「AEK-971突击步枪」，与技术 ID 同段即视为同一件）。
+   拉丁段重复出现视为歧义（置 null），宁可回退也不误绑 */
+const latTok = (s) => { const m = normKey(s).match(/^[a-z0-9]+/); return m ? m[0] : null; };
+const latIdx = new Map(); // 前导拉丁段 → 条目（重复段为 null）
+for (const v of weaponDoc.values()) { const k = latTok(v.name); if (k) latIdx.set(k, latIdx.has(k) ? null : v); }
+const docLookup = (title) => weaponDoc.get(normKey(title)) ?? (latIdx.get(latTok(title)) ?? null);
 const hasModel = (key) => fs.existsSync(path.join(PUB_MODELS, key + '.js'));
 const iconOf = (name) => {
   const hit = fs.readdirSync(ICON_DIR).find((f) => f.toLowerCase() === name.toLowerCase() + '.webp');
@@ -68,13 +90,17 @@ for (const row of WEAPON_ROWS) {
     continue;
   }
   const album = albumByFile.get(file.path.toLowerCase());
-  const title = album?.title ?? row.name;
+  // 展示名/类目与原武器页一致（站务指定）：图鉴标题命中原武器页条目时
+  // 采用源文档真名与 H2 类目；未命中（纯技术 ID）回退图鉴标题/清单名，
+  // 类目不采用图鉴 kind（与原武器页类目体系不一致），缺省由前端显示「武器」
+  const docHit = album ? docLookup(album.title) : null;
+  const title = docHit?.name ?? album?.title ?? row.name;
   weapons.push({
     id: album?.id ?? null,
     name: row.name,
     num: row.n,
     title,
-    kind: album?.kind ?? null,
+    kind: docHit?.kind ?? null,
     cover: album?.cover ? '/mio/武器/' + encodeURIComponent(album.cover.slice(3)) : iconOf(row.name),
     link: archiveLinkOf(title),
     skins: [{
