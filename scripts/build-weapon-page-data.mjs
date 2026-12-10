@@ -111,10 +111,10 @@ for (const row of WEAPON_ROWS) {
     continue;
   }
   const album = albumByFile.get(file.path.toLowerCase());
-  // 展示名/类目与原武器页一致（站务指定）：图鉴标题命中原武器页条目时
+  // 展示名/类目与原武器页一致（站务指定）：图鉴标题/清单名命中原武器页条目时
   // 采用源文档真名与 H2 类目；未命中（纯技术 ID）回退图鉴标题/清单名，
   // 类目不采用图鉴 kind（与原武器页类目体系不一致），缺省由前端显示「武器」
-  const docHit = album ? docLookup(album.title) : null;
+  const docHit = docLookup(album?.title ?? row.name);
   // 仅保留枪械（站务指定）：非枪械模型跳过，不进展示页也不部署
   const reason = nonGunReason(row, docHit, album);
   if (reason) { excluded.push(`${row.name}(${reason})`); continue; }

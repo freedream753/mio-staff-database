@@ -63,7 +63,7 @@ export const WEAPON_ROWS = [
   { name: 'g36 (2)', n: 488 },
   { name: 'vector', n: 489 },
   { name: 'ksg', n: 577 },
-  { name: 'I85', n: 491 },
+  { name: 'L85', n: 491 },
   { name: 'm14_wood', n: 492 },
   { name: 'm500', n: 580 },
   { name: 'mp4a1', n: 494 },
