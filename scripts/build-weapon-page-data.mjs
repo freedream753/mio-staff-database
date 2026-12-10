@@ -72,8 +72,11 @@ const latIdx = new Map(); // 前导拉丁段 → 条目（重复段为 null）
 for (const v of weaponDoc.values()) { const k = latTok(v.name); if (k) latIdx.set(k, latIdx.has(k) ? null : v); }
 const docLookup = (title) => weaponDoc.get(normKey(title)) ?? (latIdx.get(latTok(title)) ?? null);
 const hasModel = (key) => fs.existsSync(path.join(PUB_MODELS, key + '.js'));
+const ICONS = fs.readdirSync(ICON_DIR);
 const iconOf = (name) => {
-  const hit = fs.readdirSync(ICON_DIR).find((f) => f.toLowerCase() === name.toLowerCase() + '.webp');
+  // 展示名常带中文后缀（如「L85突击步枪」）：先按全名找图标，再按前导拉丁段回退（l85.webp）
+  const hit = ICONS.find((f) => f.toLowerCase() === name.toLowerCase() + '.webp')
+    ?? ICONS.find((f) => f.toLowerCase() === (name.toLowerCase().match(/^[a-z0-9]+/)?.[0] ?? '') + '.webp');
   return hit ? '/mio/武器/' + encodeURIComponent(hit) : null;
 };
 
@@ -85,18 +88,7 @@ const excluded = [];
    源文档类目「投掷武器」；图鉴 kind 属投掷/爆炸/近战一族 */
 const NON_GUN_ALBUM_KINDS = new Set(['投掷物/爆炸物', '战术投掷物', '近战武器']);
 const NON_GUN_IDS = new Set([
-  '105b',         // models/maxofs2d/camera.mdl 引擎摄像机道具，非武器
-  '九尾雷',       // v_ntfgrenade 手雷
-  'm18_smoke',    // 烟雾弹
-  'f1',           // v_f1 手雷
-  'rdgm',         // 烟幕弹
-  'm39_nade',     // 手雷
-  'c4',           // 炸药
-  '大G钥匙',      // carkeys 钥匙道具
-  '盾牌',         // shield 盾牌
-  '亚博飞镖',     // shuriken 飞镖
-  'fbi_knife',    // v_knife_fbi 爪刀
-  'fbi_newknife', // v_knife_karambit 爪刀
+  'C4', // 炸药（rx_mio/qiutian/c4），非枪械；清单 2026-12-10 更新后以展示名留存
 ]);
 const nonGunReason = (row, docHit, album) => {
   if (NON_GUN_IDS.has(row.name)) return '清单 ID 黑名单（非枪械道具/投掷物/近战）';
@@ -111,10 +103,10 @@ for (const row of WEAPON_ROWS) {
     continue;
   }
   const album = albumByFile.get(file.path.toLowerCase());
-  // 展示名/类目与原武器页一致（站务指定）：图鉴标题/清单名命中原武器页条目时
-  // 采用源文档真名与 H2 类目；未命中（纯技术 ID）回退图鉴标题/清单名，
-  // 类目不采用图鉴 kind（与原武器页类目体系不一致），缺省由前端显示「武器」
-  const docHit = docLookup(album?.title ?? row.name);
+  // 展示名（站务指定 2026-12-10）：xlsx 武器列展示名为权威——先按清单名对齐原武器页
+  // （命中原武器页条目时用其真名与 H2 类目），未命中直接用清单展示名；
+  // 图鉴标题不再作为名称来源，仅其 kind 参与枪械过滤
+  const docHit = docLookup(row.name) ?? docLookup(album?.title ?? '');
   // 仅保留枪械（站务指定）：非枪械模型跳过，不进展示页也不部署
   const reason = nonGunReason(row, docHit, album);
   if (reason) { excluded.push(`${row.name}(${reason})`); continue; }
@@ -122,7 +114,7 @@ for (const row of WEAPON_ROWS) {
     problems.push(`${row.name}: 编号文件 ${file.key}.js 未部署到 public/models`);
     continue;
   }
-  const title = docHit?.name ?? album?.title ?? row.name;
+  const title = docHit?.name ?? row.name;
   weapons.push({
     id: album?.id ?? null,
     name: row.name,
