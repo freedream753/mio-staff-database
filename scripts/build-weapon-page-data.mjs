@@ -96,6 +96,10 @@ const iconOf = (name) => {
 const weapons = [];
 const problems = [];
 const excluded = [];
+/* 单件取景微调（站务指定 2026-12-10）：dist 系数乘数，>1 缩小取景中的模型 */
+const ZOOM_HINTS = {
+  'M134机枪': 1.3, // 六管加特林模型体量偏大，取景缩小一点
+};
 /* 仅保留枪械（站务指定 2026-12-10）：排除投掷物/爆炸物、近战武器与道具等非枪械模型。
    三层判定：清单 ID 黑名单（逐项经模型文件路径核实）；
    源文档类目「投掷武器」；图鉴 kind 属投掷/爆炸/近战一族 */
@@ -134,6 +138,7 @@ for (const row of WEAPON_ROWS) {
     num: row.n,
     title,
     kind: docHit?.kind ?? kindOfName(row.name),
+    zoom: ZOOM_HINTS[row.name] ?? null,
     cover: album?.cover ? '/mio/武器/' + encodeURIComponent(album.cover.slice(3)) : iconOf(row.name),
     link: archiveLinkOf(title),
     skins: [{

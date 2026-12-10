@@ -648,6 +648,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     }
     elCoverWrap.classList.remove('show');
     elRing.classList.add('show');
+    camZoom = w.zoom || 1; // 单件取景微调（站务指定）
     // 站务指定：切换即清屏关门禁——JSONP 下载期间旧模型也不残留，
     // 门禁到新模型纹理就绪 + 1s 计时满才开启
     clearStage();
@@ -690,6 +691,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   // settle：落位动画（方向性入场）；tilt：悬停倾斜；drag：检视旋转
   const settle = { active: false, t0: 0, dir: 0 };
   let gateClosed = false; // 站务指定：揭示门禁未开时不渲染任何模型（几何已就位也禁画）
+  let camZoom = 1;        // 单件取景微调（站务指定）：manifest zoom 字段，>1 缩小取景中的模型
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   const drag = { on: false };
 
@@ -966,7 +968,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     // 不再计入厚度——长短武器取景一致；系数 2.1→1.7 整体放大约四分之一
     const size = Math.max(b.max[0] - b.min[0], b.max[2] - b.min[2]) || 0.5;
     cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
-    cam.dist = size * 1.7; cam.dist0 = cam.dist;
+    cam.dist = size * 1.7 * camZoom; cam.dist0 = cam.dist;
     cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面朝向用户（站务指定）：相机贴近水平，取枪身侧视轮廓
   }
 
