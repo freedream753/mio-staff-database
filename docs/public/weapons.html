@@ -455,6 +455,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     }
     elCoverWrap.classList.remove('show');
     elRing.classList.add('show');
+    // 站务指定：切换即清屏关门禁——JSONP 下载期间旧模型也不残留，
+    // 门禁到新模型纹理就绪 + 1s 计时满才开启
+    engineClear();
+    gateClosed = true;
     try {
       evictFar(sk.key);
       await loadGlb(sk.key);
