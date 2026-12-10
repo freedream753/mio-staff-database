@@ -155,6 +155,11 @@ for (const row of WEAPON_ROWS) {
   });
 }
 
+/* 排序（站务指定 2026-12-10）：切换顺序按索引列表走——武器按类目分组排序
+   （WEAPON_CATS 顺序，组内保持清单行序），左右切换/滚轮顺序与侧边栏目录完全一致 */
+const CAT_ORDER = ['手枪', '冲锋枪', '步枪', '狙击与精确步枪', '机枪', '霰弹枪', '重武器', '特殊与专属武器'];
+weapons.sort((a, b) => CAT_ORDER.indexOf(a.kind) - CAT_ORDER.indexOf(b.kind));
+
 if (problems.length) {
   console.error('绑定异常（中止生成）:\n  ' + problems.join('\n  '));
   process.exitCode = 1;
