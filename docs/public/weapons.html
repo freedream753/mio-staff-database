@@ -17,6 +17,7 @@
     - 悬停倾斜（gallery hover tilt），拖拽旋转检视，双击复位，捏合/Ctrl+滚轮缩放，
       滚轮与触屏横向轻扫 = 切换（触屏横向拖拽浏览为参考站决策）；
     - 气泡光标：指针处圆点，悬停可点元素放大为细环（参考站签名交互，精确跟随不滞后）；
+    - 索引侧栏（站务指定）：booklet 目录式纸面抽屉，按类目分组，点击直达，当前项墨线高亮；
     - 焦点环 :focus-visible 统一、aria-live 播报当前武器；
     - 加载策略：单模型 JSONP 按需加载、邻位预取、LRU 内存上限、自适应 DPR
       （长帧逐步降档，静止 250ms 后恢复）、标签页隐藏暂停；
@@ -142,6 +143,11 @@ header.bar .brand {
   letter-spacing: 2px;
   color: var(--ink);
 }
+header.bar nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
 header.bar nav a {
   font-family: var(--serif);
   font-style: italic;
@@ -151,6 +157,81 @@ header.bar nav a {
   transition: color 0.18s ease;
 }
 header.bar nav a:hover { color: var(--ink); }
+#idxbtn {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dim);
+  transition: color 0.18s ease;
+}
+#idxbtn:hover, #idxbtn[aria-expanded="true"] { color: var(--ink); }
+
+/* 索引侧栏（参考站 booklet 目录）：纸面同色抽屉 + 发丝分隔，按类目分组，纯色扁平无投影 */
+#index {
+  position: fixed;
+  top: var(--band); bottom: var(--band); left: 0;
+  width: min(300px, 82vw);
+  background: var(--paper);
+  border-right: 1px solid var(--hairline);
+  z-index: 6;
+  visibility: hidden;
+  transform: translateX(-102%);
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s 0.3s;
+}
+#index.open { visibility: visible; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+#index nav {
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px 0 26px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+#index nav::-webkit-scrollbar { width: 4px; }
+#index nav::-webkit-scrollbar-thumb { background: var(--hairline); }
+#index .grp {
+  padding: 0 22px;
+  margin: 18px 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+}
+#index .it {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 20px 7px 20px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  font-family: var(--sans);
+  font-size: 14px;
+  text-align: left;
+  color: var(--ink-dim);
+  transition: color 0.15s ease;
+}
+#index .it .no { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; opacity: 0.72; }
+#index .it .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#index .it:hover { color: var(--ink); }
+#index .it.on { color: var(--ink); border-left-color: var(--ink); }
+#index .it.on .no { opacity: 1; }
+
+/* 抽屉打开时的点击捕手：极浅墨色罩层（无模糊无渐变），点击即收起 */
+#idxveil {
+  position: fixed;
+  top: var(--band); bottom: var(--band); left: 0; right: 0;
+  z-index: 5;
+  background: rgba(25, 25, 20, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#idxveil.on { opacity: 1; pointer-events: auto; }
 
 /* 底栏：左右箭头 | 题注（类别斜体 + 武器名衬线大字） | 编号 + 档案链接 */
 footer.bar {
@@ -256,7 +337,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   footer.bar { padding: 0 16px; }
   .caption h1 { font-size: 28px; }
   .arrow { font-size: 22px; padding: 8px 8px; }
-  header.bar nav a, .arch { font-size: 15px; }
+  header.bar nav a, .arch, #idxbtn { font-size: 15px; }
   .side-right { gap: 14px; }
   .num { display: none; }
   #bub { display: none; }
@@ -264,6 +345,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 @media (prefers-reduced-motion: reduce) {
   #stage3d { transition: none; }
   .caption { transition: none; }
+  #index, #index.open, #idxveil { transition: none; }
 }
 </style>
 </head>
@@ -275,7 +357,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 
 <header class="bar">
   <span class="brand">RXSEND MIO</span>
-  <nav><a href="/weapons/archive">武器档案库</a></nav>
+  <nav>
+    <button type="button" id="idxbtn" aria-expanded="false" aria-controls="index">索 引</button>
+    <a href="/weapons/archive">武器档案库</a>
+  </nav>
 </header>
 
 <footer class="bar">
@@ -292,6 +377,11 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     <a class="arch" id="archlink" hidden>武器档案</a>
   </div>
 </footer>
+
+<aside id="index" aria-label="武器索引">
+  <nav id="idxlist"></nav>
+</aside>
+<div id="idxveil" aria-hidden="true"></div>
 
 <div class="sr" aria-live="polite" id="live"></div>
 <div id="bub"></div>
@@ -330,7 +420,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   const elMeta = $('meta'), elTitle = $('title'), elCaption = $('caption'),
         elArch = $('archlink'), elNum = $('num'), elLive = $('live'),
         elCoverWrap = $('coverwrap'), elCover = $('cover'),
-        elRing = $('loadring'), elBub = $('bub'), cv = $('stage3d');
+        elRing = $('loadring'), elBub = $('bub'), cv = $('stage3d'),
+        elIndex = $('index'), elIdxList = $('idxlist'), elIdxBtn = $('idxbtn'), elIdxVeil = $('idxveil');
 
   /* ---------------- 数据加载 ---------------- */
   function injectScript(src) {
@@ -346,6 +437,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     const data = window.WEAPON_PAGE_DATA;
     if (!data?.weapons?.length) throw new Error('清单为空');
     weapons = data.weapons;
+    buildIndex();
     // 哈希路由直达：#/武器名；未知哈希回落第一件
     const want = decodeURIComponent(location.hash.slice(1));
     const hit = weapons.findIndex((w) => w.name === want);
@@ -386,7 +478,55 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'Home') jumpTo(0);
     else if (e.key === 'End') jumpTo(weapons.length - 1);
+    else if (e.key === 'Escape') setIndex(false);
   });
+
+  /* ---------------- 索引侧栏（站务指定：符合米白纸感画风的 booklet 目录） ----------------
+     按类目分组（保持清单顺序）、编号用 DM Mono、当前项左侧墨线高亮；
+     点击直达（远距淡入过渡）、Esc/罩层点击收起、切换时自动滚到当前项 */
+  const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let idxBtns = [];
+  function buildIndex() {
+    const groups = new Map(); // 类目 → 索引数组（Map 保序：按首次出现顺序输出）
+    weapons.forEach((w, i) => {
+      const k = w.kind || '武器';
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(i);
+    });
+    const frag = document.createDocumentFragment();
+    for (const [k, list] of groups) {
+      const g = document.createElement('div');
+      g.className = 'grp';
+      g.textContent = k + ' · ' + list.length;
+      frag.appendChild(g);
+      for (const i of list) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'it';
+        b.dataset.i = String(i);
+        b.innerHTML = '<span class="no">' + String(weapons[i].num ?? i + 1).padStart(4, '0')
+          + '</span><span class="nm">' + escHtml(weapons[i].title) + '</span>';
+        b.addEventListener('click', () => { setIndex(false); jumpTo(i); });
+        frag.appendChild(b);
+      }
+    }
+    elIdxList.appendChild(frag);
+    idxBtns = [...elIdxList.querySelectorAll('.it')];
+    syncIndex();
+  }
+  function syncIndex() {
+    if (!idxBtns.length) return;
+    const act = idxBtns.find((b) => +b.dataset.i === curIdx);
+    for (const b of idxBtns) b.classList.toggle('on', b === act);
+    act?.scrollIntoView({ block: 'nearest' });
+  }
+  function setIndex(open) {
+    elIndex.classList.toggle('open', open);
+    elIdxVeil.classList.toggle('on', open);
+    elIdxBtn.setAttribute('aria-expanded', String(open));
+  }
+  elIdxBtn.addEventListener('click', () => setIndex(!elIndex.classList.contains('open')));
+  elIdxVeil.addEventListener('click', () => setIndex(false));
 
   function apply(w, { mode, dir }) {
     const swap = () => {
@@ -403,6 +543,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       if (w.link) { elArch.hidden = false; elArch.href = w.link; } else elArch.hidden = true;
       document.title = '武器 · ' + w.title + ' · RXSEND MIO Wiki';
       elLive.textContent = '第 ' + (curIdx + 1) + ' 件：' + w.title;
+      syncIndex();
     };
     // 过渡：相邻方向性滑动（退场立即、进场由模型落位动画接管），直达/远距淡入
     if (REDUCED || mode === 'intro') {
