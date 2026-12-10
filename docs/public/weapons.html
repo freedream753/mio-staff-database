@@ -447,7 +447,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     const token = ++loadToken;
     if (!sk) {
       // 清单内无 3D 模型的武器：封面占位
-      engineClear();
+      clearStage();
       elRing.classList.remove('show');
       elCoverWrap.classList.toggle('show', !!w.cover);
       if (w.cover) elCover.src = w.cover;
@@ -457,8 +457,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     elRing.classList.add('show');
     // 站务指定：切换即清屏关门禁——JSONP 下载期间旧模型也不残留，
     // 门禁到新模型纹理就绪 + 1s 计时满才开启
-    engineClear();
-    gateClosed = true;
+    clearStage();
     try {
       evictFar(sk.key);
       await loadGlb(sk.key);
@@ -580,12 +579,18 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     if (shadowVbo && gl) { gl.deleteBuffer(shadowVbo); shadowVbo = null; }
     curBounds = null;
   }
+  // 站务指定：清屏即重绘——WebGL 画布不清不绘会一直挂着上一帧（旧模型残影），
+  // 渲染循环静止态不运行，必须主动踢一帧把画面刷成空白米白底
+  function clearStage() {
+    engineClear();
+    gateClosed = true;
+    needFrame();
+  }
   function engineLoad(b64, mode, dir, token) {
     if (!gl) return Promise.resolve();
     let glb;
     try { glb = parseGLB(base64ToBytes(b64)); } catch { elMeta.textContent = '模型数据解析失败'; return Promise.resolve(); }
-    engineClear();
-    gateClosed = true; // 站务指定：1s 加载动画期间画面上不出现任何模型
+    clearStage(); // 清屏 + 关门禁 + 踢一帧空白重绘
     // 入场动画即揭示门禁（站务指定）：几何上传 + 全部纹理解码就绪（6s 超时兜底，
     // 劣化网络下宁可晚些也不展示白膜）之前不渲染任何帧——用户只看到发丝加载环；
     // 门禁解除后才开始旋入/升起/推近的落位动画
