@@ -331,10 +331,12 @@ footer.bar {
    数据源 manifest.js 的 params（scripts/build-weapon-page-data.mjs 生成）：
    无 params 的武器两栏自动隐藏，后续枪械填数据即自动接入，布局逻辑零改动 */
 .grp-t {
-  font-family: var(--sans); /* 中文标题与正文同源（微软雅黑），避免 mono 字体缺中文字形掉回退发虚 */
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  /* 归入页面衬线斜体体系（与顶栏「索引 / 武器档案库」、底栏武器名同一语言）：
+     标题=衬线斜体、行标签=微软雅黑、数值=DM Mono，三层各司其职 */
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 1px;
   color: var(--ink);
   padding-bottom: 7px;
   border-bottom: 1px solid var(--hairline);
