@@ -354,27 +354,18 @@ footer.bar {
   visibility: hidden;
   transition: opacity 0.3s ease;
 }
-#specl { left: 0; --tilt: 9deg; }
-#specr { right: 0; --tilt: -9deg; }
-/* 斜向透视 + 漂浮（站务指定 2026-12-11：作用于参数分栏而非模型）：
-   两栏各绕纵向轴向内微倾（rotateY ±9°，1200px 透视）营造纵深，
-   同相位缓浮轻摆，浮起时投影拉长加深——立体悬浮感；
-   纸面同色卡面 + 发丝描边，投影极浅，符合扁平画风 */
+#specl { left: 0; --tilt: 18deg; }
+#specr { right: 0; --tilt: -18deg; }
+/* 斜向透视 + 轻微摆动（站务指定 2026-12-11：作用于参数分栏而非模型）：
+   两栏各绕纵向轴向内倾斜（rotateY ±18°，1200px 透视）营造纵深；
+   参数直接浮于底板（无卡面无投影），仅保留倾角摆动，无上下浮动 */
 body.has-params .spec-rail {
   visibility: visible;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  animation: specfloat 6.5s ease-in-out infinite;
+  animation: specsway 6.5s ease-in-out infinite;
 }
-@keyframes specfloat {
-  0%, 100% {
-    transform: perspective(1200px) rotateY(var(--tilt)) translateY(0);
-    box-shadow: 0 10px 26px rgba(25, 25, 20, 0.06), 0 2px 8px rgba(25, 25, 20, 0.04);
-  }
-  50% {
-    transform: perspective(1200px) rotateY(calc(var(--tilt) + 2.5deg)) translateY(-10px);
-    box-shadow: 0 22px 44px rgba(25, 25, 20, 0.11), 0 6px 14px rgba(25, 25, 20, 0.05);
-  }
+@keyframes specsway {
+  0%, 100% { transform: perspective(1200px) rotateY(var(--tilt)); }
+  50% { transform: perspective(1200px) rotateY(calc(var(--tilt) + 2.5deg)); }
 }
 .spec-rail.out { opacity: 0; transition: none; }
 .spec-it {
