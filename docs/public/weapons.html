@@ -326,6 +326,103 @@ footer.bar {
 .arch:hover { color: var(--ink); }
 .arch[hidden] { display: none; }
 
+/* 参数左右分栏（站务指定 2026-12-11）：3D 模型两侧对称排布，与模型垂直居中对齐；
+   pointer-events 放行——拖拽旋转/缩放直接穿透参数区，参数固定不随模型运动；
+   数据源 manifest.js 的 params（scripts/build-weapon-page-data.mjs 生成）：
+   无 params 的武器两栏自动隐藏，后续枪械填数据即自动接入，布局逻辑零改动 */
+.grp-t {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 9px;
+  white-space: nowrap;
+}
+.spec-rail {
+  position: fixed;
+  top: var(--band); bottom: var(--band);
+  width: clamp(230px, 20vw, 330px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 28px;
+  pointer-events: none;
+  z-index: 2;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+#specl { left: 0; }
+#specr { right: 0; }
+body.has-params .spec-rail { visibility: visible; }
+.spec-rail.out { opacity: 0; transition: none; }
+.spec-it {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 3.5px 0;
+}
+.spec-it .k { font-family: var(--sans); font-size: 13px; color: var(--ink-dim); white-space: nowrap; }
+.spec-it .v { font-family: var(--mono); font-size: 13px; color: var(--ink); text-align: right; }
+
+/* 窄屏（<1020px）：两栏退场，改为「参数」按钮 + 纸面参数页（不与模型重叠） */
+#specbtn {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dim);
+  transition: color 0.18s ease;
+}
+#specbtn:hover, #specbtn[aria-expanded="true"] { color: var(--ink); }
+#specbtn[hidden] { display: none; }
+#specsheet {
+  position: fixed;
+  top: var(--band); bottom: var(--band);
+  left: 50%;
+  width: min(560px, 100%);
+  transform: translateX(-50%);
+  background: var(--paper);
+  z-index: 7;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 22px 30px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
+}
+#specsheet.open { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
+.sheethead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.sheethead .grp-t { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+#specbody { display: grid; gap: 22px; }
+#specclose {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dim);
+  transition: color 0.18s ease;
+}
+#specclose:hover { color: var(--ink); }
+
+@media (max-width: 1019px) {
+  .spec-rail { display: none; }
+}
+
 /* 焦点环与读屏 */
 a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
 .sr {
@@ -369,6 +466,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   #stage3d { transition: none; }
   .caption { transition: none; }
   #index, #index.open, #idxveil { transition: none; }
+  .spec-rail, #specsheet, #specsheet.open { transition: none; }
 }
 </style>
 </head>
@@ -377,6 +475,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 <canvas id="stage3d"></canvas>
 <div id="coverwrap"><img id="cover" alt=""></div>
 <svg id="loadring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/></svg>
+
+<!-- 参数左右分栏（站务指定）：内容由 renderParams 按 manifest params 动态渲染，无参数武器自动隐藏 -->
+<div class="spec-rail" id="specl" aria-hidden="true"></div>
+<div class="spec-rail" id="specr" aria-hidden="true"></div>
 
 <header class="bar">
   <span class="brand">RXSEND MIO</span>
@@ -396,6 +498,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     <h1 id="title"></h1>
   </div>
   <div class="side-right">
+    <button type="button" id="specbtn" aria-expanded="false" aria-controls="specsheet" hidden>参 数</button>
     <span class="num" id="num"></span>
     <a class="arch" id="archlink" hidden>武器档案</a>
   </div>
@@ -409,6 +512,15 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   <nav id="idxlist"></nav>
 </aside>
 <div id="idxveil" aria-hidden="true"></div>
+
+<!-- 窄屏参数页：纸面同色全屏层，内容与左右分栏同源（specGrp 复用） -->
+<section id="specsheet" role="dialog" aria-modal="true" aria-label="武器参数">
+  <div class="sheethead">
+    <span class="grp-t" id="sheettitle">武器参数</span>
+    <button type="button" id="specclose">关 闭</button>
+  </div>
+  <div id="specbody"></div>
+</section>
 
 <div class="sr" aria-live="polite" id="live"></div>
 <div id="bub"></div>
@@ -434,6 +546,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   };
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE = matchMedia('(pointer: fine)').matches;
+  const PARAMS_ZOOM = 1.32; // 站务指定 2026-12-11：带参数武器宽屏下模型整体缩小，让出两侧分栏（取景距离倍率）
+  const narrow = () => matchMedia('(max-width: 1019px)').matches; // 参数左右分栏的生效断点
 
   /* ---------------- 状态 ---------------- */
   let weapons = [];
@@ -449,7 +563,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
         elCoverWrap = $('coverwrap'), elCover = $('cover'),
         elRing = $('loadring'), elBub = $('bub'), cv = $('stage3d'),
         elIndex = $('index'), elIdxList = $('idxlist'), elIdxBtn = $('idxbtn'), elIdxVeil = $('idxveil'),
-        elIdxSearch = $('idxsearch'), elIdxNone = $('idxnone');
+        elIdxSearch = $('idxsearch'), elIdxNone = $('idxnone'),
+        elSpecL = $('specl'), elSpecR = $('specr'),
+        elSpecBtn = $('specbtn'), elSpecSheet = $('specsheet'), elSpecBody = $('specbody'),
+        elSpecClose = $('specclose'), elSheetTitle = $('sheettitle');
 
   /* ---------------- 数据加载 ---------------- */
   function injectScript(src) {
@@ -502,7 +619,11 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     if (i >= 0 && i !== curIdx) jumpTo(i);
   });
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { setIndex(false); return; }
+    if (e.key === 'Escape') {
+      if (elSpecSheet.classList.contains('open')) { setSheet(false); return; }
+      setIndex(false);
+      return;
+    }
     if (e.target === elIdxSearch) {
       if (e.key === 'Enter') elIdxList.querySelector('.it:not(.hide)')?.click();
       return; // 输入框内不触发视图切换快捷键
@@ -580,6 +701,82 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   }
   elIdxSearch.addEventListener('input', filterIndex);
 
+  /* ---------------- 参数左右分栏（站务指定 2026-12-11） ----------------
+     数据接口：manifest weapons[].params = [{ title, items: [{ label, value }] }]
+     （scripts/build-weapon-page-data.mjs 解析全枪械数据WIKI md 生成）。
+     无 params 的武器两栏与入口按钮自动隐藏——后续枪械填数据即自动适配，布局零改动 */
+  let paramsWeapon = null; // 当前带参数的武器（无参数为 null）
+  function specGrp(g) {
+    const d = document.createElement('div');
+    d.className = 'spec-grp';
+    const t = document.createElement('div');
+    t.className = 'grp-t';
+    t.textContent = g.title;
+    d.appendChild(t);
+    for (const it of g.items) {
+      const r = document.createElement('div');
+      r.className = 'spec-it';
+      const k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = it.label;
+      const v = document.createElement('span');
+      v.className = 'v';
+      v.textContent = it.value;
+      r.append(k, v);
+      d.appendChild(r);
+    }
+    return d;
+  }
+  function renderParams(w) {
+    paramsWeapon = w.params?.length ? w : null;
+    document.body.classList.toggle('has-params', !!paramsWeapon);
+    elSpecL.textContent = '';
+    elSpecR.textContent = '';
+    elSpecBody.textContent = '';
+    setSheet(false);
+    if (!paramsWeapon) { elSpecBtn.hidden = true; return; }
+    // 组按序均衡切分（前缀和最小差）：通用适配任意组数/条数，左右两栏各自垂直居中对齐模型
+    const gs = paramsWeapon.params;
+    const total = gs.reduce((s, g) => s + g.items.length, 0);
+    let acc = 0, cut = 0, best = Infinity;
+    for (let i = 0; i < gs.length; i++) {
+      acc += gs[i].items.length;
+      const d = Math.abs(acc - (total - acc));
+      if (d < best) { best = d; cut = i + 1; }
+    }
+    gs.forEach((g, i) => {
+      (i < cut ? elSpecL : elSpecR).appendChild(specGrp(g));
+      elSpecBody.appendChild(specGrp(g)); // 窄屏参数页与分栏同源渲染
+    });
+    elSheetTitle.textContent = paramsWeapon.title;
+    elSpecBtn.hidden = !narrow();
+  }
+  function setSheet(open) {
+    elSpecSheet.classList.toggle('open', open);
+    elSpecBtn.setAttribute('aria-expanded', String(open));
+    if (open) elSpecClose.focus();
+  }
+  elSpecBtn.addEventListener('click', () => setSheet(!elSpecSheet.classList.contains('open')));
+  elSpecClose.addEventListener('click', () => setSheet(false));
+  // 断点跨越重取景（站务指定）：跨入/跨出分栏断点时，带参数武器按当前倍率重建相机距离，
+  // 保证任一断点下模型都不与参数区重叠
+  let wasNarrow = narrow();
+  window.addEventListener('resize', () => {
+    const n = narrow();
+    if (n !== wasNarrow) {
+      wasNarrow = n;
+      const w = weapons[curIdx];
+      if (w?.params?.length) {
+        const m = (w.zoom || 1) * (n ? 1 : PARAMS_ZOOM);
+        cam.dist = cam.dist0 = cam.dist0 / zoomMult * m;
+        zoomMult = m;
+      }
+      if (paramsWeapon) elSpecBtn.hidden = !n;
+      needFrame();
+    }
+    needFrame();
+  });
+
   function apply(w, { mode, dir }) {
     const swap = () => {
       elMeta.textContent = w.kind || '武器';
@@ -595,17 +792,29 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       if (w.link) { elArch.hidden = false; elArch.href = w.link; } else elArch.hidden = true;
       document.title = '武器 · ' + w.title + ' · RXSEND MIO Wiki';
       elLive.textContent = '第 ' + (curIdx + 1) + ' 件：' + w.title;
+      renderParams(w);
       syncIndex();
     };
-    // 过渡：相邻方向性滑动（退场立即、进场由模型落位动画接管），直达/远距淡入
+    // 过渡：相邻方向性滑动（退场立即、进场由模型落位动画接管），直达/远距淡入；
+    // 参数两栏与题注同步退场/进场，保持切换期间不残显旧参数
     if (REDUCED || mode === 'intro') {
       swap();
     } else if (mode === 'slide') {
       elCaption.classList.add('out');
-      setTimeout(() => { swap(); elCaption.classList.remove('out'); }, SWAP_MS);
+      elSpecL.classList.add('out'); elSpecR.classList.add('out');
+      setTimeout(() => {
+        swap();
+        elCaption.classList.remove('out');
+        elSpecL.classList.remove('out'); elSpecR.classList.remove('out');
+      }, SWAP_MS);
     } else {
       elCaption.style.opacity = '0';
-      setTimeout(() => { swap(); elCaption.style.opacity = '1'; }, 120);
+      elSpecL.style.opacity = '0'; elSpecR.style.opacity = '0';
+      setTimeout(() => {
+        swap();
+        elCaption.style.opacity = '1';
+        elSpecL.style.opacity = ''; elSpecR.style.opacity = '';
+      }, 120);
     }
     loadCurrent(w, mode, dir);
   }
@@ -644,11 +853,13 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       elRing.classList.remove('show');
       elCoverWrap.classList.toggle('show', !!w.cover);
       if (w.cover) elCover.src = w.cover;
+      zoomMult = 1;
       return;
     }
     elCoverWrap.classList.remove('show');
     elRing.classList.add('show');
-    camZoom = w.zoom || 1; // 单件取景微调（站务指定）
+    camZoom = (w.zoom || 1) * (w.params?.length && !narrow() ? PARAMS_ZOOM : 1); // 单件微调 × 参数栏避让（站务指定）
+    zoomMult = camZoom;
     // 站务指定：切换即清屏关门禁——JSONP 下载期间旧模型也不残留，
     // 门禁到新模型纹理就绪 + 1s 计时满才开启
     clearStage();
@@ -692,6 +903,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   const settle = { active: false, t0: 0, dir: 0 };
   let gateClosed = false; // 站务指定：揭示门禁未开时不渲染任何模型（几何已就位也禁画）
   let camZoom = 1;        // 单件取景微调（站务指定）：manifest zoom 字段，>1 缩小取景中的模型
+  let zoomMult = 1;       // 当前生效总取景倍率（单件 zoom × 参数栏避让），断点跨越时按它重建相机距离
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   const drag = { on: false };
 

@@ -71,6 +71,34 @@ const latTok = (s) => { const m = normKey(s).match(/^[a-z0-9]+/); return m ? m[0
 const latIdx = new Map(); // 前导拉丁段 → 条目（重复段为 null）
 for (const v of weaponDoc.values()) { const k = latTok(v.name); if (k) latIdx.set(k, latIdx.has(k) ? null : v); }
 const docLookup = (title) => weaponDoc.get(normKey(title)) ?? (latIdx.get(latTok(title)) ?? null);
+
+/* 枪械参数（站务指定 2026-12-11）：数据源 src/RXSEND MIO服 WIKI/RXSEND MIO服 全枪械数据WIKI（MarkDown草版）.md，
+   H3 枪名 → 「N. 标题」小节 + 属性/基准两列表格。标准化接入接口（展示页通用渲染，
+   后续新增枪械只填 md 即自动适配左右分栏，无需改布局逻辑）：
+   params = [{ title, items: [{ label, value }] }]；基准列全留空的枪不发 params，展示页据此跳过参数栏 */
+const GUN_DATA = path.join(ROOT, 'src/RXSEND MIO服 WIKI/RXSEND MIO服 全枪械数据WIKI（MarkDown草版）.md');
+const paramsByGun = new Map(); // 归一化枪名 → params
+{
+  let gunKey = null, sec = null;
+  for (const line of fs.readFileSync(GUN_DATA, 'utf8').split(/\r?\n/)) {
+    let m = line.match(/^### (?!#)(.+)/);
+    if (m) { gunKey = normKey(m[1].trim()); sec = null; paramsByGun.set(gunKey, []); continue; }
+    if (!gunKey) continue;
+    m = line.match(/^\s*\d+\.\s*(.+)/);
+    if (m) { sec = { title: m[1].trim(), items: [] }; paramsByGun.get(gunKey).push(sec); continue; }
+    m = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*$/);
+    if (m && sec) {
+      const [label, value] = [m[1], m[2]];
+      if (label === '属性' || /^[:\-\s]*$/.test(label)) continue; // 表头/对齐行
+      if (value) sec.items.push({ label, value });
+    }
+  }
+  for (const [k, params] of paramsByGun) {
+    const filled = params.filter((s) => s.items.length);
+    if (filled.length) paramsByGun.set(k, filled);
+    else paramsByGun.delete(k);
+  }
+}
 /* 类目后缀规则（站务指定：xlsx 展示名自带类目后缀，如「M250机枪」「MORS大狙」）：
    原武器页未命中时按名称后缀归类，判定顺序不可调换（狙击/栓动名内含「步枪」字样） */
 const kindOfName = (name) => {
@@ -137,6 +165,7 @@ for (const row of WEAPON_ROWS) {
   }
   const title = docHit?.name ?? row.name;
   const kind = docHit?.kind ?? kindOfName(row.name);
+  const params = paramsByGun.get(normKey(row.name)) ?? paramsByGun.get(normKey(title)) ?? null;
   weapons.push({
     id: album?.id ?? null,
     name: row.name,
@@ -152,6 +181,7 @@ for (const row of WEAPON_ROWS) {
       tip: file.path,
       stats: { verts: file.verts, tris: file.tris, meshes: file.meshes },
     }],
+    ...(params ? { params } : {}),
   });
 }
 
