@@ -21,6 +21,8 @@
     - 焦点环 :focus-visible 统一、aria-live 播报当前武器；
     - 加载策略：单模型 JSONP 按需加载、邻位预取、LRU 内存上限、自适应 DPR
       （长帧逐步降档，静止 250ms 后恢复）、标签页隐藏暂停；
+    - 多分辨率适配：自适应 DPR + 宽高比取景补偿（竖屏不裁切）+ 尺寸变化实时重取景
+      （保留手动缩放倍率），参数分栏断点 1020px、中屏/横屏矮窗/竖屏均有独立断点；
     - prefers-reduced-motion：过渡直接落位。
   数据源 /mio/武器/建模数据/manifest.js（scripts/build-weapon-page-data.mjs 生成，
   编号绑定见 scripts/config/weapon-keep.mjs）。
@@ -444,6 +446,13 @@ body.has-params .spec-rail .spec-grp > * {
 }
 #specclose:hover { color: var(--ink); }
 
+/* 中屏（1020~1339px，平板横屏/小笔记本）：参数分栏收窄边距与栏宽，给 3D 模型留出中带 */
+@media (min-width: 1020px) and (max-width: 1339px) {
+  .spec-rail { width: 188px; }
+  #specl { left: 48px; }
+  #specr { right: 48px; }
+}
+
 @media (max-width: 1019px) {
   .spec-rail { display: none; }
 }
@@ -486,6 +495,19 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   .side-right { gap: 14px; }
   .num { display: none; }
   #bub { display: none; }
+}
+/* 横屏矮窗（手机横屏等高度 <520px）：压低上下栏与题注，给 3D 视区让出高度；
+   放在 650px 规则之后——同时命中时本规则的 --band 优先生效 */
+@media (max-height: 520px) {
+  :root { --band: 52px; }
+  .caption h1 { font-size: 22px; }
+  .caption .kind { font-size: 10px; }
+  .arrow { font-size: 18px; padding: 6px 6px; }
+  header.bar nav a, .arch, #idxbtn, #specbtn { font-size: 15px; }
+}
+/* 竖屏（宽高比 ≤1）：封面占位图放宽占比，小屏上不再显得过小 */
+@media (max-aspect-ratio: 1/1) {
+  #coverwrap img { max-width: 68%; max-height: 52%; }
 }
 @media (prefers-reduced-motion: reduce) {
   #stage3d { transition: none; }
@@ -800,14 +822,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     if (n !== wasNarrow) {
       wasNarrow = n;
       const w = weapons[curIdx];
-      if (w?.params?.length) {
-        const m = (w.zoom || 1) * (n ? 1 : PARAMS_ZOOM);
-        cam.dist = cam.dist0 = cam.dist0 / zoomMult * m;
-        zoomMult = m;
-      }
+      if (w?.params?.length) camZoom = (w.zoom || 1) * (n ? 1 : PARAMS_ZOOM); // 参数栏避让倍率随断点切换（站务指定）
       if (paramsWeapon) elSpecBtn.hidden = !n;
-      needFrame();
     }
+    refitDist(); // 每次尺寸变化都重取景：宽高比补偿（旋转/拖拽窗口平滑适配）+ 保留手动缩放倍率
     needFrame();
   });
 
@@ -887,13 +905,11 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       elRing.classList.remove('show');
       elCoverWrap.classList.toggle('show', !!w.cover);
       if (w.cover) elCover.src = w.cover;
-      zoomMult = 1;
       return;
     }
     elCoverWrap.classList.remove('show');
     elRing.classList.add('show');
     camZoom = (w.zoom || 1) * (w.params?.length && !narrow() ? PARAMS_ZOOM : 1); // 单件微调 × 参数栏避让（站务指定）
-    zoomMult = camZoom;
     // 站务指定：切换即清屏关门禁——JSONP 下载期间旧模型也不残留，
     // 门禁到新模型纹理就绪 + 1s 计时满才开启
     clearStage();
@@ -936,8 +952,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   // settle：落位动画（方向性入场）；tilt：悬停倾斜；drag：检视旋转
   const settle = { active: false, t0: 0, dir: 0 };
   let gateClosed = false; // 站务指定：揭示门禁未开时不渲染任何模型（几何已就位也禁画）
-  let camZoom = 1;        // 单件取景微调（站务指定）：manifest zoom 字段，>1 缩小取景中的模型
-  let zoomMult = 1;       // 当前生效总取景倍率（单件 zoom × 参数栏避让），断点跨越时按它重建相机距离
+  let camZoom = 1;        // 单件取景微调（站务指定）：manifest zoom 字段 × 参数栏避让倍率，refitDist 按它重建相机距离
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   const drag = { on: false };
 
@@ -1207,15 +1222,33 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
   }
 
+  // 宽高比取景补偿（多分辨率适配）：相机垂直 FOV 固定，视口变窄时水平视锥随之收窄，
+  // 竖屏（手机 360×640、平板 768×1024 等）会把横向长的枪身左右裁掉——
+  // 按窗口宽高比放大相机距离保证完整入画；桌面宽屏（16:9≈1.78）不补偿
+  const FIT_ASPECT = 1.45;  // 宽高比低于该值开始补偿
+  const FIT_COMP_MAX = 3.2; // 极窄竖屏补偿上限，避免取景过远
+  function fitComp() {
+    const aspect = (cv.clientWidth || 1) / Math.max(1, cv.clientHeight || 1);
+    return Math.min(FIT_COMP_MAX, Math.max(1, FIT_ASPECT / aspect));
+  }
+  // 重算取景距离：宽高比/取景倍率变化时调用；dist/dist0 同倍率迁移，
+  // 未手动缩放时 k=1 即完整重取景，手动缩放（Ctrl+滚轮/双指）后保留用户倍率
+  function refitDist() {
+    if (!curBounds) return;
+    const size = Math.max(curBounds.max[0] - curBounds.min[0], curBounds.max[2] - curBounds.min[2]) || 0.5;
+    const k = cam.dist / cam.dist0;
+    cam.dist0 = size * 1.7 * camZoom * fitComp();
+    cam.dist = cam.dist0 * k;
+  }
   function fitCamera() {
     const b = curBounds;
     const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2, cz = (b.min[2] + b.max[2]) / 2;
     // 统一模型显示大小（站务指定）：按侧面可见轮廓（长度/高度较大者）归一，
     // 不再计入厚度——长短武器取景一致；系数 2.1→1.7 整体放大约四分之一
-    const size = Math.max(b.max[0] - b.min[0], b.max[2] - b.min[2]) || 0.5;
     cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
-    cam.dist = size * 1.7 * camZoom; cam.dist0 = cam.dist;
     cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面朝向用户（站务指定）：相机贴近水平，取枪身侧视轮廓
+    cam.dist = cam.dist0 = 1; // 同值占位使 refitDist 内 k=1，走统一补偿路径
+    refitDist();
   }
 
   function resize() {
@@ -1404,6 +1437,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       }
     }, { passive: false });
     document.addEventListener('visibilitychange', () => (document.hidden ? (running = false, cancelAnimationFrame(rafId)) : needFrame()));
+    // 后台标签页加载完成时揭示门禁的 needFrame 会被 document.hidden 拦下，
+    // 补踢一帧保险：重新可见/获得焦点/从缓存恢复时重调度渲染（多分辨率验证中实测出现过空白画布）
+    window.addEventListener('focus', () => needFrame());
+    window.addEventListener('pageshow', () => needFrame());
     window.addEventListener('resize', () => needFrame());
     window.addEventListener('pagehide', engineDestroy);
   }
