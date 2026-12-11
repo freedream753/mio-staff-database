@@ -495,6 +495,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   .side-right { gap: 14px; }
   .num { display: none; }
   #bub { display: none; }
+  /* 气泡光标随 #bub 一并退场：解除 cursor 接管，否则小窗口下系统光标被隐藏且无圆点跟随 */
+  html.bub, html.bub * { cursor: auto !important; }
 }
 /* 横屏矮窗（手机横屏等高度 <520px）：压低上下栏与题注，给 3D 视区让出高度；
    放在 650px 规则之后——同时命中时本规则的 --band 优先生效 */
