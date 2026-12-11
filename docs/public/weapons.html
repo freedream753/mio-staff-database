@@ -367,6 +367,18 @@ body.has-params .spec-rail {
   0%, 100% { transform: perspective(1200px) rotateY(var(--tilt)); }
   50% { transform: perspective(1200px) rotateY(calc(var(--tilt) + 2.5deg)); }
 }
+/* 逐行入场（站务指定 2026-12-11）：组标题 + 参数行按 --line-i 错峰进场，
+   各自从所在栏外侧向内滑入（--dir），fill-mode both 保证延迟期间不闪现 */
+#specl { --dir: -16px; }
+#specr { --dir: 16px; }
+body.has-params .spec-rail .spec-grp > * {
+  animation: specline 0.32s ease-out both;
+  animation-delay: calc(var(--line-i, 0) * 35ms);
+}
+@keyframes specline {
+  from { opacity: 0; transform: translateX(var(--dir, 0)); }
+  to { opacity: 1; transform: translateX(0); }
+}
 .spec-rail.out { opacity: 0; transition: none; }
 .spec-it {
   display: flex;
@@ -478,6 +490,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   #index, #index.open, #idxveil { transition: none; }
   .spec-rail, #specsheet, #specsheet.open { transition: none; }
   .spec-rail { animation: none; }
+  .spec-rail .spec-grp > * { animation: none; }
 }
 </style>
 </head>
@@ -756,9 +769,15 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       const d = Math.abs(acc - (total - acc));
       if (d < best) { best = d; cut = i + 1; }
     }
+    // 逐行入场（站务指定 2026-12-11）：组标题与参数行共用一个跨两栏的序号，
+    // 按 --line-i × 35ms 错峰进场；切换武器重建 DOM 即自动重放
+    let line = 0;
     gs.forEach((g, i) => {
-      (i < cut ? elSpecL : elSpecR).appendChild(specGrp(g));
-      elSpecBody.appendChild(specGrp(g)); // 窄屏参数页与分栏同源渲染
+      const grp = specGrp(g);
+      grp.style.setProperty('--line-i', line++);
+      for (const row of grp.children) row.style.setProperty('--line-i', line++);
+      (i < cut ? elSpecL : elSpecR).appendChild(grp);
+      elSpecBody.appendChild(specGrp(g)); // 窄屏参数页与分栏同源渲染（不参与逐行动画）
     });
     elSheetTitle.textContent = paramsWeapon.title;
     elSpecBtn.hidden = !narrow();
