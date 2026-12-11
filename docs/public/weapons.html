@@ -13,7 +13,9 @@
       标签页标题跟随路由；
     - 视图切换期间封锁输入（viewBusy）；相邻切换方向性滑动，直达/远距淡入；
     - 缓动统一为 quintic smootherstep（6t⁵-15t⁴+10t³），过渡只做一次缓动；
-    - 静止即停的按需渲染循环：模型落位后停止自转，仅拖拽/悬停倾斜/过渡期间渲染；
+    - 按需渲染循环：拖拽/悬停倾斜/过渡期间渲染；漂浮态（站务指定 2026-12-11）循环常驻，页签隐藏暂停；
+    - 斜向透视 + 漂浮（站务指定 2026-12-11）：三视斜角取景 + 略宽视场强化消失点纵深；
+      模型缓浮微摆（拖拽检视时平滑收敛），双层接触/环境软影随浮沉变化锚定悬浮感；
     - 悬停倾斜（gallery hover tilt），拖拽旋转检视，双击复位，捏合/Ctrl+滚轮缩放，
       滚轮与触屏横向轻扫 = 切换（触屏横向拖拽浏览为参考站决策）；
     - 气泡光标：指针处圆点，悬停可点元素放大为细环（参考站签名交互，精确跟随不滞后）；
@@ -102,6 +104,12 @@ html.bub, html.bub * { cursor: none !important; }
 }
 #coverwrap.show { display: flex; }
 #coverwrap img { max-width: 44%; max-height: 58%; object-fit: contain; }
+/* 无模型封面同步漂浮（站务指定 2026-12-11）：与 3D 模型同节奏的缓浮轻摆 */
+#coverwrap.show img { animation: coverfloat 6.5s ease-in-out infinite; }
+@keyframes coverfloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(0.5deg); }
+}
 
 /* 模型加载指示：发丝环（参考站加载屏同款样式，环形顺时针） */
 #loadring {
@@ -467,6 +475,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   .caption { transition: none; }
   #index, #index.open, #idxveil { transition: none; }
   .spec-rail, #specsheet, #specsheet.open { transition: none; }
+  #coverwrap.show img { animation: none; }
 }
 </style>
 </head>
@@ -548,6 +557,11 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   const FINE = matchMedia('(pointer: fine)').matches;
   const PARAMS_ZOOM = 1.32; // 站务指定 2026-12-11：带参数武器宽屏下模型整体缩小，让出两侧分栏（取景距离倍率）
   const narrow = () => matchMedia('(max-width: 1019px)').matches; // 参数左右分栏的生效断点
+  // 斜向透视（站务指定 2026-12-11）：三视斜角取景取代正侧平视，纵向消失点营造空间纵深
+  const AZ_HOME = Math.PI * 0.5 - 0.3; // 斜向取景方位角：绕模型偏转约 17°
+  const EL_HOME = 0.22;                // 斜向取景仰角：略抬机位强化俯视纵深
+  const FOV = Math.PI / 4.7;           // 视场角：较原 π/5 略宽，透视收缩更明显
+  const FLOAT = { ampK: 0.03, bobSec: 6.5, swayAzSec: 9, swayAzAmp: 0.014, swayElSec: 7.2, swayElAmp: 0.009 }; // 漂浮参数：浮幅系数（×模型尺寸）与浮动/摆动周期
 
   /* ---------------- 状态 ---------------- */
   let weapons = [];
@@ -895,16 +909,17 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   }
 
   /* ---------------- WebGL 引擎（零依赖轻量 GLB 管线） ---------------- */
-  let gl = null, loc = {}, gpuPrims = [], shadowVbo = null, shadowCount = 0, curBounds = null;
+  let gl = null, loc = {}, gpuPrims = [], shadowVbo = null, shadowCount = 0, shadowCx = 0, shadowCy = 0, curBounds = null;
   let running = false, rafId = 0, lastFrame = 0;
   let dprScale = 1, slowFrames = 0, dprRestoreTimer = 0;
-  const cam = { az: Math.PI * 0.5, el: Math.PI * 0.26, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
+  const cam = { az: AZ_HOME, el: EL_HOME, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
   // settle：落位动画（方向性入场）；tilt：悬停倾斜；drag：检视旋转
   const settle = { active: false, t0: 0, dir: 0 };
   let gateClosed = false; // 站务指定：揭示门禁未开时不渲染任何模型（几何已就位也禁画）
   let camZoom = 1;        // 单件取景微调（站务指定）：manifest zoom 字段，>1 缩小取景中的模型
   let zoomMult = 1;       // 当前生效总取景倍率（单件 zoom × 参数栏避让），断点跨越时按它重建相机距离
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  let floatK = 0, floatSize = 0.5; // 漂浮收敛系数（drag 检视时平滑收敛到 0）与当前模型归一尺寸
   const drag = { on: false };
 
   const VS = 'attribute vec3 aPos;attribute vec3 aNormal;attribute vec2 aUV;uniform mat4 uMVP;varying vec3 vNormal;varying vec2 vUV;\nvoid main(){vNormal=aNormal;vUV=aUV;gl_Position=uMVP*vec4(aPos,1.0);}';
@@ -931,6 +946,17 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1]);
   }
   function mat4Identity() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; }
+  function mat4Translate(x, y, z) {
+    const m = mat4Identity();
+    m[12] = x; m[13] = y; m[14] = z;
+    return m;
+  }
+  function mat4ScaleAbout(cx, cy, s) {
+    const m = mat4Identity();
+    m[0] = s; m[5] = s;
+    m[12] = cx * (1 - s); m[13] = cy * (1 - s);
+    return m;
+  }
   function hashColor(name) {
     let h = 2166136261;
     for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -1154,20 +1180,26 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     return Promise.allSettled(texJobs); // 全部贴图就绪（失败也算就绪）后解除入场门禁
   }
 
-  // 接触阴影：模型正下方椭圆软影（纯色扁平，径向衰减，无网格地面）
+  // 双层接触阴影：模型正下方两段椭圆扇面（纯色扁平，同 VBO，无网格地面）——
+  // 接触影深而小、环境影大而浅，中心叠深、边缘留一圈浅晕，扁平画风下的软影层次
   function buildShadow() {
     const min = curBounds.min, max = curBounds.max;
     const cx = (min[0] + max[0]) / 2, cy = (min[1] + max[1]) / 2;
     const rx = (max[0] - min[0]) * 0.46 + 0.08, ry = (max[1] - min[1]) * 0.46 + 0.08;
     const z = min[2] - 0.012;
     const SEG = 36;
-    const verts = [cx, cy, z, 0, 0, 0, 0, 0];
-    for (let i = 0; i <= SEG; i++) {
-      const a = (i / SEG) * Math.PI * 2;
-      const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
-      verts.push(x, y, z, Math.cos(a), Math.sin(a), 0, 0, 0);
-    }
+    const verts = [];
+    const pushFan = (crx, cry) => {
+      verts.push(cx, cy, z, 0, 0, 0, 0, 0);
+      for (let i = 0; i <= SEG; i++) {
+        const a = (i / SEG) * Math.PI * 2;
+        verts.push(cx + Math.cos(a) * crx, cy + Math.sin(a) * cry, z, Math.cos(a), Math.sin(a), 0, 0, 0);
+      }
+    };
+    pushFan(rx, ry);             // 接触影
+    pushFan(rx * 1.5, ry * 1.5); // 环境软影
     shadowCount = SEG + 2;
+    shadowCx = cx; shadowCy = cy;
     shadowVbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
@@ -1177,11 +1209,12 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     const b = curBounds;
     const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2, cz = (b.min[2] + b.max[2]) / 2;
     // 统一模型显示大小（站务指定）：按侧面可见轮廓（长度/高度较大者）归一，
-    // 不再计入厚度——长短武器取景一致；系数 2.1→1.7 整体放大约四分之一
+    // 不再计入厚度——长短武器取景一致；斜向取景下侧影略窄，系数 1.7→1.64 同幅补偿
     const size = Math.max(b.max[0] - b.min[0], b.max[2] - b.min[2]) || 0.5;
     cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
-    cam.dist = size * 1.7 * camZoom; cam.dist0 = cam.dist;
-    cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面朝向用户（站务指定）：相机贴近水平，取枪身侧视轮廓
+    cam.dist = size * 1.64 * camZoom; cam.dist0 = cam.dist;
+    cam.az = AZ_HOME; cam.el = EL_HOME; // 斜向取景（站务指定 2026-12-11）：三视斜角 + 抬升机位，纵深透视
+    floatSize = size;
   }
 
   function resize() {
@@ -1199,10 +1232,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     gl.clearColor(0.922, 0.890, 0.831, 1); // 米白纸底
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!gpuPrims.length || gateClosed) return;
-    // 入场动画（站务指定设计）：一次连续运动完成「旋入正侧面 + 自阴影线上方升起 + 推近」，
+    // 入场动画（站务指定设计）：一次连续运动完成「旋入斜向落位 + 自阴影上方升起 + 推近」，
     // 三属性共用同一条 quintic smootherstep 曲线（参考站规格：过渡只做一次缓动、
-    // 属性间隔可重叠但整体是一个动作）；落位后静止即停
-    let azOff = 0, distMul = 1, rise = 0;
+    // 属性间隔可重叠但整体是一个动作）；落位后进入漂浮态
+    let azOff = 0, distMul = 1, lift = 0;
     if (settle.active) {
       const t = (performance.now() - settle.t0) / SETTLE_MS;
       if (t >= 1) settle.active = false;
@@ -1210,24 +1243,35 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
         const k = 1 - smootherstep(t);
         azOff = settle.dir * 0.55 * k;
         distMul = 1 + 0.14 * k;
-        rise = (curBounds.max[2] - curBounds.min[2]) * 0.3 * k;
+        lift = (curBounds.max[2] - curBounds.min[2]) * 0.3 * k;
       }
     }
-    const tz = cam.target[2] - rise;
+    // 漂浮（站务指定 2026-12-11）：缓慢上下浮动 + 轻微旋转摆动，drag 检视时平滑收敛归零；
+    // 升起/浮动折算进模型位移矩阵、摆动折算进相机偏角——阴影不随动，留在地面锚定悬浮感
+    let bn = 0, swayAz = 0, swayEl = 0;
+    if (!REDUCED) {
+      const sec = performance.now() / 1000;
+      bn = floatK * Math.sin(sec * Math.PI * 2 / FLOAT.bobSec); // 浮动归一值 [-1,1]
+      swayAz = FLOAT.swayAzAmp * floatK * Math.sin(sec * Math.PI * 2 / FLOAT.swayAzSec);
+      swayEl = FLOAT.swayElAmp * floatK * Math.cos(sec * Math.PI * 2 / FLOAT.swayElSec);
+    }
+    lift += FLOAT.ampK * floatSize * bn;
     const eye = [
-      cam.target[0] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.cos(cam.az + tilt.x + azOff),
-      cam.target[1] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.sin(cam.az + tilt.x + azOff),
-      tz + cam.dist * distMul * Math.sin(cam.el + tilt.y),
+      cam.target[0] + cam.dist * distMul * Math.cos(cam.el + tilt.y + swayEl) * Math.cos(cam.az + tilt.x + azOff + swayAz),
+      cam.target[1] + cam.dist * distMul * Math.cos(cam.el + tilt.y + swayEl) * Math.sin(cam.az + tilt.x + azOff + swayAz),
+      cam.target[2] + cam.dist * distMul * Math.sin(cam.el + tilt.y + swayEl),
     ];
-    const proj = mat4Perspective(Math.PI / 5, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
-    const view = mat4LookAt(eye, [cam.target[0], cam.target[1], tz], [0, 0, 1]);
-    gl.uniformMatrix4fv(loc.uMVP, false, mat4Mul(proj, view));
-    // 接触阴影（先画，关闭深度写入，避免参与深度排序）
+    const proj = mat4Perspective(FOV, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
+    const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
+    const mvp = mat4Mul(proj, view);
+    const modelMVP = mat4Mul(mvp, mat4Translate(0, 0, lift)); // 模型：入场升起 + 漂浮上下（阴影不随动）
+    gl.uniformMatrix4fv(loc.uMVP, false, modelMVP);
+    // 双层接触阴影（先画，关闭深度写入，避免参与深度排序）：
+    // 接触影深而小、环境影大而浅；浮起时接触影缩小变淡——阴影锚定地面，反衬模型悬浮
     if (shadowVbo) {
       gl.depthMask(false);
       gl.uniform1f(loc.uUnlit, 1);
       gl.uniform1f(loc.uUseTex, 0);
-      gl.uniform1f(loc.uAlpha, 0.14);
       gl.uniform3f(loc.uColor, 0.06, 0.06, 0.05);
       gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
       gl.enableVertexAttribArray(loc.aPos);
@@ -1236,8 +1280,14 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
       gl.disableVertexAttribArray(loc.aNormal);
       gl.vertexAttrib3f(loc.aNormal, 0, 0, 1);
-      gl.drawArrays(gl.TRIANGLE_FAN, 0, shadowCount);
+      const up = Math.max(0, bn);
+      gl.uniformMatrix4fv(loc.uMVP, false, mat4Mul(mvp, mat4ScaleAbout(shadowCx, shadowCy, 1 + 0.06 * up)));
+      gl.uniform1f(loc.uAlpha, 0.14 * (1 - 0.3 * up));
+      gl.drawArrays(gl.TRIANGLE_FAN, 0, shadowCount);           // 接触影
+      gl.uniform1f(loc.uAlpha, 0.05 * (1 - 0.2 * up));
+      gl.drawArrays(gl.TRIANGLE_FAN, shadowCount, shadowCount); // 环境软影（同 VBO 第二段扇面）
       gl.depthMask(true);
+      gl.uniformMatrix4fv(loc.uMVP, false, modelMVP); // 恢复模型 MVP 给后续批次
     }
     for (const p of gpuPrims) {
       gl.bindBuffer(gl.ARRAY_BUFFER, p.vbo);
@@ -1264,6 +1314,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 
   /* ---------------- 按需渲染循环（静止即停，参考站帧预算决策） ---------------- */
   function motionPending() {
+    // 漂浮态（站务指定）：有模型且非 reduced 时渲染循环常驻（页签隐藏由 visibilitychange 暂停）
+    if (!REDUCED && gpuPrims.length && !gateClosed) return true;
     return settle.active || drag.on || Math.abs(tilt.x - tilt.tx) > 0.0004 || Math.abs(tilt.y - tilt.ty) > 0.0004;
   }
   function tick(now) {
@@ -1273,6 +1325,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     const ease = 1 - Math.exp(-dt * 6);
     tilt.x += (tilt.tx - tilt.x) * ease;
     tilt.y += (tilt.ty - tilt.y) * ease;
+    floatK += ((drag.on ? 0 : 1) - floatK) * ease; // 拖拽检视时漂浮平滑收敛，松手后缓慢恢复
     renderFrame(dt);
     // 自适应 DPR：长帧累计降档，静止后恢复
     if (dt > 0.024) slowFrames++; else slowFrames = Math.max(0, slowFrames - 2);
@@ -1329,7 +1382,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
     }, { passive: false });
     cv.addEventListener('dblclick', () => {
-      cam.az = Math.PI * 0.5; cam.el = 0.14;
+      cam.az = AZ_HOME; cam.el = EL_HOME;
       cam.dist = cam.dist0; cam.target = cam.target0.slice();
       needFrame();
     });
