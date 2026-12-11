@@ -331,9 +331,10 @@ footer.bar {
    数据源 manifest.js 的 params（scripts/build-weapon-page-data.mjs 生成）：
    无 params 的武器两栏自动隐藏，后续枪械填数据即自动接入，布局逻辑零改动 */
 .grp-t {
-  /* 归入页面衬线体系（与底栏武器名同一语言，正体不斜）：
-     标题=衬线、行标签=微软雅黑、数值=DM Mono，三层各司其职 */
+  /* 归入页面衬线斜体体系（与顶栏「索引 / 武器档案库」同一语言）：
+     标题=衬线斜体、行标签=衬线、数值=DM Mono，三层各司其职 */
   font-family: var(--serif);
+  font-style: italic;
   font-size: 15px;
   letter-spacing: 1px;
   color: var(--ink);
@@ -389,7 +390,7 @@ body.has-params .spec-rail .spec-grp > * {
   gap: 14px;
   padding: 3.5px 0;
 }
-.spec-it .k { font-family: var(--sans); font-size: 15px; color: var(--ink-dim); white-space: nowrap; }
+.spec-it .k { font-family: var(--serif); font-size: 14px; color: var(--ink-dim); white-space: nowrap; }
 .spec-it .v { font-family: var(--mono); font-size: 15px; color: var(--ink); text-align: right; }
 
 /* 窄屏（<1020px）：两栏退场，改为「参数」按钮 + 纸面参数页（不与模型重叠） */
