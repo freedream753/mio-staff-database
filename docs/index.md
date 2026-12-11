@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
         </svg>
       </span>
       <span class="home-card-title">事件百科</span>
-      <span class="home-card-count">39 个事件</span>
+      <span class="home-card-count">40 个事件</span>
     </span>
     <span class="home-card-desc">按 前言 / 常规 / 支援 / 撤离 / 联动 分类整理，说明内含角色与物品跳转</span>
   </a>
@@ -336,7 +336,7 @@ onBeforeUnmount(() => {
         </svg>
       </span>
       <span class="home-card-title">武器图鉴</span>
-      <span class="home-card-count">117 件武器</span>
+      <span class="home-card-count">118 件武器</span>
     </span>
     <span class="home-card-desc">3D 模型悬浮展示与横向切换（含皮肤），按 9 个类别归档；档案资料经「武器档案库」查阅</span>
   </a>
