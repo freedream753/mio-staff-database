@@ -343,19 +343,19 @@ footer.bar {
 .spec-rail {
   position: fixed;
   top: var(--band); bottom: var(--band);
-  width: max-content; /* 宽度随内容自适应（站务指定 2026-12-11）：加大两侧边距不挤压文字区 */
+  width: 210px; /* 文字区固定宽度：行内标签与数值两端拉开，不受边距影响 */
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 24px;
-  padding: 24px 100px;
+  padding: 24px 0;
   pointer-events: none;
   z-index: 2;
   visibility: hidden;
   transition: opacity 0.3s ease;
 }
-#specl { left: 0; --tilt: 18deg; }
-#specr { right: 0; --tilt: -18deg; }
+#specl { left: 100px; --tilt: 18deg; }
+#specr { right: 100px; --tilt: -18deg; }
 /* 斜向透视 + 轻微摆动（站务指定 2026-12-11：作用于参数分栏而非模型）：
    两栏各绕纵向轴向内倾斜（rotateY ±18°，1200px 透视）营造纵深；
    参数直接浮于底板（无卡面无投影），仅保留倾角摆动，无上下浮动 */
