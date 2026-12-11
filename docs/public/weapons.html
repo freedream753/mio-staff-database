@@ -659,6 +659,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
         elSpecL = $('specl'), elSpecR = $('specr'),
         elSpecBtn = $('specbtn'), elSpecSheet = $('specsheet'), elSpecBody = $('specbody'),
         elSpecClose = $('specclose'), elSheetTitle = $('sheettitle');
+  // 畸形百分号序列（如 #%）会让 decodeURIComponent 抛 URIError，兜底为空串回落第一件
+  const hashName = () => {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+  };
 
   /* ---------------- 数据加载 ---------------- */
   function injectScript(src) {
@@ -676,7 +680,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     weapons = data.weapons;
     buildIndex();
     // 哈希路由直达：#/武器名；未知哈希回落第一件
-    const want = decodeURIComponent(location.hash.slice(1));
+    const want = hashName();
     const hit = weapons.findIndex((w) => w.name === want);
     curIdx = hit >= 0 ? hit : 0;
     engineInit();
@@ -700,13 +704,14 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   function jumpTo(i) {
     if (performance.now() < busyUntil || i === curIdx) return;
     busyUntil = performance.now() + VIEW_BUSY_MS;
+    const dir = Math.sign(i - curIdx); // 必须在 curIdx 赋值前计算，否则恒为 0（方向性入场失效）
     const far = Math.abs(i - curIdx) > 1;
     curIdx = i;
     history.replaceState(null, '', '#' + encodeURIComponent(weapons[curIdx].name));
-    apply(weapons[curIdx], { mode: far ? 'fade' : 'slide', dir: Math.sign(i - curIdx) });
+    apply(weapons[curIdx], { mode: far ? 'fade' : 'slide', dir });
   }
   window.addEventListener('hashchange', () => {
-    const want = decodeURIComponent(location.hash.slice(1));
+    const want = hashName();
     const i = weapons.findIndex((w) => w.name === want);
     if (i >= 0 && i !== curIdx) jumpTo(i);
   });
@@ -714,6 +719,12 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     if (e.key === 'Escape') {
       if (elSpecSheet.classList.contains('open')) { setSheet(false); return; }
       setIndex(false);
+      return;
+    }
+    if (e.key === 'Tab' && elSpecSheet.classList.contains('open')) {
+      // 焦点圈禁：aria-modal 参数页内唯一可聚焦元素是「关闭」按钮
+      e.preventDefault();
+      elSpecClose.focus();
       return;
     }
     if (e.target === elIdxSearch) {
@@ -916,13 +927,21 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 
   /* ---------------- JSONP 按需加载（LRU + 邻位预取） ---------------- */
   function evictFar(key) {
+    if (glbOrder.includes(key)) return; // 已缓存：不腾位，也避免把 key 移出 LRU 队列
     while (glbOrder.length >= GLB_CACHE_MAX) {
       const old = glbOrder.shift();
-      if (old !== key) delete window.WEAPON_GLB[old];
+      // 淘汰必须连同 <script> 一并移除：否则 loadGlb 的 exist 分支会等待
+      // 早已触发过的 load 事件，回访该武器时 Promise 永不 resolve（加载环永久卡死）
+      delete window.WEAPON_GLB[old];
+      document.querySelector('script[data-glb="' + CSS.escape(old) + '"]')?.remove();
     }
   }
   function loadGlb(key) {
-    if (window.WEAPON_GLB[key] != null) return Promise.resolve();
+    if (window.WEAPON_GLB[key] != null) {
+      const gi = glbOrder.indexOf(key);
+      if (gi >= 0) { glbOrder.splice(gi, 1); glbOrder.push(key); } // 缓存命中刷新 LRU 位次
+      return Promise.resolve();
+    }
     const exist = document.querySelector('script[data-glb="' + CSS.escape(key) + '"]');
     if (exist) {
       return new Promise((res, rej) => {
@@ -942,8 +961,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   async function loadCurrent(w, mode, dir) {
     const sk = (w.skins || [])[0];
     const token = ++loadToken;
-    if (!sk) {
-      // 清单内无 3D 模型的武器：封面占位
+    if (!sk || !gl) {
+      // 清单内无 3D 模型的武器，或 WebGL 不可用（engineInit 已提示降级）：封面占位
       clearStage();
       elRing.classList.remove('show');
       elCoverWrap.classList.toggle('show', !!w.cover);
@@ -979,7 +998,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   function schedulePrefetch() {
     const run = (w) => {
       const k = w?.skins?.[0]?.key;
-      if (k && window.WEAPON_GLB[k] == null) loadGlb(k).catch(() => {});
+      if (k && window.WEAPON_GLB[k] == null) { evictFar(k); loadGlb(k).catch(() => {}); }
     };
     const n = weapons.length, i = curIdx;
     const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 400));
@@ -988,7 +1007,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   }
 
   /* ---------------- WebGL 引擎（零依赖轻量 GLB 管线） ---------------- */
-  let gl = null, loc = {}, gpuPrims = [], shadowVbo = null, shadowCount = 0, curBounds = null;
+  let gl = null, loc = {}, gpuPrims = [], gpuTex = [], shadowVbo = null, shadowCount = 0, curBounds = null;
   let running = false, rafId = 0, lastFrame = 0;
   let dprScale = 1, slowFrames = 0, dprRestoreTimer = 0;
   const cam = { az: Math.PI * 0.5, el: Math.PI * 0.26, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
@@ -1070,11 +1089,14 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     running = false;
     cancelAnimationFrame(rafId);
     engineClear();
-    if (gl) { gl.getExtension('WEBGL_lose_context')?.loseContext(); gl = null; }
+    // 不 loseContext：bfcache 回退（pageshow）需要原上下文继续工作，
+    // 销毁后 getContext 只会拿到同一个已失效上下文，无法重建
   }
   function engineClear() {
     for (const m of gpuPrims) { gl?.deleteBuffer(m.vbo); gl?.deleteBuffer(m.ibo); }
     gpuPrims = [];
+    for (const t of gpuTex) gl?.deleteTexture(t); // 贴图随缓冲一并释放（此前每次重载都在泄漏）
+    gpuTex = [];
     if (shadowVbo && gl) { gl.deleteBuffer(shadowVbo); shadowVbo = null; }
     curBounds = null;
   }
@@ -1226,13 +1248,24 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       texJobs.push(new Promise((res2) => {
         img.onload = () => {
           m.tex = gl.createTexture();
+          gpuTex.push(m.tex);
           gl.bindTexture(gl.TEXTURE_2D, m.tex);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-          gl.generateMipmap(gl.TEXTURE_2D);
+          // WebGL1 对 NPOT（非二次幂尺寸）贴图禁用 mipmap 与 REPEAT，强行设置会导致
+          // 贴图不完整（渲染黑块/不显示）：按 POT 分支配置采样参数
+          const pot = (img.width & (img.width - 1)) === 0 && (img.height & (img.height - 1)) === 0;
+          if (pot) {
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+            gl.generateMipmap(gl.TEXTURE_2D);
+          } else {
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          }
           m.ready = true;
           URL.revokeObjectURL(url);
           res2();
@@ -1324,17 +1357,29 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       }
     }
     const tz = cam.target[2] - rise;
+    const cosE = Math.cos(cam.el + tilt.y), sinE = Math.sin(cam.el + tilt.y);
     const eye = [
-      cam.target[0] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.cos(cam.az + tilt.x + azOff),
-      cam.target[1] + cam.dist * distMul * Math.cos(cam.el + tilt.y) * Math.sin(cam.az + tilt.x + azOff),
-      tz + cam.dist * distMul * Math.sin(cam.el + tilt.y),
+      cam.target[0] + cam.dist * distMul * cosE * Math.cos(cam.az + tilt.x + azOff),
+      cam.target[1] + cam.dist * distMul * cosE * Math.sin(cam.az + tilt.x + azOff),
+      tz + cam.dist * distMul * sinE,
     ];
     const proj = mat4Perspective(Math.PI / 5, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
-    const view = mat4LookAt(eye, [cam.target[0], cam.target[1], tz], [0, 0, 1]);
-    gl.uniformMatrix4fv(loc.uMVP, false, mat4Mul(proj, view));
+    // 模型视矩阵：rise/distMul/azOff 只作用于模型
+    const mvpModel = mat4Mul(proj, mat4LookAt(eye, [cam.target[0], cam.target[1], tz], [0, 0, 1]));
+    // 阴影视矩阵：落位相机（不含入场偏移）——阴影静止，模型自其上方升起；
+    // 原实现相机与目标同步平移，阴影与模型一起动，无相对升起效果。
+    // 落位后（rise=0/distMul=1/azOff=0）两矩阵重合，无跳变
+    const eye0 = [
+      cam.target[0] + cam.dist * cosE * Math.cos(cam.az + tilt.x),
+      cam.target[1] + cam.dist * cosE * Math.sin(cam.az + tilt.x),
+      cam.target[2] + cam.dist * sinE,
+    ];
+    const mvpShadow = mat4Mul(proj, mat4LookAt(eye0, [cam.target[0], cam.target[1], cam.target[2]], [0, 0, 1]));
+    gl.uniformMatrix4fv(loc.uMVP, false, mvpModel);
     // 接触阴影（先画，关闭深度写入，避免参与深度排序）
     if (shadowVbo) {
       gl.depthMask(false);
+      gl.uniformMatrix4fv(loc.uMVP, false, mvpShadow);
       gl.uniform1f(loc.uUnlit, 1);
       gl.uniform1f(loc.uUseTex, 0);
       gl.uniform1f(loc.uAlpha, 0.14);
@@ -1347,6 +1392,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       gl.disableVertexAttribArray(loc.aNormal);
       gl.vertexAttrib3f(loc.aNormal, 0, 0, 1);
       gl.drawArrays(gl.TRIANGLE_FAN, 0, shadowCount);
+      gl.uniformMatrix4fv(loc.uMVP, false, mvpModel); // 恢复模型矩阵供后续图元绘制
       gl.depthMask(true);
     }
     for (const p of gpuPrims) {
@@ -1427,6 +1473,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     let wheelAt = 0;
     cv.addEventListener('wheel', (e) => {
       e.preventDefault();
+      if (drag.on) return; // 拖拽检视中滚轮不切换不缩放
       if (e.ctrlKey || e.metaKey) {
         cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * Math.exp(e.deltaY * 0.0012)));
         needFrame();
@@ -1439,6 +1486,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
     }, { passive: false });
     cv.addEventListener('dblclick', () => {
+      tilt.x = tilt.tx = 0; tilt.y = tilt.ty = 0; // 悬停倾斜当前值与目标一并清零
       cam.az = Math.PI * 0.5; cam.el = 0.14;
       cam.dist = cam.dist0; cam.target = cam.target0.slice();
       needFrame();
@@ -1481,9 +1529,14 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     }, { passive: false });
     document.addEventListener('visibilitychange', () => (document.hidden ? (running = false, cancelAnimationFrame(rafId)) : needFrame()));
     // 后台标签页加载完成时揭示门禁的 needFrame 会被 document.hidden 拦下，
-    // 补踢一帧保险：重新可见/获得焦点/从缓存恢复时重调度渲染（多分辨率验证中实测出现过空白画布）
+    // 补踢一帧保险：重新可见/获得焦点/从缓存恢复时重调度渲染（多分辨率验证中实测出现过空白画布）；
+    // bfcache 回退时 pagehide 已清空 GPU 缓冲，需重载当前模型
     window.addEventListener('focus', () => needFrame());
-    window.addEventListener('pageshow', () => needFrame());
+    window.addEventListener('pageshow', () => {
+      if (weapons.length && !gpuPrims.length && weapons[curIdx]?.skins?.[0])
+        loadCurrent(weapons[curIdx], 'fade', 0, ++loadToken);
+      else needFrame();
+    });
     window.addEventListener('resize', () => needFrame());
     window.addEventListener('pagehide', engineDestroy);
   }
