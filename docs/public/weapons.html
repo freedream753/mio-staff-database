@@ -422,7 +422,12 @@ body.has-params .spec-rail .spec-grp > * {
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.25s ease, visibility 0s 0.25s;
+  /* 发丝滚动条：与索引抽屉同款（默认滚动条在纸面上很突兀，站务指定修复） */
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
 }
+#specsheet::-webkit-scrollbar { width: 4px; }
+#specsheet::-webkit-scrollbar-thumb { background: var(--hairline); }
 #specsheet.open { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
 .sheethead {
   display: flex;
@@ -826,6 +831,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       const w = weapons[curIdx];
       if (w?.params?.length) camZoom = (w.zoom || 1) * (n ? 1 : PARAMS_ZOOM); // 参数栏避让倍率随断点切换（站务指定）
       if (paramsWeapon) elSpecBtn.hidden = !n;
+      if (!n) setSheet(false); // 拖拽跨回分栏模式：窄屏参数页残留会叠在分栏上方，强制收起（站务指定修复拖拽冲突）
     }
     refitDist(); // 每次尺寸变化都重取景：宽高比补偿（旋转/拖拽窗口平滑适配）+ 保留手动缩放倍率
     needFrame();
