@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const WORK = 'D:/gm/mio_glb_work';
 const GLB_DIR = path.join(WORK, 'glb_out');
-const OUT_DIR = path.resolve('src/RXSEND MIO服 WIKI/mio/武器/建模数据');
+const OUT_DIR = path.resolve('归档-非必要模型数据/建模数据');
 const MODELS_DIR = path.join(OUT_DIR, 'models_native');
 
 const nativeMap = JSON.parse(fs.readFileSync(path.join(WORK, 'native_map.json'), 'utf8'));

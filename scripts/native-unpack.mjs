@@ -150,7 +150,7 @@ console.error(`已加载 ${addons.size} 个插件`);
 // ---------- 虚拟编号（人工分类用） ----------
 // 编号必须跨次生成保持稳定：优先从已提交的 manifest_native.js 读旧编号（插件id|路径 → n），
 // 未知文件按遍历顺序（插件固定顺序 → 目录排序 → 文件排序）从现有最大号之后顺次分配。
-const OUT_DIR = path.resolve('src/RXSEND MIO服 WIKI/mio/武器/建模数据');
+const OUT_DIR = path.resolve('归档-非必要模型数据/建模数据');
 const idMap = new Map();
 let idCounter = 0;
 try {
@@ -214,11 +214,17 @@ for (const a of ADDONS) {
       let n = idMap.get(idKey);
       if (n == null) { n = ++idCounter; idMap.set(idKey, n); }
       const entry = { path: f.path, key, stem, addon: a.id, n };
-      // 站务指定：非武器插件整包排除，但例外纳入转换——
-      // ① 武器流水线已转换过的文件（复用其 GLB）；② Breach Client（3431725973）内 rx_mio/ 以外的武器配件文件；
-      // ③ cw_kk_doi（3767574980）白名单 LIMITED_FILES 之外的文件按非武器排除
-      const skip = (!convertible && !reuseKey && (a.id !== '3431725973' || /rx_mio\//i.test(f.path)))
-        || (a.id === '3767574980' && !LIMITED_FILES.has(a.id + '|' + f.path) && !reuseKey);
+// 站务指定：非武器插件整包排除，但例外纳入转换——
+// ① 武器流水线已转换过的文件（复用其 GLB）；② Breach Client（3431725973）内 rx_mio/ 以外的武器配件文件；
+// ③ cw_kk_doi（3767574980）白名单 LIMITED_FILES 之外的文件按非武器排除；
+// ④ Breach Items（3406224698）白名单 ITEM_WEAPON_FILES：「激素手枪」stim_pistol 三件（视角/世界/弹丸）
+const ITEM_WEAPON_FILES = new Set([
+  '3406224698|models/weapons/stim_pistol/c_stim_pistol.mdl',
+  '3406224698|models/weapons/stim_pistol/w_stim_pistol.mdl',
+  '3406224698|models/weapons/stim_pistol/stimpistol_dart.mdl',
+]);
+const skip = (!convertible && !reuseKey && !ITEM_WEAPON_FILES.has(a.id + '|' + f.path) && (a.id !== '3431725973' || /rx_mio\//i.test(f.path)))
+  || (a.id === '3767574980' && !LIMITED_FILES.has(a.id + '|' + f.path) && !reuseKey);
       if (skip) {
         entry.state = 'non-weapon';
         skipAddonN++;
