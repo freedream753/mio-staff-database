@@ -557,7 +557,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
   };
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE = matchMedia('(pointer: fine)').matches;
-  const PARAMS_ZOOM = 1.06; // 站务指定 2026-12-11：带参数武器宽屏下模型略缩让出两侧分栏（取景距离倍率），1.32→1.18→1.06 逐级调回
+  const PARAMS_ZOOM = 1; // 站务指定 2026-12-11：带参数武器取景系数 1.32→1.18→1.06→1，与无参数武器一致；
+                         // 参数文字层级（z-index 2）恒在画布之上，模型永远不会盖住参数文字，重叠可接受
   const narrow = () => matchMedia('(max-width: 1019px)').matches; // 参数左右分栏的生效断点
 
   /* ---------------- 状态 ---------------- */
