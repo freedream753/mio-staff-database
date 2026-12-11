@@ -516,6 +516,41 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 @media (max-aspect-ratio: 1/1) {
   #coverwrap img { max-width: 68%; max-height: 52%; }
 }
+/* 高分辨率大屏（视口 ≥2200px：2.5K/4K 100% DPI、4K 150% DPI）：整套版式 ×1.5 放大，
+   对齐 2.5K 150% DPI 的观感基准（站务指定 2026-12-11 修复高分辨率下文字过小） */
+@media (min-width: 2200px) {
+  :root { --band: 114px; }
+  header.bar .brand { font-size: 19px; letter-spacing: 3px; }
+  header.bar nav a, #idxbtn, .arch, #specbtn { font-size: 25px; }
+  header.bar nav { gap: 32px; }
+  .arrow { font-size: 38px; padding: 10px 16px; }
+  .caption .kind { font-size: 16px; letter-spacing: 3px; }
+  .caption h1 { font-size: 50px; margin-top: 6px; }
+  .num { font-size: 17px; }
+  .side-right { gap: 32px; }
+  footer.bar { padding: 0 38px; }
+  header.bar { padding: 0 38px; }
+  .grp-t { font-size: 22px; letter-spacing: 2px; padding-bottom: 10px; margin-bottom: 14px; }
+  .spec-rail { width: 315px; gap: 36px; padding: 36px 0; }
+  #specl { left: 150px; }
+  #specr { right: 150px; }
+  .spec-it { gap: 20px; padding: 5px 0; }
+  .spec-it .k, .spec-it .v { font-size: 21px; }
+  #index { width: min(450px, 82vw); }
+  .idxhead { padding: 20px 32px 4px; }
+  #idxsearch { font-size: 21px; }
+  #index .grp { font-size: 16px; margin: 26px 0 6px; }
+  #index .grp, #index .it { padding-left: 32px; padding-right: 32px; }
+  #index .it { font-size: 21px; padding-top: 10px; padding-bottom: 10px; }
+  #index .it .no { font-size: 15px; }
+  #specsheet { width: min(840px, 100%); padding: 30px 33px 45px; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+  .sheethead { padding-bottom: 14px; }
+  #specbody { gap: 32px; }
+  #specclose { font-size: 22px; }
+  #bub { width: 15px; height: 15px; }
+  #bub.hot { width: 50px; height: 50px; }
+  #loadring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+}
 @media (prefers-reduced-motion: reduce) {
   #stage3d { transition: none; }
   .caption { transition: none; }
