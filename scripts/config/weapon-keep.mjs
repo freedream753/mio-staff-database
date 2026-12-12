@@ -160,4 +160,5 @@ export const WEAPON_ROWS = [
   { name: "HK416A5步枪", n: 5008 },
   { name: "EVO-3冲锋枪", n: 148 },
   { name: "MG42机枪", n: 4750 },
+  { name: "激素手枪", n: 5643 },
 ];
