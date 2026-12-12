@@ -190,6 +190,13 @@ for (const row of WEAPON_ROWS) {
 const CAT_ORDER = ['手枪', '冲锋枪', '步枪', '狙击与精确步枪', '机枪', '霰弹枪', '重武器', '特殊与专属武器'];
 weapons.sort((a, b) => CAT_ORDER.indexOf(a.kind) - CAT_ORDER.indexOf(b.kind));
 
+/* 重名检测：页面哈希路由按武器名直达（findIndex 恒命中首件），重名的第二件只能靠索引点击
+   或编号搜索到达。展示名权威在清单 xlsx，区分名需站务改表——此处仅告警不中止 */
+const nameCount = new Map();
+for (const w of weapons) nameCount.set(w.name, (nameCount.get(w.name) ?? 0) + 1);
+const dupNames = [...nameCount.entries()].filter(([, c]) => c > 1).map(([n, c]) => `${n} ×${c}`);
+if (dupNames.length) console.warn('重名告警（哈希直达只命中首件，建议清单中区分展示名）：\n  ' + dupNames.join('\n  '));
+
 if (problems.length) {
   console.error('绑定异常（中止生成）:\n  ' + problems.join('\n  '));
   process.exitCode = 1;

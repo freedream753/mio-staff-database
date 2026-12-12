@@ -9,7 +9,7 @@
   交互逻辑与动效采纳 外部数据/discography-main（dmtrbrl/discography，PolyForm NC / OFL 许可）：
     - 设计语言：米白纸感底色 + 15% 纸纹，Instrument Serif 标题（链接斜体）、
       DM Mono 编号、DM Sans 正文，全部自托管（/fonts/，font-display: swap）；
-    - 哈希路由 #/<武器名>：浏览切换替换历史条目，直达/回退播放对应过渡；
+    - 哈希路由 #<武器名>（无斜杠前缀）：浏览切换替换历史条目，直达/回退播放对应过渡；
       标签页标题跟随路由；
     - 视图切换期间封锁输入（viewBusy）；相邻切换方向性滑动，直达/远距淡入；
     - 缓动统一为 quintic smootherstep（6t⁵-15t⁴+10t³），过渡只做一次缓动；
@@ -568,8 +568,8 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
 <svg id="loadring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/></svg>
 
 <!-- 参数左右分栏（站务指定）：内容由 renderParams 按 manifest params 动态渲染，无参数武器自动隐藏 -->
-<div class="spec-rail" id="specl" aria-hidden="true"></div>
-<div class="spec-rail" id="specr" aria-hidden="true"></div>
+<div class="spec-rail" id="specl"></div>
+<div class="spec-rail" id="specr"></div>
 
 <header class="bar">
   <span class="brand">RXSEND MIO</span>
@@ -679,7 +679,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     if (!data?.weapons?.length) throw new Error('清单为空');
     weapons = data.weapons;
     buildIndex();
-    // 哈希路由直达：#/武器名；未知哈希回落第一件
+    // 哈希路由直达：#武器名（无斜杠前缀）；未知哈希回落第一件
     const want = hashName();
     const hit = weapons.findIndex((w) => w.name === want);
     curIdx = hit >= 0 ? hit : 0;
@@ -861,9 +861,11 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
     elSpecBtn.hidden = !narrow();
   }
   function setSheet(open) {
+    const was = elSpecSheet.classList.contains('open');
     elSpecSheet.classList.toggle('open', open);
     elSpecBtn.setAttribute('aria-expanded', String(open));
     if (open) elSpecClose.focus();
+    else if (was && !elSpecBtn.hidden) elSpecBtn.focus(); // 关闭后焦点还给触发按钮，避免焦点坠落到 body
   }
   elSpecBtn.addEventListener('click', () => setSheet(!elSpecSheet.classList.contains('open')));
   elSpecClose.addEventListener('click', () => setSheet(false));
@@ -918,7 +920,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       elSpecL.style.opacity = '0'; elSpecR.style.opacity = '0';
       setTimeout(() => {
         swap();
-        elCaption.style.opacity = '1';
+        elCaption.style.opacity = ''; // 清空而非置 1：内联 1 会压过后续 slide 模式 .out 类的退场规则
         elSpecL.style.opacity = ''; elSpecR.style.opacity = '';
       }, 120);
     }
@@ -992,6 +994,9 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       elRing.classList.remove('show');
       elMeta.textContent = '模型加载失败，请重试或切换其他武器';
       engineClear();
+      // 失败回落封面占位：空纸面没有可用信息，封面至少能确认当前武器
+      elCoverWrap.classList.toggle('show', !!w.cover);
+      if (w.cover) elCover.src = w.cover;
     }
   }
   // 邻位预取：当前模型就绪后空闲时预取左右相邻武器主模型
@@ -1209,8 +1214,10 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       const pos = glb.accessor(prim.attributes.POSITION);
       const nor = prim.attributes.NORMAL != null ? glb.accessor(prim.attributes.NORMAL).arr : null;
       const uv = prim.attributes.TEXCOORD_0 != null ? glb.accessor(prim.attributes.TEXCOORD_0).arr : null;
-      const idxAcc = glb.accessor(prim.indices);
       const n = pos.arr.length / 3;
+      // 非索引图元兜底为顺序索引：accessor(undefined) 会直接抛错导致整件模型加载失败
+      const idxArr = prim.indices != null ? glb.accessor(prim.indices).arr
+        : Uint32Array.from({ length: n }, (_, i) => i);
       const data = new Float32Array(n * 8);
       if (pos.min && pos.max) {
         for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
@@ -1227,7 +1234,17 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       }
       for (let i = 0; i < n; i++) {
         data[i * 8] = pos.arr[i * 3 + 2]; data[i * 8 + 1] = pos.arr[i * 3]; data[i * 8 + 2] = pos.arr[i * 3 + 1];
-        data[i * 8 + 3] = nor ? nor[i * 3 + 2] : 0; data[i * 8 + 4] = nor ? nor[i * 3] : 0; data[i * 8 + 5] = nor ? nor[i * 3 + 1] : 0;
+        if (nor) {
+          // 法线先经节点矩阵上半 3x3 旋转（着色器内归一，缩放无影响），再做与顶点一致的轴重排：
+          // 带旋转节点的模型此前法线未随矩阵变换，与几何朝向不一致，着色方向偏差
+          const nx = nor[i * 3], ny = nor[i * 3 + 1], nz = nor[i * 3 + 2];
+          const w0 = matrix[0] * nx + matrix[4] * ny + matrix[8] * nz;
+          const w1 = matrix[1] * nx + matrix[5] * ny + matrix[9] * nz;
+          const w2 = matrix[2] * nx + matrix[6] * ny + matrix[10] * nz;
+          data[i * 8 + 3] = w2; data[i * 8 + 4] = w0; data[i * 8 + 5] = w1;
+        } else {
+          data[i * 8 + 3] = 0; data[i * 8 + 4] = 0; data[i * 8 + 5] = 0;
+        }
         data[i * 8 + 6] = uv ? uv[i * 2] : 0; data[i * 8 + 7] = uv ? uv[i * 2 + 1] : 0;
       }
       const vbo = gl.createBuffer();
@@ -1236,7 +1253,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       const ibo = gl.createBuffer();
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxAcc.arr, gl.STATIC_DRAW);
-      gpuPrims.push({ vbo, ibo, count: idxAcc.arr.length, type: idxAcc.arr instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat });
+      gpuPrims.push({ vbo, ibo, count: idxArr.length, type: idxArr instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat });
     }
     curBounds = { min: bmin, max: bmax };
     for (const m of glb.mats) {
@@ -1267,6 +1284,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           }
           m.ready = true;
+          needFrame(); // 贴图晚于揭示门禁（6s 超时放行）就绪时补踢一帧：渲染已静止，不踢则模型停留在纯色状态
           URL.revokeObjectURL(url);
           res2();
         };
@@ -1404,6 +1422,7 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
       gl.enableVertexAttribArray(loc.aUV);
       gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ibo);
+      gl.uniform1f(loc.uUnlit, 0); // 复位阴影段遗留的 unlit 标记：此前 uUnlit 恒为 1，模型全程走无光照分支，着色失效
       gl.uniform1f(loc.uAlpha, 1);
       gl.uniform1f(loc.uUseTex, p.mat.ready ? 1 : 0);
       gl.uniform3f(loc.uColor, p.mat.color[0], p.mat.color[1], p.mat.color[2]);
@@ -1527,6 +1546,15 @@ a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline
         needFrame();
       }
     }, { passive: false });
+    cv.addEventListener('touchend', (e) => {
+      // 双指捏合收拢回单指时重置轻扫基点与计时：否则残余位移会误触横向切换
+      if (e.touches.length === 1) {
+        lastX = touchX0 = e.touches[0].clientX;
+        lastY = touchY0 = e.touches[0].clientY;
+        touchT0 = performance.now();
+        touchRotated = false;
+      } else if (!e.touches.length) pinchDist = 0;
+    }, { passive: true });
     document.addEventListener('visibilitychange', () => (document.hidden ? (running = false, cancelAnimationFrame(rafId)) : needFrame()));
     // 后台标签页加载完成时揭示门禁的 needFrame 会被 document.hidden 拦下，
     // 补踢一帧保险：重新可见/获得焦点/从缓存恢复时重调度渲染（多分辨率验证中实测出现过空白画布）；
