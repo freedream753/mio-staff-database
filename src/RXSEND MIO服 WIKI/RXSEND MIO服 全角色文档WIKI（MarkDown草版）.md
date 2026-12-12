@@ -4289,7 +4289,7 @@ MEG专家组是Site19的外聘专家，负责处理设施棘手事务，训练�
 |       | ![防毒面具\|60](mio/物品/衣物/防毒面具.webp)      | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#防毒面具\|防毒面具]]           |
 |       | ![绿色夜视仪\|60](mio/物品/夜视仪/绿色夜视仪.webp)   | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#绿色夜视仪\|绿色夜视仪]]         |
 | 武器    | ![SIGMPX冲锋枪\|60](mio/武器/sig_mpx.webp) | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#SIGMPX冲锋枪\|SIGMPX冲锋枪]] |
-|       | ![激素手枪\|60](mio/武器/激素手枪.webp)                | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#激素手枪\|激素手枪]]           |
+|       | ![激素手枪\|60](mio/武器/激素手枪.webp)         | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#激素手枪\|激素手枪]]           |
 | 钥匙卡   | ![落锤权限卡\|60](mio/物品/权限卡/落锤权限卡.webp)   | [[RXSEND MIO服 全物品文档WIKI（MarkDown草版）#落锤权限卡\|落锤权限卡]]         |
 
 | 属性 | 数值 |
