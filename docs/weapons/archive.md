@@ -217,7 +217,7 @@ group: 武器
 
 <div class="item-card">
 <div class="item-head">
-
+<div class="legend-wrap"><img class="legend" src="/mio/武器/激素手枪.webp" alt="激素手枪" width="256" height="256" loading="lazy" decoding="async"></div>
 <div class="item-name">激素手枪</div>
 </div>
 
