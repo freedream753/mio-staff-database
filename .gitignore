@@ -39,3 +39,11 @@ docs/.vitepress/generated/changelog.json
 
 # 技术文档（AI 工作手册等内部资料，不入库）
 技术文档/
+
+# 内部资料目录（2026-12-14 站务指定：全部不入库不上传，仅本地保留）
+更新专栏/
+归档文件/
+外部数据/
+
+# Obsidian 插件清单导出（编辑器配置，不入库）
+plugin-manifest.json

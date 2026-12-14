@@ -1,0 +1,2201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>武器 · RXSEND MIO Wiki</title>
+<!--
+  武器图鉴独立页（站务指定：脱离 VitePress 框架）
+  交互逻辑与动效采纳 外部数据/discography-main（dmtrbrl/discography，PolyForm NC / OFL 许可）：
+    - 设计语言：米白纸感底色 + 15% 纸纹，Instrument Serif 标题（链接斜体）、
+      DM Mono 编号、DM Sans 正文，全部自托管（/fonts/，font-display: swap）；
+    - 哈希路由 #<武器名>（无斜杠前缀）：浏览切换替换历史条目，直达/回退播放对应过渡；
+      标签页标题跟随路由；
+    - 视图切换期间封锁输入（viewBusy）；相邻切换方向性滑动，直达/远距淡入；
+    - 缓动统一为 quintic smootherstep（6t⁵-15t⁴+10t³），过渡只做一次缓动；
+    - 静止即停的按需渲染循环：模型落位后停止自转，仅拖拽/悬停倾斜/过渡期间渲染；
+    - 悬停倾斜（gallery hover tilt），拖拽旋转检视，双击复位，捏合/Ctrl+滚轮缩放，
+      滚轮与触屏横向轻扫 = 切换（触屏横向拖拽浏览为参考站决策）；
+    - 气泡光标：指针处圆点，悬停可点元素放大为细环（参考站签名交互，精确跟随不滞后）；
+    - 索引侧栏（站务指定）：booklet 目录式纸面抽屉，按类目分组，点击直达，当前项墨线高亮；
+    - 焦点环 :focus-visible 统一、aria-live 播报当前武器；
+    - 加载策略：单模型 JSONP 按需加载、邻位预取、LRU 内存上限、自适应 DPR
+      （长帧逐步降档，静止 250ms 后恢复）、标签页隐藏暂停；
+    - 多分辨率适配：自适应 DPR + 宽高比取景补偿（竖屏不裁切）+ 尺寸变化实时重取景
+      （保留手动缩放倍率），参数分栏断点 1020px、中屏/横屏矮窗/竖屏均有独立断点；
+    - prefers-reduced-motion：过渡直接落位。
+  数据源 /mio/武器/建模数据/manifest.js（scripts/build-weapon-page-data.mjs 生成，
+  编号绑定见 scripts/config/weapon-keep.mjs）。
+-->
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 米白纸感纯色扁平（站务指定：无渐变装饰/无投影/无emoji） */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/dm-mono-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/dm-mono-500.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #ebe3d4;
+  --ink: #191914;
+  --ink-dim: #6f6a5e;
+  --hairline: rgba(25, 25, 20, 0.16);
+  --band: 76px;
+  --serif: 'Instrument Serif', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 宋体, 'Microsoft YaHei', 微软雅黑, serif;
+  --sans: 'DM Sans', 'Microsoft YaHei', 微软雅黑, sans-serif;
+  --mono: 'DM Mono', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+  user-select: none;
+}
+html.bub, html.bub * { cursor: none !important; }
+
+#stage3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#stage3d.reveal { opacity: 1; }
+
+/* 无模型武器：封面图占位居中 */
+#coverwrap {
+  position: fixed;
+  inset: var(--band) 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#coverwrap.show { display: flex; }
+#coverwrap img { max-width: 44%; max-height: 58%; object-fit: contain; }
+
+/* 模型加载指示：发丝环（参考站加载屏同款样式，环形顺时针） */
+#loadring {
+  position: fixed;
+  left: 50%; top: 50%;
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;
+  display: none;
+}
+#loadring.show { display: block; }
+#loadring circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 26 57;
+  transform-origin: 50% 50%;
+  animation: ring 0.9s linear infinite;
+}
+@keyframes ring { to { transform: rotate(360deg); } }
+
+/* 顶栏：词标 + 链接（词标为纯文本，点击无动作——参考站决策） */
+header.bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--band);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  z-index: 5;
+}
+header.bar .brand {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+header.bar nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+header.bar nav a {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+header.bar nav a:hover { color: var(--ink); }
+#idxbtn {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dim);
+  transition: color 0.18s ease;
+}
+#idxbtn:hover, #idxbtn[aria-expanded="true"] { color: var(--ink); }
+
+/* 索引侧栏（参考站 booklet 目录）：纸面同色抽屉 + 发丝分隔，按类目分组，纯色扁平无投影 */
+#index {
+  position: fixed;
+  top: var(--band); bottom: var(--band); left: 0;
+  width: min(300px, 82vw);
+  background: var(--paper);
+  border-right: 1px solid var(--hairline);
+  z-index: 6;
+  visibility: hidden;
+  transform: translateX(-102%);
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s 0.3s;
+}
+#index.open { visibility: visible; transform: translateX(0); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+#index { display: flex; flex-direction: column; }
+#index nav {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  padding: 10px 0 26px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+/* 索引搜索：发丝下划线的扁平输入（站务指定：符合纸感画风，无底色无圆角） */
+.idxhead { padding: 14px 22px 2px; border-bottom: 1px solid var(--hairline); }
+#idxsearch {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  padding: 4px 2px 7px;
+  outline: none;
+}
+#idxsearch::placeholder { color: var(--ink-dim); }
+#idxsearch:focus { border-bottom-color: var(--hairline); }
+#index nav::-webkit-scrollbar { width: 4px; }
+#index nav::-webkit-scrollbar-thumb { background: var(--hairline); }
+#index .grp {
+  padding: 0 22px;
+  margin: 18px 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+}
+#index .it {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 20px 7px 20px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  font-family: var(--sans);
+  font-size: 14px;
+  text-align: left;
+  color: var(--ink-dim);
+  transition: color 0.15s ease;
+}
+#index .it .no { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; opacity: 0.72; }
+#index .it .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#index .it:hover { color: var(--ink); }
+#index .it.on { color: var(--ink); border-left-color: var(--ink); }
+#index .it.on .no { opacity: 1; }
+#index .it.hide, #index .grp.hide { display: none; }
+#index .none { display: none; padding: 18px 22px; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--ink-dim); }
+#index .none.show { display: block; }
+
+/* 抽屉打开时的点击捕手：极浅墨色罩层（无模糊无渐变），点击即收起 */
+#idxveil {
+  position: fixed;
+  top: var(--band); bottom: var(--band); left: 0; right: 0;
+  z-index: 5;
+  background: rgba(25, 25, 20, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#idxveil.on { opacity: 1; pointer-events: auto; }
+
+/* 底栏：左右箭头 | 题注（类别斜体 + 武器名衬线大字） | 编号 + 档案链接 */
+footer.bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--band);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 26px;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper);
+  z-index: 5;
+}
+.arrows { display: flex; gap: 6px; }
+.arrow {
+  font-family: var(--serif);
+  background: none;
+  border: none;
+  color: var(--ink-dim);
+  font-size: 26px;
+  line-height: 1;
+  padding: 8px 12px;
+  transition: color 0.18s ease;
+}
+.arrow:hover { color: var(--ink); }
+
+.caption {
+  text-align: center;
+  min-width: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.caption.out { opacity: 0; transform: translateY(6px); transition: none; }
+.caption .kind {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.caption h1 {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caption h1 a { color: inherit; text-decoration: none; }
+
+.side-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.num { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--ink-dim); }
+.arch {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.arch:hover { color: var(--ink); }
+.arch[hidden] { display: none; }
+
+/* 参数左右分栏（站务指定 2026-12-11）：3D 模型两侧对称排布，与模型垂直居中对齐；
+   pointer-events 放行——拖拽旋转/缩放直接穿透参数区，参数固定不随模型运动；
+   数据源 manifest.js 的 params（scripts/build-weapon-page-data.mjs 生成）：
+   无 params 的武器两栏自动隐藏，后续枪械填数据即自动接入，布局逻辑零改动 */
+.grp-t {
+  /* 归入页面衬线斜体体系（与顶栏「索引 / 武器档案库」同一语言）：
+     标题=衬线斜体、行标签=衬线、数值=DM Mono，三层各司其职 */
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+.spec-rail {
+  position: fixed;
+  top: var(--band); bottom: var(--band);
+  width: 210px; /* 文字区固定宽度：行内标签与数值两端拉开，不受边距影响 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px 0;
+  pointer-events: none;
+  z-index: 2;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+#specl { left: 100px; --tilt: 18deg; }
+#specr { right: 100px; --tilt: -18deg; }
+/* 斜向透视 + 轻微摆动（站务指定 2026-12-11：作用于参数分栏而非模型）：
+   两栏各绕纵向轴向内倾斜（rotateY ±18°，1200px 透视）营造纵深；
+   参数直接浮于底板（无卡面无投影），仅保留倾角摆动，无上下浮动 */
+body.has-params .spec-rail {
+  visibility: visible;
+  animation: specsway 6.5s ease-in-out infinite;
+}
+@keyframes specsway {
+  0%, 100% { transform: perspective(1200px) rotateY(var(--tilt)); }
+  50% { transform: perspective(1200px) rotateY(calc(var(--tilt) + 2.5deg)); }
+}
+/* 逐行入场（站务指定 2026-12-11）：组标题 + 参数行按 --line-i 错峰进场，
+   各自从所在栏外侧向内滑入（--dir），fill-mode both 保证延迟期间不闪现 */
+#specl { --dir: -16px; }
+#specr { --dir: 16px; }
+body.has-params .spec-rail .spec-grp > * {
+  animation: specline 0.32s ease-out both;
+  animation-delay: calc(var(--line-i, 0) * 35ms);
+}
+@keyframes specline {
+  from { opacity: 0; transform: translateX(var(--dir, 0)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.spec-rail.out { opacity: 0; transition: none; }
+.spec-it {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 3.5px 0;
+}
+.spec-it .k { font-family: var(--serif); font-size: 14px; color: var(--ink-dim); white-space: nowrap; }
+.spec-it .v { font-family: var(--mono); font-size: 14px; color: var(--ink); text-align: right; }
+
+/* 窄屏（<1020px）：两栏退场，改为「参数」按钮 + 纸面参数页（不与模型重叠） */
+#specbtn {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dim);
+  transition: color 0.18s ease;
+}
+#specbtn:hover, #specbtn[aria-expanded="true"] { color: var(--ink); }
+#specbtn[hidden] { display: none; }
+#specsheet {
+  position: fixed;
+  top: var(--band); bottom: var(--band);
+  left: 50%;
+  width: min(560px, 100%);
+  transform: translateX(-50%);
+  background: var(--paper);
+  z-index: 7;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 22px 30px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
+  /* 发丝滚动条：与索引抽屉同款（默认滚动条在纸面上很突兀，站务指定修复） */
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+#specsheet::-webkit-scrollbar { width: 4px; }
+#specsheet::-webkit-scrollbar-thumb { background: var(--hairline); }
+#specsheet.open { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
+.sheethead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.sheethead .grp-t { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+#specbody { display: grid; gap: 22px; }
+#specclose {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dim);
+  transition: color 0.18s ease;
+}
+#specclose:hover { color: var(--ink); }
+
+/* 中屏（1020~1339px，平板横屏/小笔记本）：参数分栏收窄边距与栏宽，给 3D 模型留出中带 */
+@media (min-width: 1020px) and (max-width: 1339px) {
+  .spec-rail { width: 188px; }
+  #specl { left: 48px; }
+  #specr { right: 48px; }
+}
+
+@media (max-width: 1019px) {
+  .spec-rail { display: none; }
+}
+
+/* 焦点环与读屏 */
+a:focus-visible, button:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 气泡光标：圆点精确跟随，可点元素上放大为细环（参考站决策：不用滞后跟随） */
+#bub {
+  position: fixed;
+  left: 0; top: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid transparent;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.16s ease, height 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  opacity: 0;
+  z-index: 50;
+}
+#bub.on { opacity: 1; }
+#bub.hot { width: 34px; height: 34px; background: transparent; border-color: var(--ink); }
+
+@media (max-width: 650px) {
+  :root { --band: 64px; }
+  header.bar { padding: 0 16px; }
+  footer.bar { padding: 0 16px; }
+  .caption h1 { font-size: 28px; }
+  .arrow { font-size: 22px; padding: 8px 8px; }
+  header.bar nav a, .arch, #idxbtn { font-size: 15px; }
+  .side-right { gap: 14px; }
+  .num { display: none; }
+  #bub { display: none; }
+  /* 气泡光标随 #bub 一并退场：解除 cursor 接管，否则小窗口下系统光标被隐藏且无圆点跟随 */
+  html.bub, html.bub * { cursor: auto !important; }
+}
+/* 横屏矮窗（手机横屏等高度 <520px）：压低上下栏与题注，给 3D 视区让出高度；
+   放在 650px 规则之后——同时命中时本规则的 --band 优先生效 */
+@media (max-height: 520px) {
+  :root { --band: 52px; }
+  .caption h1 { font-size: 22px; }
+  .caption .kind { font-size: 10px; }
+  .arrow { font-size: 18px; padding: 6px 6px; }
+  header.bar nav a, .arch, #idxbtn, #specbtn { font-size: 15px; }
+}
+/* 竖屏（宽高比 ≤1）：封面占位图放宽占比，小屏上不再显得过小 */
+@media (max-aspect-ratio: 1/1) {
+  #coverwrap img { max-width: 68%; max-height: 52%; }
+}
+/* 高分辨率大屏（视口 ≥2200px：2.5K/4K 100% DPI、4K 150% DPI）：整套版式 ×1.5 放大，
+   对齐 2.5K 150% DPI 的观感基准（站务指定 2026-12-11 修复高分辨率下文字过小） */
+@media (min-width: 2200px) {
+  :root { --band: 114px; }
+  header.bar .brand { font-size: 19px; letter-spacing: 3px; }
+  header.bar nav a, #idxbtn, .arch, #specbtn { font-size: 25px; }
+  header.bar nav { gap: 32px; }
+  .arrow { font-size: 38px; padding: 10px 16px; }
+  .caption .kind { font-size: 16px; letter-spacing: 3px; }
+  .caption h1 { font-size: 50px; margin-top: 6px; }
+  .num { font-size: 17px; }
+  .side-right { gap: 32px; }
+  footer.bar { padding: 0 38px; }
+  header.bar { padding: 0 38px; }
+  .grp-t { font-size: 22px; letter-spacing: 2px; padding-bottom: 10px; margin-bottom: 14px; }
+  .spec-rail { width: 315px; gap: 36px; padding: 36px 0; }
+  #specl { left: 150px; }
+  #specr { right: 150px; }
+  .spec-it { gap: 20px; padding: 5px 0; }
+  .spec-it .k, .spec-it .v { font-size: 21px; }
+  #index { width: min(450px, 82vw); }
+  .idxhead { padding: 20px 32px 4px; }
+  #idxsearch { font-size: 21px; }
+  #index .grp { font-size: 16px; margin: 26px 0 6px; }
+  #index .grp, #index .it { padding-left: 32px; padding-right: 32px; }
+  #index .it { font-size: 21px; padding-top: 10px; padding-bottom: 10px; }
+  #index .it .no { font-size: 15px; }
+  #specsheet { width: min(840px, 100%); padding: 30px 33px 45px; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+  .sheethead { padding-bottom: 14px; }
+  #specbody { gap: 32px; }
+  #specclose { font-size: 22px; }
+  #bub { width: 15px; height: 15px; }
+  #bub.hot { width: 50px; height: 50px; }
+  #loadring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage3d { transition: none; }
+  .caption { transition: none; }
+  #index, #index.open, #idxveil { transition: none; }
+  .spec-rail, #specsheet, #specsheet.open { transition: none; }
+  .spec-rail { animation: none; }
+  .spec-rail .spec-grp > * { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="stage3d"></canvas>
+<div id="coverwrap"><img id="cover" alt=""></div>
+<svg id="loadring" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/></svg>
+
+<!-- 参数左右分栏（站务指定）：内容由 renderParams 按 manifest params 动态渲染，无参数武器自动隐藏 -->
+<div class="spec-rail" id="specl"></div>
+<div class="spec-rail" id="specr"></div>
+
+<header class="bar">
+  <span class="brand">RXSEND MIO</span>
+  <nav>
+    <button type="button" id="idxbtn" aria-expanded="false" aria-controls="index">索 引</button>
+    <a href="/weapons/archive">武器档案库</a>
+  </nav>
+</header>
+
+<footer class="bar">
+  <div class="arrows">
+    <button type="button" class="arrow" id="prev" aria-label="上一件">&#8249;</button>
+    <button type="button" class="arrow" id="next" aria-label="下一件">&#8250;</button>
+  </div>
+  <div class="caption" id="caption">
+    <div class="kind" id="meta"></div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="side-right">
+    <button type="button" id="specbtn" aria-expanded="false" aria-controls="specsheet" hidden>参 数</button>
+    <span class="num" id="num"></span>
+    <a class="arch" id="archlink" hidden>武器档案</a>
+  </div>
+</footer>
+
+<aside id="index" aria-label="武器索引">
+  <div class="idxhead">
+    <input type="text" id="idxsearch" placeholder="搜索武器" autocomplete="off" spellcheck="false" aria-label="搜索武器">
+  </div>
+  <div class="none" id="idxnone">无匹配结果</div>
+  <nav id="idxlist"></nav>
+</aside>
+<div id="idxveil" aria-hidden="true"></div>
+
+<!-- 窄屏参数页：纸面同色全屏层，内容与左右分栏同源（specGrp 复用） -->
+<section id="specsheet" role="dialog" aria-modal="true" aria-label="武器参数">
+  <div class="sheethead">
+    <span class="grp-t" id="sheettitle">武器参数</span>
+    <button type="button" id="specclose">关 闭</button>
+  </div>
+  <div id="specbody"></div>
+</section>
+
+<div class="sr" aria-live="polite" id="live"></div>
+<div id="bub"></div>
+
+<script>window.WEAPON_GLB = window.WEAPON_GLB || {};</script>
+<script>
+(() => {
+  'use strict';
+  /* ---------------- 常量 ---------------- */
+  const DATA_URL = '/mio/武器/建模数据/manifest.js';
+  const MODEL_URL = '/mio/武器/建模数据/models/';
+  const GLB_CACHE_MAX = 6;      // 内存保留的已加载模型数据上限（LRU）
+  const SWAP_MS = 180;          // 题注退场时长（进场由 smootherstep 接管）
+  const VIEW_BUSY_MS = 420;     // 视图切换期间封锁输入（参考站 viewBusy）
+  const SETTLE_MS = 850;        // 入场动画时长（站务指定：正侧面落位入场，一次连续运动）
+  const ENTRANCE_MIN_MS = 1000; // 站务指定：每次入场强制保留 1s 加载动画（模型再快也不提前揭示）
+  const EASE_K = 1;             // smootherstep 强度（参考站 bookletEase 默认）
+
+  const smootherstep = (t) => {
+    const x = Math.min(1, Math.max(0, t));
+    const s = x * x * x * (x * (x * 6 - 15) + 10);
+    return x + (s - x) * EASE_K;
+  };
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(pointer: fine)').matches;
+  const PARAMS_ZOOM = 1; // 站务指定 2026-12-11：带参数武器取景系数 1.32→1.18→1.06→1，与无参数武器一致；
+                         // 参数文字层级（z-index 2）恒在画布之上，模型永远不会盖住参数文字，重叠可接受
+  const narrow = () => matchMedia('(max-width: 1019px)').matches; // 参数左右分栏的生效断点
+
+  /* ---------------- 状态 ---------------- */
+  let weapons = [];
+  let curIdx = 0;
+  let loadToken = 0;
+  let busyUntil = 0;
+  let revealDone = false;
+  const glbOrder = []; // LRU 淘汰顺序
+
+  const $ = (id) => document.getElementById(id);
+  const elMeta = $('meta'), elTitle = $('title'), elCaption = $('caption'),
+        elArch = $('archlink'), elNum = $('num'), elLive = $('live'),
+        elCoverWrap = $('coverwrap'), elCover = $('cover'),
+        elRing = $('loadring'), elBub = $('bub'), cv = $('stage3d'),
+        elIndex = $('index'), elIdxList = $('idxlist'), elIdxBtn = $('idxbtn'), elIdxVeil = $('idxveil'),
+        elIdxSearch = $('idxsearch'), elIdxNone = $('idxnone'),
+        elSpecL = $('specl'), elSpecR = $('specr'),
+        elSpecBtn = $('specbtn'), elSpecSheet = $('specsheet'), elSpecBody = $('specbody'),
+        elSpecClose = $('specclose'), elSheetTitle = $('sheettitle');
+  // 畸形百分号序列（如 #%）会让 decodeURIComponent 抛 URIError，兜底为空串回落第一件
+  const hashName = () => {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+  };
+
+  /* ---------------- 数据加载 ---------------- */
+  function injectScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = res;
+      s.onerror = () => rej(new Error('加载失败: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  injectScript(DATA_URL).then(() => {
+    const data = window.WEAPON_PAGE_DATA;
+    if (!data?.weapons?.length) throw new Error('清单为空');
+    weapons = data.weapons;
+    buildIndex();
+    // 哈希路由直达：#武器名（无斜杠前缀）；未知哈希回落第一件
+    const want = hashName();
+    const hit = weapons.findIndex((w) => w.name === want);
+    curIdx = hit >= 0 ? hit : 0;
+    engineInit();
+    bindChrome();
+    bindBubble();
+    apply(weapons[curIdx], { mode: 'intro', dir: 0 });
+  }).catch(() => { elMeta.textContent = '图鉴数据加载失败，请刷新重试'; });
+
+  /* ---------------- 路由与切换 ---------------- */
+  // 浏览切换替换历史条目（参考站决策）；hashchange（回退/直达）按索引差定向过渡
+  function step(dir) {
+    const n = weapons.length;
+    if (!n || performance.now() < busyUntil) return;
+    const next = (curIdx + dir + n) % n;
+    if (next === curIdx) return;
+    busyUntil = performance.now() + VIEW_BUSY_MS;
+    curIdx = next;
+    history.replaceState(null, '', '#' + encodeURIComponent(weapons[curIdx].name));
+    apply(weapons[curIdx], { mode: 'slide', dir });
+  }
+  function jumpTo(i) {
+    if (performance.now() < busyUntil || i === curIdx) return;
+    busyUntil = performance.now() + VIEW_BUSY_MS;
+    const dir = Math.sign(i - curIdx); // 必须在 curIdx 赋值前计算，否则恒为 0（方向性入场失效）
+    const far = Math.abs(i - curIdx) > 1;
+    curIdx = i;
+    history.replaceState(null, '', '#' + encodeURIComponent(weapons[curIdx].name));
+    // 运镜版（站外录制专用）：远距跳转也走 slide，保证每个卡点都带方向性甩入入场
+    apply(weapons[curIdx], { mode: 'slide', dir });
+  }
+  window.addEventListener('hashchange', () => {
+    const want = hashName();
+    const i = weapons.findIndex((w) => w.name === want);
+    if (i >= 0 && i !== curIdx) jumpTo(i);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (elSpecSheet.classList.contains('open')) { setSheet(false); return; }
+      setIndex(false);
+      return;
+    }
+    if (e.key === 'Tab' && elSpecSheet.classList.contains('open')) {
+      // 焦点圈禁：aria-modal 参数页内唯一可聚焦元素是「关闭」按钮
+      e.preventDefault();
+      elSpecClose.focus();
+      return;
+    }
+    if (e.target === elIdxSearch) {
+      if (e.key === 'Enter') elIdxList.querySelector('.it:not(.hide)')?.click();
+      return; // 输入框内不触发视图切换快捷键
+    }
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'Home') jumpTo(0);
+    else if (e.key === 'End') jumpTo(weapons.length - 1);
+  });
+
+  /* ---------------- 索引侧栏（站务指定：符合米白纸感画风的 booklet 目录） ----------------
+     按类目分组（保持清单顺序）、编号用 DM Mono、当前项左侧墨线高亮；
+     点击直达（远距淡入过渡）、Esc/罩层点击收起、切换时自动滚到当前项 */
+  const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let idxBtns = [];
+  function buildIndex() {
+    const groups = new Map(); // 类目 → 索引数组（Map 保序：按首次出现顺序输出）
+    weapons.forEach((w, i) => {
+      const k = w.kind || '武器';
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(i);
+    });
+    const frag = document.createDocumentFragment();
+    for (const [k, list] of groups) {
+      const g = document.createElement('div');
+      g.className = 'grp';
+      g.textContent = k + ' · ' + list.length;
+      frag.appendChild(g);
+      for (const i of list) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'it';
+        b.dataset.i = String(i);
+        b.innerHTML = '<span class="no">' + String(weapons[i].num ?? i + 1).padStart(4, '0')
+          + '</span><span class="nm">' + escHtml(weapons[i].title) + '</span>';
+        b.addEventListener('click', () => { setIndex(false); jumpTo(i); });
+        frag.appendChild(b);
+      }
+    }
+    elIdxList.appendChild(frag);
+    idxBtns = [...elIdxList.querySelectorAll('.it')];
+    syncIndex();
+  }
+  function syncIndex() {
+    if (!idxBtns.length) return;
+    const act = idxBtns.find((b) => +b.dataset.i === curIdx);
+    for (const b of idxBtns) b.classList.toggle('on', b === act);
+    act?.scrollIntoView({ block: 'nearest' });
+  }
+  function setIndex(open) {
+    elIndex.classList.toggle('open', open);
+    elIdxVeil.classList.toggle('on', open);
+    elIdxBtn.setAttribute('aria-expanded', String(open));
+  }
+  elIdxBtn.addEventListener('click', () => setIndex(!elIndex.classList.contains('open')));
+  elIdxVeil.addEventListener('click', () => setIndex(false));
+
+  /* 索引搜索：按武器名/展示名/编号前缀过滤目录，组内全隐藏时收起组标题；
+     无输入恢复全显；回车直达首个命中（站务指定画风：扁平无底色） */
+  function filterIndex() {
+    const q = elIdxSearch.value.trim().toLowerCase();
+    let shown = 0;
+    let grp = null, grpShown = 0;
+    const flushGrp = () => { if (grp) grp.classList.toggle('hide', grpShown === 0); };
+    for (const node of elIdxList.children) {
+      if (node.classList.contains('grp')) { flushGrp(); grp = node; grpShown = 0; continue; }
+      const w = weapons[+node.dataset.i];
+      const hit = !q || w.title.toLowerCase().includes(q) || w.name.toLowerCase().includes(q)
+        || (w.num != null && String(w.num).padStart(4, '0').includes(q.replace(/^#*/, '')));
+      node.classList.toggle('hide', !hit);
+      if (hit) { shown++; grpShown++; }
+    }
+    flushGrp();
+    elIdxNone.classList.toggle('show', shown === 0);
+  }
+  elIdxSearch.addEventListener('input', filterIndex);
+
+  /* ---------------- 参数左右分栏（站务指定 2026-12-11） ----------------
+     数据接口：manifest weapons[].params = [{ title, items: [{ label, value }] }]
+     （scripts/build-weapon-page-data.mjs 解析全枪械数据WIKI md 生成）。
+     无 params 的武器两栏与入口按钮自动隐藏——后续枪械填数据即自动适配，布局零改动 */
+  let paramsWeapon = null; // 当前带参数的武器（无参数为 null）
+  function specGrp(g) {
+    const d = document.createElement('div');
+    d.className = 'spec-grp';
+    const t = document.createElement('div');
+    t.className = 'grp-t';
+    t.textContent = g.title;
+    d.appendChild(t);
+    for (const it of g.items) {
+      const r = document.createElement('div');
+      r.className = 'spec-it';
+      const k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = it.label;
+      const v = document.createElement('span');
+      v.className = 'v';
+      v.textContent = it.value;
+      r.append(k, v);
+      d.appendChild(r);
+    }
+    return d;
+  }
+  function renderParams(w) {
+    paramsWeapon = w.params?.length ? w : null;
+    document.body.classList.toggle('has-params', !!paramsWeapon);
+    elSpecL.textContent = '';
+    elSpecR.textContent = '';
+    elSpecBody.textContent = '';
+    setSheet(false);
+    if (!paramsWeapon) { elSpecBtn.hidden = true; return; }
+    // 组按序均衡切分（前缀和最小差）：通用适配任意组数/条数，左右两栏各自垂直居中对齐模型
+    const gs = paramsWeapon.params;
+    const total = gs.reduce((s, g) => s + g.items.length, 0);
+    let acc = 0, cut = 0, best = Infinity;
+    for (let i = 0; i < gs.length; i++) {
+      acc += gs[i].items.length;
+      const d = Math.abs(acc - (total - acc));
+      if (d < best) { best = d; cut = i + 1; }
+    }
+    // 逐行入场（站务指定 2026-12-11）：组标题与参数行共用一个跨两栏的序号，
+    // 按 --line-i × 35ms 错峰进场；切换武器重建 DOM 即自动重放
+    let line = 0;
+    gs.forEach((g, i) => {
+      const grp = specGrp(g);
+      grp.style.setProperty('--line-i', line++);
+      for (const row of grp.children) row.style.setProperty('--line-i', line++);
+      (i < cut ? elSpecL : elSpecR).appendChild(grp);
+      elSpecBody.appendChild(specGrp(g)); // 窄屏参数页与分栏同源渲染（不参与逐行动画）
+    });
+    elSheetTitle.textContent = paramsWeapon.title;
+    elSpecBtn.hidden = !narrow();
+  }
+  function setSheet(open) {
+    const was = elSpecSheet.classList.contains('open');
+    elSpecSheet.classList.toggle('open', open);
+    elSpecBtn.setAttribute('aria-expanded', String(open));
+    if (open) elSpecClose.focus();
+    else if (was && !elSpecBtn.hidden) elSpecBtn.focus(); // 关闭后焦点还给触发按钮，避免焦点坠落到 body
+  }
+  elSpecBtn.addEventListener('click', () => setSheet(!elSpecSheet.classList.contains('open')));
+  elSpecClose.addEventListener('click', () => setSheet(false));
+  // 断点跨越重取景（站务指定）：跨入/跨出分栏断点时，带参数武器按当前倍率重建相机距离，
+  // 保证任一断点下模型都不与参数区重叠
+  let wasNarrow = narrow();
+  window.addEventListener('resize', () => {
+    const n = narrow();
+    if (n !== wasNarrow) {
+      wasNarrow = n;
+      const w = weapons[curIdx];
+      if (w?.params?.length) camZoom = (w.zoom || 1) * (n ? 1 : PARAMS_ZOOM); // 参数栏避让倍率随断点切换（站务指定）
+      if (paramsWeapon) elSpecBtn.hidden = !n;
+      if (!n) setSheet(false); // 拖拽跨回分栏模式：窄屏参数页残留会叠在分栏上方，强制收起（站务指定修复拖拽冲突）
+    }
+    refitDist(); // 每次尺寸变化都重取景：宽高比补偿（旋转/拖拽窗口平滑适配）+ 保留手动缩放倍率
+    needFrame();
+  });
+
+  function apply(w, { mode, dir }) {
+    const swap = () => {
+      elMeta.textContent = w.kind || '武器';
+      elNum.textContent = w.num != null ? '编号 ' + String(w.num).padStart(4, '0') : '';
+      elTitle.textContent = '';
+      if (w.link) {
+        const a = document.createElement('a');
+        a.href = w.link; a.textContent = w.title;
+        elTitle.appendChild(a);
+      } else {
+        elTitle.textContent = w.title;
+      }
+      if (w.link) { elArch.hidden = false; elArch.href = w.link; } else elArch.hidden = true;
+      document.title = '武器 · ' + w.title + ' · RXSEND MIO Wiki';
+      elLive.textContent = '第 ' + (curIdx + 1) + ' 件：' + w.title;
+      renderParams(w);
+      syncIndex();
+    };
+    // 过渡：相邻方向性滑动（退场立即、进场由模型落位动画接管），直达/远距淡入；
+    // 参数两栏与题注同步退场/进场，保持切换期间不残显旧参数
+    if (REDUCED || mode === 'intro') {
+      swap();
+    } else if (mode === 'slide') {
+      elCaption.classList.add('out');
+      elSpecL.classList.add('out'); elSpecR.classList.add('out');
+      setTimeout(() => {
+        swap();
+        elCaption.classList.remove('out');
+        elSpecL.classList.remove('out'); elSpecR.classList.remove('out');
+      }, SWAP_MS);
+    } else {
+      elCaption.style.opacity = '0';
+      elSpecL.style.opacity = '0'; elSpecR.style.opacity = '0';
+      setTimeout(() => {
+        swap();
+        elCaption.style.opacity = ''; // 清空而非置 1：内联 1 会压过后续 slide 模式 .out 类的退场规则
+        elSpecL.style.opacity = ''; elSpecR.style.opacity = '';
+      }, 120);
+    }
+    loadCurrent(w, mode, dir);
+  }
+
+  /* ---------------- JSONP 按需加载（LRU + 邻位预取） ---------------- */
+  function evictFar(key) {
+    if (glbOrder.includes(key)) return; // 已缓存：不腾位，也避免把 key 移出 LRU 队列
+    // 运镜版可通过 __CINE.cacheMax 提高驻留上限（站务指定：整段出场名单全部预加载进内存）
+    const cap = (window.__CINE && window.__CINE.cacheMax) || GLB_CACHE_MAX;
+    while (glbOrder.length >= cap) {
+      const old = glbOrder.shift();
+      // 淘汰必须连同 <script> 一并移除：否则 loadGlb 的 exist 分支会等待
+      // 早已触发过的 load 事件，回访该武器时 Promise 永不 resolve（加载环永久卡死）
+      delete window.WEAPON_GLB[old];
+      document.querySelector('script[data-glb="' + CSS.escape(old) + '"]')?.remove();
+    }
+  }
+  function loadGlb(key) {
+    if (window.WEAPON_GLB[key] != null) {
+      const gi = glbOrder.indexOf(key);
+      if (gi >= 0) { glbOrder.splice(gi, 1); glbOrder.push(key); } // 缓存命中刷新 LRU 位次
+      return Promise.resolve();
+    }
+    const exist = document.querySelector('script[data-glb="' + CSS.escape(key) + '"]');
+    if (exist) {
+      return new Promise((res, rej) => {
+        exist.addEventListener('load', res, { once: true });
+        exist.addEventListener('error', rej, { once: true });
+      });
+    }
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = MODEL_URL + encodeURIComponent(key) + '.js';
+      s.dataset.glb = key;
+      s.onload = () => { glbOrder.push(key); res(); };
+      s.onerror = () => { s.remove(); rej(new Error('模型加载失败: ' + key)); };
+      document.head.appendChild(s);
+    });
+  }
+  async function loadCurrent(w, mode, dir) {
+    const sk = (w.skins || [])[0];
+    const token = ++loadToken;
+    if (!sk || !gl) {
+      // 清单内无 3D 模型的武器，或 WebGL 不可用（engineInit 已提示降级）：封面占位
+      clearStage();
+      elRing.classList.remove('show');
+      elCoverWrap.classList.toggle('show', !!w.cover);
+      if (w.cover) elCover.src = w.cover;
+      return;
+    }
+    elCoverWrap.classList.remove('show');
+    elRing.classList.add('show');
+    camZoom = (w.zoom || 1) * (w.params?.length && !narrow() ? PARAMS_ZOOM : 1); // 单件微调 × 参数栏避让（站务指定）
+    // 运镜版：不清屏关门禁，保持上一把枪渲染直到新枪几何上传（避免卡点剪辑期间整段空白）
+    if (document.body.classList.contains('cine')) needFrame();
+    else clearStage();
+    try {
+      evictFar(sk.key);
+      await loadGlb(sk.key);
+      if (token !== loadToken) return;
+      // engineLoad 返回揭示门禁 promise：几何 + 全部纹理就绪后才解析
+      await engineLoad(window.WEAPON_GLB[sk.key], mode, dir, token);
+      elRing.classList.remove('show');
+      if (!revealDone) {
+        revealDone = true;
+        cv.classList.add('reveal');
+      }
+      schedulePrefetch();
+    } catch {
+      if (token !== loadToken) return;
+      elRing.classList.remove('show');
+      elMeta.textContent = '模型加载失败，请重试或切换其他武器';
+      engineClear();
+      // 失败回落封面占位：空纸面没有可用信息，封面至少能确认当前武器
+      elCoverWrap.classList.toggle('show', !!w.cover);
+      if (w.cover) elCover.src = w.cover;
+    }
+  }
+  // 邻位预取：当前模型就绪后空闲时预取左右相邻武器主模型
+  function schedulePrefetch() {
+    const run = (w) => {
+      const k = w?.skins?.[0]?.key;
+      if (k && window.WEAPON_GLB[k] == null) { evictFar(k); loadGlb(k).catch(() => {}); }
+    };
+    const n = weapons.length, i = curIdx;
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 400));
+    idle(() => run(weapons[(i + 1) % n]));
+    idle(() => run(weapons[(i - 1 + n) % n]));
+  }
+
+  /* ---------------- WebGL 引擎（零依赖轻量 GLB 管线） ---------------- */
+  let gl = null, loc = {}, gpuPrims = [], gpuTex = [], shadowVbo = null, shadowCount = 0, curBounds = null;
+  let running = false, rafId = 0, lastFrame = 0;
+  let dprScale = 1, slowFrames = 0, dprRestoreTimer = 0;
+  const cam = { az: Math.PI * 0.5, el: Math.PI * 0.26, dist: 1, target: [0, 0, 0], dist0: 1, target0: [0, 0, 0] };
+  // settle：落位动画（方向性入场）；tilt：悬停倾斜；drag：检视旋转
+  const settle = { active: false, t0: 0, dir: 0 };
+  let gateClosed = false; // 站务指定：揭示门禁未开时不渲染任何模型（几何已就位也禁画）
+  let camZoom = 1;        // 单件取景微调（站务指定）：manifest zoom 字段 × 参数栏避让倍率，refitDist 按它重建相机距离
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  const drag = { on: false };
+
+  const VS = 'attribute vec3 aPos;attribute vec3 aNormal;attribute vec2 aUV;uniform mat4 uMVP;uniform vec3 uOff;varying vec3 vNormal;varying vec2 vUV;\nvoid main(){vNormal=aNormal;vUV=aUV;gl_Position=uMVP*vec4(aPos+uOff,1.0);}';
+  const FS = 'precision mediump float;varying vec3 vNormal;varying vec2 vUV;uniform sampler2D uTex;uniform float uUseTex;uniform vec3 uColor;uniform float uUnlit;uniform float uAlpha;\nvoid main(){vec3 base=uColor;if(uUseTex>0.5){vec4 t=texture2D(uTex,vUV);base=t.rgb;base=pow(base,vec3(0.72));}\nfloat shade=0.84+0.16*(max(dot(normalize(vNormal),normalize(vec3(0.35,-0.5,0.8))),0.0)*0.5+0.5);\nvec3 c=uUnlit>0.5?base:base*shade;\ngl_FragColor=vec4(c,uAlpha);}';
+
+  const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    return o;
+  }
+  function mat4Perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function mat4LookAt(eye, target, up) {
+    const z = norm3(sub3(eye, target));
+    const x = norm3(cross3(up, z));
+    const y = cross3(z, x);
+    return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1]);
+  }
+  function mat4Identity() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; }
+  function hashColor(name) {
+    let h = 2166136261;
+    for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h = (h >>> 0) / 4294967295;
+    const hue = (h * 360 + 26) % 360;
+    const f = (n) => { const k = (n + hue / 60) % 6; return 0.78 - 0.38 * Math.max(Math.min(k, 4 - k, 1), 0); };
+    return [f(5), f(3), f(1)];
+  }
+
+  function engineInit() {
+    gl = cv.getContext('webgl', { antialias: true });
+    if (!gl) { elMeta.textContent = '浏览器不支持 WebGL，已降级为封面展示'; return; }
+    gl.getExtension('OES_element_index_uint');
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const compile = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    loc = {
+      aPos: gl.getAttribLocation(prog, 'aPos'),
+      aNormal: gl.getAttribLocation(prog, 'aNormal'),
+      aUV: gl.getAttribLocation(prog, 'aUV'),
+      uMVP: gl.getUniformLocation(prog, 'uMVP'),
+      uOff: gl.getUniformLocation(prog, 'uOff'),
+      uTex: gl.getUniformLocation(prog, 'uTex'),
+      uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
+      uColor: gl.getUniformLocation(prog, 'uColor'),
+      uUnlit: gl.getUniformLocation(prog, 'uUnlit'),
+      uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
+    };
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND); // 全员陈列淡入淡出依赖逐枪 alpha（站务指定 2026-12-12）；单枪模式 alpha 恒 1 无影响
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+    bindInteractions();
+  }
+  function engineDestroy() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    engineClear();
+    // 不 loseContext：bfcache 回退（pageshow）需要原上下文继续工作，
+    // 销毁后 getContext 只会拿到同一个已失效上下文，无法重建
+  }
+  function engineClear() {
+    for (const m of gpuPrims) { gl?.deleteBuffer(m.vbo); gl?.deleteBuffer(m.ibo); }
+    gpuPrims = [];
+    for (const t of gpuTex) gl?.deleteTexture(t); // 贴图随缓冲一并释放（此前每次重载都在泄漏）
+    gpuTex = [];
+    if (shadowVbo && gl) { gl.deleteBuffer(shadowVbo); shadowVbo = null; }
+    curBounds = null;
+  }
+  // 站务指定：清屏即重绘——WebGL 画布不清不绘会一直挂着上一帧（旧模型残影），
+  // 渲染循环静止态不运行，必须主动踢一帧把画面刷成空白米白底
+  function clearStage() {
+    engineClear();
+    gateClosed = true;
+    needFrame();
+  }
+  function engineLoad(b64, mode, dir, token) {
+    if (!gl) return Promise.resolve();
+    let glb;
+    try { glb = parseGLB(base64ToBytes(b64)); } catch { elMeta.textContent = '模型数据解析失败'; return Promise.resolve(); }
+    if (!document.body.classList.contains('cine')) clearStage(); // 运镜版不清屏，旧模型保持到新几何上传（uploadGLB 内原子替换）
+    // 入场动画即揭示门禁（站务指定）：几何上传 + 全部纹理解码就绪（6s 超时兜底，
+    // 劣化网络下宁可晚些也不展示白膜）之前不渲染任何帧——用户只看到发丝加载环；
+    // 门禁解除后才开始旋入/升起/推近的落位动画
+    const texDone = uploadGLB(glb, document.body.classList.contains('cine'), token);
+    // 强制 1s 加载动画（站务指定）：几何 + 纹理就绪后仍须等满 1s 才揭示，
+    // 缓存命中也一样——用户每次入场都看到完整的发丝加载环节奏；
+    // 运镜版降为 120ms：卡点剪辑节奏优先，且旧模型保持渲染不产生空白
+    const minWait = new Promise((r) => setTimeout(r, document.body.classList.contains('cine') ? 120 : ENTRANCE_MIN_MS));
+    return Promise.all([
+      Promise.race([texDone, new Promise((r) => setTimeout(r, 6000))]),
+      minWait,
+    ]).then(() => {
+      if (token !== loadToken || !gl) return;
+      gateClosed = false;
+      // 运镜版：禁用入场落位动画——其偏移起点不连续（侧偏 31°/远 14%/低 30% 瞬间出现），
+      // 原版靠门禁空白遮住跳变，运镜版保持旧枪渲染会直接暴露，故相机全权交由运镜引擎连续驱动
+      settle.active = !document.body.classList.contains('cine') && !REDUCED;
+      settle.t0 = performance.now();
+      settle.dir = mode === 'fade' ? 0 : dir;
+      needFrame();
+    });
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function parseGLB(data) {
+    const dv = new DataView(data);
+    if (dv.getUint32(0, true) !== 0x46546C67) throw new Error('非 GLB 文件');
+    const jsonLen = dv.getUint32(12, true);
+    const json = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 20, jsonLen)));
+    const binStart = 20 + jsonLen + 8;
+    const binBytes = new Uint8Array(data, binStart, dv.getUint32(20 + jsonLen, true));
+    const CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+    const NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+    function accessor(idx) {
+      const a = json.accessors[idx];
+      const bv = json.bufferViews[a.bufferView];
+      const off = binStart + (bv.byteOffset || 0) + (a.byteOffset || 0);
+      return { arr: new CT[a.componentType](data, off, a.count * NC[a.type]), min: a.min, max: a.max };
+    }
+    const bufferViewBytes = (idx) => {
+      const bv = json.bufferViews[idx];
+      return binBytes.subarray(bv.byteOffset || 0, (bv.byteOffset || 0) + bv.byteLength);
+    };
+    const mats = (json.materials || []).map((m, mi) => {
+      let texSrc = null;
+      const bct = (m.pbrMetallicRoughness || {}).baseColorTexture;
+      if (bct != null) {
+        const texObj = json.textures[bct.index];
+        const imgObj = json.images[texObj.source];
+        if (imgObj && imgObj.bufferView != null) texSrc = bufferViewBytes(imgObj.bufferView);
+      }
+      const color = (m.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1];
+      const fallback = (color[0] > 0.95 && color[1] > 0.95 && color[2] > 0.95 && m.name?.length)
+        ? hashColor(m.name || '材质' + mi)
+        : [color[0], color[1], color[2]];
+      return { name: m.name || '材质' + mi, color: fallback, doubleSided: !!m.doubleSided, texSrc, tex: null, ready: false };
+    });
+    for (const m of mats) if (!m.texSrc) m.color = hashColor(m.name);
+    const out = [];
+    const rootScene = json.scenes[json.scene || 0];
+    function mat4TRS(t, r, s) {
+      const q = r || [0, 0, 0, 1];
+      const [x, y, z, w] = q;
+      const m = mat4Identity();
+      m[0] = 1 - 2 * (y * y + z * z); m[1] = 2 * (x * y + w * z); m[2] = 2 * (x * z - w * y);
+      m[4] = 2 * (x * y - w * z); m[5] = 1 - 2 * (x * x + z * z); m[6] = 2 * (y * z + w * x);
+      m[8] = 2 * (x * z + w * y); m[9] = 2 * (y * z - w * x); m[10] = 1 - 2 * (x * x + y * y);
+      if (s) { for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) m[i * 4 + j] *= s[i]; }
+      if (t) { m[12] = t[0]; m[13] = t[1]; m[14] = t[2]; }
+      return m;
+    }
+    function visit(node, parentMat) {
+      let local = mat4Identity();
+      if (node.matrix) local = new Float32Array(node.matrix);
+      else if (node.translation || node.rotation || node.scale) local = mat4TRS(node.translation, node.rotation, node.scale);
+      const world = parentMat ? mat4Mul(parentMat, local) : local;
+      if (node.mesh != null) {
+        for (const prim of json.meshes[node.mesh].primitives) {
+          out.push({ prim, mat: mats[prim.material] || { name: '未命名', color: hashColor('submesh'), tex: null, ready: false, doubleSided: false }, matrix: world });
+        }
+      }
+      for (const c of node.children || []) visit(json.nodes[c], world);
+    }
+    for (const ni of rootScene.nodes) visit(json.nodes[ni], null);
+    return { mats, items: out, accessor };
+  }
+
+  // 贴图图像解码（与 GPU 上传解耦）：返回解码完成的 Image（失败为 null）
+  function decodeTexJob(m) {
+    const blob = new Blob([m.texSrc], { type: 'image/png' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    return new Promise((res2) => {
+      img.onload = () => { URL.revokeObjectURL(url); res2(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); res2(null); };
+      img.src = url;
+    });
+  }
+  function uploadMatTexture(m, img) {
+    m.tex = gl.createTexture();
+    gpuTex.push(m.tex);
+    gl.bindTexture(gl.TEXTURE_2D, m.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    // WebGL1 对 NPOT（非二次幂尺寸）贴图禁用 mipmap 与 REPEAT，强行设置会导致
+    // 贴图不完整（渲染黑块/不显示）：按 POT 分支配置采样参数
+    const pot = (img.width & (img.width - 1)) === 0 && (img.height & (img.height - 1)) === 0;
+    if (pot) {
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    } else {
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    m.ready = true;
+    needFrame(); // 贴图晚于揭示门禁（6s 超时放行）就绪时补踢一帧：渲染已静止，不踢则模型停留在纯色状态
+  }
+  function uploadGeometry(glb, scale, off, rot) {
+    // scale/off（站务指定 2026-12-12 全员陈列）：把模型缩放平移到格位；rot=1 时绕厚度轴
+    // 转 45°（斜向下），坐标变换直接烘进顶点数据，无需模型矩阵
+    scale = scale || 1; off = off || [0, 0, 0];
+    const cr = rot ? Math.SQRT1_2 : 1, sr = rot ? Math.SQRT1_2 : 0;
+    const bmin = [Infinity, Infinity, Infinity], bmax = [-Infinity, -Infinity, -Infinity];
+    for (const it of glb.items) {
+      const { prim, mat, matrix } = it;
+      const pos = glb.accessor(prim.attributes.POSITION);
+      const nor = prim.attributes.NORMAL != null ? glb.accessor(prim.attributes.NORMAL).arr : null;
+      const uv = prim.attributes.TEXCOORD_0 != null ? glb.accessor(prim.attributes.TEXCOORD_0).arr : null;
+      const n = pos.arr.length / 3;
+      // 非索引图元兜底为顺序索引：accessor(undefined) 会直接抛错导致整件模型加载失败
+      const idxArr = prim.indices != null ? glb.accessor(prim.indices).arr
+        : Uint32Array.from({ length: n }, (_, i) => i);
+      const data = new Float32Array(n * 8);
+      if (pos.min && pos.max) {
+        for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
+          const p = [cx ? pos.max[0] : pos.min[0], cy ? pos.max[1] : pos.min[1], cz ? pos.max[2] : pos.min[2]];
+          const v = [0, 0, 0];
+          for (let d = 0; d < 3; d++) v[d] = matrix[d] * p[0] + matrix[4 + d] * p[1] + matrix[8 + d] * p[2] + matrix[12 + d];
+          // 统一姿态：长度轴→水平 X，厚度→水平 Y，上方向→竖直 Z；rot=1 再绕 Y 轴转 45°
+          const r = [(v[2] * cr + v[1] * sr) * scale + off[0], v[0] * scale + off[1], (-v[2] * sr + v[1] * cr) * scale + off[2]];
+          for (let d = 0; d < 3; d++) {
+            if (r[d] < bmin[d]) bmin[d] = r[d];
+            if (r[d] > bmax[d]) bmax[d] = r[d];
+          }
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        const px = pos.arr[i * 3 + 2], py = pos.arr[i * 3], pz = pos.arr[i * 3 + 1];
+        data[i * 8] = (px * cr + pz * sr) * scale + off[0];
+        data[i * 8 + 1] = py * scale + off[1];
+        data[i * 8 + 2] = (-px * sr + pz * cr) * scale + off[2];
+        if (nor) {
+          // 法线先经节点矩阵上半 3x3 旋转（着色器内归一，缩放无影响），再做与顶点一致的轴重排：
+          // 带旋转节点的模型此前法线未随矩阵变换，与几何朝向不一致，着色方向偏差
+          const nx = nor[i * 3], ny = nor[i * 3 + 1], nz = nor[i * 3 + 2];
+          const w0 = matrix[0] * nx + matrix[4] * ny + matrix[8] * nz;
+          const w1 = matrix[1] * nx + matrix[5] * ny + matrix[9] * nz;
+          const w2 = matrix[2] * nx + matrix[6] * ny + matrix[10] * nz;
+          data[i * 8 + 3] = w2 * cr + w1 * sr; data[i * 8 + 4] = w0; data[i * 8 + 5] = -w2 * sr + w1 * cr;
+        } else {
+          data[i * 8 + 3] = 0; data[i * 8 + 4] = 0; data[i * 8 + 5] = 0;
+        }
+        data[i * 8 + 6] = uv ? uv[i * 2] : 0; data[i * 8 + 7] = uv ? uv[i * 2 + 1] : 0;
+      }
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      const ibo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxArr, gl.STATIC_DRAW);
+      gpuPrims.push({ vbo, ibo, count: idxArr.length, type: idxArr instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, mat });
+    }
+    curBounds = { min: bmin, max: bmax };
+  }
+  function uploadGLB(glb, defer, token) {
+    const texMats = glb.mats.filter((m) => m.texSrc);
+    const texJobs = texMats.map((m) => decodeTexJob(m));
+    const finish = () => {
+      buildShadow();
+      fitCamera();
+      // 运镜版：通知运镜脚本冻结本镜头的 dist 路径尺度（此刻起画面已是新模型）
+      if (window.__CINE && window.__CINE.onFit) window.__CINE.onFit();
+    };
+    if (!defer) {
+      // 原路径：几何立即上传，贴图解码完成逐张补上（非运镜模式由揭示门禁遮盖白膜期）
+      if (document.body.classList.contains('cine')) engineClear();
+      uploadGeometry(glb);
+      texMats.forEach((m, i) => texJobs[i].then((img) => { if (img && gl && token === loadToken) uploadMatTexture(m, img); }));
+      finish();
+      return Promise.allSettled(texJobs);
+    }
+    // 运镜版 defer（站务指定 2026-12-12）：先解码全部贴图，再原子换装——
+    // 换装瞬间贴图已就绪，旧枪保持渲染到换装一刻，白膜/绿模帧不再出现
+    return Promise.allSettled(texJobs).then((rs) => {
+      if (token !== loadToken || !gl) return;
+      if (document.body.classList.contains('cine')) engineClear();
+      uploadGeometry(glb);
+      texMats.forEach((m, i) => { if (rs[i].value) uploadMatTexture(m, rs[i].value); });
+      finish();
+    });
+  }
+
+  /* ---------------- 全员陈列模式（站务指定 2026-12-12）：单页 3D 陈列全部武器 ---------------- */
+  let arsenalOn = false, arsenalRaf = 0, arsenalT0 = 0, arsAnim = [];
+  let arsCells = [], arsCellPtr = 0, arsQueue = [], arsTimer = 0;
+  let ARS_COLS = 16, ARS_ROWS = 10, ARS_CELLS = 160, ARS_SX = 1, ARS_SY = 1, arsAspect = 1.78;
+  const ARS_CELL = 1;
+  // 陈列后释放单枪 base64 缓存：151 把同驻内存过重，几何上传 GPU 后数据即无用
+  function dropGlb(key) {
+    const gi = glbOrder.indexOf(key);
+    if (gi >= 0) glbOrder.splice(gi, 1);
+    delete window.WEAPON_GLB[key];
+    document.querySelector('script[data-glb="' + CSS.escape(key) + '"]')?.remove();
+  }
+  // 解析态模型的原始侧轮廓包围盒（与 uploadGeometry 同一套轴重排：X=长度 / Y=厚度 / Z=高度）
+  function glbBounds(glb) {
+    const bmin = [Infinity, Infinity, Infinity], bmax = [-Infinity, -Infinity, -Infinity];
+    for (const it of glb.items) {
+      const pos = glb.accessor(it.prim.attributes.POSITION);
+      if (!pos.min || !pos.max) return null;
+      for (let cx = 0; cx < 2; cx++) for (let cy = 0; cy < 2; cy++) for (let cz = 0; cz < 2; cz++) {
+        const p = [cx ? pos.max[0] : pos.min[0], cy ? pos.max[1] : pos.min[1], cz ? pos.max[2] : pos.min[2]];
+        const v = [0, 0, 0];
+        for (let d = 0; d < 3; d++) v[d] = it.matrix[d] * p[0] + it.matrix[4 + d] * p[1] + it.matrix[8 + d] * p[2] + it.matrix[12 + d];
+        const r = [v[2], v[0], v[1]];
+        for (let d = 0; d < 3; d++) { if (r[d] < bmin[d]) bmin[d] = r[d]; if (r[d] > bmax[d]) bmax[d] = r[d]; }
+      }
+    }
+    return bmin[0] < Infinity ? { min: bmin, max: bmax } : null;
+  }
+  async function arsenalStart(indices) {
+    if (!gl || arsenalOn) return;
+    arsenalOn = true;
+    document.body.classList.add('cine', 'cine-arsenal');
+    clearStage();
+    arsAnim = []; arsCells = new Array(ARS_CELLS).fill(null); arsCellPtr = 0;
+    gateClosed = false; // 逐枪呈现（站务指定）：入场一把升起一把
+    // 武器墙取景（站务指定 2026-12-12）：墙面正对相机、宽高比锁定视口，上下左右撑满
+    arsAspect = cv.clientWidth / Math.max(1, cv.clientHeight);
+    const N = Math.max(1, indices.length);
+    // 站务指定重做（2026-12-12）：格子数固定 ~30 格而非装下全部——151 把同屏导致
+    // 每把只有指甲盖大小、糊成一团；改为大格轮播，单枪清晰可辨，全部枪依次亮相
+    const targetCells = Math.max(12, Math.min(40, Math.round(N / 5)));
+    ARS_COLS = Math.max(3, Math.round(Math.sqrt(targetCells * arsAspect)));
+    ARS_ROWS = Math.max(2, Math.round(targetCells / ARS_COLS));
+    ARS_CELLS = ARS_COLS * ARS_ROWS;
+    const wallH = ARS_ROWS * ARS_CELL, wallW = wallH * arsAspect;
+    ARS_SX = wallW / ARS_COLS; ARS_SY = wallH / ARS_ROWS;
+    cam.target = cam.target0 = [0, 0, 0];
+    cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面（与单枪页同款视角）
+    cam.dist = cam.dist0 = (wallH / 2) / Math.tan(Math.PI / 10); // 精确取景：墙沿顶满视口上下边
+    settle.active = false;
+    arsenalT0 = performance.now();
+    needFrame();
+    arsenalLoop();
+    arsQueue = indices.slice();
+    arsenalPump();
+  }
+  // 入场节拍器：每 0.3 秒排入一把（站务指定：非常快、流畅）；格子占满后，
+  // 最先入场的（最上面的格子）淡出退场、新枪淡入补入该格
+  function arsenalPump() {
+    if (!arsenalOn || !arsQueue.length) return;
+    arsenalEnter(arsQueue.shift(), arsCellPtr % ARS_CELLS);
+    arsCellPtr++;
+    arsTimer = setTimeout(arsenalPump, 300);
+  }
+  async function arsenalEnter(gi, cell) {
+    if (!arsenalOn) return;
+    arsenalExit(arsCells[cell]);
+    arsCells[cell] = { slot: -1, prims: [] }; // 占位：装载慢于节拍时同格不叠枪
+    const key = weapons[gi]?.skins?.[0]?.key;
+    if (!key) return;
+    try {
+      await loadGlb(key);
+      const glb = parseGLB(base64ToBytes(window.WEAPON_GLB[key]));
+      const b = glbBounds(glb);
+      if (!b) { dropGlb(key); return; }
+      const dx = b.max[0] - b.min[0], dz = b.max[2] - b.min[2];
+      // 45° 斜向下（站务指定）：绕厚度轴旋转后包围盒 = (dx+dz)·0.707，按格距归一——
+      // 全体枪械旋转后包围盒完全相等，大小严格一致（修复长枪短枪视觉块面差异显乱）
+      const s = Math.min(ARS_SX, ARS_SY) * Math.SQRT1_2 / Math.max(1e-6, dx + dz);
+      const wallH = ARS_ROWS * ARS_CELL, wallW = wallH * arsAspect;
+      const col = cell % ARS_COLS, row = Math.floor(cell / ARS_COLS);
+      const rcx = (b.min[0] + b.max[0]) / 2, rcz = (b.min[2] + b.max[2]) / 2;
+      const off = [-wallW / 2 + (col + 0.5) * ARS_SX, 0,
+        wallH / 2 - (row + 0.5) * ARS_SY - (-rcx * Math.SQRT1_2 + rcz * Math.SQRT1_2) * s];
+      const tm = glb.mats.filter((m) => m.texSrc);
+      const imgs = await Promise.all(tm.map(decodeTexJob)); // 贴图先解码再上传：入场即完整着色
+      if (!arsenalOn) return;
+      const base = gpuPrims.length;
+      uploadGeometry(glb, s, off, 1);
+      const prims = gpuPrims.slice(base);
+      const slot = arsAnim.length;
+      arsAnim.push({ t0: performance.now(), out: false }); // 淡入动画起点
+      for (const p of prims) { p.arsIdx = slot; p.arsZ = (slot % 40) * 0.01; } // 逐枪微深度错位：同格交叉淡入淡出期间避免共面闪烁
+      tm.forEach((m, mi) => { if (imgs[mi] && gl) uploadMatTexture(m, imgs[mi]); });
+      arsCells[cell] = { slot, prims };
+      dropGlb(key);
+      needFrame();
+    } catch {}
+  }
+  function arsenalExit(old) {
+    if (!old || old.slot < 0 || !arsAnim[old.slot] || arsAnim[old.slot].out) return;
+    arsAnim[old.slot].out = true;
+    arsAnim[old.slot].t0 = performance.now(); // 退场动画起点：沉出格位
+    setTimeout(() => { // 淡出动画播完释放几何
+      for (const p of old.prims) { gl?.deleteBuffer(p.vbo); gl?.deleteBuffer(p.ibo); }
+      gpuPrims = gpuPrims.filter((p) => p.arsIdx !== old.slot);
+    }, 550);
+  }
+  function arsenalLoop() {
+    if (!arsenalOn) return;
+    const t = (performance.now() - arsenalT0) / 1000;
+    const intro = 1 + 0.3 * (1 - smootherstep(Math.min(1, t / 2.5))); // 开场 2.5 秒缓推近
+    cam.dist = cam.dist0 * intro;
+    needFrame();
+    arsenalRaf = requestAnimationFrame(arsenalLoop);
+  }
+  function arsenalStop() {
+    if (!arsenalOn) return;
+    arsenalOn = false;
+    clearTimeout(arsTimer);
+    cancelAnimationFrame(arsenalRaf);
+    document.body.classList.remove('cine-arsenal');
+    clearStage();
+    apply(weapons[curIdx], { mode: 'intro', dir: 0 }); // 回落单枪陈列
+  }
+
+  // 接触阴影：模型正下方椭圆软影（纯色扁平，径向衰减，无网格地面）
+  function buildShadow() {
+    const min = curBounds.min, max = curBounds.max;
+    const cx = (min[0] + max[0]) / 2, cy = (min[1] + max[1]) / 2;
+    const rx = (max[0] - min[0]) * 0.46 + 0.08, ry = (max[1] - min[1]) * 0.46 + 0.08;
+    const z = min[2] - 0.012;
+    const SEG = 36;
+    const verts = [cx, cy, z, 0, 0, 0, 0, 0];
+    for (let i = 0; i <= SEG; i++) {
+      const a = (i / SEG) * Math.PI * 2;
+      const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
+      verts.push(x, y, z, Math.cos(a), Math.sin(a), 0, 0, 0);
+    }
+    shadowCount = SEG + 2;
+    shadowVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+  }
+
+  // 宽高比取景补偿（多分辨率适配）：相机垂直 FOV 固定，视口变窄时水平视锥随之收窄，
+  // 竖屏（手机 360×640、平板 768×1024 等）会把横向长的枪身左右裁掉——
+  // 按窗口宽高比放大相机距离保证完整入画；桌面宽屏（16:9≈1.78）不补偿
+  const FIT_ASPECT = 1.45;  // 宽高比低于该值开始补偿
+  const FIT_COMP_MAX = 3.2; // 极窄竖屏补偿上限，避免取景过远
+  function fitComp() {
+    const aspect = (cv.clientWidth || 1) / Math.max(1, cv.clientHeight || 1);
+    return Math.min(FIT_COMP_MAX, Math.max(1, FIT_ASPECT / aspect));
+  }
+  // 重算取景距离：宽高比/取景倍率变化时调用；dist/dist0 同倍率迁移，
+  // 未手动缩放时 k=1 即完整重取景，手动缩放（Ctrl+滚轮/双指）后保留用户倍率
+  function refitDist() {
+    if (arsenalOn) return; // 全员陈列：相机距离由陈列循环全权驱动
+    if (!curBounds) return;
+    const size = Math.max(curBounds.max[0] - curBounds.min[0], curBounds.max[2] - curBounds.min[2]) || 0.5;
+    const k = cam.dist / cam.dist0;
+    cam.dist0 = size * 1.7 * camZoom * fitComp();
+    cam.dist = cam.dist0 * k;
+  }
+  function fitCamera() {
+    const b = curBounds;
+    const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2, cz = (b.min[2] + b.max[2]) / 2;
+    // 统一模型显示大小（站务指定）：按侧面可见轮廓（长度/高度较大者）归一，
+    // 不再计入厚度——长短武器取景一致；系数 2.1→1.7 整体放大约四分之一
+    cam.target = [cx, cy, cz]; cam.target0 = [cx, cy, cz];
+    cam.az = Math.PI * 0.5; cam.el = 0.14; // 正侧面朝向用户（站务指定）：相机贴近水平，取枪身侧视轮廓
+    cam.dist = cam.dist0 = 1; // 同值占位使 refitDist 内 k=1，走统一补偿路径
+    refitDist();
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * dprScale; // DPR 上限 + 长帧自适应降档
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    gl.viewport(0, 0, cv.width, cv.height);
+  }
+
+  function renderFrame(dt) {
+    resize();
+    gl.clearColor(0.922, 0.890, 0.831, 1); // 米白纸底
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!gpuPrims.length || gateClosed) return;
+    // 运镜版：位姿在渲染路径内求值——贴图就绪等散帧 needFrame 渲染也使用导演循环的
+    // 连续位姿，否则加载间隙会渲染出 fitCamera 复位姿态，产生帧级闪跳
+    if (window.__CINE && window.__CINE.onRender) window.__CINE.onRender(cam);
+    // 入场动画（站务指定设计）：一次连续运动完成「旋入正侧面 + 自阴影线上方升起 + 推近」，
+    // 三属性共用同一条 quintic smootherstep 曲线（参考站规格：过渡只做一次缓动、
+    // 属性间隔可重叠但整体是一个动作）；落位后静止即停
+    let azOff = 0, distMul = 1, rise = 0;
+    if (settle.active) {
+      const t = (performance.now() - settle.t0) / SETTLE_MS;
+      if (t >= 1) settle.active = false;
+      else {
+        const k = 1 - smootherstep(t);
+        azOff = settle.dir * 0.55 * k;
+        distMul = 1 + 0.14 * k;
+        rise = (curBounds.max[2] - curBounds.min[2]) * 0.3 * k;
+      }
+    }
+    const tz = cam.target[2] - rise;
+    const cosE = Math.cos(cam.el + tilt.y), sinE = Math.sin(cam.el + tilt.y);
+    const eye = [
+      cam.target[0] + cam.dist * distMul * cosE * Math.cos(cam.az + tilt.x + azOff),
+      cam.target[1] + cam.dist * distMul * cosE * Math.sin(cam.az + tilt.x + azOff),
+      tz + cam.dist * distMul * sinE,
+    ];
+    const proj = mat4Perspective(Math.PI / 5, cv.width / Math.max(1, cv.height), cam.dist * 0.01, cam.dist * 20);
+    // 模型视矩阵：rise/distMul/azOff 只作用于模型
+    const mvpModel = mat4Mul(proj, mat4LookAt(eye, [cam.target[0], cam.target[1], tz], [0, 0, 1]));
+    // 阴影视矩阵：落位相机（不含入场偏移）——阴影静止，模型自其上方升起；
+    // 原实现相机与目标同步平移，阴影与模型一起动，无相对升起效果。
+    // 落位后（rise=0/distMul=1/azOff=0）两矩阵重合，无跳变
+    const eye0 = [
+      cam.target[0] + cam.dist * cosE * Math.cos(cam.az + tilt.x),
+      cam.target[1] + cam.dist * cosE * Math.sin(cam.az + tilt.x),
+      cam.target[2] + cam.dist * sinE,
+    ];
+    const mvpShadow = mat4Mul(proj, mat4LookAt(eye0, [cam.target[0], cam.target[1], cam.target[2]], [0, 0, 1]));
+    gl.uniformMatrix4fv(loc.uMVP, false, mvpModel);
+    gl.uniform3f(loc.uOff, 0, 0, 0); // 每帧复位逐枪偏移：单枪模式恒为零，陈列模式在图元循环内按枪覆盖
+    // 接触阴影（先画，关闭深度写入，避免参与深度排序）
+    if (shadowVbo) {
+      gl.depthMask(false);
+      gl.uniformMatrix4fv(loc.uMVP, false, mvpShadow);
+      gl.uniform1f(loc.uUnlit, 1);
+      gl.uniform1f(loc.uUseTex, 0);
+      gl.uniform1f(loc.uAlpha, 0.14);
+      gl.uniform3f(loc.uColor, 0.06, 0.06, 0.05);
+      gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 32, 0);
+      gl.enableVertexAttribArray(loc.aUV);
+      gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
+      gl.disableVertexAttribArray(loc.aNormal);
+      gl.vertexAttrib3f(loc.aNormal, 0, 0, 1);
+      gl.drawArrays(gl.TRIANGLE_FAN, 0, shadowCount);
+      gl.uniformMatrix4fv(loc.uMVP, false, mvpModel); // 恢复模型矩阵供后续图元绘制
+      gl.depthMask(true);
+    }
+    for (const p of gpuPrims) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, p.vbo);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 32, 0);
+      gl.enableVertexAttribArray(loc.aNormal);
+      gl.vertexAttribPointer(loc.aNormal, 3, gl.FLOAT, false, 32, 12);
+      gl.enableVertexAttribArray(loc.aUV);
+      gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 32, 24);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ibo);
+      // 全员陈列逐枪淡入淡出（站务指定 2026-12-12）：入场 0.5s 淡入，退场 0.5s 淡出
+      let arsA = 1;
+      if (p.arsIdx != null) {
+        const a = arsAnim[p.arsIdx];
+        if (a) {
+          const t = Math.min(1, (performance.now() - a.t0) / 500);
+          arsA = a.out ? 1 - smootherstep(t) : smootherstep(t);
+        }
+        gl.uniform3f(loc.uOff, 0, 0, p.arsZ || 0); // 逐枪微深度错位：交叉淡入淡出期间避免共面闪烁
+      }
+      gl.uniform1f(loc.uUnlit, 0); // 复位阴影段遗留的 unlit 标记：此前 uUnlit 恒为 1，模型全程走无光照分支，着色失效
+      gl.uniform1f(loc.uAlpha, arsA); // 全员陈列淡入淡出；单枪模式 arsA 恒 1
+      gl.uniform1f(loc.uUseTex, p.mat.ready ? 1 : 0);
+      gl.uniform3f(loc.uColor, p.mat.color[0], p.mat.color[1], p.mat.color[2]);
+      if (p.mat.ready) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, p.mat.tex);
+        gl.uniform1i(loc.uTex, 0);
+      }
+      if (p.mat.doubleSided) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
+      gl.drawElements(gl.TRIANGLES, p.count, p.type, 0);
+    }
+    gl.enable(gl.CULL_FACE);
+  }
+
+  /* ---------------- 按需渲染循环（静止即停，参考站帧预算决策） ---------------- */
+  function motionPending() {
+    return settle.active || drag.on || Math.abs(tilt.x - tilt.tx) > 0.0004 || Math.abs(tilt.y - tilt.ty) > 0.0004;
+  }
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - lastFrame) / 1000); // 单帧步进上限 50ms：卡顿减速而非跳变
+    lastFrame = now;
+    const ease = 1 - Math.exp(-dt * 6);
+    tilt.x += (tilt.tx - tilt.x) * ease;
+    tilt.y += (tilt.ty - tilt.y) * ease;
+    renderFrame(dt);
+    // 自适应 DPR：长帧累计降档，静止后恢复
+    if (dt > 0.024) slowFrames++; else slowFrames = Math.max(0, slowFrames - 2);
+    // 运镜版禁用降档：录制视频期间画质优先，不做分辨率让步
+    if (slowFrames > 40 && !document.body.classList.contains('cine')) { dprScale = Math.max(0.7, dprScale - 0.12); slowFrames = 0; }
+    if (motionPending()) rafId = requestAnimationFrame(tick);
+    else {
+      running = false;
+      clearTimeout(dprRestoreTimer);
+      dprRestoreTimer = setTimeout(() => {
+        if (!running && dprScale < 1) { dprScale = 1; slowFrames = 0; needFrame(); }
+      }, 400);
+    }
+  }
+  function needFrame() {
+    if (running || !gl || document.hidden) return;
+    running = true;
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ---------------- 交互 ---------------- */
+  // 运镜版：cine 模式下锁定全部画布交互（拖拽/悬停倾斜/滚轮换枪/双击复位），
+  // 避免鼠标输入与运镜引擎争抢相机参数产生抖动
+  const cineLocked = () => document.body.classList.contains('cine');
+  function bindInteractions() {
+    let lastX = 0, lastY = 0, pinchDist = 0;
+    let touchT0 = 0, touchX0 = 0, touchY0 = 0, touchRotated = false;
+    cv.addEventListener('mousedown', (e) => { if (cineLocked()) return; drag.on = true; lastX = e.clientX; lastY = e.clientY; needFrame(); });
+    window.addEventListener('mouseup', () => { drag.on = false; needFrame(); });
+    window.addEventListener('mousemove', (e) => {
+      if (drag.on) {
+        cam.az -= (e.clientX - lastX) * 0.008;
+        cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+        needFrame();
+      } else if (FINE && !cineLocked()) {
+        // 悬停倾斜（gallery hover tilt）：指针相对位置决定倾斜目标，幅度克制
+        tilt.tx = (e.clientX / window.innerWidth - 0.5) * 0.34;
+        tilt.ty = (e.clientY / window.innerHeight - 0.5) * -0.2;
+        needFrame();
+      }
+    });
+    cv.addEventListener('mouseleave', () => { tilt.tx = 0; tilt.ty = 0; needFrame(); });
+    // 滚轮 = 切换（参考站决策）；Ctrl/⌘+滚轮 = 缩放检视
+    let wheelAt = 0;
+    cv.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (cineLocked()) return; // 运镜版：滚轮不换枪不缩放
+      if (drag.on) return; // 拖拽检视中滚轮不切换不缩放
+      if (e.ctrlKey || e.metaKey) {
+        cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * Math.exp(e.deltaY * 0.0012)));
+        needFrame();
+        return;
+      }
+      const now = performance.now();
+      if (now < wheelAt || now - wheelAt < 160) return;
+      if (Math.abs(e.deltaY) < 4 && Math.abs(e.deltaX) < 4) return;
+      wheelAt = now + 160;
+      step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
+    }, { passive: false });
+    cv.addEventListener('dblclick', () => {
+      if (cineLocked()) return; // 运镜版：双击不复位
+      tilt.x = tilt.tx = 0; tilt.y = tilt.ty = 0; // 悬停倾斜当前值与目标一并清零
+      cam.az = Math.PI * 0.5; cam.el = 0.14;
+      cam.dist = cam.dist0; cam.target = cam.target0.slice();
+      needFrame();
+    });
+    cv.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        lastX = touchX0 = e.touches[0].clientX;
+        lastY = touchY0 = e.touches[0].clientY;
+        touchT0 = performance.now();
+        touchRotated = false;
+      } else if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: true });
+    cv.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        const dx = t.clientX - touchX0, dy = t.clientY - touchY0;
+        // 触屏横向轻扫 = 切换（参考站决策：横向触摸拖拽用于浏览）；
+        // 快速横向位移确立后本次触摸不再旋转
+        if (!touchRotated && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6
+            && performance.now() - touchT0 < 400) {
+          step(dx > 0 ? -1 : 1);
+          touchRotated = true;
+          return;
+        }
+        if (!touchRotated) {
+          cam.az -= (t.clientX - lastX) * 0.008;
+          cam.el = Math.min(Math.PI / 2 - 0.01, Math.max(0.05, cam.el + (t.clientY - lastY) * 0.008));
+          needFrame();
+        }
+        lastX = t.clientX; lastY = t.clientY;
+      } else if (e.touches.length === 2 && pinchDist > 0) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        cam.dist = Math.min(cam.dist0 * 12, Math.max(cam.dist0 * 0.12, cam.dist * pinchDist / d));
+        pinchDist = d;
+        needFrame();
+      }
+    }, { passive: false });
+    cv.addEventListener('touchend', (e) => {
+      // 双指捏合收拢回单指时重置轻扫基点与计时：否则残余位移会误触横向切换
+      if (e.touches.length === 1) {
+        lastX = touchX0 = e.touches[0].clientX;
+        lastY = touchY0 = e.touches[0].clientY;
+        touchT0 = performance.now();
+        touchRotated = false;
+      } else if (!e.touches.length) pinchDist = 0;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => (document.hidden ? (running = false, cancelAnimationFrame(rafId)) : needFrame()));
+    // 后台标签页加载完成时揭示门禁的 needFrame 会被 document.hidden 拦下，
+    // 补踢一帧保险：重新可见/获得焦点/从缓存恢复时重调度渲染（多分辨率验证中实测出现过空白画布）；
+    // bfcache 回退时 pagehide 已清空 GPU 缓冲，需重载当前模型
+    window.addEventListener('focus', () => needFrame());
+    window.addEventListener('pageshow', () => {
+      if (weapons.length && !gpuPrims.length && weapons[curIdx]?.skins?.[0])
+        loadCurrent(weapons[curIdx], 'fade', 0, ++loadToken);
+      else needFrame();
+    });
+    window.addEventListener('resize', () => needFrame());
+    window.addEventListener('pagehide', engineDestroy);
+  }
+
+  /* ---------------- 页面控件 ---------------- */
+  function bindChrome() {
+    $('prev').addEventListener('click', () => step(-1));
+    $('next').addEventListener('click', () => step(1));
+  }
+
+  /* ---------------- 气泡光标（参考站签名交互：精确跟随，可点元素放大） ---------------- */
+  function bindBubble() {
+    if (!FINE || matchMedia('(hover: none)').matches) return;
+    document.documentElement.classList.add('bub');
+    window.addEventListener('mousemove', (e) => {
+      elBub.style.left = e.clientX + 'px';
+      elBub.style.top = e.clientY + 'px';
+      elBub.classList.add('on');
+      elBub.classList.toggle('hot', !!(e.target instanceof Element && e.target.closest('a, button')));
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => elBub.classList.remove('on'));
+    document.addEventListener('mouseleave', (e) => {
+      if (!e.relatedTarget) elBub.classList.remove('on');
+    });
+  }
+
+  /* ---------------- 运镜引擎 API（仅 weapons-cine.html 的录制脚本调用，主站无调用方） ---------------- */
+  window.__CINE = {
+    cam, tilt, needFrame,
+    onRender: null, // 运镜版专用：渲染路径内的位姿回调（由页面底部运镜脚本注入）
+    onFit: null,    // 运镜版专用：新模型上传完成（fitCamera 后）回调，用于冻结 dist 路径尺度
+    cacheMax: 0,    // 运镜版专用：>0 时覆盖 GLB 内存驻留上限（0 = 用默认 LRU 上限）
+    ready: () => !gateClosed && gpuPrims.length > 0,
+    count: () => weapons.length,
+    cur: () => curIdx,
+    name: (i) => weapons[i]?.name || '',
+    kind: (i) => weapons[i]?.kind || '',
+    title: () => weapons[curIdx]?.title || '',
+    has3d: (i) => !!(weapons[i]?.skins?.[0]),
+    preload: (i) => { const k = weapons[i]?.skins?.[0]?.key; return k ? loadGlb(k) : Promise.resolve(); },
+    arsenal: (idxs) => arsenalStart(idxs),   // 全员陈列：单页 3D 陈列指定序号全部武器（站务指定）
+    arsenalOff: () => arsenalStop(),          // 退出全员陈列，回落单枪
+    jump: (i) => { busyUntil = 0; if (i !== curIdx) jumpTo(i); },
+  };
+})();
+</script>
+
+<!-- ================= 运镜引擎（仅本地录制用，未并入主站 weapons.html） ================= -->
+<style>
+  body.cine header, body.cine footer.bar, body.cine #caption, body.cine #index, body.cine #idxveil,
+  body.cine #specsheet, body.cine #specbtn,
+  body.cine #loadring, body.cine #bub, body.cine #coverwrap, body.cine #cineui {
+    opacity: 0 !important; pointer-events: none !important; transition: none !important;
+  }
+  /* 运镜版枪名题版（站务指定 2026-12-12）：右上角定制排版，字体沿用原页面衬线风格（文字放大） */
+  #cinename { position: fixed; right: 110px; top: 80px; z-index: 9990; pointer-events: none;
+    font-family: 'Microsoft YaHei', sans-serif; display: none; text-align: right; }
+  #cinename.show { display: block; }
+  #cinename .bar { width: 64px; height: 3px; background: var(--ink); margin: 0 0 20px auto; }
+  #cinename .k { font-family: var(--mono); font-size: 16px; letter-spacing: 3px; color: var(--ink-dim); margin-bottom: 16px; }
+  #cinename .n { font-family: var(--serif); font-weight: 400; font-size: 110px; line-height: 1.05; letter-spacing: .06em; color: var(--ink); }
+  #cinename.in { animation: cinenamein .55s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes cinenamein { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  /* 取景框四角角线（站务指定 2026-12-12：丰富画面）：纯色发丝线，随 cine 模式出现 */
+  #cineframe span { position: fixed; width: 30px; height: 30px; z-index: 9989; pointer-events: none; display: none; }
+  body.cine #cineframe span { display: block; }
+  #cineframe .cf-tl { left: 20px; top: 48px; border-left: 1.5px solid var(--ink-dim); border-top: 1.5px solid var(--ink-dim); }
+  #cineframe .cf-tr { right: 20px; top: 48px; border-right: 1.5px solid var(--ink-dim); border-top: 1.5px solid var(--ink-dim); }
+  #cineframe .cf-bl { left: 20px; bottom: 20px; border-left: 1.5px solid var(--ink-dim); border-bottom: 1.5px solid var(--ink-dim); }
+  #cineframe .cf-br { right: 20px; bottom: 20px; border-right: 1.5px solid var(--ink-dim); border-bottom: 1.5px solid var(--ink-dim); }
+  /* 底部播放进度线（站务指定 2026-12-12）：纯色墨线随音乐推进，播满全宽 */
+  #cineprog { position: fixed; left: 0; bottom: 0; height: 3px; width: 0%; z-index: 9990;
+    pointer-events: none; background: var(--ink); }
+  /* 顶部网址栏（站务指定 2026-12-12）：仅动画演示页显示，录屏时露出站点地址；
+     仿浏览器工具栏造型——灰色工具条 + 居中圆角地址胶囊（锁形图标 + 网址），
+     纯色扁平无投影，配色随本页纸面档案风格 */
+  #cineurl { position: fixed; left: 0; top: 0; right: 0; height: 36px; z-index: 9995;
+    background: #ddd5c4; border-bottom: 1px solid var(--hairline);
+    display: flex; align-items: center; pointer-events: none; padding: 0 14px; }
+  #cineurl .nav { display: flex; align-items: center; gap: 10px; color: var(--ink-dim); }
+  #cineurl .nav svg { display: block; }
+  #cineurl .pill { margin: 0 auto; height: 24px; min-width: 380px; max-width: 52vw;
+    background: #f2ecdf; border: 1px solid var(--hairline); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 16px; }
+  #cineurl .pill svg { color: var(--ink-dim); flex: none; }
+  #cineurl .u { font-family: var(--sans); font-size: 12.5px; color: var(--ink); letter-spacing: .3px; }
+  /* 末镜头显示参数（站务指定）：最后一把 M14BER 切入时导演加 cine-spec 类，左右参数栏全程显示 */
+  body.cine.cine-spec #specl, body.cine.cine-spec #specr { opacity: 1 !important; }
+  #cineui { position: fixed; top: 48px; right: 14px; z-index: 9999; width: 260px;
+    background: rgba(12,12,14,.88); color: #ddd; border: 1px solid #333; border-radius: 8px;
+    padding: 12px 14px; font: 12px/1.7 'Microsoft YaHei', sans-serif; }
+  #cineui h3 { margin: 0 0 6px; font-size: 13px; color: #fff; }
+  #cineui button { display: block; width: 100%; margin: 6px 0 0; padding: 6px 0; cursor: pointer;
+    background: #1d1d22; color: #ddd; border: 1px solid #444; border-radius: 5px; font: inherit; }
+  #cineui button:hover { background: #2a2a31; }
+  #cinestatus { margin-top: 8px; white-space: pre-wrap; color: #9c9; }
+</style>
+<div id="cineui">
+  <h3>运镜引擎</h3>
+  <button id="cine-music-btn">更换音乐文件</button>
+  <button id="cine-start">开始运镜（Space）</button>
+  <button id="cine-arsenal">全员陈列（A）</button>
+  <button id="cine-cinema">影院模式（C）</button>
+  <input type="file" id="cine-file" accept="audio/*" hidden>
+  <div id="cinestatus">等待音乐解码…</div>
+</div>
+<script>
+(() => {
+  const C = window.__CINE; if (!C) return;
+  const $ = (id) => document.getElementById(id);
+  const st = $('cinestatus');
+  const setStatus = (t) => (st.textContent = t);
+
+  /* ---------- 枪名题版（站务指定 2026-12-12）：底部左侧定制排版，每镜头重放入场动画 ---------- */
+  const cineName = document.createElement('div');
+  cineName.id = 'cinename';
+  cineName.innerHTML = '<div class="bar"></div><div class="k"></div><div class="n"></div>';
+  document.body.appendChild(cineName);
+  const nameK = cineName.querySelector('.k'), nameN = cineName.querySelector('.n');
+  function showName(k, n) {
+    nameK.textContent = k;
+    nameN.textContent = n;
+    cineName.classList.add('show');
+    cineName.classList.remove('in');
+    void cineName.offsetWidth; // 强制重排以重启动画
+    cineName.classList.add('in');
+  }
+  function hideName() { cineName.classList.remove('show', 'in'); }
+
+  /* ---------- 顶部网址栏（站务指定 2026-12-12）：仅本动画演示页常驻显示 ---------- */
+  const cineUrl = document.createElement('div');
+  cineUrl.id = 'cineurl';
+  cineUrl.innerHTML =
+    '<span class="nav">' +
+    '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M8 2 4 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</span>' +
+    '<span class="pill">' +
+    '<svg width="9" height="11" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6" rx="1.2" fill="currentColor"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>' +
+    '<span class="u">https://mio.jamvtblive.cn</span>' +
+    '</span>';
+  document.body.appendChild(cineUrl);
+
+  /* ---------- 画面补充元素（站务指定）：四角取景框角线 + 底部进度线 ---------- */
+  const cineFrame = document.createElement('div');
+  cineFrame.id = 'cineframe';
+  cineFrame.innerHTML = '<span class="cf-tl"></span><span class="cf-tr"></span><span class="cf-bl"></span><span class="cf-br"></span>';
+  document.body.appendChild(cineFrame);
+  const cineProg = document.createElement('div');
+  cineProg.id = 'cineprog';
+  document.body.appendChild(cineProg);
+
+  /* ---------- 音乐加载与节拍检测（能量通量 + 自相关测 BPM + 相位对齐） ---------- */
+  let actx = null, musicBuf = null, beats = null;
+  async function loadMusic(file) {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    setStatus('解码中…');
+    musicBuf = await actx.decodeAudioData(await file.arrayBuffer());
+    beats = detectBeats(musicBuf);
+    buildTimeline();
+    setStatus(`时长 ${musicBuf.duration.toFixed(1)}s · BPM ${Math.round(beats.bpm)}\n节拍 ${beats.grid.length} · 镜头 ${timeline.length}\n先按 C 开影院模式，再按 Space 开始，OBS 录屏即可`);
+  }
+
+  function detectBeats(buf) {
+    const sr = buf.sampleRate, n = buf.length, chs = buf.numberOfChannels;
+    const mono = new Float32Array(n);
+    for (let c = 0; c < chs; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i]; }
+    if (chs > 1) for (let i = 0; i < n; i++) mono[i] /= chs;
+    const H = 512, W = 1024, F = Math.floor(n / H);
+    const env = new Float32Array(F);
+    for (let f = 0; f < F; f++) {
+      let s = 0; const off = f * H;
+      for (let i = 0; i < W && off + i < n; i++) { const v = mono[off + i]; s += v * v; }
+      env[f] = Math.sqrt(s / W);
+    }
+    const flux = new Float32Array(F);
+    for (let f = 1; f < F; f++) flux[f] = Math.max(0, env[f] - env[f - 1]);
+    const fps = sr / H, win = Math.round(fps);
+    const peaks = [];
+    for (let f = 2; f < F - 2; f++) {
+      const v = flux[f];
+      if (v <= flux[f - 1] || v < flux[f + 1]) continue;
+      const a = Math.max(0, f - win), b = Math.min(F, f + win);
+      let sum = 0; for (let i = a; i < b; i++) sum += flux[i];
+      if (v > (sum / (b - a)) * 2.2 && v > 0.003) peaks.push({ f, s: v });
+    }
+    peaks.sort((x, y) => x.f - y.f);
+    const onsets = [], strengths = [];
+    for (const p of peaks) if (!onsets.length || p.f - onsets[onsets.length - 1] > fps * 0.09) { onsets.push(p.f); strengths.push(p.s); }
+    // BPM：对 onset 强度做自相关，60-190 范围搜索
+    const sig = new Float32Array(F);
+    for (const f of onsets) sig[f] = flux[f];
+    let bestLag = 0, bestScore = -1;
+    const lagMin = Math.round(fps * 60 / 190), lagMax = Math.round(fps * 60 / 60);
+    for (let lag = lagMin; lag <= lagMax; lag++) {
+      let s = 0, c = 0;
+      for (let f = 0; f + lag < F; f++) { s += sig[f] * sig[f + lag]; c++; }
+      s /= Math.sqrt(c);
+      if (s > bestScore) { bestScore = s; bestLag = lag; }
+    }
+    if (!bestLag) bestLag = Math.round(fps * 0.5);
+    const bpm = 60 * fps / bestLag;
+    // 相位：枚举网格偏移，取节拍点 onset 命中量最高者
+    let bestPhase = 0, bestHit = -1;
+    for (let ph = 0; ph < bestLag; ph++) {
+      let hit = 0;
+      for (let f = ph; f < F; f += bestLag)
+        for (let k = -2; k <= 2; k++) if (sig[f + k]) { hit += sig[f + k]; break; }
+      if (hit > bestHit) { bestHit = hit; bestPhase = ph; }
+    }
+    const grid = [];
+    for (let f = bestPhase; f < F; f += bestLag) grid.push(f / fps);
+    // 强拍子集：强度前 30% 的 onset 才触发冲击抖动（密集鼓点若全部触发会全程高频晃动）
+    const th = strengths.length ? [...strengths].sort((a, b) => a - b)[Math.floor(strengths.length * 0.7)] : Infinity;
+    const strong = onsets.filter((f, i) => strengths[i] >= th).map((f) => f / fps);
+    return { bpm, grid, strong, duration: buf.duration };
+  }
+
+  /* ---------- 镜头时间轴：按节拍网格分镜，固定名单轮换（站务指定 2026-12-12） ---------- */
+  let timeline = [], weaponsOrder = [];
+  const STYLES = ['punch', 'orbit', 'dolly', 'whip', 'tiltUp', 'pullReveal', 'orbitLow'];
+  // 出场名单（用户指定顺序，站务指定 2026-12-12 追加两把）：末位 M14BER 只在最后镜头
+  // 出场并显示参数，其余镜头按序轮换；镜头数封顶为名单长度，不重演
+  const CINE_GUNS = [
+    '双子手枪', 'RE-45手枪', '激素手枪', '司登冲锋枪', 'PP19冲锋枪',
+    'CK Edge突击步枪', 'R-301突击步枪', 'Famas步枪', 'AK117步枪', 'DOM4步枪',
+    'Fate突击步枪', 'NV4突击步枪', 'R3K步枪', 'M7步枪', 'FN2000突击步枪',
+    'Volk突击步枪', 'G7-scout精确步枪', 'M82A1狙击枪', 'SR25狙击步枪', 'M134机枪',
+    'Pecheneg通用机枪', 'MG42机枪', 'Saiga-12 Spike霰弹枪', 'M500霰弹枪', 'KSG霰弹枪',
+    'AT4火箭筒', 'RPG-7火箭筒', 'M32MGL榴弹枪', 'AK-74U Modern步枪', 'RPK步枪',
+    'M14BER步枪',
+  ];
+  function resolveCineGuns() {
+    const N = C.count();
+    weaponsOrder = [];
+    const missing = [];
+    for (const n of CINE_GUNS) {
+      let hit = -1;
+      for (let k = 0; k < N && hit < 0; k++) if (C.name(k) === n) hit = k;
+      if (hit < 0) for (let k = 0; k < N; k++) if (C.name(k).includes(n) || n.includes(C.name(k))) { hit = k; break; }
+      if (hit < 0) missing.push(n); else weaponsOrder.push(hit);
+    }
+    return missing;
+  }
+  function buildTimeline() {
+    const missing = resolveCineGuns();
+    if (missing.length) setStatus('名单未匹配：' + missing.join('、'));
+    const lastWi = weaponsOrder[weaponsOrder.length - 1]; // M14BER：固定末镜头
+    const rot = weaponsOrder.slice(0, -1);                // 其余镜头只轮换前 28 把
+    const g = beats.grid;
+    timeline = [];
+    if (g.length < 2) {
+      for (let t = 0.8; t < beats.duration - 1; t += 1.6) timeline.push({ t0: t, t1: t + 1.6 });
+    } else {
+      const pattern = [2, 2, 3, 2, 4, 2, 3, 2, 2, 4]; // 每镜头占拍数：最短 2 拍，保证入场落位播完再切
+      let bi = 0, pi = 0;
+      while (bi < g.length - 1) {
+        const nb = Math.min(pattern[pi % pattern.length], g.length - 1 - bi);
+        if (nb < 1) break;
+        timeline.push({ t0: g[bi], t1: g[bi + nb] });
+        bi += nb; pi++;
+      }
+    }
+    // 不要重演（站务指定）：镜头数封顶为名单长度，末镜头吸收全部多余节拍
+    if (timeline.length > rot.length + 1) {
+      const end = timeline[timeline.length - 1].t1;
+      timeline.length = rot.length + 1;
+      timeline[timeline.length - 1].t1 = end;
+    }
+    // 末镜头最短时长保障（站务指定 2026-12-12）：M14BER 收尾镜头若只剩尾拍，枪名入场
+    // 动画未播完就随播放结束被隐藏（枪名“消失”的最可能原因）——向前借用上一镜头的尾部
+    // 节拍，保证末镜头至少 2.5 秒
+    const lastShot = timeline[timeline.length - 1];
+    if (lastShot && timeline.length > 1 && lastShot.t1 - lastShot.t0 < 2.5) {
+      const newT0 = Math.max(timeline[timeline.length - 2].t0 + 0.4, lastShot.t1 - 2.5);
+      timeline[timeline.length - 2].t1 = newT0;
+      lastShot.t0 = newT0;
+    }
+    timeline.forEach((s, i) => {
+      s.style = STYLES[i % STYLES.length];
+      s.wi = i === timeline.length - 1 ? lastWi : rot[i % rot.length];
+      s.az0 = Math.random() * Math.PI * 2;
+      s.dir = i % 2 ? 1 : -1;
+    });
+  }
+
+  /* ---------- 相机编排 ---------- */
+  const TAU = Math.PI * 2;
+  const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const eo = (x) => 1 - Math.pow(1 - x, 3);
+  const mix = (a, b, r) => a + (b - a) * r;
+  // 各风格的「标准运镜路径」：与上一镜头无关的绝对姿态。
+  // 角速度封顶：az 总跨度按时长 T 限制（此前 whip 峰值 29 rad/s，录屏里呈抽搐观感）
+  function stylePose(s, p) {
+    const d0 = s.d0 || C.cam.dist0 || 1, a0 = s.az0, T = Math.max(0.3, s.t1 - s.t0);
+    switch (s.style) {
+      // 站务指定（2026-12-12）：缩放倍率收紧——远景最远 1.9 倍（此前 3.5 倍枪太小），近景最深 0.45 倍距离（特写更冲击）
+      case 'punch': return { az: a0 + Math.min(1.2, 1.4 * T) * eio(p), el: 0.16 + 0.08 * Math.sin(p * Math.PI), dist: d0 * (1.2 - 0.35 * eo(Math.min(1, p * 3))) };
+      case 'orbit': return { az: a0 + s.dir * Math.min(TAU, 3.6 * T) * eio(p), el: 0.2, dist: d0 * 1.02 };
+      case 'dolly': return { az: a0 + s.dir * Math.min(0.6, 0.8 * T) * p, el: 0.14 + 0.1 * p, dist: d0 * (1.7 - 1.0 * eio(p)) };
+      case 'whip': return { az: a0 + s.dir * Math.min(Math.PI * 1.5, 3.0 * T) * eio(p), el: 0.22 - 0.08 * Math.sin(p * Math.PI), dist: d0 * 1.12 };
+      case 'tiltUp': return { az: a0 + s.dir * Math.min(0.9, 1.1 * T) * eio(p), el: 0.05 + 0.5 * eio(p), dist: d0 * (1.4 - 0.5 * eio(p)) };
+      case 'pullReveal': return { az: a0 + s.dir * Math.min(0.5, 0.6 * T) * p, el: 0.4 - 0.22 * eio(p), dist: d0 * (0.5 + 1.15 * eio(p)) };
+      case 'orbitLow': return { az: a0 + s.dir * Math.min(Math.PI, 2.8 * T) * eio(p), el: 0.09, dist: d0 * 1.18 };
+    }
+  }
+  function applyStyle(s, p) {
+    const cam = C.cam, pose = stylePose(s, p);
+    if (!s.start) s.start = { az: cam.az, el: cam.el, dist: cam.dist }; // 首镜头（第一拍前）惰性捕获静止姿态
+    if (s.azShift == null) s.azShift = Math.round((s.start.az - stylePose(s, 0).az) / TAU) * TAU; // 最近等效角，防绕远路
+    pose.az += s.azShift;
+    // 前 70% 镜头时长用 eio（首尾零斜率）从上一镜头落点滑入本镜头运镜路径：
+    // 换枪瞬间姿态连续，切入斜坡叠加路径峰值由渲染路径限速器统一封顶
+    const r = eio(Math.min(1, p / 0.7));
+    cam.az = mix(s.start.az, pose.az, r);
+    cam.el = mix(s.start.el, pose.el, r);
+    const d0 = C.cam.dist0 || 1;
+    // 站务指定（2026-12-12）：dist 夹持随缩放倍率调整——远景上限 3.5→1.9（枪不再缩太小），近景下限 0.35→0.25（允许更深特写）
+    cam.dist = Math.max(d0 * 0.25, Math.min(d0 * 1.9, mix(s.start.dist, pose.dist, r)));
+    // 冲击抖动已整体移除（站务指定 2026-12-12）：重拍高频晃动在近景放大下呈明显抖动感，观感差
+  }
+
+  /* ---------- 导演循环：音频时钟驱动，跨镜头边界即换枪 ---------- */
+  let playing = false, starting = false, startAt = 0, srcNode = null, shotIdx = -1;
+  async function start() {
+    if (starting || playing) return; // 双启动防护：两个导演循环争抢相机会产生抖动
+    if (arsenalActive()) await toggleArsenal(); // 陈列中先退出再开播
+    starting = true;
+    try {
+      if (!musicBuf) { try { await loadDefaultMusic(); } catch { setStatus('音乐未加载成功'); return; } }
+      if (!C.ready()) { setStatus('首个模型还在加载…'); setTimeout(() => { starting = false; start(); }, 300); return; }
+      // 整段出场名单全部预加载进内存（站务指定）：提高 LRU 驻留上限，换枪零加载等待
+      C.cacheMax = 40;
+      const all = [...new Set(timeline.map((s) => s.wi))];
+      let done = 0;
+      setStatus(`预加载模型 0/${all.length}…`);
+      await Promise.all(all.map((wi) => C.preload(wi)
+        .then(() => { done++; setStatus(`预加载模型 ${done}/${all.length}…`); })
+        .catch(() => {})));
+      await actx.resume();
+      srcNode = actx.createBufferSource();
+      srcNode.buffer = musicBuf;
+      srcNode.connect(actx.destination);
+      startAt = actx.currentTime + 0.15;
+      srcNode.start(startAt);
+      playing = true;
+      shotIdx = -1;
+      document.body.classList.add('cine');
+      setStatus('运镜中…');
+      requestAnimationFrame(director);
+    } finally { starting = false; }
+  }
+  function stop() {
+    playing = false;
+    limLast = null; // 复位限速器，下次播放从静止位姿重新起步
+    try { srcNode && srcNode.stop(); } catch {}
+    document.body.classList.remove('cine-spec'); // 参数栏标记复位
+    hideName();
+    // 播放结束保持 cine 隐藏态（站务指定 2026-12-12）：运镜引擎面板等 UI 不自动弹出，
+    // 用户按 C 退出影院模式后才重新显示（body.cine 保留，Space 可直接再次开播）
+    setStatus('已停止（按 C 显示界面）');
+  }
+  function director() {
+    if (!playing) return;
+    const t = actx.currentTime - startAt;
+    if (t < -0.05) { requestAnimationFrame(director); return; }
+    if (t >= musicBuf.duration) { stop(); return; }
+    let si = shotIdx;
+    while (si + 1 < timeline.length && t >= timeline[si + 1].t0) si++;
+    if (si !== shotIdx) {
+      shotIdx = si;
+      const s = timeline[si];
+      s.start = { az: C.cam.az, el: C.cam.el, dist: C.cam.dist }; // 记录上一镜头落点：换枪瞬间姿态连续
+      s.azShift = null;
+      s.d0 = null; // dist 路径尺度冻结位：清空后先用旧 dist0（旧枪仍可见），上传完成后由 onFit 冻结新值
+      C.jump(s.wi);
+      setStatus(`镜头 ${si + 1}/${timeline.length} · ${C.title()}`);
+      showName(C.kind(), C.title()); // 枪名题版：每镜头更新并重放入场动画（站务指定）
+      // 末镜头全程显示参数栏（站务指定）：最后一把 M14BER
+      document.body.classList.toggle('cine-spec', si === timeline.length - 1);
+      const nx = timeline[si + 1];
+      if (nx) C.preload(nx.wi);
+    }
+    C.tilt.tx = 0; C.tilt.ty = 0; // 运镜期间锁定悬停倾斜
+    C.needFrame();
+    cineProg.style.width = Math.min(100, Math.max(0, t / musicBuf.duration * 100)) + '%'; // 底部进度线随音乐推进
+    requestAnimationFrame(director);
+  }
+  // 位姿求值移入渲染路径（C.onRender，由 renderFrame 每帧调用）：
+  // 导演循环只负责换枪调度，任何散帧渲染都拿到当前镜头的连续位姿
+  let limLast = null; // 限速器状态（上一渲染位姿与音频时钟）
+  C.onRender = (cam) => {
+    if (!playing || !timeline.length) return;
+    const t = actx.currentTime - startAt;
+    if (t < 0 || t >= musicBuf.duration) return;
+    const s = timeline[Math.max(0, shotIdx)];
+    const p = Math.min(1, Math.max(0, (t - s.t0) / Math.max(0.05, s.t1 - s.t0)));
+    applyStyle(s, p);
+    // 全局限速（硬保险）：无论任何公式路径产生的目标位姿，上屏变化率一律封顶——
+    // 此前甩旋+切入斜坡叠加出现过 21 rad/s 的快转，录屏中呈抽搐观感；
+    // 近景放大（站务指定 2026-12-12）下同等角速度视觉位移更大，上限进一步收紧
+    const MAX_AZ = 5, MAX_EL = 1.0, MAX_DIST = 3.2; // rad/s · rad/s · 距离单位/s
+    if (limLast) {
+      const dt = Math.min(0.1, Math.max(0.001, t - limLast.t));
+      const cap = (target, cur, m) => cur + Math.max(-m * dt, Math.min(m * dt, target - cur));
+      cam.az = cap(cam.az, limLast.az, MAX_AZ);
+      cam.el = cap(cam.el, limLast.el, MAX_EL);
+      cam.dist = cap(cam.dist, limLast.dist, MAX_DIST);
+    }
+    limLast = { t, az: cam.az, el: cam.el, dist: cam.dist };
+    // 调试探针：记录实际渲染使用的位姿（采样 cam 原始值会读到 fitCamera 重置后、
+    // 渲染覆盖前的瞬态，不能反映上屏画面）
+    C.lastPose = { az: cam.az, el: cam.el, dist: cam.dist, at: performance.now() };
+  };
+  // 新模型上传完成：冻结本镜头 dist 路径尺度，使运镜距离不再随 dist0 中途漂移
+  C.onFit = () => { const s = timeline[Math.max(0, shotIdx)]; if (s) s.d0 = C.cam.dist0; };
+
+  /* ---------- 全员陈列（站务指定 2026-12-12）：单页 3D 陈列全部武器（151 把），A 键/按钮开关 ---------- */
+  const arsenalActive = () => document.body.classList.contains('cine-arsenal');
+  async function toggleArsenal() {
+    if (arsenalActive()) { C.arsenalOff(); hideName(); return; }
+    if (playing) stop();
+    const all = [];
+    for (let i = 0; i < C.count(); i++) all.push(i); // 全部武器，不限于出场名单
+    await C.arsenal(all); // 逐枪升起即加载动画，无需说明文字（站务指定）
+  }
+  $('cine-arsenal').onclick = () => toggleArsenal();
+
+  /* ---------- 控件 ---------- */
+  async function loadDefaultMusic() {
+    const r = await fetch('cine-music.m4a');
+    if (!r.ok) throw new Error(r.status);
+    await loadMusic(await r.blob());
+  }
+  loadDefaultMusic().catch(() => setStatus('默认音乐加载失败，请手动选择文件'));
+  $('cine-music-btn').onclick = () => $('cine-file').click();
+  $('cine-file').onchange = async (e) => { const f = e.target.files[0]; if (f) await loadMusic(f); };
+  $('cine-start').onclick = () => (playing ? stop() : start());
+  $('cine-cinema').onclick = () => document.body.classList.toggle('cine');
+  window.addEventListener('keydown', (e) => {
+    const onInput = e.target instanceof Element && e.target.closest('input,textarea');
+    if (e.code === 'Space' && !onInput) { e.preventDefault(); arsenalActive() ? toggleArsenal() : (playing ? stop() : start()); }
+    if ((e.key === 'a' || e.key === 'A') && !onInput) toggleArsenal();
+    if ((e.key === 'c' || e.key === 'C') && !onInput) { if (arsenalActive()) toggleArsenal(); document.body.classList.toggle('cine'); }
+  });
+})();
+</script>
+
+</body>
+</html>
