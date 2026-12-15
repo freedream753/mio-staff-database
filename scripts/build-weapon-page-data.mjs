@@ -23,7 +23,7 @@ import { slugify } from './slugify.mjs';
 import { WEAPON_ROWS } from './config/weapon-keep.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const NATIVE_MANIFEST = path.join(ROOT, '归档-非必要模型数据/建模数据/models_native/manifest_native.js');
+const NATIVE_MANIFEST = path.join(ROOT, '归档文件/非必要模型数据/建模数据/models_native/manifest_native.js');
 const COLLECTION = path.join(ROOT, 'src/RXSEND MIO服 WIKI/mio/武器/建模数据/collection.json');
 const PUB_DIR = path.join(ROOT, 'docs/public/mio/武器/建模数据');
 const PUB_MODELS = path.join(PUB_DIR, 'models');
